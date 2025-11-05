@@ -1,0 +1,66 @@
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+
+export default function Navigation() {
+  const [location] = useLocation();
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 bg-background border-b border-foreground z-50">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="flex items-center justify-between h-20">
+          <Link href="/" data-testid="link-home">
+            <span className="text-xl font-semibold tracking-tight cursor-pointer">
+              Build Moat
+            </span>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-12">
+            <Link href="/about" data-testid="link-about">
+              <span className={`cursor-pointer text-base hover-elevate px-3 py-2 ${
+                location === "/about" ? "font-medium" : ""
+              }`}>
+                About
+              </span>
+            </Link>
+            <Link href="/services" data-testid="link-services">
+              <span className={`cursor-pointer text-base hover-elevate px-3 py-2 ${
+                location === "/services" ? "font-medium" : ""
+              }`}>
+                Services
+              </span>
+            </Link>
+            <Link href="/contact" data-testid="link-contact">
+              <span className={`cursor-pointer text-base hover-elevate px-3 py-2 ${
+                location === "/contact" ? "font-medium" : ""
+              }`}>
+                Contact
+              </span>
+            </Link>
+          </div>
+
+          <Link href="/contact">
+            <Button 
+              variant="default" 
+              className="hidden md:block"
+              data-testid="button-book-assessment"
+            >
+              Book Assessment
+            </Button>
+          </Link>
+
+          <button
+            className="md:hidden text-foreground"
+            data-testid="button-mobile-menu"
+            onClick={() => console.log('Mobile menu toggle')}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
+}
