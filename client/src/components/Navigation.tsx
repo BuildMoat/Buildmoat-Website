@@ -29,6 +29,13 @@ export default function Navigation() {
                 Services
               </span>
             </Link>
+            <Link href="/resources" data-testid="link-resources">
+              <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
+                location === "/resources" ? "opacity-100" : "opacity-70"
+              }`}>
+                Resources
+              </span>
+            </Link>
             <Link href="/contact" data-testid="link-contact">
               <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
                 location === "/contact" ? "opacity-100" : "opacity-70"

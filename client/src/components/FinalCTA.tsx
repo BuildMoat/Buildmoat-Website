@@ -12,7 +12,7 @@ export default function FinalCTA() {
         </p>
         <Link href="/contact">
           <button 
-            className="bg-background text-foreground px-10 py-5 text-base font-semibold hover-elevate"
+            className="bg-background text-foreground px-10 py-5 text-base font-semibold hover-elevate rounded-full"
             data-testid="button-final-cta"
           >
             Book a call
