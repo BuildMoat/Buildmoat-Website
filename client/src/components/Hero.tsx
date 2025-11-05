@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import heroImage from '@assets/stock_images/modern_business_meet_b14e661b.jpg';
+import heroImage from '@assets/stock_images/ai_artificial_intell_c7ed1240.jpg';
 
 export default function Hero() {
   return (
@@ -9,7 +9,7 @@ export default function Hero() {
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/70 to-black/90"></div>
       </div>
       
       <div className="relative z-10 px-6 lg:px-12 max-w-6xl mx-auto text-center">
@@ -22,7 +22,7 @@ export default function Hero() {
         <Link href="/contact">
           <Button 
             variant="default" 
-            className="text-base px-10 py-6"
+            className="text-base px-10 py-6 rounded-full"
             data-testid="button-hero-cta"
           >
             Book a Moat Fit Call

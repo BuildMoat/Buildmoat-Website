@@ -1,32 +1,57 @@
+import { Card, CardContent } from "@/components/ui/card";
+
 export default function StrategicThreatNew() {
+  const threats = [
+    "Features can be copied.",
+    "Pricing can be undercut.",
+    "Speed can be matched.",
+    "Product advantages are temporary.",
+  ];
+
+  const results = [
+    "Rising CAC",
+    "Falling loyalty",
+    "Increasing price pressure",
+    "And a race to the bottom.",
+  ];
+
   return (
-    <section className="py-32 px-6 lg:px-12">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-12" data-testid="text-threat-headline">
+    <section className="py-16 px-6 lg:px-12">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-8" data-testid="text-threat-headline">
           The Strategic Threat
         </h2>
         
-        <div className="space-y-6 text-lg md:text-xl leading-relaxed mb-12">
-          <p className="font-semibold">AI is collapsing differentiation.</p>
-          <p>Features can be copied.</p>
-          <p>Pricing can be undercut.</p>
-          <p>Speed can be matched.</p>
-          <p>Product advantages are temporary.</p>
-        </div>
+        <div className="grid md:grid-cols-2 gap-8">
+          <Card className="hover-elevate">
+            <CardContent className="p-8">
+              <h3 className="text-2xl font-bold mb-6">AI is collapsing differentiation.</h3>
+              <div className="space-y-3">
+                {threats.map((threat, index) => (
+                  <p key={index} className="text-base text-muted-foreground" data-testid={`threat-${index}`}>
+                    {threat}
+                  </p>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
 
-        <div className="mb-12">
-          <p className="text-lg md:text-xl font-semibold mb-6">The result:</p>
-          <div className="space-y-3 text-lg md:text-xl text-muted-foreground">
-            <p>Rising CAC</p>
-            <p>Falling loyalty</p>
-            <p>Increasing price pressure</p>
-            <p>And a race to the bottom.</p>
-          </div>
-        </div>
-
-        <div className="space-y-6 text-lg md:text-xl leading-relaxed">
-          <p>Most businesses respond by trying to out-market the competition.</p>
-          <p className="font-bold text-2xl">This is a losing game.</p>
+          <Card className="hover-elevate">
+            <CardContent className="p-8">
+              <h3 className="text-2xl font-bold mb-6">The result:</h3>
+              <div className="space-y-3 mb-8">
+                {results.map((result, index) => (
+                  <p key={index} className="text-base text-muted-foreground" data-testid={`result-${index}`}>
+                    {result}
+                  </p>
+                ))}
+              </div>
+              <div className="pt-6 border-t border-foreground/10">
+                <p className="text-base mb-3">Most businesses respond by trying to out-market the competition.</p>
+                <p className="font-bold text-lg">This is a losing game.</p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>

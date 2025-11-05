@@ -41,7 +41,7 @@ export default function Navigation() {
           <Link href="/contact">
             <Button 
               variant="default" 
-              className="hidden md:block px-6 py-3 text-sm"
+              className="hidden md:block px-6 py-3 text-sm rounded-full"
               data-testid="button-book-assessment"
             >
               Book Assessment

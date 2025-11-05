@@ -1,3 +1,5 @@
+import { Card, CardContent } from "@/components/ui/card";
+
 export default function OurApproachNew() {
   const framework = [
     { title: "Identity & Purpose", description: "The reason to belong" },
@@ -8,32 +10,44 @@ export default function OurApproachNew() {
   ];
 
   return (
-    <section className="py-32 px-6 lg:px-12">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-12" data-testid="text-approach-headline">
+    <section className="py-16 px-6 lg:px-12">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-8" data-testid="text-approach-headline">
           Our Approach
         </h2>
         
-        <div className="space-y-8 text-lg md:text-xl leading-relaxed mb-16">
-          <p>We don't "grow communities."</p>
-          <p>We design competitive moats around shared identity and belief.</p>
-        </div>
-        
-        <div className="mb-12">
-          <p className="text-lg md:text-xl font-semibold mb-8">The Moat Framework focuses on:</p>
-          <div className="space-y-6">
-            {framework.map((item, index) => (
-              <div key={index} className="border-l-2 border-foreground pl-6" data-testid={`framework-item-${index}`}>
-                <p className="text-lg md:text-xl font-bold mb-2">{item.title}</p>
-                <p className="text-base text-muted-foreground">{item.description}</p>
+        <div className="space-y-8">
+          <Card className="hover-elevate">
+            <CardContent className="p-8">
+              <div className="space-y-4 text-lg">
+                <p>We don't "grow communities."</p>
+                <p className="font-bold text-xl">We design competitive moats around shared identity and belief.</p>
               </div>
-            ))}
+            </CardContent>
+          </Card>
+
+          <div>
+            <h3 className="text-xl font-semibold mb-6">The Moat Framework focuses on:</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              {framework.map((item, index) => (
+                <Card key={index} className="hover-elevate" data-testid={`framework-item-${index}`}>
+                  <CardContent className="p-6">
+                    <h4 className="text-lg font-bold mb-2">{item.title}</h4>
+                    <p className="text-sm text-muted-foreground">{item.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-        </div>
-        
-        <div className="space-y-6 text-lg md:text-xl leading-relaxed pt-8">
-          <p>This is not community management.</p>
-          <p className="font-bold text-2xl">This is strategic defensibility.</p>
+          
+          <Card className="hover-elevate bg-foreground text-background">
+            <CardContent className="p-8">
+              <div className="space-y-3 text-lg">
+                <p>This is not community management.</p>
+                <p className="font-bold text-xl">This is strategic defensibility.</p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
