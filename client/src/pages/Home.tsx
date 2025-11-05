@@ -3,6 +3,8 @@ import Hero from "@/components/Hero";
 import StrategicThreat from "@/components/StrategicThreat";
 import DefensiveAdvantage from "@/components/DefensiveAdvantage";
 import OurApproach from "@/components/OurApproach";
+import ProofSection from "@/components/ProofSection";
+import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -13,6 +15,8 @@ export default function Home() {
       <StrategicThreat />
       <DefensiveAdvantage />
       <OurApproach />
+      <ProofSection />
+      <FinalCTA />
       <Footer />
     </div>
   );
