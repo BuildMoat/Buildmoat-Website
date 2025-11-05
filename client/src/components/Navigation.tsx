@@ -5,33 +5,33 @@ export default function Navigation() {
   const [location] = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-background border-b border-foreground z-50">
+    <nav className="fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-md border-b border-foreground/10 z-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-20">
           <Link href="/" data-testid="link-home">
-            <span className="text-xl font-semibold tracking-tight cursor-pointer">
+            <span className="text-2xl font-bold tracking-tight cursor-pointer">
               Build Moat
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-12">
+          <div className="hidden md:flex items-center gap-10">
             <Link href="/about" data-testid="link-about">
-              <span className={`cursor-pointer text-base hover-elevate px-3 py-2 ${
-                location === "/about" ? "font-medium" : ""
+              <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
+                location === "/about" ? "opacity-100" : "opacity-70"
               }`}>
                 About
               </span>
             </Link>
             <Link href="/services" data-testid="link-services">
-              <span className={`cursor-pointer text-base hover-elevate px-3 py-2 ${
-                location === "/services" ? "font-medium" : ""
+              <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
+                location === "/services" ? "opacity-100" : "opacity-70"
               }`}>
                 Services
               </span>
             </Link>
             <Link href="/contact" data-testid="link-contact">
-              <span className={`cursor-pointer text-base hover-elevate px-3 py-2 ${
-                location === "/contact" ? "font-medium" : ""
+              <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
+                location === "/contact" ? "opacity-100" : "opacity-70"
               }`}>
                 Contact
               </span>
@@ -41,7 +41,7 @@ export default function Navigation() {
           <Link href="/contact">
             <Button 
               variant="default" 
-              className="hidden md:block"
+              className="hidden md:block px-6 py-3 text-sm"
               data-testid="button-book-assessment"
             >
               Book Assessment
