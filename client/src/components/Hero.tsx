@@ -13,14 +13,11 @@ export default function Hero() {
       </div>
       
       <div className="relative z-10 px-6 lg:px-12 max-w-6xl mx-auto text-center">
-        <p className="text-white text-sm uppercase tracking-widest mb-8 font-medium" data-testid="text-hero-label">
-          Strategic Community Consultancy
-        </p>
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-none mb-8 text-white tracking-tight" data-testid="text-hero-headline">
-          We build brands with clarity, strategy, and bold design.
+          AI is commoditising your category.<br />Build a moat before you need one.
         </h1>
         <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
-          From startups to global brands, we've helped teams elevate their presence with purposeful community strategy. Every detail we craft drives connection and impact.
+          We help founder-led businesses build AI-proof competitive moats by turning customers into communities competitors cannot copy.
         </p>
         <Link href="/contact">
           <Button 
