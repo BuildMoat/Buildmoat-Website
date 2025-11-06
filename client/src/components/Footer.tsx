@@ -25,12 +25,13 @@ export default function Footer() {
     setIsSubscribing(true);
     
     try {
-      const response = await apiRequest("/api/newsletter/subscribe", {
+      const response = await fetch("/api/newsletter/subscribe", {
         method: "POST",
         body: JSON.stringify({ email }),
         headers: {
           "Content-Type": "application/json"
-        }
+        },
+        credentials: "include"
       });
 
       const data = await response.json();
