@@ -22,16 +22,12 @@ export default function Hero() {
         <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
           <Button 
             variant="default" 
-            className="text-base px-10 py-6 rounded-full"
+            className="text-base px-10 py-6 rounded-full border-4 border-white"
             data-testid="button-hero-cta"
           >
             Book a Moat Fit Call
           </Button>
         </a>
-      </div>
-      
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-        <p className="text-white/60 text-sm">Trusted by 200+ teams worldwide.</p>
       </div>
     </section>
   );
