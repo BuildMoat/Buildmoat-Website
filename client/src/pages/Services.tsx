@@ -10,7 +10,6 @@ export default function Services() {
     {
       category: "Where You Start",
       title: "MOAT Blueprint Session",
-      price: "£4,000 - 2 Weeks - Remote",
       description: "A focused strategic diagnostic to determine if community can become your defensible moat - and how to activate it within 90 days.",
       benefits: [
         "Clear go/no-go decision on community as strategy",
@@ -25,7 +24,6 @@ export default function Services() {
     {
       category: "Build the Foundation",
       title: "MOAT Foundation Build",
-      price: "£15,000-£35,000 - 3-6 Months",
       description: "We guide you through designing, launching, and activating your community from zero into a functioning, identity-led network.",
       benefits: [
         "Community positioning & purpose design",
@@ -41,7 +39,6 @@ export default function Services() {
     {
       category: "Strengthen & Scale",
       title: "MOAT Strategic Advisory",
-      price: "£5,000-£15,000/month - Ongoing",
       description: "Ongoing strategic partnership to ensure your community evolves into a true competitive moat, not a marketing channel.",
       benefits: [
         "Monthly strategic steering sessions",
@@ -105,7 +102,6 @@ export default function Services() {
                       {service.category}
                     </p>
                     <h2 className="text-3xl md:text-4xl font-bold mb-4">{service.title}</h2>
-                    <p className="text-xl font-semibold mb-6">{service.price}</p>
                     <p className="text-lg mb-6">{service.description}</p>
                   </div>
 
