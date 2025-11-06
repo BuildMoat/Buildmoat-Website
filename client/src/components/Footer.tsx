@@ -7,8 +7,8 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-12 mb-16">
           <div className="md:col-span-2">
             <p className="text-3xl font-bold mb-4">Build Moat</p>
-            <p className="text-muted-foreground max-w-md">
-              We help founder-led businesses build AI-proof competitive moats through strategic community design.
+            <p className="text-xl font-semibold mb-6">
+              Build the Moat AI Can't Copy
             </p>
           </div>
           
@@ -27,6 +27,10 @@ export default function Footer() {
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Contact</p>
               </Link>
               <br />
+              <Link href="/faq" data-testid="link-footer-faq">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">FAQ</p>
+              </Link>
+              <br />
               <a href="https://the-moat.beehiiv.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-newsletter">
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Newsletter</p>
               </a>
@@ -34,10 +38,22 @@ export default function Footer() {
           </div>
           
           <div>
-            <p className="text-sm uppercase tracking-widest mb-6 font-medium">Contact</p>
-            <div className="space-y-3 text-muted-foreground">
-              <p>hello@buildmoat.co.uk</p>
-              <p>London, UK</p>
+            <p className="text-sm uppercase tracking-widest mb-6 font-medium">Proof in Action</p>
+            <div className="space-y-3">
+              <a href="https://broxtown.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-broxtown">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">BroxTown</p>
+              </a>
+              <br />
+              <a href="https://hertstown.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-hertstown">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">HertsTown</p>
+              </a>
+            </div>
+            <div className="mt-6">
+              <p className="text-sm uppercase tracking-widest mb-3 font-medium">Contact</p>
+              <div className="space-y-2 text-muted-foreground text-sm">
+                <p>hello@buildmoat.co.uk</p>
+                <p>London, UK</p>
+              </div>
             </div>
           </div>
         </div>
