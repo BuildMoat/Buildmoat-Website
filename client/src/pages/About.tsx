@@ -1,99 +1,208 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
 
 export default function About() {
+  const frameworkData = [
+    { 
+      pillar: "M — Mission Alignment", 
+      function: "Define the belief that binds the community." 
+    },
+    { 
+      pillar: "O — Organic Leadership", 
+      function: "Structure growth without centralized control." 
+    },
+    { 
+      pillar: "A — Authentic Engagement", 
+      function: "Create belonging, not manufactured interaction." 
+    },
+    { 
+      pillar: "T — Tribal Identity", 
+      function: "Forge identity strong enough to create advocacy." 
+    }
+  ];
+
+  const comparisonData = [
+    { typical: "Optimises engagement metrics", buildmoat: "Builds competitive defensibility" },
+    { typical: "Uses community management language", buildmoat: "Speaks CAC, LTV, margin, and survival" },
+    { typical: "Starts with platforms and content", buildmoat: "Starts with identity and belonging" },
+    { typical: "Treats community as marketing", buildmoat: "Treats community as moat" }
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <main className="pt-40 pb-32 px-6 lg:px-12">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-6xl font-semibold leading-tight mb-8" data-testid="text-about-headline">
-            Community Built Without Budget.
-          </h1>
-          <h2 className="text-4xl md:text-5xl font-semibold leading-tight mb-20">
-            Strategy Born From Reality.
-          </h2>
-          
-          <div className="space-y-16 text-xl leading-relaxed">
-            <section>
-              <h3 className="text-3xl font-semibold mb-8" data-testid="text-about-section-story">The Story</h3>
-              <div className="space-y-6">
-                <p>I didn't come from the community industry. I didn't study engagement frameworks or attend conferences on member retention.</p>
-                <p>I learned about community the hard way: by building them from nothing.</p>
-              </div>
-            </section>
-
-            <section>
-              <h3 className="text-3xl font-semibold mb-8">The Beginning: WhatsApp Groups and Local Networks</h3>
-              <div className="space-y-6">
-                <p>It started with WhatsApp groups—local business networks, alumni associations, town committees. No platforms. No budgets. No "community managers."</p>
-                <p>Just people with a shared experience or common objective.</p>
-                
-                <div className="pl-6 border-l-2 border-foreground mt-8 space-y-4">
-                  <p>What I noticed:</p>
-                  <ul className="space-y-3">
-                    <li>Members showed up instantly when anyone needed help</li>
-                    <li>Loyalty was absolute, even with no financial obligation</li>
-                    <li>Trust was so strong people would literally do whatever was asked</li>
-                    <li>Engagement happened organically, without gamification or manipulation</li>
-                  </ul>
-                </div>
-                
-                <p className="pt-6">These groups had something most corporate communities lacked: <span className="font-medium">authentic shared identity.</span></p>
-              </div>
-            </section>
-
-            <section>
-              <h3 className="text-3xl font-semibold mb-8">The Revelation</h3>
-              <div className="space-y-6">
-                <p>As I studied this phenomenon, I noticed it everywhere—from the local level to the global scale.</p>
-                <p>Apple customers camping outside stores. MAGA supporters buying merchandise that sells out instantly with zero marketing spend. WhatsApp groups with 100% response rates.</p>
-                <p className="font-medium">The pattern was clear: Community built on shared belief and identity creates loyalty that marketing cannot buy.</p>
-              </div>
-            </section>
-
-            <section>
-              <h3 className="text-3xl font-semibold mb-8">The Problem: Businesses Get It Wrong</h3>
-              <div className="space-y-6">
-                <p>Most businesses approach community backwards. They think:</p>
-                
-                <div className="pl-6 space-y-4">
-                  <p>"We need a platform" <span className="text-muted-foreground">(Wrong. You need a purpose.)</span></p>
-                  <p>"We need engagement tactics" <span className="text-muted-foreground">(Wrong. You need shared identity.)</span></p>
-                  <p>"We need community managers" <span className="text-muted-foreground">(Wrong. You need consensus leadership.)</span></p>
-                </div>
-                
-                <p className="pt-6">They build communities around their product, when they should build products that serve a community's shared belief.</p>
-              </div>
-            </section>
-
-            <section>
-              <h3 className="text-3xl font-semibold mb-8">Building BroxTown and HertsTown</h3>
-              <div className="space-y-6">
-                <p>I put these insights to work building two hyperlocal communities from scratch: BroxTown.com and HertsTown.com.</p>
-                <p>Starting from zero. No sophisticated platforms initially. No massive budgets.</p>
-                <p>Just deep understanding of what makes communities work: shared local identity and genuine value exchange.</p>
-                
-                <div className="pt-8 pl-6 border-l-2 border-foreground space-y-3">
-                  <p className="font-medium">Results:</p>
-                  <p>→ 95%+ retention rate</p>
-                  <p>→ Zero customer acquisition cost</p>
-                  <p>→ Members generating business with each other</p>
-                  <p>→ Organic growth through word of mouth</p>
-                </div>
-              </div>
-            </section>
-
-            <section>
-              <h3 className="text-3xl font-semibold mb-8">Now: Applying This to Your Business</h3>
-              <div className="space-y-6">
-                <p>What worked locally works globally—because it's based on human psychology, not platform tricks.</p>
-                <p>The MOAT Framework distills everything I learned into a repeatable strategic system.</p>
-                <p className="font-medium">This is not theory. This is battle-tested strategy.</p>
-              </div>
-            </section>
+      <main className="pt-32 pb-20 px-6 lg:px-12">
+        <div className="max-w-5xl mx-auto">
+          {/* Hero */}
+          <div className="mb-16">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-about-headline">
+              I Help Businesses Build Moats That AI Cannot Replicate.
+            </h1>
+            <p className="text-xl md:text-2xl text-muted-foreground">
+              The future belongs to businesses that create belonging, not just products.
+            </p>
           </div>
+
+          {/* The Shift */}
+          <Card className="hover-elevate mb-12">
+            <CardContent className="p-8 md:p-10">
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">The Shift</h2>
+              <div className="space-y-4 text-lg">
+                <p>AI is collapsing differentiation faster than most businesses can respond.</p>
+                <div className="space-y-2 text-muted-foreground">
+                  <p>Features can be copied.</p>
+                  <p>Pricing can be undercut.</p>
+                  <p>Customer experience can be automated.</p>
+                </div>
+                <p className="pt-4 font-bold">But shared identity and belonging cannot be replicated.</p>
+                <p className="text-xl font-bold pt-4">The only defensible strategic advantage left is community as moat.</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Where This Began */}
+          <Card className="hover-elevate mb-12 bg-muted/30">
+            <CardContent className="p-8 md:p-10">
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">Where This Began</h2>
+              <div className="space-y-4 text-lg">
+                <p>I didn't learn community from frameworks, conferences, or marketing theory.</p>
+                <p className="font-semibold">I learned by building communities from scratch, with no budget, no platform, and no authority:</p>
+                <div className="pl-6 space-y-2 text-muted-foreground">
+                  <p>WhatsApp groups</p>
+                  <p>Local business networks</p>
+                  <p>Grassroots interest communities</p>
+                </div>
+                <div className="pt-6 space-y-3">
+                  <p className="font-semibold">What I saw was consistent:</p>
+                  <div className="pl-6 space-y-2">
+                    <p>People will move mountains for shared identity.</p>
+                    <p>Belonging produces loyalty that money cannot buy.</p>
+                    <p>Communities can scale without central control when identity is strong.</p>
+                  </div>
+                </div>
+                <p className="pt-6 font-bold">This insight became the foundation of my work.</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Proof in Practice */}
+          <Card className="hover-elevate mb-12">
+            <CardContent className="p-8 md:p-10">
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">Proof in Practice</h2>
+              <div className="space-y-4 text-lg">
+                <p>I applied these principles to create two hyperlocal communities:</p>
+                <div className="text-2xl font-bold my-6">
+                  <p>BroxTown</p>
+                  <p>HertsTown</p>
+                </div>
+                <div className="space-y-2">
+                  <p>Both built without paid acquisition.</p>
+                  <p>Both now serve as economic ecosystems of collaboration and support.</p>
+                </div>
+                <div className="pt-6">
+                  <p className="font-semibold mb-4">Both demonstrate the predictable pattern:</p>
+                  <p className="text-xl font-bold">When identity is clear, community grows itself.</p>
+                </div>
+                <p className="pt-6 font-bold">This is not theoretical.<br />
+                It is lived. It is repeatable. It is strategically weaponizable.</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* The MOAT Framework */}
+          <div className="mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold mb-6">The MOAT Framework</h2>
+            <p className="text-lg mb-6">
+              I developed the MOAT Framework to help organizations build communities that serve as defensible business moats:
+            </p>
+            <Card className="hover-elevate">
+              <CardContent className="p-0">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead>
+                      <tr className="border-b border-foreground/10 bg-muted/20">
+                        <th className="text-left p-4 font-semibold text-sm">Pillar</th>
+                        <th className="text-left p-4 font-semibold text-sm">Function</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {frameworkData.map((item, index) => (
+                        <tr key={index} className="border-b border-foreground/10 last:border-b-0">
+                          <td className="p-4 font-semibold text-sm">{item.pillar}</td>
+                          <td className="p-4 text-sm">{item.function}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
+            <p className="text-lg font-bold mt-6">
+              This framework transforms community from communications into strategy.
+            </p>
+          </div>
+
+          {/* Why BuildMoat Is Different */}
+          <div className="mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold mb-6">Why BuildMoat Is Different</h2>
+            <Card className="hover-elevate bg-muted/30">
+              <CardContent className="p-0">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead>
+                      <tr className="border-b border-foreground/10">
+                        <th className="text-left p-4 font-semibold text-sm">Typical Community Consulting</th>
+                        <th className="text-left p-4 font-semibold text-sm">BuildMoat</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {comparisonData.map((item, index) => (
+                        <tr key={index} className="border-b border-foreground/10 last:border-b-0">
+                          <td className="p-4 text-sm text-muted-foreground">{item.typical}</td>
+                          <td className="p-4 text-sm font-semibold">{item.buildmoat}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
+            <p className="text-lg font-bold mt-6">
+              This is not about hype.<br />
+              This is about structural business survival in an AI-driven market.
+            </p>
+          </div>
+
+          {/* Final CTA */}
+          <Card className="hover-elevate bg-foreground text-background">
+            <CardContent className="p-10 md:p-12 text-center">
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                If Your Advantage Is Weakening — Now Is the Time
+              </h2>
+              <p className="text-lg mb-6 max-w-3xl mx-auto">
+                The businesses building communities today will have impenetrable competitive moats in 24 months.
+              </p>
+              <p className="text-lg mb-10">
+                Those who wait will compete on price and commoditization.
+              </p>
+              <p className="text-xl font-bold mb-8">Choose your side.</p>
+              <Link href="/contact">
+                <Button 
+                  variant="outline" 
+                  className="rounded-full px-10 py-6 text-lg bg-background text-foreground border-background hover:bg-background/90 group"
+                  data-testid="button-about-cta"
+                >
+                  <span>Book a Free Moat Assessment</span>
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
         </div>
       </main>
       

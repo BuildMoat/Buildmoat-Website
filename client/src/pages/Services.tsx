@@ -1,118 +1,233 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
+import { ArrowRight, Check } from "lucide-react";
 
 export default function Services() {
-  const frameworkPillars = [
+  const services = [
     {
-      letter: "M",
-      title: "Mission Alignment",
-      description: "Define the belief that binds members together"
+      category: "Where You Start",
+      title: "MOAT Blueprint Session",
+      price: "£4,000 · 2 Weeks · Remote",
+      description: "A focused strategic diagnostic to determine if community can become your defensible moat — and how to activate it within 90 days.",
+      benefits: [
+        "Clear go/no-go decision on community as strategy",
+        "An identity-based community positioning statement",
+        "90-Day Activation Roadmap",
+        "Leadership-ready strategic narrative"
+      ],
+      forWhom: "Businesses exploring community for the first time or struggling to justify the investment.",
+      cta1: "Learn More",
+      cta2: "Book Session"
     },
     {
-      letter: "O",
-      title: "Organic Leadership",
-      description: "Build community that scales without central control"
+      category: "Build the Foundation",
+      title: "MOAT Foundation Build",
+      price: "£15,000–£35,000 · 3–6 Months",
+      description: "We guide you through designing, launching, and activating your community from zero into a functioning, identity-led network.",
+      benefits: [
+        "Community positioning & purpose design",
+        "Founding member identification & outreach strategy",
+        "Platform selection & setup",
+        "Rituals, programming, and activation architecture",
+        "First 90 days of launch execution"
+      ],
+      outcome: "Your community begins generating its own energy, growth, and loyalty — without reliance on paid acquisition.",
+      cta1: "Learn More",
+      cta2: "Book Discovery Call"
     },
     {
-      letter: "A",
-      title: "Authentic Engagement",
-      description: "Create connection, not tactics"
-    },
-    {
-      letter: "T",
-      title: "Tribal Identity",
-      description: "Turn customers into advocates and loyal defenders"
+      category: "Strengthen & Scale",
+      title: "MOAT Strategic Advisory",
+      price: "£5,000–£15,000/month · Ongoing",
+      description: "Ongoing strategic partnership to ensure your community evolves into a true competitive moat, not a marketing channel.",
+      benefits: [
+        "Monthly strategic steering sessions",
+        "Defensibility scoring & executive reporting",
+        "Cultural identity & belonging development",
+        "Team coaching on MOAT methodology",
+        "On-call guidance for strategic decisions"
+      ],
+      forWhom: "Businesses with communities in place that need strategic elevation, not more \"engagement tactics.\"",
+      cta1: "Learn More",
+      cta2: "Book Consultation"
     }
+  ];
+
+  const pathFinder = [
+    { situation: "You're exploring community", startHere: "MOAT Blueprint Session" },
+    { situation: "You're ready to build from scratch", startHere: "MOAT Foundation Build" },
+    { situation: "You already have a community", startHere: "MOAT Strategic Advisory" }
+  ];
+
+  const proofPoints = [
+    "95%+ retention",
+    "Members recruit members",
+    "Value exchanges happen inside the community",
+    "CAC effectively drops to zero"
   ];
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <main className="pt-40 pb-32 px-6 lg:px-12">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-6xl font-semibold leading-tight mb-20" data-testid="text-services-headline">
-            The MOAT Framework
-          </h1>
-          
-          <div className="space-y-16 text-xl leading-relaxed">
-            <section>
-              <p className="text-2xl mb-12">A strategic system for building communities that create competitive advantage.</p>
-              
-              <div className="border border-foreground">
-                <div className="grid grid-cols-1 md:grid-cols-2">
-                  <div className="font-semibold p-6 border-b md:border-b-0 md:border-r border-foreground bg-muted/20">
-                    Pillar
-                  </div>
-                  <div className="font-semibold p-6 border-b md:border-b-0 border-foreground bg-muted/20">
-                    What It Does
-                  </div>
-                </div>
-                
-                {frameworkPillars.map((pillar, index) => (
-                  <div key={index} className="grid grid-cols-1 md:grid-cols-2 border-t border-foreground" data-testid={`framework-pillar-${index}`}>
-                    <div className="p-6 border-b md:border-b-0 md:border-r border-foreground">
-                      <span className="font-semibold">{pillar.letter}</span> – {pillar.title}
-                    </div>
-                    <div className="p-6 border-b md:border-b-0 border-foreground">
-                      {pillar.description}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+      <main className="pt-32 pb-20 px-6 lg:px-12">
+        <div className="max-w-6xl mx-auto">
+          {/* Hero Section */}
+          <div className="mb-16 max-w-4xl">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-services-headline">
+              Strategic Community Services for AI-Proof Competitive Advantage
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground mb-10">
+              We help founder-led and growth-stage organizations build communities that function as defensible moats — reducing CAC, increasing loyalty, and making price competition irrelevant.
+            </p>
+            <Link href="/contact">
+              <Button 
+                variant="default" 
+                className="rounded-full px-8 py-6 text-base group"
+                data-testid="button-services-cta"
+              >
+                <span>Book a Moat Fit Call</span>
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
+          </div>
 
-            <section className="pt-16">
-              <h2 className="text-4xl font-semibold mb-12">Proof</h2>
-              <div className="space-y-6">
-                <p>We used this framework to build two thriving communities in Hertfordshire:</p>
-                <p className="text-2xl font-semibold">BroxTown & HertsTown</p>
-                
-                <div className="pl-6 space-y-3 pt-6">
-                  <p>→ 95%+ retention</p>
-                  <p>→ Zero CAC</p>
-                  <p>→ Members generating business with each other</p>
-                  <p>→ Built from scratch — no budget, no platform tricks</p>
-                </div>
-                
-                <p className="pt-6 font-medium">If it works locally, it works globally — because it is human, not technology-dependent.</p>
-              </div>
-            </section>
+          {/* Services Grid */}
+          <div className="space-y-12 mb-20">
+            {services.map((service, index) => (
+              <Card key={index} className="hover-elevate" data-testid={`service-card-${index}`}>
+                <CardContent className="p-8 md:p-10">
+                  <div className="mb-6">
+                    <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+                      {service.category}
+                    </p>
+                    <h2 className="text-3xl md:text-4xl font-bold mb-4">{service.title}</h2>
+                    <p className="text-xl font-semibold mb-6">{service.price}</p>
+                    <p className="text-lg mb-6">{service.description}</p>
+                  </div>
 
-            <section className="pt-16 border-t-2 border-foreground">
-              <h2 className="text-4xl font-semibold mb-12">Start Here</h2>
-              
-              <div className="space-y-8">
-                <div>
-                  <h3 className="text-3xl font-semibold mb-6">The MOAT Blueprint Session</h3>
-                  <p className="text-2xl mb-6">£4,000 · 2 Weeks</p>
-                  <p className="mb-8">A strategic diagnostic to determine whether community can become your defensible moat — and how to build it in the next 90 days.</p>
+                  <div className="mb-6">
+                    <h3 className="text-lg font-semibold mb-4">
+                      {service.outcome ? 'Includes:' : service.forWhom ? 'You Gain:' : 'You Receive:'}
+                    </h3>
+                    <div className="space-y-3">
+                      {service.benefits.map((benefit, idx) => (
+                        <div key={idx} className="flex items-start gap-3">
+                          <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-foreground" />
+                          <p className="text-base">{benefit}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {service.outcome && (
+                    <div className="mb-6 pt-6 border-t border-foreground/10">
+                      <p className="text-base font-semibold mb-2">Outcome:</p>
+                      <p className="text-base">{service.outcome}</p>
+                    </div>
+                  )}
+
+                  {service.forWhom && (
+                    <div className="mb-6 pt-6 border-t border-foreground/10">
+                      <p className="text-base font-semibold mb-2">Who This Is For:</p>
+                      <p className="text-base">{service.forWhom}</p>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap gap-4 pt-6">
+                    <Link href="/contact">
+                      <Button 
+                        variant="default" 
+                        className="rounded-full px-6 py-3"
+                        data-testid={`button-${service.cta2.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        {service.cta2}
+                      </Button>
+                    </Link>
+                    <Link href="/contact">
+                      <Button 
+                        variant="outline" 
+                        className="rounded-full px-6 py-3"
+                        data-testid={`button-${service.cta1.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        {service.cta1}
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Which Path Is Right for You */}
+          <div className="mb-20">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">Which Path Is Right for You?</h2>
+            <Card className="hover-elevate">
+              <CardContent className="p-0">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead>
+                      <tr className="border-b border-foreground/10">
+                        <th className="text-left p-6 font-semibold">Your Situation</th>
+                        <th className="text-left p-6 font-semibold">Start Here</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pathFinder.map((path, index) => (
+                        <tr key={index} className="border-b border-foreground/10 last:border-b-0">
+                          <td className="p-6">{path.situation}</td>
+                          <td className="p-6 font-semibold">{path.startHere}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                
-                <div className="flex flex-col sm:flex-row gap-6">
-                  <Link href="/contact">
-                    <Button 
-                      variant="default" 
-                      className="text-lg px-10 py-7"
-                      data-testid="button-book-blueprint"
-                    >
-                      Book Your Blueprint Session
-                    </Button>
-                  </Link>
-                  <Link href="/contact">
-                    <Button 
-                      variant="outline" 
-                      className="text-lg px-10 py-7"
-                      data-testid="button-take-assessment"
-                    >
-                      Take the Free Moat Assessment
-                    </Button>
-                  </Link>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Proof Section */}
+          <div className="mb-20">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Proof</h2>
+            <Card className="hover-elevate bg-muted/30">
+              <CardContent className="p-8 md:p-10">
+                <p className="text-lg mb-6">
+                  We built <span className="font-bold">BroxTown</span> and <span className="font-bold">HertsTown</span> from zero — without paid acquisition — using the same framework:
+                </p>
+                <div className="grid md:grid-cols-2 gap-4 mb-8">
+                  {proofPoints.map((point, index) => (
+                    <div key={index} className="flex items-start gap-3">
+                      <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                      <p className="text-base">{point}</p>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            </section>
+                <p className="text-xl font-bold pt-6 border-t border-foreground/10">
+                  Community is not a marketing tactic.<br />
+                  It is strategic defense.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Final CTA */}
+          <div className="text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              Build a moat before you need one.
+            </h2>
+            <Link href="/contact">
+              <Button 
+                variant="default" 
+                className="rounded-full px-10 py-6 text-lg group"
+                data-testid="button-services-final-cta"
+              >
+                <span>Book a Moat Fit Call</span>
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </div>
         </div>
       </main>
