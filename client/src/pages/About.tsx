@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
+import communityImage from '@assets/stock_images/community_people_con_39b674f3.jpg';
 
 export default function About() {
   const frameworkData = [
@@ -92,23 +93,35 @@ export default function About() {
           {/* Proof in Practice */}
           <Card className="hover-elevate mb-12">
             <CardContent className="p-8 md:p-10">
-              <h2 className="text-2xl md:text-3xl font-bold mb-6">Proof in Practice</h2>
-              <div className="space-y-4 text-lg">
-                <p>We applied these principles to create two hyperlocal communities:</p>
-                <div className="text-2xl font-bold my-6">
-                  <p>BroxTown</p>
-                  <p>HertsTown</p>
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-bold mb-6">Proof in Practice</h2>
+                  <div className="space-y-4 text-lg">
+                    <p>We applied these principles to create two hyperlocal communities:</p>
+                    <div className="text-2xl font-bold my-6">
+                      <p>BroxTown</p>
+                      <p>HertsTown</p>
+                    </div>
+                    <div className="space-y-2">
+                      <p>Both built without paid acquisition.</p>
+                      <p>Both now serve as economic ecosystems of collaboration and support.</p>
+                    </div>
+                    <div className="pt-6">
+                      <p className="font-semibold mb-4">Both demonstrate the predictable pattern:</p>
+                      <p className="text-xl font-bold">When identity is clear, community grows itself.</p>
+                    </div>
+                    <p className="pt-6 font-bold">This is not theoretical.<br />
+                    It is lived. It is repeatable. It is strategically weaponizable.</p>
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <p>Both built without paid acquisition.</p>
-                  <p>Both now serve as economic ecosystems of collaboration and support.</p>
+                <div>
+                  <img 
+                    src={communityImage} 
+                    alt="Community collaboration" 
+                    className="w-full h-auto object-cover rounded-sm"
+                    data-testid="image-community"
+                  />
                 </div>
-                <div className="pt-6">
-                  <p className="font-semibold mb-4">Both demonstrate the predictable pattern:</p>
-                  <p className="text-xl font-bold">When identity is clear, community grows itself.</p>
-                </div>
-                <p className="pt-6 font-bold">This is not theoretical.<br />
-                It is lived. It is repeatable. It is strategically weaponizable.</p>
               </div>
             </CardContent>
           </Card>

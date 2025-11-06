@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowRight, Check } from "lucide-react";
+import teamImage from '@assets/stock_images/diverse_professional_4ae33aa9.jpg';
 
 export default function Services() {
   const services = [
@@ -190,21 +191,33 @@ export default function Services() {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Proof</h2>
             <Card className="hover-elevate bg-muted/30">
               <CardContent className="p-8 md:p-10">
-                <p className="text-lg mb-6">
-                  We built <span className="font-bold">BroxTown</span> and <span className="font-bold">HertsTown</span> from zero - without paid acquisition - using the same framework:
-                </p>
-                <div className="grid md:grid-cols-2 gap-4 mb-8">
-                  {proofPoints.map((point, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                      <p className="text-base">{point}</p>
+                <div className="grid md:grid-cols-2 gap-8 items-center">
+                  <div>
+                    <p className="text-lg mb-6">
+                      We built <span className="font-bold">BroxTown</span> and <span className="font-bold">HertsTown</span> from zero - without paid acquisition - using the same framework:
+                    </p>
+                    <div className="space-y-3 mb-8">
+                      {proofPoints.map((point, index) => (
+                        <div key={index} className="flex items-start gap-3">
+                          <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                          <p className="text-base">{point}</p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                    <p className="text-xl font-bold pt-6 border-t border-foreground/10">
+                      Community is not a marketing tactic.<br />
+                      It is strategic defense.
+                    </p>
+                  </div>
+                  <div>
+                    <img 
+                      src={teamImage} 
+                      alt="Professional team collaboration" 
+                      className="w-full h-auto object-cover rounded-sm"
+                      data-testid="image-team"
+                    />
+                  </div>
                 </div>
-                <p className="text-xl font-bold pt-6 border-t border-foreground/10">
-                  Community is not a marketing tactic.<br />
-                  It is strategic defense.
-                </p>
               </CardContent>
             </Card>
           </div>

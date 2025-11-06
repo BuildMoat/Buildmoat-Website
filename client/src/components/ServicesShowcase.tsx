@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import serviceImage from '@assets/stock_images/abstract_modern_desi_70743b6a.jpg';
+import serviceImage from '@assets/stock_images/confident_business_l_1b6467d1.jpg';
 
 export default function ServicesShowcase() {
   return (
