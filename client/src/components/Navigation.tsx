@@ -14,7 +14,7 @@ export default function Navigation() {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:flex items-center gap-4">
             <Link href="/about" data-testid="link-about">
               <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
                 location === "/about" ? "opacity-100" : "opacity-70"
