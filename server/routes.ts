@@ -13,8 +13,20 @@ const contactSchema = z.object({
   email: z.string().email("Invalid email address"),
   phone: z.string().optional(),
   subject: z.string().min(1, "Subject is required"),
-  message: z.string().min(10, "Message must be at least 10 characters")
+  message: z.string().min(10, "Message must be at least 10 characters"),
+  honeypot: z.string().optional()
 });
+
+function escapeHtml(text: string): string {
+  const map: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return text.replace(/[&<>"']/g, (char) => map[char] || char);
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Newsletter subscription endpoint
@@ -91,7 +103,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const { name, email, phone, subject, message } = result.data;
+      const { name, email, phone, subject, message, honeypot } = result.data;
+      
+      // Honeypot spam protection - reject if filled
+      if (honeypot) {
+        console.log("Spam submission blocked via honeypot");
+        return res.status(400).json({ 
+          error: "Invalid submission" 
+        });
+      }
       
       // Get SendGrid API key from environment
       const sendgridApiKey = process.env.SENDGRID_API_KEY;
@@ -106,7 +126,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Configure SendGrid
       sgMail.setApiKey(sendgridApiKey);
 
-      // Prepare email content
+      // Prepare email content with HTML escaping for security
       const emailContent = {
         to: "hello@buildmoat.co.uk",
         from: "hello@buildmoat.co.uk", // Must be a verified sender in SendGrid
@@ -128,16 +148,16 @@ ${message}
   <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Contact Form Submission</h2>
   
   <div style="margin: 20px 0;">
-    <p><strong>Name:</strong> ${name}</p>
-    <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-    <p><strong>Phone:</strong> ${phone || "Not provided"}</p>
-    <p><strong>Subject:</strong> ${subject}</p>
+    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+    <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+    <p><strong>Phone:</strong> ${escapeHtml(phone || "Not provided")}</p>
+    <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
   </div>
   
   <div style="margin: 20px 0;">
     <strong>Message:</strong>
     <div style="background: #f5f5f5; padding: 15px; border-left: 4px solid #000; margin-top: 10px;">
-      ${message.replace(/\n/g, '<br>')}
+      ${escapeHtml(message).replace(/\n/g, '<br>')}
     </div>
   </div>
   
