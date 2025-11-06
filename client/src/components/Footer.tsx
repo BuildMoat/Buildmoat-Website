@@ -61,40 +61,41 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-foreground/10 py-20 px-6 lg:px-12">
-      <div className="max-w-7xl mx-auto">
-        {/* Newsletter Subscription Section */}
-        <div className="mb-16 pb-16 border-b border-foreground/10">
-          <div className="max-w-2xl mx-auto text-center">
-            <h3 className="text-2xl md:text-3xl font-bold mb-4">
-              Join The Moat Newsletter
-            </h3>
-            <p className="text-muted-foreground mb-6">
-              Get weekly insights on building AI-proof competitive moats through strategic community design
-            </p>
-            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-1"
-                data-testid="input-newsletter-email"
-                disabled={isSubscribing}
-              />
-              <Button
-                type="submit"
-                className="rounded-full px-8"
-                disabled={isSubscribing}
-                data-testid="button-newsletter-subscribe"
-              >
-                {isSubscribing ? "Subscribing..." : "Subscribe"}
-              </Button>
-            </form>
-          </div>
+    <footer className="border-t border-foreground/10">
+      {/* Newsletter Subscription Section - Black Background */}
+      <div className="bg-black text-white py-20 px-6 lg:px-12">
+        <div className="max-w-2xl mx-auto text-center">
+          <h3 className="text-2xl md:text-3xl font-bold mb-4">
+            Join The Moat Newsletter
+          </h3>
+          <p className="text-white/70 mb-6">
+            Get weekly insights on building AI-proof competitive moats through strategic community design
+          </p>
+          <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <Input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="flex-1 bg-white/10 border-white/20 text-white placeholder:text-white/50"
+              data-testid="input-newsletter-email"
+              disabled={isSubscribing}
+            />
+            <Button
+              type="submit"
+              className="rounded-full px-8 bg-white text-black hover:bg-white/90"
+              disabled={isSubscribing}
+              data-testid="button-newsletter-subscribe"
+            >
+              {isSubscribing ? "Subscribing..." : "Subscribe"}
+            </Button>
+          </form>
         </div>
+      </div>
+      
+      <div className="max-w-7xl mx-auto py-20 px-6 lg:px-12">
 
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
+        <div className="grid md:grid-cols-3 gap-12 mb-16">
           <div className="md:col-span-2">
             <p className="text-3xl font-bold mb-4">Build Moat</p>
             <p className="text-xl font-semibold mb-6">
@@ -123,19 +124,6 @@ export default function Footer() {
               <br />
               <a href="https://the-moat.beehiiv.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-newsletter">
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Newsletter</p>
-              </a>
-            </div>
-          </div>
-          
-          <div>
-            <p className="text-sm uppercase tracking-widest mb-6 font-medium">Proof in Action</p>
-            <div className="space-y-3">
-              <a href="https://broxtown.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-broxtown">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">BroxTown</p>
-              </a>
-              <br />
-              <a href="https://hertstown.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-hertstown">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">HertsTown</p>
               </a>
             </div>
             <div className="mt-6">

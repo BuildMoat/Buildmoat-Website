@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -9,12 +10,20 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-20">
           <Link href="/" data-testid="link-home">
-            <span className="text-2xl font-bold tracking-tight cursor-pointer">
-              Build Moat
-            </span>
+            <div className="flex items-center gap-3 cursor-pointer">
+              <img 
+                src={logoImage} 
+                alt="The Moat" 
+                className="h-8 w-auto"
+                data-testid="image-logo"
+              />
+              <span className="text-2xl font-bold tracking-tight">
+                Build Moat
+              </span>
+            </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-2 ml-auto mr-4">
             <Link href="/about" data-testid="link-about">
               <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
                 location === "/about" ? "opacity-100" : "opacity-70"
