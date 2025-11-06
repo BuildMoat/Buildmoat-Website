@@ -21,7 +21,7 @@ export default function BlueprintSection() {
         <Card className="hover-elevate">
           <CardContent className="p-10 md:p-12">
             <p className="text-xl md:text-2xl font-semibold mb-8">
-              £4,000 · 2 Weeks · Leadership-Aligned
+              2 Weeks · Leadership-Aligned
             </p>
             
             <div className="mb-8">

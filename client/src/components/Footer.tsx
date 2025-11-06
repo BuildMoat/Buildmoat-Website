@@ -4,6 +4,8 @@ import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import logoImage from '@assets/The-Moat-logo_1762421522052.png';
+import { Linkedin } from "lucide-react";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -38,8 +40,8 @@ export default function Footer() {
 
       if (response.ok) {
         toast({
-          title: "Success!",
-          description: data.message || "You're now subscribed to The Moat newsletter"
+          title: "Welcome to The Moat!",
+          description: "You're successfully subscribed. Check your inbox for a confirmation email with your first insights on building AI-proof competitive moats."
         });
         setEmail("");
       } else {
@@ -97,10 +99,42 @@ export default function Footer() {
 
         <div className="grid md:grid-cols-3 gap-12 mb-16">
           <div className="md:col-span-2">
-            <p className="text-3xl font-bold mb-4">Build Moat</p>
+            <div className="flex items-center gap-3 mb-4">
+              <img 
+                src={logoImage} 
+                alt="The Moat" 
+                className="h-8 w-auto"
+                data-testid="image-footer-logo"
+              />
+              <p className="text-3xl font-bold">Build Moat</p>
+            </div>
             <p className="text-xl font-semibold mb-6">
               Build the Moat AI Can't Copy
             </p>
+            <div className="flex items-center gap-4 mt-6">
+              <a 
+                href="https://linkedin.com/company/buildmoat" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover-elevate p-2"
+                data-testid="link-linkedin"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
+              <a 
+                href="https://x.com/emekaogb" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover-elevate p-2"
+                data-testid="link-x"
+                aria-label="X (Twitter)"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+            </div>
           </div>
           
           <div>
