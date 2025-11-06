@@ -10,8 +10,8 @@ export default function Services() {
     {
       category: "Where You Start",
       title: "MOAT Blueprint Session",
-      price: "£4,000 · 2 Weeks · Remote",
-      description: "A focused strategic diagnostic to determine if community can become your defensible moat — and how to activate it within 90 days.",
+      price: "£4,000 - 2 Weeks - Remote",
+      description: "A focused strategic diagnostic to determine if community can become your defensible moat - and how to activate it within 90 days.",
       benefits: [
         "Clear go/no-go decision on community as strategy",
         "An identity-based community positioning statement",
@@ -25,7 +25,7 @@ export default function Services() {
     {
       category: "Build the Foundation",
       title: "MOAT Foundation Build",
-      price: "£15,000–£35,000 · 3–6 Months",
+      price: "£15,000-£35,000 - 3-6 Months",
       description: "We guide you through designing, launching, and activating your community from zero into a functioning, identity-led network.",
       benefits: [
         "Community positioning & purpose design",
@@ -34,14 +34,14 @@ export default function Services() {
         "Rituals, programming, and activation architecture",
         "First 90 days of launch execution"
       ],
-      outcome: "Your community begins generating its own energy, growth, and loyalty — without reliance on paid acquisition.",
+      outcome: "Your community begins generating its own energy, growth, and loyalty - without reliance on paid acquisition.",
       cta1: "Learn More",
       cta2: "Book Discovery Call"
     },
     {
       category: "Strengthen & Scale",
       title: "MOAT Strategic Advisory",
-      price: "£5,000–£15,000/month · Ongoing",
+      price: "£5,000-£15,000/month - Ongoing",
       description: "Ongoing strategic partnership to ensure your community evolves into a true competitive moat, not a marketing channel.",
       benefits: [
         "Monthly strategic steering sessions",
@@ -50,7 +50,7 @@ export default function Services() {
         "Team coaching on MOAT methodology",
         "On-call guidance for strategic decisions"
       ],
-      forWhom: "Businesses with communities in place that need strategic elevation, not more \"engagement tactics.\"",
+      forWhom: "Businesses with communities in place that need strategic elevation, not more 'engagement tactics.'",
       cta1: "Learn More",
       cta2: "Book Consultation"
     }
@@ -81,9 +81,9 @@ export default function Services() {
               Strategic Community Services for AI-Proof Competitive Advantage
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              We help founder-led and growth-stage organizations build communities that function as defensible moats — reducing CAC, increasing loyalty, and making price competition irrelevant.
+              We help founder-led and growth-stage organizations build communities that function as defensible moats - reducing CAC, increasing loyalty, and making price competition irrelevant.
             </p>
-            <Link href="/contact">
+            <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
               <Button 
                 variant="default" 
                 className="rounded-full px-8 py-6 text-base group"
@@ -92,7 +92,7 @@ export default function Services() {
                 <span>Book a Moat Fit Call</span>
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-            </Link>
+            </a>
           </div>
 
           {/* Services Grid */}
@@ -138,7 +138,7 @@ export default function Services() {
                   )}
 
                   <div className="flex flex-wrap gap-4 pt-6">
-                    <Link href="/contact">
+                    <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
                       <Button 
                         variant="default" 
                         className="rounded-full px-6 py-3"
@@ -146,8 +146,8 @@ export default function Services() {
                       >
                         {service.cta2}
                       </Button>
-                    </Link>
-                    <Link href="/contact">
+                    </a>
+                    <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
                       <Button 
                         variant="outline" 
                         className="rounded-full px-6 py-3"
@@ -155,7 +155,7 @@ export default function Services() {
                       >
                         {service.cta1}
                       </Button>
-                    </Link>
+                    </a>
                   </div>
                 </CardContent>
               </Card>
@@ -195,7 +195,7 @@ export default function Services() {
             <Card className="hover-elevate bg-muted/30">
               <CardContent className="p-8 md:p-10">
                 <p className="text-lg mb-6">
-                  We built <span className="font-bold">BroxTown</span> and <span className="font-bold">HertsTown</span> from zero — without paid acquisition — using the same framework:
+                  We built <span className="font-bold">BroxTown</span> and <span className="font-bold">HertsTown</span> from zero - without paid acquisition - using the same framework:
                 </p>
                 <div className="grid md:grid-cols-2 gap-4 mb-8">
                   {proofPoints.map((point, index) => (
@@ -218,7 +218,7 @@ export default function Services() {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Build a moat before you need one.
             </h2>
-            <Link href="/contact">
+            <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
               <Button 
                 variant="default" 
                 className="rounded-full px-10 py-6 text-lg group"
@@ -227,7 +227,7 @@ export default function Services() {
                 <span>Book a Moat Fit Call</span>
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </main>

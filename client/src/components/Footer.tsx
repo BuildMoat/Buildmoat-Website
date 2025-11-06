@@ -26,6 +26,10 @@ export default function Footer() {
               <Link href="/contact" data-testid="link-footer-contact">
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Contact</p>
               </Link>
+              <br />
+              <a href="https://the-moat.beehiiv.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-newsletter">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Newsletter</p>
+              </a>
             </div>
           </div>
           

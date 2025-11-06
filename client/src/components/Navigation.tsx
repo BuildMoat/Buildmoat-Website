@@ -45,7 +45,7 @@ export default function Navigation() {
             </Link>
           </div>
 
-          <Link href="/contact">
+          <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
             <Button 
               variant="default" 
               className="hidden md:block px-6 py-3 text-sm rounded-full"
@@ -53,7 +53,7 @@ export default function Navigation() {
             >
               Book Assessment
             </Button>
-          </Link>
+          </a>
 
           <button
             className="md:hidden text-foreground"

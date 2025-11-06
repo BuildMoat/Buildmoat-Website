@@ -10,14 +10,14 @@ export default function FinalCTA() {
         <p className="text-lg md:text-xl mb-12 text-background/80 max-w-2xl mx-auto">
           Book a Moat Fit Call to discover if community can become your strategic advantage.
         </p>
-        <Link href="/contact">
+        <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
           <button 
             className="bg-background text-foreground px-10 py-5 text-base font-semibold hover-elevate rounded-full"
             data-testid="button-final-cta"
           >
             Book a call
           </button>
-        </Link>
+        </a>
       </div>
     </section>
   );

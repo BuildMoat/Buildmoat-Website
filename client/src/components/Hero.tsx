@@ -19,7 +19,7 @@ export default function Hero() {
         <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
           We help founder-led businesses build AI-proof competitive moats by turning customers into communities competitors cannot copy.
         </p>
-        <Link href="/contact">
+        <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
           <Button 
             variant="default" 
             className="text-base px-10 py-6 rounded-full"
@@ -27,7 +27,7 @@ export default function Hero() {
           >
             Book a Moat Fit Call
           </Button>
-        </Link>
+        </a>
       </div>
       
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">

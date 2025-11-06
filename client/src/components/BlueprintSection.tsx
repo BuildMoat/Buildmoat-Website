@@ -43,7 +43,7 @@ export default function BlueprintSection() {
               </p>
             </div>
 
-            <Link href="/contact">
+            <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
               <Button 
                 variant="default" 
                 className="rounded-full px-8 py-6 text-base group"
@@ -52,7 +52,7 @@ export default function BlueprintSection() {
                 <span>Book a Moat Fit Call</span>
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-            </Link>
+            </a>
           </CardContent>
         </Card>
       </div>

@@ -2,25 +2,24 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 
 export default function About() {
   const frameworkData = [
     { 
-      pillar: "M — Mission Alignment", 
+      pillar: "M - Mission Alignment", 
       function: "Define the belief that binds the community." 
     },
     { 
-      pillar: "O — Organic Leadership", 
+      pillar: "O - Organic Leadership", 
       function: "Structure growth without centralized control." 
     },
     { 
-      pillar: "A — Authentic Engagement", 
+      pillar: "A - Authentic Engagement", 
       function: "Create belonging, not manufactured interaction." 
     },
     { 
-      pillar: "T — Tribal Identity", 
+      pillar: "T - Tribal Identity", 
       function: "Forge identity strong enough to create advocacy." 
     }
   ];
@@ -41,7 +40,7 @@ export default function About() {
           {/* Hero */}
           <div className="mb-16">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-about-headline">
-              I Help Businesses Build Moats That AI Cannot Replicate.
+              We Help Businesses Build Moats That AI Cannot Replicate.
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground">
               The future belongs to businesses that create belonging, not just products.
@@ -70,22 +69,22 @@ export default function About() {
             <CardContent className="p-8 md:p-10">
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Where This Began</h2>
               <div className="space-y-4 text-lg">
-                <p>I didn't learn community from frameworks, conferences, or marketing theory.</p>
-                <p className="font-semibold">I learned by building communities from scratch, with no budget, no platform, and no authority:</p>
+                <p>We didn't learn community from frameworks, conferences, or marketing theory.</p>
+                <p className="font-semibold">We learned by building communities from scratch, with no budget, no platform, and no authority:</p>
                 <div className="pl-6 space-y-2 text-muted-foreground">
                   <p>WhatsApp groups</p>
                   <p>Local business networks</p>
                   <p>Grassroots interest communities</p>
                 </div>
                 <div className="pt-6 space-y-3">
-                  <p className="font-semibold">What I saw was consistent:</p>
+                  <p className="font-semibold">What we saw was consistent:</p>
                   <div className="pl-6 space-y-2">
                     <p>People will move mountains for shared identity.</p>
                     <p>Belonging produces loyalty that money cannot buy.</p>
                     <p>Communities can scale without central control when identity is strong.</p>
                   </div>
                 </div>
-                <p className="pt-6 font-bold">This insight became the foundation of my work.</p>
+                <p className="pt-6 font-bold">This insight became the foundation of our work.</p>
               </div>
             </CardContent>
           </Card>
@@ -95,7 +94,7 @@ export default function About() {
             <CardContent className="p-8 md:p-10">
               <h2 className="text-2xl md:text-3xl font-bold mb-6">Proof in Practice</h2>
               <div className="space-y-4 text-lg">
-                <p>I applied these principles to create two hyperlocal communities:</p>
+                <p>We applied these principles to create two hyperlocal communities:</p>
                 <div className="text-2xl font-bold my-6">
                   <p>BroxTown</p>
                   <p>HertsTown</p>
@@ -118,7 +117,7 @@ export default function About() {
           <div className="mb-12">
             <h2 className="text-2xl md:text-3xl font-bold mb-6">The MOAT Framework</h2>
             <p className="text-lg mb-6">
-              I developed the MOAT Framework to help organizations build communities that serve as defensible business moats:
+              We developed the MOAT Framework to help organizations build communities that serve as defensible business moats:
             </p>
             <Card className="hover-elevate">
               <CardContent className="p-0">
@@ -182,7 +181,7 @@ export default function About() {
           <Card className="hover-elevate bg-foreground text-background">
             <CardContent className="p-10 md:p-12 text-center">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                If Your Advantage Is Weakening — Now Is the Time
+                If Your Advantage Is Weakening - Now Is the Time
               </h2>
               <p className="text-lg mb-6 max-w-3xl mx-auto">
                 The businesses building communities today will have impenetrable competitive moats in 24 months.
@@ -191,7 +190,7 @@ export default function About() {
                 Those who wait will compete on price and commoditization.
               </p>
               <p className="text-xl font-bold mb-8">Choose your side.</p>
-              <Link href="/contact">
+              <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
                 <Button 
                   variant="outline" 
                   className="rounded-full px-10 py-6 text-lg bg-background text-foreground border-background hover:bg-background/90 group"
@@ -200,7 +199,7 @@ export default function About() {
                   <span>Book a Free Moat Assessment</span>
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
-              </Link>
+              </a>
             </CardContent>
           </Card>
         </div>
