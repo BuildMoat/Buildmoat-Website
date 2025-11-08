@@ -148,6 +148,10 @@ export default function Footer() {
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Services</p>
               </Link>
               <br />
+              <Link href="/assessment" data-testid="link-footer-assessment">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">The MOAT Assessment</p>
+              </Link>
+              <br />
               <Link href="/contact" data-testid="link-footer-contact">
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Contact</p>
               </Link>
