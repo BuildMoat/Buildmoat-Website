@@ -263,7 +263,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       req.session.userId = user.id;
       req.session.username = user.username;
 
-      return res.json({ success: true, username: user.username });
+      // Explicitly save the session before sending response
+      req.session.save((err) => {
+        if (err) {
+          console.error("Session save error:", err);
+          return res.status(500).json({ error: "Login failed" });
+        }
+        return res.json({ success: true, username: user.username });
+      });
     } catch (error) {
       console.error("Login error:", error);
       return res.status(500).json({ error: "Login failed" });

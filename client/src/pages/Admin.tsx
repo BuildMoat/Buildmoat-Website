@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -60,11 +60,12 @@ export default function Admin() {
     enabled: session?.authenticated === true,
   });
 
-  // Redirect to login if not authenticated
-  if (!sessionLoading && !session?.authenticated) {
-    setLocation("/login");
-    return null;
-  }
+  // Redirect to login if not authenticated (using useEffect to avoid setState during render)
+  useEffect(() => {
+    if (!sessionLoading && !session?.authenticated) {
+      setLocation("/login");
+    }
+  }, [sessionLoading, session, setLocation]);
 
   const filteredLeads = leads.filter((lead) => {
     const matchesSearch =
