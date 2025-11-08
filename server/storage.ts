@@ -16,6 +16,27 @@ import { randomUUID } from "crypto";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
+export interface LeadWithAssessment {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  companyName: string;
+  role: string;
+  industry: string;
+  companySize: string;
+  biggestChallenge: string;
+  website: string | null;
+  location: string | null;
+  howDidYouHear: string | null;
+  createdAt: Date;
+  assessmentId: string | null;
+  totalScore: number | null;
+  scoreBand: string | null;
+  emailStatus: string | null;
+  completedAt: Date | null;
+}
+
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
@@ -25,6 +46,7 @@ export interface IStorage {
   createAssessment(assessment: InsertAssessment): Promise<Assessment>;
   createAssessmentAnswers(answers: InsertAssessmentAnswer[]): Promise<AssessmentAnswer[]>;
   updateAssessmentEmailStatus(id: string, status: string): Promise<void>;
+  getLeadsWithAssessments(): Promise<LeadWithAssessment[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -62,6 +84,35 @@ export class DatabaseStorage implements IStorage {
     await db.update(assessments)
       .set({ emailStatus: status })
       .where(eq(assessments.id, id));
+  }
+
+  async getLeadsWithAssessments(): Promise<LeadWithAssessment[]> {
+    const result = await db
+      .select({
+        id: leads.id,
+        firstName: leads.firstName,
+        lastName: leads.lastName,
+        email: leads.email,
+        companyName: leads.companyName,
+        role: leads.role,
+        industry: leads.industry,
+        companySize: leads.companySize,
+        biggestChallenge: leads.biggestChallenge,
+        website: leads.website,
+        location: leads.location,
+        howDidYouHear: leads.howDidYouHear,
+        createdAt: leads.createdAt,
+        assessmentId: assessments.id,
+        totalScore: assessments.totalScore,
+        scoreBand: assessments.scoreBand,
+        emailStatus: assessments.emailStatus,
+        completedAt: assessments.completedAt,
+      })
+      .from(leads)
+      .leftJoin(assessments, eq(leads.id, assessments.leadId))
+      .orderBy(leads.createdAt);
+
+    return result as LeadWithAssessment[];
   }
 }
 
@@ -102,7 +153,8 @@ export class MemStorage implements IStorage {
       id, 
       createdAt: new Date(),
       website: insertLead.website ?? null,
-      location: insertLead.location ?? null
+      location: insertLead.location ?? null,
+      howDidYouHear: insertLead.howDidYouHear ?? null
     };
     this.leads.set(id, lead);
     return lead;
@@ -136,6 +188,39 @@ export class MemStorage implements IStorage {
       assessment.emailStatus = status;
       this.assessments.set(id, assessment);
     }
+  }
+
+  async getLeadsWithAssessments(): Promise<LeadWithAssessment[]> {
+    const result: LeadWithAssessment[] = [];
+    const allLeads = Array.from(this.leads.values());
+    const allAssessments = Array.from(this.assessments.values());
+    
+    for (const lead of allLeads) {
+      const assessment = allAssessments.find((a) => a.leadId === lead.id);
+      
+      result.push({
+        id: lead.id,
+        firstName: lead.firstName,
+        lastName: lead.lastName,
+        email: lead.email,
+        companyName: lead.companyName,
+        role: lead.role,
+        industry: lead.industry,
+        companySize: lead.companySize,
+        biggestChallenge: lead.biggestChallenge,
+        website: lead.website,
+        location: lead.location,
+        howDidYouHear: lead.howDidYouHear,
+        createdAt: lead.createdAt,
+        assessmentId: assessment?.id ?? null,
+        totalScore: assessment?.totalScore ?? null,
+        scoreBand: assessment?.scoreBand ?? null,
+        emailStatus: assessment?.emailStatus ?? null,
+        completedAt: assessment?.completedAt ?? null,
+      });
+    }
+    
+    return result.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
   }
 }
 

@@ -511,6 +511,19 @@ ${message}
     }
   });
 
+  // Admin dashboard endpoint - fetch all leads with assessment data
+  app.get("/api/admin/leads", async (req, res) => {
+    try {
+      const leadsWithAssessments = await storage.getLeadsWithAssessments();
+      return res.json(leadsWithAssessments);
+    } catch (error) {
+      console.error("Failed to fetch leads:", error);
+      return res.status(500).json({ 
+        error: "Failed to fetch leads data" 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
