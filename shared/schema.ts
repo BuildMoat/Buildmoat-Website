@@ -20,13 +20,14 @@ export type User = typeof users.$inferSelect;
 export const leads = pgTable("leads", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
   email: text("email").notNull(),
   companyName: text("company_name").notNull(),
   role: text("role").notNull(),
-  revenue: text("revenue").notNull(),
   industry: text("industry").notNull(),
-  website: text("website"),
-  location: text("location"),
+  companySize: text("company_size").notNull(),
+  biggestChallenge: text("biggest_challenge").notNull(),
+  howDidYouHear: text("how_did_you_hear"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
