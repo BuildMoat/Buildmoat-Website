@@ -254,35 +254,42 @@ export const assessmentQuestions: AssessmentQuestion[] = [
 ];
 
 export const getScoreBand = (score: number): string => {
-  if (score >= 76) return "excellent";
-  if (score >= 51) return "strong";
-  if (score >= 26) return "developing";
-  return "vulnerable";
+  if (score >= 80) return "fortress";
+  if (score >= 60) return "defensible";
+  if (score >= 40) return "vulnerable";
+  if (score >= 20) return "critical";
+  return "existential";
 };
 
 export const scoreBandInfo = {
-  vulnerable: {
-    title: "Vulnerable to AI Disruption",
-    range: "0-25",
-    description: "Your business faces significant competitive threats from AI and competitors.",
+  existential: {
+    title: "EXISTENTIAL THREAT",
+    range: "0-19",
+    description: "Your business is in serious danger. You have essentially no defensible advantages against AI commoditization or competitive pressure.",
+    color: "text-red-700"
+  },
+  critical: {
+    title: "CRITICAL",
+    range: "20-39",
+    description: "Your business is highly vulnerable to AI disruption and competitive pressure. You're likely competing primarily on price or easily-replicable features.",
     color: "text-red-600"
   },
-  developing: {
-    title: "Developing Defensibility",
-    range: "26-50",
-    description: "You have some competitive advantages but need to strengthen your moat.",
+  vulnerable: {
+    title: "VULNERABLE",
+    range: "40-59",
+    description: "Your business has concerning vulnerabilities. You're likely competing more on product/price than community/identity.",
     color: "text-orange-600"
   },
-  strong: {
-    title: "Strong Competitive Moat",
-    range: "51-75",
-    description: "You have solid defensibility with opportunities to strengthen further.",
+  defensible: {
+    title: "DEFENSIBLE",
+    range: "60-79",
+    description: "You have good fundamentals and some defensible advantages. You're building community elements, but there's room to strengthen your moat.",
     color: "text-blue-600"
   },
-  excellent: {
-    title: "Excellent AI-Proof Moat",
-    range: "76-100",
-    description: "Your business has strong community-based competitive advantages.",
+  fortress: {
+    title: "FORTRESS",
+    range: "80-100",
+    description: "Congratulations. You've built a genuinely defensible business. Your competitive advantages are rooted in community, relationships, and shared identity—the things AI cannot replicate.",
     color: "text-green-600"
   }
 };

@@ -37,52 +37,70 @@ function getAssessmentEmailTemplate(
   companyName: string
 ): { subject: string; text: string; html: string } {
   const templates = {
-    vulnerable: {
-      subject: `Your MOAT Score: ${score}/100 - Urgent Action Required`,
-      intro: "Your assessment reveals significant vulnerability to AI disruption and competitive pressure.",
-      recommendation: `With a score of ${score}, your business is at high risk of commoditization. The good news? You're taking the first step by understanding where you stand. Most businesses in your position have 18-24 months to build defensibility before AI catches up.`,
+    existential: {
+      subject: `Your MOAT Score: ${score}/100 - EXISTENTIAL THREAT`,
+      intro: "I'm going to be direct: your business is in serious danger. You have essentially no defensible advantages against AI commoditization or competitive pressure.",
+      whatThisMeans: "Without radical strategic changes immediately, your business may not survive the next 24 months. Within 18 months, AI will replicate everything you currently do. Your CAC will continue rising. Your margins will continue shrinking. You'll be forced to compete on price in a race to zero where everyone loses.",
+      recommendation: "Complete strategic transformation. You cannot iterate your way out of this. You need fundamental repositioning around defensible community-based advantages.",
       nextSteps: [
-        "Focus immediately on building customer relationships that transcend your product",
-        "Identify which customers could become brand advocates",
-        "Start documenting your unique methodology that competitors cannot easily replicate",
-        "Consider how you can create community around shared values, not just shared needs"
+        "Book Free Emergency Assessment - 15 minutes to determine if your business is savable",
+        "Download: The AI-Proof Business Guide - Understand the full scope of the threat",
+        "Decide: Transform or exit - There is no 'status quo' option available to you"
       ],
-      urgency: "This score indicates high urgency. The time to act is now."
+      ctaText: "Book Emergency Strategy Call",
+      urgency: "DO NOT WAIT. Your window to build defensible advantages is measured in months, not years."
     },
-    developing: {
-      subject: `Your MOAT Score: ${score}/100 - Strengthen Your Foundation`,
-      intro: "Your assessment shows you have some competitive advantages, but significant opportunities to strengthen your moat.",
-      recommendation: `With a score of ${score}, you've built some defensibility, but there's substantial room for improvement. You likely have strong products or services, but may be relying too heavily on features that AI can replicate. The opportunity is to shift from transactional relationships to community-based loyalty.`,
+    critical: {
+      subject: `Your MOAT Score: ${score}/100 - CRITICAL`,
+      intro: "Your business is highly vulnerable to AI disruption and competitive pressure. You're likely competing primarily on price or easily-replicable features.",
+      whatThisMeans: "You're in the danger zone. AI will commoditize your competitive advantages within 18-24 months. Rising CAC will erode your margins. You'll be forced into price competition that nobody wins. Without significant strategic changes, your business will struggle to survive.",
+      recommendation: "You need expert guidance immediately. Consider complete repositioning - fundamental strategic shift required. Build community moat or face commoditization. There's no middle path.",
       nextSteps: [
-        "Identify your most loyal customers and understand what drives their loyalty beyond product features",
-        "Develop a clear mission and values that resonate with your ideal customers",
-        "Create opportunities for customers to connect with each other, not just with you",
-        "Document and formalize your unique approach or methodology"
+        "Get strategic clarity immediately - You need expert guidance, not tactics",
+        "Assess if your business is savable - Brutal honesty about viability",
+        "Consider complete repositioning - Fundamental strategic shift required",
+        "Build community moat or face commoditization - There's no middle path"
       ],
+      ctaText: "Book Emergency Strategy Call",
+      urgency: "Your window to build defensible advantages is closing fast. Act now."
+    },
+    vulnerable: {
+      subject: `Your MOAT Score: ${score}/100 - VULNERABLE`,
+      intro: "Your business has concerning vulnerabilities. You're likely competing more on product/price than community/identity. AI commoditization and rising CAC pose significant threats to your business model.",
+      whatThisMeans: "In 18-24 months, AI will likely commoditize many of your current competitive advantages. You need to build defensible moats now, before it's too late.",
+      recommendation: "Start with strategy - Determine if community is your right defensive moat. Identify your tribe - Who shares beliefs that transcend your product? Build from foundation - Create community infrastructure from scratch. Shift positioning - Move from product-first to identity-first.",
+      nextSteps: [
+        "Book a Free 15-Minute Discovery Call - Assess whether community can save your business",
+        "Download: The AI-Proof Business Guide - Understanding the threat and the solution",
+        "Start building your moat - Your window to build defensible moats is closing"
+      ],
+      ctaText: "Book a Discovery Call",
+      urgency: "The time to act is now. You have 18-24 months to build defensibility."
+    },
+    defensible: {
+      subject: `Your MOAT Score: ${score}/100 - DEFENSIBLE`,
+      intro: "You have good fundamentals and some defensible advantages. You're building community elements, but there's room to strengthen your moat against AI disruption and competitive pressure.",
+      whatThisMeans: "You have solid customer relationships and some community elements emerging, but community not yet fully developed. Some competitive advantages could be AI-replicated. Loyalty may be rational more than tribal. Price competition could be a threat.",
+      recommendation: "Identify shared belief - What unites your customers beyond your product? Deepen engagement - Move from satisfaction to identity. Build tribal signals - Create ways for customers to recognize each other. Reduce CAC - Shift from paid acquisition to organic advocacy.",
+      nextSteps: [
+        "Book a MOAT Blueprint Session - 2-week strategic diagnostic",
+        "Download: Building Community Moats - Framework for defensible advantage",
+        "Strengthen your foundation - Build systematic community programs"
+      ],
+      ctaText: "Book a MOAT Blueprint Session",
       urgency: "You have a foundation to build on. Act within the next 6-12 months."
     },
-    strong: {
-      subject: `Your MOAT Score: ${score}/100 - Strong Position, Keep Building`,
-      intro: "Your assessment reveals a strong competitive moat with excellent foundations for AI-proof defensibility.",
-      recommendation: `With a score of ${score}, you've built solid defensibility. You likely have strong customer relationships and some community elements. The opportunity is to deepen these advantages and make them even more systematic and sustainable.`,
+    fortress: {
+      subject: `Your MOAT Score: ${score}/100 - FORTRESS`,
+      intro: "Congratulations. You've built a genuinely defensible business. Your competitive advantages are rooted in community, relationships, and shared identity—the things AI cannot replicate.",
+      whatThisMeans: "You're positioned well for the AI-disrupted future with strong community with organic engagement, customer loyalty based on identity not just satisfaction, minimal vulnerability to AI commoditization, and sustainable competitive advantages.",
+      recommendation: "Deepen community ownership - Give members even more autonomy and leadership. Document your methodology - Turn your approach into teachable framework. Scale through community - Let your tribe recruit and advocate. Share your story - Your success can inspire others and attract ideal customers.",
       nextSteps: [
-        "Systematize how you build and maintain community relationships",
-        "Create formal programs that encourage customers to advocate for you",
-        "Document case studies that demonstrate your unique approach",
-        "Look for opportunities to deepen the shared identity among your customers"
+        "Book a Strategic Advisory Call - Discuss how to scale your defensible position",
+        "Download: Scaling AI-Proof Communities - Advanced strategies for growth",
+        "Continue systematizing - Document and formalize your community-building approach"
       ],
-      urgency: "You're in a strong position. Continue building systematically."
-    },
-    excellent: {
-      subject: `Your MOAT Score: ${score}/100 - Exceptional AI-Proof Moat`,
-      intro: "Your assessment reveals an exceptional, highly defensible business with strong AI-proof competitive advantages.",
-      recommendation: `With a score of ${score}, you've built what most businesses aspire to - a genuine competitive moat based on community and relationships. Your customers likely see you as part of their identity, not just a vendor. The opportunity is to document, systematize, and potentially teach others your approach.`,
-      nextSteps: [
-        "Document your community-building methodology for internal training",
-        "Measure and track community health metrics systematically",
-        "Consider how you can help customers build even deeper connections",
-        "Explore opportunities to expand into adjacent markets using your community as a foundation"
-      ],
+      ctaText: "Book a Strategic Advisory Call",
       urgency: "You're exceptional. Focus on maintaining and expanding what works."
     }
   };
@@ -94,15 +112,19 @@ Hi ${firstName},
 
 Thank you for completing the Build Moat Assessment. Here are your results:
 
-YOUR MOAT SCORE: ${score}/100 (${scoreBand.toUpperCase()})
+YOUR MOAT SCORE: ${score}/100 - ${scoreBand.toUpperCase()}
 
 ${template.intro}
 
-WHAT THIS MEANS FOR ${companyName}:
+WHAT THIS MEANS:
+
+${template.whatThisMeans}
+
+RECOMMENDED ACTIONS:
 
 ${template.recommendation}
 
-RECOMMENDED NEXT STEPS:
+NEXT STEPS:
 
 ${template.nextSteps.map((step, idx) => `${idx + 1}. ${step}`).join('\n\n')}
 
@@ -112,7 +134,7 @@ READY TO BUILD YOUR MOAT?
 
 We help founder-led businesses like ${companyName} build AI-proof competitive advantages through strategic community design.
 
-Book a free MOAT Fit Call to discuss your specific situation:
+Book your call to discuss your specific situation:
 https://calendly.com/emekaogb/moat-fit-call
 
 Best regards,
@@ -141,12 +163,17 @@ Founder, Build Moat
     ${template.intro}
   </p>
   
-  <h3 style="color: #000; margin-top: 30px;">What This Means for ${escapeHtml(companyName)}:</h3>
+  <h3 style="color: #000; margin-top: 30px;">What This Means:</h3>
+  <p style="font-size: 15px; line-height: 1.6;">
+    ${template.whatThisMeans}
+  </p>
+  
+  <h3 style="color: #000; margin-top: 30px;">Recommended Actions:</h3>
   <p style="font-size: 15px; line-height: 1.6;">
     ${template.recommendation}
   </p>
   
-  <h3 style="color: #000; margin-top: 30px;">Recommended Next Steps:</h3>
+  <h3 style="color: #000; margin-top: 30px;">Next Steps:</h3>
   <ol style="font-size: 15px; line-height: 1.8;">
     ${template.nextSteps.map(step => `<li>${step}</li>`).join('')}
   </ol>
@@ -164,7 +191,7 @@ Founder, Build Moat
   <div style="text-align: center; margin: 30px 0;">
     <a href="https://calendly.com/emekaogb/moat-fit-call" 
        style="display: inline-block; background: #000; color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px;">
-      Book a MOAT Fit Call
+      ${template.ctaText}
     </a>
   </div>
   
