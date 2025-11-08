@@ -551,14 +551,22 @@ ${message}
       };
 
       // Send email via SendGrid
-      await sgMail.send(emailContent);
+      console.log("Attempting to send contact form email to:", emailContent.to);
+      const sendResult = await sgMail.send(emailContent);
+      console.log("SendGrid response:", JSON.stringify(sendResult, null, 2));
 
       return res.json({ 
         success: true,
         message: "Message sent successfully!" 
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error("Contact form error:", error);
+      
+      // Log detailed SendGrid error if available
+      if (error.response) {
+        console.error("SendGrid error response:", error.response.body);
+      }
+      
       return res.status(500).json({ 
         error: "Failed to send message. Please try again or email us directly." 
       });
