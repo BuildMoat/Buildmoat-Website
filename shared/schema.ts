@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -16,3 +16,57 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export const leads = pgTable("leads", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  firstName: text("first_name").notNull(),
+  email: text("email").notNull(),
+  companyName: text("company_name").notNull(),
+  role: text("role").notNull(),
+  revenue: text("revenue").notNull(),
+  industry: text("industry").notNull(),
+  website: text("website"),
+  location: text("location"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertLeadSchema = createInsertSchema(leads).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertLead = z.infer<typeof insertLeadSchema>;
+export type Lead = typeof leads.$inferSelect;
+
+export const assessments = pgTable("assessments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  leadId: varchar("lead_id").notNull().references(() => leads.id),
+  totalScore: integer("total_score").notNull(),
+  scoreBand: text("score_band").notNull(),
+  emailStatus: text("email_status").notNull().default("pending"),
+  completedAt: timestamp("completed_at").defaultNow().notNull(),
+});
+
+export const insertAssessmentSchema = createInsertSchema(assessments).omit({
+  id: true,
+  completedAt: true,
+});
+
+export type InsertAssessment = z.infer<typeof insertAssessmentSchema>;
+export type Assessment = typeof assessments.$inferSelect;
+
+export const assessmentAnswers = pgTable("assessment_answers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  assessmentId: varchar("assessment_id").notNull().references(() => assessments.id),
+  questionNumber: integer("question_number").notNull(),
+  category: text("category").notNull(),
+  selectedOption: text("selected_option").notNull(),
+  points: integer("points").notNull(),
+});
+
+export const insertAssessmentAnswerSchema = createInsertSchema(assessmentAnswers).omit({
+  id: true,
+});
+
+export type InsertAssessmentAnswer = z.infer<typeof insertAssessmentAnswerSchema>;
+export type AssessmentAnswer = typeof assessmentAnswers.$inferSelect;

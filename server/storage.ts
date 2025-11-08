@@ -1,20 +1,81 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { 
+  type User, 
+  type InsertUser,
+  type Lead,
+  type InsertLead,
+  type Assessment,
+  type InsertAssessment,
+  type AssessmentAnswer,
+  type InsertAssessmentAnswer,
+  leads,
+  assessments,
+  assessmentAnswers,
+  users
+} from "@shared/schema";
 import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  createLead(lead: InsertLead): Promise<Lead>;
+  createAssessment(assessment: InsertAssessment): Promise<Assessment>;
+  createAssessmentAnswers(answers: InsertAssessmentAnswer[]): Promise<AssessmentAnswer[]>;
+  updateAssessmentEmailStatus(id: string, status: string): Promise<void>;
+}
+
+export class DatabaseStorage implements IStorage {
+  async getUser(id: string): Promise<User | undefined> {
+    const result = await db.select().from(users).where(eq(users.id, id));
+    return result[0];
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const result = await db.select().from(users).where(eq(users.username, username));
+    return result[0];
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const result = await db.insert(users).values(insertUser).returning();
+    return result[0];
+  }
+
+  async createLead(insertLead: InsertLead): Promise<Lead> {
+    const result = await db.insert(leads).values(insertLead).returning();
+    return result[0];
+  }
+
+  async createAssessment(insertAssessment: InsertAssessment): Promise<Assessment> {
+    const result = await db.insert(assessments).values(insertAssessment).returning();
+    return result[0];
+  }
+
+  async createAssessmentAnswers(insertAnswers: InsertAssessmentAnswer[]): Promise<AssessmentAnswer[]> {
+    const result = await db.insert(assessmentAnswers).values(insertAnswers).returning();
+    return result;
+  }
+
+  async updateAssessmentEmailStatus(id: string, status: string): Promise<void> {
+    await db.update(assessments)
+      .set({ emailStatus: status })
+      .where(eq(assessments.id, id));
+  }
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private leads: Map<string, Lead>;
+  private assessments: Map<string, Assessment>;
+  private assessmentAnswers: Map<string, AssessmentAnswer>;
 
   constructor() {
     this.users = new Map();
+    this.leads = new Map();
+    this.assessments = new Map();
+    this.assessmentAnswers = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -33,6 +94,49 @@ export class MemStorage implements IStorage {
     this.users.set(id, user);
     return user;
   }
+
+  async createLead(insertLead: InsertLead): Promise<Lead> {
+    const id = randomUUID();
+    const lead: Lead = { 
+      ...insertLead, 
+      id, 
+      createdAt: new Date(),
+      website: insertLead.website ?? null,
+      location: insertLead.location ?? null
+    };
+    this.leads.set(id, lead);
+    return lead;
+  }
+
+  async createAssessment(insertAssessment: InsertAssessment): Promise<Assessment> {
+    const id = randomUUID();
+    const assessment: Assessment = { 
+      ...insertAssessment, 
+      id, 
+      completedAt: new Date(),
+      emailStatus: insertAssessment.emailStatus || "pending"
+    };
+    this.assessments.set(id, assessment);
+    return assessment;
+  }
+
+  async createAssessmentAnswers(insertAnswers: InsertAssessmentAnswer[]): Promise<AssessmentAnswer[]> {
+    const answers: AssessmentAnswer[] = insertAnswers.map(answer => {
+      const id = randomUUID();
+      const assessmentAnswer: AssessmentAnswer = { ...answer, id };
+      this.assessmentAnswers.set(id, assessmentAnswer);
+      return assessmentAnswer;
+    });
+    return answers;
+  }
+
+  async updateAssessmentEmailStatus(id: string, status: string): Promise<void> {
+    const assessment = this.assessments.get(id);
+    if (assessment) {
+      assessment.emailStatus = status;
+      this.assessments.set(id, assessment);
+    }
+  }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

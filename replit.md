@@ -39,6 +39,8 @@ Preferred communication style: Simple, everyday language.
 - `/services` - MOAT Framework details
 - `/contact` - Consultation booking form
 - `/resources` - Placeholder for future content
+- `/faq` - Frequently Asked Questions
+- `/assessment` - MOAT Assessment (20-question quiz with lead capture and score-based email delivery)
 
 ### Backend Architecture
 
@@ -55,33 +57,40 @@ Preferred communication style: Simple, everyday language.
 **API Design:**
 - RESTful structure with `/api` prefix convention
 - Storage abstraction layer (IStorage interface) for CRUD operations
-- Currently using in-memory storage (MemStorage) with ready interface for database migration
+- Database-backed storage using PostgreSQL (DatabaseStorage class)
+
+**API Endpoints:**
+- POST `/api/newsletter/subscribe` - Newsletter subscription via Beehiiv API
+- POST `/api/contact` - Contact form with SendGrid email delivery and honeypot spam protection
+- POST `/api/assessments` - Assessment submission with lead capture, scoring, and email delivery
 
 ### Data Storage Solutions
 
 **Current Implementation:**
-- In-memory storage using Map-based MemStorage class
-- User schema defined with Drizzle ORM types
+- PostgreSQL database using Neon serverless driver
+- DatabaseStorage class implements IStorage interface
+- Drizzle ORM for type-safe database operations
 
-**Database Infrastructure (Configured but Inactive):**
-- Drizzle ORM configured for PostgreSQL dialect
-- Neon Database serverless driver included
+**Database Infrastructure:**
+- Drizzle ORM configured for PostgreSQL dialect (neon-http driver)
+- Neon Database serverless connection
 - Schema location: `shared/schema.ts`
-- Migration output: `./migrations`
-- Environment variable: `DATABASE_URL` (required when database is provisioned)
+- Database connection: `server/db.ts`
+- Environment variable: `DATABASE_URL`
 
 **Schema Design:**
-- Users table with UUID primary keys (PostgreSQL `gen_random_uuid()`)
+- `users` - User accounts with UUID primary keys
+- `leads` - Assessment lead capture with contact and firmographic data
+- `assessments` - Assessment submissions with total score, score band, and email status
+- `assessment_answers` - Individual question responses with points per answer
+- All tables use UUID primary keys generated via PostgreSQL `gen_random_uuid()`
 - Zod validation schemas generated from Drizzle schemas
 - Type inference for Insert/Select operations
 
 **Migration Strategy:**
-- The storage interface (IStorage) abstracts database operations
-- Switching from MemStorage to database implementation requires:
-  1. Database provisioning (Postgres/Neon)
-  2. Running `npm run db:push` to sync schema
-  3. Implementing database-backed storage class
-  4. Swapping storage instance in server code
+- Schema changes pushed directly using `npm run db:push`
+- No manual SQL migrations required
+- Drizzle handles schema synchronization automatically
 
 ### Authentication and Authorization
 
@@ -131,10 +140,16 @@ Preferred communication style: Simple, everyday language.
 - Vite alias `@assets` points to `attached_assets` directory
 - Images imported directly into React components
 
-**Third-Party Services (Not Yet Integrated):**
-- No email service configured (needed for contact form)
-- No analytics tracking implemented
-- No payment processing (consultation booking is inquiry-based)
+**Third-Party Services:**
+- **Beehiiv** - Newsletter subscription management (configured)
+  - Environment: BEEHIIV_API_KEY, BEEHIIV_PUBLICATION_ID
+  - Newsletter link: https://the-moat.beehiiv.com
+- **SendGrid** - Email delivery service (configured)
+  - Environment: SENDGRID_API_KEY
+  - Verified sender: hello@buildmoat.co.uk
+  - Used for contact form submissions and assessment results
+- No analytics tracking implemented (future consideration)
+- No payment processing (consultation booking is inquiry-based via Calendly)
 
 ### Content Strategy
 
@@ -148,3 +163,37 @@ Preferred communication style: Simple, everyday language.
 - Community as defensive moat against AI commoditization
 - Framework: Mission, Organic Leadership, Authentic Engagement, Tribal Identity
 - Proof points: BroxTown & HertsTown case studies with 95%+ retention
+
+## MOAT Assessment Feature
+
+### Overview
+Interactive 20-question assessment that evaluates business defensibility against AI disruption and competitive pressure. Includes lead capture and automated score-based email delivery with personalized recommendations.
+
+### User Flow
+1. **Introduction Screen** - Value proposition, benefits, time estimate
+2. **Assessment Questions** - 20 questions across 4 categories with progress tracking
+3. **Lead Capture Form** - Required and optional firmographic data collection
+4. **Results Display** - Score, band classification, and next steps
+5. **Email Delivery** - Automated personalized email based on score band
+
+### Question Categories
+1. **Customer Acquisition & Loyalty** (5 questions)
+2. **Competitive Differentiation** (5 questions)
+3. **Community & Belonging** (5 questions)
+4. **Strategic Positioning** (5 questions)
+
+### Scoring System
+- Total possible score: 100 points (20 questions × 5 points max)
+- Score bands with personalized email templates:
+  - **Vulnerable (0-25)**: Urgent action required
+  - **Developing (26-50)**: Strengthen foundation
+  - **Strong (51-75)**: Continue building
+  - **Excellent (76-100)**: Exceptional moat
+
+### Technical Implementation
+- **Questions Data**: `shared/assessmentQuestions.ts` - Centralized question/option/scoring configuration
+- **Frontend**: `client/src/pages/Assessment.tsx` - Multi-step wizard with React Hook Form validation
+- **Backend**: `server/routes.ts` - `/api/assessments` endpoint with server-side score calculation
+- **Database**: PostgreSQL with leads, assessments, and assessment_answers tables
+- **Email**: SendGrid integration with HTML/text templates per score band
+- **Security**: Server-side validation, HTML escaping, email status tracking
