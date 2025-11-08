@@ -290,6 +290,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Check session endpoint
   app.get("/api/auth/session", (req, res) => {
+    // Prevent caching of session status
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    
     if (req.session && req.session.userId) {
       return res.json({ 
         authenticated: true, 

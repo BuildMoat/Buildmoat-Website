@@ -51,8 +51,10 @@ export default function Admin() {
   const [emailStatusFilter, setEmailStatusFilter] = useState<string>("all");
 
   // Check authentication
-  const { data: session, isLoading: sessionLoading } = useQuery({
+  const { data: session, isLoading: sessionLoading } = useQuery<{ authenticated: boolean; username?: string }>({
     queryKey: ["/api/auth/session"],
+    staleTime: 0,
+    gcTime: 0,
   });
 
   const { data: leads = [], isLoading } = useQuery<LeadWithAssessment[]>({
