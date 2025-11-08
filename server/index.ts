@@ -29,11 +29,13 @@ app.use(
     secret: process.env.SESSION_SECRET || "your-secret-key-change-in-production",
     resave: false,
     saveUninitialized: false,
+    name: "sessionId", // Use a custom name for clarity
     cookie: {
       maxAge: 24 * 60 * 60 * 1000, // 24 hours
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: false, // Always false in development
       sameSite: "lax",
+      path: "/",
     },
   })
 );
