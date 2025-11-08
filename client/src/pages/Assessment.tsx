@@ -8,17 +8,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { assessmentQuestions, getScoreBand, scoreBandInfo } from "@shared/assessmentQuestions";
 import { insertLeadSchema } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 
 const leadFormSchema = insertLeadSchema.extend({
   role: z.string().min(1, "Please select your role"),
-  revenue: z.string().min(1, "Please select company revenue"),
-  industry: z.string().min(1, "Please select industry")
+  companySize: z.string().min(1, "Please select company size"),
+  industry: z.string().min(1, "Please select industry"),
+  biggestChallenge: z.string().min(1, "Please share your biggest challenge"),
+  consentToEmail: z.boolean().refine(val => val === true, "You must agree to receive your results")
 });
 
 type LeadFormData = z.infer<typeof leadFormSchema>;
@@ -36,13 +40,15 @@ export default function Assessment() {
     resolver: zodResolver(leadFormSchema),
     defaultValues: {
       firstName: "",
+      lastName: "",
       email: "",
       companyName: "",
       role: "",
-      revenue: "",
+      companySize: "",
       industry: "",
-      website: "",
-      location: ""
+      biggestChallenge: "",
+      howDidYouHear: "",
+      consentToEmail: false
     }
   });
 
@@ -275,22 +281,34 @@ export default function Assessment() {
             <Card>
               <CardContent className="pt-6">
                 <form onSubmit={form.handleSubmit(handleLeadFormSubmit)} className="space-y-6">
-                  <h3 className="font-semibold text-lg border-b pb-2">Required Fields</h3>
-                  
-                  <div>
-                    <Label htmlFor="firstName">First Name</Label>
-                    <Input
-                      id="firstName"
-                      {...form.register("firstName")}
-                      data-testid="input-firstName"
-                    />
-                    {form.formState.errors.firstName && (
-                      <p className="text-sm text-destructive mt-1">{form.formState.errors.firstName.message}</p>
-                    )}
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="firstName">First Name *</Label>
+                      <Input
+                        id="firstName"
+                        {...form.register("firstName")}
+                        data-testid="input-firstName"
+                      />
+                      {form.formState.errors.firstName && (
+                        <p className="text-sm text-destructive mt-1">{form.formState.errors.firstName.message}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <Label htmlFor="lastName">Last Name *</Label>
+                      <Input
+                        id="lastName"
+                        {...form.register("lastName")}
+                        data-testid="input-lastName"
+                      />
+                      {form.formState.errors.lastName && (
+                        <p className="text-sm text-destructive mt-1">{form.formState.errors.lastName.message}</p>
+                      )}
+                    </div>
                   </div>
 
                   <div>
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">Email *</Label>
                     <Input
                       id="email"
                       type="email"
@@ -304,7 +322,7 @@ export default function Assessment() {
                   </div>
 
                   <div>
-                    <Label htmlFor="companyName">Company Name</Label>
+                    <Label htmlFor="companyName">Company Name *</Label>
                     <Input
                       id="companyName"
                       {...form.register("companyName")}
@@ -316,7 +334,7 @@ export default function Assessment() {
                   </div>
 
                   <div>
-                    <Label htmlFor="role">Your Role</Label>
+                    <Label htmlFor="role">Your Role *</Label>
                     <Select onValueChange={(value) => form.setValue("role", value)}>
                       <SelectTrigger data-testid="select-role">
                         <SelectValue placeholder="Select your role" />
@@ -336,27 +354,7 @@ export default function Assessment() {
                   </div>
 
                   <div>
-                    <Label htmlFor="revenue">Company Revenue</Label>
-                    <Select onValueChange={(value) => form.setValue("revenue", value)}>
-                      <SelectTrigger data-testid="select-revenue">
-                        <SelectValue placeholder="Select revenue range" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Pre-revenue">Pre-revenue</SelectItem>
-                        <SelectItem value="Under £1M">Under £1M</SelectItem>
-                        <SelectItem value="£1M-£5M">£1M-£5M</SelectItem>
-                        <SelectItem value="£5M-£20M">£5M-£20M</SelectItem>
-                        <SelectItem value="£20M-£50M">£20M-£50M</SelectItem>
-                        <SelectItem value="£50M+">£50M+</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    {form.formState.errors.revenue && (
-                      <p className="text-sm text-destructive mt-1">{form.formState.errors.revenue.message}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <Label htmlFor="industry">Industry</Label>
+                    <Label htmlFor="industry">Industry *</Label>
                     <Select onValueChange={(value) => form.setValue("industry", value)}>
                       <SelectTrigger data-testid="select-industry">
                         <SelectValue placeholder="Select industry" />
@@ -377,26 +375,75 @@ export default function Assessment() {
                     )}
                   </div>
 
-                  <div className="border-t pt-6">
-                    <h3 className="font-semibold text-lg mb-4">Optional (helps us personalize your results)</h3>
-                    
-                    <div className="space-y-4">
-                      <div>
-                        <Label htmlFor="website">Company Website</Label>
-                        <Input
-                          id="website"
-                          {...form.register("website")}
-                          data-testid="input-website"
-                        />
-                      </div>
+                  <div>
+                    <Label htmlFor="companySize">Company Size *</Label>
+                    <Select onValueChange={(value) => form.setValue("companySize", value)}>
+                      <SelectTrigger data-testid="select-companySize">
+                        <SelectValue placeholder="Select company size" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1-10">1-10 employees</SelectItem>
+                        <SelectItem value="11-50">11-50 employees</SelectItem>
+                        <SelectItem value="51-200">51-200 employees</SelectItem>
+                        <SelectItem value="201-500">201-500 employees</SelectItem>
+                        <SelectItem value="501+">501+ employees</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    {form.formState.errors.companySize && (
+                      <p className="text-sm text-destructive mt-1">{form.formState.errors.companySize.message}</p>
+                    )}
+                  </div>
 
-                      <div>
-                        <Label htmlFor="location">Location</Label>
-                        <Input
-                          id="location"
-                          {...form.register("location")}
-                          data-testid="input-location"
-                        />
+                  <div>
+                    <Label htmlFor="biggestChallenge">What's your biggest challenge right now? *</Label>
+                    <Textarea
+                      id="biggestChallenge"
+                      {...form.register("biggestChallenge")}
+                      placeholder="e.g., Rising customer acquisition costs, low retention, commoditization pressure..."
+                      className="resize-none"
+                      rows={3}
+                      data-testid="input-biggestChallenge"
+                    />
+                    {form.formState.errors.biggestChallenge && (
+                      <p className="text-sm text-destructive mt-1">{form.formState.errors.biggestChallenge.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="howDidYouHear">How did you hear about us?</Label>
+                    <Select onValueChange={(value) => form.setValue("howDidYouHear", value)}>
+                      <SelectTrigger data-testid="select-howDidYouHear">
+                        <SelectValue placeholder="Select an option" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="LinkedIn">LinkedIn</SelectItem>
+                        <SelectItem value="X (Twitter)">X (Twitter)</SelectItem>
+                        <SelectItem value="Search Engine">Search Engine</SelectItem>
+                        <SelectItem value="Referral">Referral</SelectItem>
+                        <SelectItem value="Newsletter">Newsletter</SelectItem>
+                        <SelectItem value="Other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="border-t pt-6">
+                    <div className="flex items-start space-x-3">
+                      <Checkbox
+                        id="consent"
+                        checked={form.watch("consentToEmail")}
+                        onCheckedChange={(checked) => form.setValue("consentToEmail", checked as boolean)}
+                        data-testid="checkbox-consent"
+                      />
+                      <div className="flex-1">
+                        <Label
+                          htmlFor="consent"
+                          className="text-sm font-normal cursor-pointer"
+                        >
+                          I agree to receive my results and occasional emails from BuildMoat. Unsubscribe anytime.
+                        </Label>
+                        {form.formState.errors.consentToEmail && (
+                          <p className="text-sm text-destructive mt-1">{form.formState.errors.consentToEmail.message}</p>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -408,8 +455,16 @@ export default function Assessment() {
                     disabled={submitAssessment.isPending}
                     data-testid="button-submit-assessment"
                   >
-                    {submitAssessment.isPending ? "Submitting..." : "Get My MOAT Score"}
+                    {submitAssessment.isPending ? "Submitting..." : (
+                      <>
+                        Get My Results <ArrowRight className="ml-2 h-4 w-4" />
+                      </>
+                    )}
                   </Button>
+
+                  <p className="text-sm text-center text-muted-foreground">
+                    Your information is secure and will never be shared.
+                  </p>
                 </form>
               </CardContent>
             </Card>
