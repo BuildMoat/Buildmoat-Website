@@ -10,6 +10,7 @@ import Contact from "@/pages/Contact";
 import Resources from "@/pages/Resources";
 import FAQ from "@/pages/FAQ";
 import Assessment from "@/pages/Assessment";
+import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/resources" component={Resources} />
       <Route path="/faq" component={FAQ} />
       <Route path="/assessment" component={Assessment} />
+      <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
   );
