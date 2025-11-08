@@ -263,12 +263,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       req.session.userId = user.id;
       req.session.username = user.username;
 
+      console.log("Login - Setting session for user:", user.username);
+      console.log("Login - Session ID:", req.sessionID);
+      console.log("Login - Session data before save:", req.session);
+
       // Explicitly save the session before sending response
       req.session.save((err) => {
         if (err) {
           console.error("Session save error:", err);
           return res.status(500).json({ error: "Login failed" });
         }
+        console.log("Login - Session saved successfully");
+        console.log("Login - Session data after save:", req.session);
         return res.json({ success: true, username: user.username });
       });
     } catch (error) {
@@ -294,6 +300,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', '0');
+    
+    console.log("Session check - Session ID:", req.sessionID);
+    console.log("Session check - Session data:", req.session);
+    console.log("Session check - Cookies:", req.headers.cookie);
     
     if (req.session && req.session.userId) {
       return res.json({ 
