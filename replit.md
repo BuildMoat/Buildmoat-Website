@@ -185,15 +185,23 @@ Interactive 20-question assessment that evaluates business defensibility against
 ### Scoring System
 - Total possible score: 100 points (20 questions × 5 points max)
 - Score bands with personalized email templates:
-  - **Vulnerable (0-25)**: Urgent action required
-  - **Developing (26-50)**: Strengthen foundation
-  - **Strong (51-75)**: Continue building
-  - **Excellent (76-100)**: Exceptional moat
+  - **Existential Threat (0-19)**: Business in serious danger, urgent transformation required
+  - **Critical (20-39)**: Highly vulnerable, expert guidance needed immediately
+  - **Vulnerable (40-59)**: Concerning vulnerabilities, 18-24 month window to act
+  - **Defensible (60-79)**: Good fundamentals, room to strengthen moat
+  - **Fortress (80-100)**: Genuinely defensible, AI-proof competitive advantages
+
+### Lead Capture Form
+- **Required Fields**: firstName, lastName, email, companyName, role, industry, companySize, biggestChallenge
+- **Optional Fields**: website, location, howDidYouHear
+- **Consent**: Checkbox agreement to receive results and occasional emails (required)
+- **Button Text**: "Get My Results →" with arrow icon
+- **Privacy Notice**: "Your information is secure and will never be shared"
 
 ### Technical Implementation
 - **Questions Data**: `shared/assessmentQuestions.ts` - Centralized question/option/scoring configuration
 - **Frontend**: `client/src/pages/Assessment.tsx` - Multi-step wizard with React Hook Form validation
 - **Backend**: `server/routes.ts` - `/api/assessments` endpoint with server-side score calculation
 - **Database**: PostgreSQL with leads, assessments, and assessment_answers tables
-- **Email**: SendGrid integration with HTML/text templates per score band
-- **Security**: Server-side validation, HTML escaping, email status tracking
+- **Email**: SendGrid integration with HTML/text templates per score band (5 bands)
+- **Security**: Server-side validation, HTML escaping, email status tracking, answer integrity checks

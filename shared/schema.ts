@@ -27,6 +27,8 @@ export const leads = pgTable("leads", {
   industry: text("industry").notNull(),
   companySize: text("company_size").notNull(),
   biggestChallenge: text("biggest_challenge").notNull(),
+  website: text("website"),
+  location: text("location"),
   howDidYouHear: text("how_did_you_hear"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
