@@ -43,9 +43,20 @@ export default function Login() {
       setLocation("/admin");
     },
     onError: (error: Error) => {
+      // Extract a user-friendly error message
+      let errorMessage = "Please check your username and password and try again.";
+      
+      if (error.message.includes("401")) {
+        errorMessage = "Incorrect username or password. Please try again.";
+      } else if (error.message.includes("500")) {
+        errorMessage = "Server error. Please try again later.";
+      } else if (error.message.includes("network") || error.message.includes("fetch")) {
+        errorMessage = "Network error. Please check your connection and try again.";
+      }
+      
       toast({
-        title: "Login failed",
-        description: error.message || "Invalid credentials",
+        title: "Unable to sign in",
+        description: errorMessage,
         variant: "destructive",
       });
     },
