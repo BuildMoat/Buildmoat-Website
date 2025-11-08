@@ -1,10 +1,13 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
 import sgMail from "@sendgrid/mail";
 import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema } from "@shared/schema";
 import { getScoreBand } from "@shared/assessmentQuestions";
+import bcrypt from "bcryptjs";
+import { randomUUID } from "crypto";
+import "./types";
 
 const subscribeSchema = z.object({
   email: z.string().email("Invalid email address")
@@ -213,7 +216,173 @@ Founder, Build Moat
   };
 }
 
+// Auth validation schemas
+const loginSchema = z.object({
+  username: z.string().min(1, "Username is required"),
+  password: z.string().min(1, "Password is required")
+});
+
+const forgotPasswordSchema = z.object({
+  username: z.string().min(1, "Username is required")
+});
+
+const resetPasswordSchema = z.object({
+  token: z.string().min(1, "Reset token is required"),
+  password: z.string().min(6, "Password must be at least 6 characters")
+});
+
+// Auth middleware
+function requireAuth(req: Request, res: Response, next: NextFunction) {
+  if (!req.session || !req.session.userId) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  next();
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Login endpoint
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const result = loginSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: "Invalid credentials" });
+      }
+
+      const { username, password } = result.data;
+      const user = await storage.getUserByUsername(username);
+
+      if (!user) {
+        return res.status(401).json({ error: "Invalid credentials" });
+      }
+
+      const isValidPassword = await bcrypt.compare(password, user.password);
+      if (!isValidPassword) {
+        return res.status(401).json({ error: "Invalid credentials" });
+      }
+
+      req.session.userId = user.id;
+      req.session.username = user.username;
+
+      return res.json({ success: true, username: user.username });
+    } catch (error) {
+      console.error("Login error:", error);
+      return res.status(500).json({ error: "Login failed" });
+    }
+  });
+
+  // Logout endpoint
+  app.post("/api/auth/logout", (req, res) => {
+    req.session.destroy((err) => {
+      if (err) {
+        return res.status(500).json({ error: "Logout failed" });
+      }
+      res.clearCookie("connect.sid");
+      return res.json({ success: true });
+    });
+  });
+
+  // Check session endpoint
+  app.get("/api/auth/session", (req, res) => {
+    if (req.session && req.session.userId) {
+      return res.json({ 
+        authenticated: true, 
+        username: req.session.username 
+      });
+    }
+    return res.json({ authenticated: false });
+  });
+
+  // Forgot password endpoint
+  app.post("/api/auth/forgot-password", async (req, res) => {
+    try {
+      const result = forgotPasswordSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: "Username is required" });
+      }
+
+      const { username } = result.data;
+      const user = await storage.getUserByUsername(username);
+
+      if (!user) {
+        // Don't reveal that user doesn't exist
+        return res.json({ success: true, message: "If the account exists, a reset email will be sent" });
+      }
+
+      const resetToken = randomUUID();
+      const expiry = new Date(Date.now() + 3600000); // 1 hour from now
+
+      await storage.updateUserResetToken(username, resetToken, expiry);
+
+      // Send password reset email
+      const sendgridApiKey = process.env.SENDGRID_API_KEY;
+      if (!sendgridApiKey) {
+        console.error("SendGrid API key not configured");
+        return res.status(500).json({ error: "Email service not configured" });
+      }
+
+      sgMail.setApiKey(sendgridApiKey);
+
+      const resetUrl = `${req.protocol}://${req.get('host')}/reset-password?token=${resetToken}`;
+
+      const emailContent = {
+        to: user.email,
+        from: "hello@buildmoat.co.uk",
+        subject: "Password Reset - Build Moat Admin",
+        text: `You requested a password reset. Click this link to reset your password: ${resetUrl}\n\nThis link expires in 1 hour.\n\nIf you didn't request this, please ignore this email.`,
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+            <h2>Password Reset Request</h2>
+            <p>You requested a password reset for your Build Moat admin account.</p>
+            <p>Click the button below to reset your password:</p>
+            <div style="text-align: center; margin: 30px 0;">
+              <a href="${resetUrl}" style="background: #000; color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; display: inline-block;">
+                Reset Password
+              </a>
+            </div>
+            <p style="color: #666; font-size: 14px;">This link expires in 1 hour.</p>
+            <p style="color: #666; font-size: 14px;">If you didn't request this, please ignore this email.</p>
+          </div>
+        `
+      };
+
+      await sgMail.send(emailContent);
+
+      return res.json({ success: true, message: "If the account exists, a reset email will be sent" });
+    } catch (error) {
+      console.error("Forgot password error:", error);
+      return res.status(500).json({ error: "Failed to process request" });
+    }
+  });
+
+  // Reset password endpoint
+  app.post("/api/auth/reset-password", async (req, res) => {
+    try {
+      const result = resetPasswordSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: "Invalid request" });
+      }
+
+      const { token, password } = result.data;
+      const user = await storage.getUserByResetToken(token);
+
+      if (!user || !user.resetTokenExpiry) {
+        return res.status(400).json({ error: "Invalid or expired reset token" });
+      }
+
+      if (new Date() > user.resetTokenExpiry) {
+        return res.status(400).json({ error: "Reset token has expired" });
+      }
+
+      const hashedPassword = await bcrypt.hash(password, 10);
+      await storage.updateUserPassword(user.username, hashedPassword);
+
+      return res.json({ success: true, message: "Password has been reset successfully" });
+    } catch (error) {
+      console.error("Reset password error:", error);
+      return res.status(500).json({ error: "Failed to reset password" });
+    }
+  });
+
   // Newsletter subscription endpoint
   app.post("/api/newsletter/subscribe", async (req, res) => {
     try {
@@ -511,8 +680,8 @@ ${message}
     }
   });
 
-  // Admin dashboard endpoint - fetch all leads with assessment data
-  app.get("/api/admin/leads", async (req, res) => {
+  // Admin dashboard endpoint - fetch all leads with assessment data (protected)
+  app.get("/api/admin/leads", requireAuth, async (req, res) => {
     try {
       const leadsWithAssessments = await storage.getLeadsWithAssessments();
       return res.json(leadsWithAssessments);

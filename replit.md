@@ -41,6 +41,10 @@ Preferred communication style: Simple, everyday language.
 - `/resources` - Placeholder for future content
 - `/faq` - Frequently Asked Questions
 - `/assessment` - MOAT Assessment (20-question quiz with lead capture and score-based email delivery)
+- `/admin` - Admin dashboard (protected, requires authentication)
+- `/login` - Admin login page
+- `/forgot-password` - Password reset request page
+- `/reset-password` - Password reset page (with token)
 
 ### Backend Architecture
 
@@ -94,17 +98,35 @@ Preferred communication style: Simple, everyday language.
 
 ### Authentication and Authorization
 
-**Current State:**
-- User schema includes username/password fields
-- No active authentication middleware implemented
-- Session management dependency included (connect-pg-simple) but not configured
-- Credential-based fetch requests configured throughout
+**Implementation Complete:**
+- Full authentication system with bcrypt password hashing
+- Express session middleware with PostgreSQL session store (connect-pg-simple)
+- Protected API routes using requireAuth middleware
+- Protected frontend routes (Admin page redirects to login if not authenticated)
+- Password reset flow with email token delivery via SendGrid
 
-**Future Implementation Path:**
-- Express session middleware with PostgreSQL session store
-- Password hashing (bcrypt/argon2) needed before production
-- Protected routes for authenticated user actions
-- Cookie-based sessions with httpOnly flags
+**Admin Credentials:**
+- Username: "Admin"
+- Password: "Aloraban1!" (stored as bcrypt hash in database)
+- User ID: Pre-seeded in database via storage initialization
+
+**Session Management:**
+- Cookie-based sessions with httpOnly flag for security
+- Sessions stored in memory using memorystore (reliable for development)
+- Session secret from environment variable SESSION_SECRET
+- Session expires after 24 hours of inactivity
+- Sessions persist during server runtime but reset on server restart
+
+**Auth API Endpoints:**
+- POST `/api/auth/login` - Login with username/password
+- POST `/api/auth/logout` - Logout and destroy session
+- GET `/api/auth/session` - Check current session status
+- POST `/api/auth/forgot-password` - Request password reset (sends email with token)
+- POST `/api/auth/reset-password` - Reset password using token
+
+**Protected Routes:**
+- All `/api/admin/*` endpoints require authentication
+- Frontend `/admin` page checks session and redirects to `/login` if not authenticated
 
 ### External Dependencies
 

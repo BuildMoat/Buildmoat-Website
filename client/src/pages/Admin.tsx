@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -44,13 +45,26 @@ interface LeadWithAssessment {
 }
 
 export default function Admin() {
+  const [, setLocation] = useLocation();
   const [searchTerm, setSearchTerm] = useState("");
   const [scoreBandFilter, setScoreBandFilter] = useState<string>("all");
   const [emailStatusFilter, setEmailStatusFilter] = useState<string>("all");
 
+  // Check authentication
+  const { data: session, isLoading: sessionLoading } = useQuery({
+    queryKey: ["/api/auth/session"],
+  });
+
   const { data: leads = [], isLoading } = useQuery<LeadWithAssessment[]>({
     queryKey: ["/api/admin/leads"],
+    enabled: session?.authenticated === true,
   });
+
+  // Redirect to login if not authenticated
+  if (!sessionLoading && !session?.authenticated) {
+    setLocation("/login");
+    return null;
+  }
 
   const filteredLeads = leads.filter((lead) => {
     const matchesSearch =

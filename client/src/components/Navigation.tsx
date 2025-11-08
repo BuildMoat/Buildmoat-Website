@@ -64,6 +64,16 @@ export default function Navigation() {
             </Button>
           </a>
 
+          <Link href="/login">
+            <Button 
+              variant="outline" 
+              className="hidden md:block px-6 py-3 text-sm rounded-full ml-2"
+              data-testid="button-login"
+            >
+              Login
+            </Button>
+          </Link>
+
           <button
             className="md:hidden text-foreground"
             data-testid="button-mobile-menu"

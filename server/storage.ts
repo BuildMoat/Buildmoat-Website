@@ -41,6 +41,9 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUserResetToken(username: string, token: string | null, expiry: Date | null): Promise<void>;
+  getUserByResetToken(token: string): Promise<User | undefined>;
+  updateUserPassword(username: string, hashedPassword: string): Promise<void>;
   
   createLead(lead: InsertLead): Promise<Lead>;
   createAssessment(assessment: InsertAssessment): Promise<Assessment>;
@@ -63,6 +66,23 @@ export class DatabaseStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const result = await db.insert(users).values(insertUser).returning();
     return result[0];
+  }
+
+  async updateUserResetToken(username: string, token: string | null, expiry: Date | null): Promise<void> {
+    await db.update(users)
+      .set({ resetToken: token, resetTokenExpiry: expiry })
+      .where(eq(users.username, username));
+  }
+
+  async getUserByResetToken(token: string): Promise<User | undefined> {
+    const result = await db.select().from(users).where(eq(users.resetToken, token));
+    return result[0];
+  }
+
+  async updateUserPassword(username: string, hashedPassword: string): Promise<void> {
+    await db.update(users)
+      .set({ password: hashedPassword, resetToken: null, resetTokenExpiry: null })
+      .where(eq(users.username, username));
   }
 
   async createLead(insertLead: InsertLead): Promise<Lead> {
@@ -144,6 +164,29 @@ export class MemStorage implements IStorage {
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
+  }
+
+  async updateUserResetToken(username: string, token: string | null, expiry: Date | null): Promise<void> {
+    const user = await this.getUserByUsername(username);
+    if (user) {
+      user.resetToken = token;
+      user.resetTokenExpiry = expiry;
+      this.users.set(user.id, user);
+    }
+  }
+
+  async getUserByResetToken(token: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find((user) => user.resetToken === token);
+  }
+
+  async updateUserPassword(username: string, hashedPassword: string): Promise<void> {
+    const user = await this.getUserByUsername(username);
+    if (user) {
+      user.password = hashedPassword;
+      user.resetToken = null;
+      user.resetTokenExpiry = null;
+      this.users.set(user.id, user);
+    }
   }
 
   async createLead(insertLead: InsertLead): Promise<Lead> {

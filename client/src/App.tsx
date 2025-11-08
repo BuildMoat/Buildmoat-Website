@@ -11,6 +11,9 @@ import Resources from "@/pages/Resources";
 import FAQ from "@/pages/FAQ";
 import Assessment from "@/pages/Assessment";
 import Admin from "@/pages/Admin";
+import Login from "@/pages/Login";
+import ForgotPassword from "@/pages/ForgotPassword";
+import ResetPassword from "@/pages/ResetPassword";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 
@@ -31,6 +34,9 @@ function Router() {
       <Route path="/faq" component={FAQ} />
       <Route path="/assessment" component={Assessment} />
       <Route path="/admin" component={Admin} />
+      <Route path="/login" component={Login} />
+      <Route path="/forgot-password" component={ForgotPassword} />
+      <Route path="/reset-password" component={ResetPassword} />
       <Route component={NotFound} />
     </Switch>
   );
