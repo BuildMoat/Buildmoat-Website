@@ -6,6 +6,9 @@ import memorystore from "memorystore";
 
 const app = express();
 
+// Trust proxy for cookie handling in Replit environment
+app.set('trust proxy', 1);
+
 declare module 'http' {
   interface IncomingMessage {
     rawBody: unknown
