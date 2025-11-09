@@ -116,6 +116,7 @@ Preferred communication style: Simple, everyday language.
 - Session secret from environment variable SESSION_SECRET
 - Session expires after 24 hours of inactivity
 - Sessions persist during server runtime but reset on server restart
+- **Important**: Due to browser third-party cookie blocking in Replit webview iframe, authentication must be tested by opening the app in a new tab/window or different browser
 
 **Auth API Endpoints:**
 - POST `/api/auth/login` - Login with username/password
