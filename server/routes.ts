@@ -276,6 +276,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           return res.status(500).json({ error: "Login failed" });
         }
         console.log("Login - Session saved successfully");
+        console.log("Login - Response Set-Cookie header:", res.getHeader('Set-Cookie'));
+        
         return res.json({ success: true, username: user.username });
       });
     } catch (error) {
