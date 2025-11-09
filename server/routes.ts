@@ -47,7 +47,6 @@ function getAssessmentEmailTemplate(
       recommendation: "Complete strategic transformation. You cannot iterate your way out of this. You need fundamental repositioning around defensible community-based advantages.",
       nextSteps: [
         "Book Free Emergency Assessment - 15 minutes to determine if your business is savable",
-        "Download: The AI-Proof Business Guide - Understand the full scope of the threat",
         "Decide: Transform or exit - There is no 'status quo' option available to you"
       ],
       ctaText: "Book Emergency Strategy Call",
@@ -74,7 +73,6 @@ function getAssessmentEmailTemplate(
       recommendation: "Start with strategy - Determine if community is your right defensive moat. Identify your tribe - Who shares beliefs that transcend your product? Build from foundation - Create community infrastructure from scratch. Shift positioning - Move from product-first to identity-first.",
       nextSteps: [
         "Book a Free 15-Minute Discovery Call - Assess whether community can save your business",
-        "Download: The AI-Proof Business Guide - Understanding the threat and the solution",
         "Start building your moat - Your window to build defensible moats is closing"
       ],
       ctaText: "Book a Discovery Call",
@@ -87,7 +85,6 @@ function getAssessmentEmailTemplate(
       recommendation: "Identify shared belief - What unites your customers beyond your product? Deepen engagement - Move from satisfaction to identity. Build tribal signals - Create ways for customers to recognize each other. Reduce CAC - Shift from paid acquisition to organic advocacy.",
       nextSteps: [
         "Book a MOAT Blueprint Session - 2-week strategic diagnostic",
-        "Download: Building Community Moats - Framework for defensible advantage",
         "Strengthen your foundation - Build systematic community programs"
       ],
       ctaText: "Book a MOAT Blueprint Session",
@@ -100,7 +97,6 @@ function getAssessmentEmailTemplate(
       recommendation: "Deepen community ownership - Give members even more autonomy and leadership. Document your methodology - Turn your approach into teachable framework. Scale through community - Let your tribe recruit and advocate. Share your story - Your success can inspire others and attract ideal customers.",
       nextSteps: [
         "Book a Strategic Advisory Call - Discuss how to scale your defensible position",
-        "Download: Scaling AI-Proof Communities - Advanced strategies for growth",
         "Continue systematizing - Document and formalize your community-building approach"
       ],
       ctaText: "Book a Strategic Advisory Call",
