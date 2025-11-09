@@ -493,8 +493,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Configure SendGrid
       sgMail.setApiKey(sendgridApiKey);
 
-      // Prepare email content with HTML escaping for security
-      const emailContent = {
+      // Email 1: Notification to admin (hello@buildmoat.co.uk)
+      const adminEmail = {
         to: "hello@buildmoat.co.uk",
         from: "hello@buildmoat.co.uk", // Must be a verified sender in SendGrid
         replyTo: email,
@@ -534,10 +534,55 @@ ${message}
         `.trim()
       };
 
-      // Send email via SendGrid
-      console.log("Attempting to send contact form email to:", emailContent.to);
-      const sendResult = await sgMail.send(emailContent);
-      console.log("SendGrid response:", JSON.stringify(sendResult, null, 2));
+      // Email 2: Confirmation to submitter
+      const userConfirmationEmail = {
+        to: email,
+        from: "hello@buildmoat.co.uk",
+        subject: "We've received your message - Build Moat",
+        text: `
+Hi ${name},
+
+Thank you for reaching out to Build Moat. We've received your message and will get back to you within 24 hours.
+
+In the meantime, feel free to explore our resources:
+- Take the MOAT Assessment: https://buildmoat.co.uk/assessment
+- Subscribe to The Moat newsletter: https://the-moat.beehiiv.com
+
+Best regards,
+The Build Moat Team
+hello@buildmoat.co.uk
+        `.trim(),
+        html: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">Thank You for Contacting Us</h2>
+  
+  <p>Hi ${escapeHtml(name)},</p>
+  
+  <p>Thank you for reaching out to Build Moat. We've received your message and will get back to you within 24 hours.</p>
+  
+  <div style="background: #f5f5f5; padding: 15px; border-left: 4px solid #000; margin: 20px 0;">
+    <strong>Your message:</strong><br>
+    <em>${escapeHtml(subject)}</em>
+  </div>
+  
+  <p>In the meantime, feel free to explore our resources:</p>
+  <ul>
+    <li><a href="https://buildmoat.co.uk/assessment" style="color: #000;">Take the MOAT Assessment</a></li>
+    <li><a href="https://the-moat.beehiiv.com" style="color: #000;">Subscribe to The Moat newsletter</a></li>
+  </ul>
+  
+  <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
+  <p><strong>Best regards,</strong><br>
+  The Build Moat Team<br>
+  <a href="mailto:hello@buildmoat.co.uk" style="color: #000;">hello@buildmoat.co.uk</a></p>
+</div>
+        `.trim()
+      };
+
+      // Send both emails via SendGrid
+      console.log("Sending contact form emails to admin and submitter...");
+      const sendResults = await sgMail.send([adminEmail, userConfirmationEmail]);
+      console.log("SendGrid response:", JSON.stringify(sendResults, null, 2));
 
       return res.json({ 
         success: true,
@@ -671,7 +716,8 @@ ${message}
           lead.companyName
         );
 
-        const emailContent = {
+        // Email 1: Results to submitter
+        const userResultsEmail = {
           to: lead.email,
           from: "hello@buildmoat.co.uk",
           subject: emailTemplate.subject,
@@ -679,12 +725,82 @@ ${message}
           html: emailTemplate.html
         };
 
-        await sgMail.send(emailContent);
+        // Email 2: Notification to admin (hello@buildmoat.co.uk)
+        const adminNotificationEmail = {
+          to: "hello@buildmoat.co.uk",
+          from: "hello@buildmoat.co.uk",
+          subject: `[MOAT Assessment] ${lead.firstName} ${lead.lastName} - Score: ${totalScore} (${scoreBand.toUpperCase()})`,
+          text: `
+New MOAT Assessment submission:
+
+Lead Information:
+- Name: ${lead.firstName} ${lead.lastName}
+- Email: ${lead.email}
+- Company: ${lead.companyName}
+- Role: ${lead.role}
+- Industry: ${lead.industry}
+- Company Size: ${lead.companySize}
+- Location: ${lead.location || "Not provided"}
+- Website: ${lead.website || "Not provided"}
+
+Assessment Results:
+- Total Score: ${totalScore}/100
+- Score Band: ${scoreBand.toUpperCase()}
+- Email Status: sent
+
+Biggest Challenge:
+${lead.biggestChallenge}
+
+How did they hear about us:
+${lead.howDidYouHear || "Not provided"}
+
+View full details in the admin dashboard: https://buildmoat.co.uk/admin
+          `.trim(),
+          html: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New MOAT Assessment Submission</h2>
+  
+  <div style="background: ${scoreBand === 'fortress' ? '#e6f7e6' : scoreBand === 'defensible' ? '#e6f2ff' : scoreBand === 'vulnerable' ? '#fff3e6' : '#ffe6e6'}; padding: 15px; border-left: 4px solid ${scoreBand === 'fortress' ? '#28a745' : scoreBand === 'defensible' ? '#007bff' : scoreBand === 'vulnerable' ? '#fd7e14' : '#dc3545'}; margin: 20px 0;">
+    <h3 style="margin: 0 0 10px 0;">Score: ${totalScore}/100</h3>
+    <p style="margin: 0; font-size: 18px; font-weight: bold;">${scoreBand.toUpperCase()}</p>
+  </div>
+  
+  <div style="margin: 20px 0;">
+    <h3>Lead Information</h3>
+    <p><strong>Name:</strong> ${escapeHtml(lead.firstName)} ${escapeHtml(lead.lastName)}</p>
+    <p><strong>Email:</strong> <a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></p>
+    <p><strong>Company:</strong> ${escapeHtml(lead.companyName)}</p>
+    <p><strong>Role:</strong> ${escapeHtml(lead.role)}</p>
+    <p><strong>Industry:</strong> ${escapeHtml(lead.industry)}</p>
+    <p><strong>Company Size:</strong> ${escapeHtml(lead.companySize)}</p>
+    <p><strong>Location:</strong> ${escapeHtml(lead.location || "Not provided")}</p>
+    <p><strong>Website:</strong> ${lead.website ? `<a href="${escapeHtml(lead.website)}">${escapeHtml(lead.website)}</a>` : "Not provided"}</p>
+  </div>
+  
+  <div style="margin: 20px 0;">
+    <strong>Biggest Challenge:</strong>
+    <div style="background: #f5f5f5; padding: 15px; border-left: 4px solid #000; margin-top: 10px;">
+      ${escapeHtml(lead.biggestChallenge).replace(/\n/g, '<br>')}
+    </div>
+  </div>
+  
+  <div style="margin: 20px 0;">
+    <p><strong>How did they hear about us:</strong> ${escapeHtml(lead.howDidYouHear || "Not provided")}</p>
+  </div>
+  
+  <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
+  <p><a href="https://buildmoat.co.uk/admin" style="color: #000; font-weight: bold;">View full details in admin dashboard →</a></p>
+</div>
+          `.trim()
+        };
+
+        // Send both emails
+        await sgMail.send([userResultsEmail, adminNotificationEmail]);
         await storage.updateAssessmentEmailStatus(assessment.id, "sent");
 
-        console.log(`Assessment email sent to ${lead.email} with score ${totalScore}`);
+        console.log(`Assessment emails sent: results to ${lead.email}, notification to admin - score ${totalScore}`);
       } catch (emailError) {
-        console.error("Failed to send assessment email:", emailError);
+        console.error("Failed to send assessment emails:", emailError);
         await storage.updateAssessmentEmailStatus(assessment.id, "failed");
       }
 
