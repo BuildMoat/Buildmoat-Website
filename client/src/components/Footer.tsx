@@ -97,8 +97,8 @@ export default function Footer() {
       
       <div className="max-w-7xl mx-auto py-20 px-6 lg:px-12">
 
-        <div className="grid md:grid-cols-3 gap-12 mb-16">
-          <div className="md:col-span-2">
+        <div className="grid md:grid-cols-4 gap-12 mb-16">
+          <div>
             <div className="flex items-center gap-3 mb-4">
               <img 
                 src={logoImage} 
@@ -144,43 +144,65 @@ export default function Footer() {
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">About</p>
               </Link>
               <br />
+              <Link href="/faq" data-testid="link-footer-faq">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">FAQ</p>
+              </Link>
+              <br />
               <Link href="/services" data-testid="link-footer-services">
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Services</p>
               </Link>
-              <br />
+            </div>
+          </div>
+
+          <div>
+            <p className="text-sm uppercase tracking-widest mb-6 font-medium">Resources</p>
+            <div className="space-y-3">
               <Link href="/assessment" data-testid="link-footer-assessment">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">The MOAT Assessment</p>
-              </Link>
-              <br />
-              <Link href="/contact" data-testid="link-footer-contact">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Contact</p>
-              </Link>
-              <br />
-              <Link href="/faq" data-testid="link-footer-faq">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">FAQ</p>
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">The Moat Assessment</p>
               </Link>
               <br />
               <a href="https://the-moat.beehiiv.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-newsletter">
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Newsletter</p>
               </a>
             </div>
-            <div className="mt-6">
-              <p className="text-sm uppercase tracking-widest mb-3 font-medium">Contact</p>
-              <div className="space-y-2 text-muted-foreground text-sm">
-                <p>hello@buildmoat.co.uk</p>
-                <p>London, UK</p>
-              </div>
+          </div>
+
+          <div>
+            <p className="text-sm uppercase tracking-widest mb-6 font-medium">Contact</p>
+            <div className="space-y-2 text-muted-foreground text-sm">
+              <a 
+                href="mailto:hello@buildmoat.co.uk"
+                className="hover-elevate inline-block hover:text-foreground transition-colors"
+                data-testid="link-footer-email"
+              >
+                hello@buildmoat.co.uk
+              </a>
+              <p>Hertfordshire, UK</p>
             </div>
           </div>
         </div>
         
-        <div className="pt-8 border-t border-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Build Moat. All rights reserved.
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Strategic defensibility through community.
-          </p>
+        <div className="pt-8 border-t border-foreground/10">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
+            <p className="text-sm text-muted-foreground">
+              © {new Date().getFullYear()} Build Moat. All rights reserved.
+            </p>
+            <div className="flex items-center gap-4">
+              <Link href="/privacy" data-testid="link-footer-privacy">
+                <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                  Privacy Policy
+                </span>
+              </Link>
+              <Link href="/terms" data-testid="link-footer-terms">
+                <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                  Terms and Conditions
+                </span>
+              </Link>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Strategic defensibility through community.
+            </p>
+          </div>
         </div>
       </div>
     </footer>
