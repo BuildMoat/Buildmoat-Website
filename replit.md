@@ -169,10 +169,16 @@ Preferred communication style: Simple, everyday language.
 - **Beehiiv** - Newsletter subscription management (configured)
   - Environment: BEEHIIV_API_KEY, BEEHIIV_PUBLICATION_ID
   - Newsletter link: https://the-moat.beehiiv.com
-- **SendGrid** - Email delivery service (configured)
-  - Environment: SENDGRID_API_KEY
-  - Verified sender: hello@buildmoat.co.uk
-  - Used for contact form submissions and assessment results
+- **SendGrid** - Email delivery service (configured via Replit Connector)
+  - Implementation: Replit-managed SendGrid connector (connection:conn_sendgrid_*)
+  - Client creation: Fresh MailService instance per request via `getUncachableSendGridClient()`
+  - Credential validation: REPLIT_CONNECTORS_HOSTNAME, X_REPLIT_TOKEN, connector settings
+  - Verified sender: Managed through Replit connector settings
+  - Used for:
+    - Contact form: dual emails (admin notification + user confirmation)
+    - Assessment: dual emails (user results + admin notification)
+    - Password reset: token delivery email
+  - Security: No shared state between requests, fresh credentials per send
 - No analytics tracking implemented (future consideration)
 - No payment processing (consultation booking is inquiry-based via Calendly)
 

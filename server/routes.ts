@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
-import sgMail from "@sendgrid/mail";
+import { getUncachableSendGridClient } from "./sendgrid";
 import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema } from "@shared/schema";
 import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
@@ -327,19 +327,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await storage.updateUserResetToken(username, resetToken, expiry);
 
       // Send password reset email
-      const sendgridApiKey = process.env.SENDGRID_API_KEY;
-      if (!sendgridApiKey) {
-        console.error("SendGrid API key not configured");
-        return res.status(500).json({ error: "Email service not configured" });
-      }
-
-      sgMail.setApiKey(sendgridApiKey);
+      const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
 
       const resetUrl = `${req.protocol}://${req.get('host')}/reset-password?token=${resetToken}`;
 
       const emailContent = {
         to: user.email,
-        from: "hello@buildmoat.co.uk",
+        from: fromEmail,
         subject: "Password Reset - Build Moat Admin",
         text: `You requested a password reset. Click this link to reset your password: ${resetUrl}\n\nThis link expires in 1 hour.\n\nIf you didn't request this, please ignore this email.`,
         html: `
@@ -480,23 +474,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      // Get SendGrid API key from environment
-      const sendgridApiKey = process.env.SENDGRID_API_KEY;
-
-      if (!sendgridApiKey) {
-        console.error("SendGrid API key not configured");
-        return res.status(500).json({ 
-          error: "Email service not configured" 
-        });
-      }
-
-      // Configure SendGrid
-      sgMail.setApiKey(sendgridApiKey);
+      // Get SendGrid client from Replit integration
+      const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
 
       // Email 1: Notification to admin (hello@buildmoat.co.uk)
       const adminEmail = {
         to: "hello@buildmoat.co.uk",
-        from: "hello@buildmoat.co.uk", // Must be a verified sender in SendGrid
+        from: fromEmail, // Verified sender from SendGrid integration
         replyTo: email,
         subject: `[Contact Form] ${subject}`,
         text: `
@@ -537,7 +521,7 @@ ${message}
       // Email 2: Confirmation to submitter
       const userConfirmationEmail = {
         to: email,
-        from: "hello@buildmoat.co.uk",
+        from: fromEmail,
         subject: "We've received your message - Build Moat",
         text: `
 Hi ${name},
@@ -696,18 +680,8 @@ hello@buildmoat.co.uk
       await storage.createAssessmentAnswers(answerRecords);
 
       // Send email via SendGrid
-      const sendgridApiKey = process.env.SENDGRID_API_KEY;
-
-      if (!sendgridApiKey) {
-        console.error("SendGrid API key not configured");
-        await storage.updateAssessmentEmailStatus(assessment.id, "failed");
-        return res.status(500).json({ 
-          error: "Email service not configured" 
-        });
-      }
-
       try {
-        sgMail.setApiKey(sendgridApiKey);
+        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
 
         const emailTemplate = getAssessmentEmailTemplate(
           lead.firstName,
@@ -719,7 +693,7 @@ hello@buildmoat.co.uk
         // Email 1: Results to submitter
         const userResultsEmail = {
           to: lead.email,
-          from: "hello@buildmoat.co.uk",
+          from: fromEmail,
           subject: emailTemplate.subject,
           text: emailTemplate.text,
           html: emailTemplate.html
@@ -728,7 +702,7 @@ hello@buildmoat.co.uk
         // Email 2: Notification to admin (hello@buildmoat.co.uk)
         const adminNotificationEmail = {
           to: "hello@buildmoat.co.uk",
-          from: "hello@buildmoat.co.uk",
+          from: fromEmail,
           subject: `[MOAT Assessment] ${lead.firstName} ${lead.lastName} - Score: ${totalScore} (${scoreBand.toUpperCase()})`,
           text: `
 New MOAT Assessment submission:
