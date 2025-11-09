@@ -260,29 +260,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ error: "Invalid credentials" });
       }
 
-      // Regenerate session to prevent session fixation attacks
-      req.session.regenerate((err) => {
-        if (err) {
-          console.error("Session regenerate error:", err);
+      // Set session data
+      req.session.userId = user.id;
+      req.session.username = user.username;
+
+      console.log("Login - Setting session for user:", user.username);
+      console.log("Login - Session ID:", req.sessionID);
+      console.log("Login - Session data:", req.session);
+      console.log("Login - Cookie will be set:", req.session.cookie);
+
+      // Save the session explicitly
+      req.session.save((saveErr) => {
+        if (saveErr) {
+          console.error("Session save error:", saveErr);
           return res.status(500).json({ error: "Login failed" });
         }
-
-        req.session.userId = user.id;
-        req.session.username = user.username;
-
-        console.log("Login - Setting session for user:", user.username);
-        console.log("Login - Session ID:", req.sessionID);
-        console.log("Login - Session data:", req.session);
-
-        // Save the session
-        req.session.save((saveErr) => {
-          if (saveErr) {
-            console.error("Session save error:", saveErr);
-            return res.status(500).json({ error: "Login failed" });
-          }
-          console.log("Login - Session saved successfully");
-          return res.json({ success: true, username: user.username });
-        });
+        console.log("Login - Session saved successfully");
+        return res.json({ success: true, username: user.username });
       });
     } catch (error) {
       console.error("Login error:", error);
