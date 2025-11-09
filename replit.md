@@ -41,10 +41,12 @@ Preferred communication style: Simple, everyday language.
 - `/resources` - Placeholder for future content
 - `/faq` - Frequently Asked Questions
 - `/assessment` - MOAT Assessment (20-question quiz with lead capture and score-based email delivery)
-- `/admin` - Admin dashboard (protected, requires authentication)
+- `/admin` - Admin dashboard (protected, requires authentication, includes logout button in header)
 - `/login` - Admin login page
 - `/forgot-password` - Password reset request page
 - `/reset-password` - Password reset page (with token)
+- `/privacy` - Privacy Policy page (UK GDPR compliant)
+- `/terms` - Terms and Conditions page
 
 ### Backend Architecture
 

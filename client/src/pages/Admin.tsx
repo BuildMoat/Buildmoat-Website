@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -20,8 +20,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Search, Mail, MailCheck, MailX, TrendingUp, Users, Target } from "lucide-react";
+import { Search, Mail, MailCheck, MailX, TrendingUp, Users, Target, LogOut } from "lucide-react";
 import { format } from "date-fns";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 interface LeadWithAssessment {
   id: string;
@@ -49,12 +51,35 @@ export default function Admin() {
   const [searchTerm, setSearchTerm] = useState("");
   const [scoreBandFilter, setScoreBandFilter] = useState<string>("all");
   const [emailStatusFilter, setEmailStatusFilter] = useState<string>("all");
+  const { toast } = useToast();
 
   // Check authentication
   const { data: session, isLoading: sessionLoading } = useQuery<{ authenticated: boolean; username?: string }>({
     queryKey: ["/api/auth/session"],
     staleTime: 0,
     gcTime: 0,
+  });
+
+  // Logout mutation
+  const logoutMutation = useMutation({
+    mutationFn: async () => {
+      const response = await apiRequest("POST", "/api/auth/logout");
+      return response;
+    },
+    onSuccess: () => {
+      toast({
+        title: "Logged out successfully",
+        description: "You have been logged out of the admin dashboard.",
+      });
+      setLocation("/");
+    },
+    onError: () => {
+      toast({
+        title: "Logout failed",
+        description: "There was an error logging out. Please try again.",
+        variant: "destructive",
+      });
+    },
   });
 
   const { data: leads = [], isLoading } = useQuery<LeadWithAssessment[]>({
@@ -150,11 +175,24 @@ export default function Admin() {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">MOAT Assessment Dashboard</h1>
-          <p className="text-muted-foreground">
-            Track and manage assessment leads
-          </p>
+        <div className="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-4xl font-bold mb-2">MOAT Assessment Dashboard</h1>
+            <p className="text-muted-foreground">
+              Track and manage assessment leads
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="default"
+            onClick={() => logoutMutation.mutate()}
+            disabled={logoutMutation.isPending}
+            data-testid="button-logout"
+            className="flex items-center gap-2"
+          >
+            <LogOut className="h-4 w-4" />
+            {logoutMutation.isPending ? "Logging out..." : "Logout"}
+          </Button>
         </div>
 
         <div className="grid gap-4 md:grid-cols-4 mb-8">
