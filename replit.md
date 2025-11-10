@@ -36,7 +36,11 @@ Preferred communication style: Simple, everyday language.
 **Routing Structure:**
 - `/` - Homepage with hero, framework overview, and CTAs
 - `/about` - Origin story and philosophy
-- `/services` - MOAT Framework details
+- `/services` - MOAT Framework services overview with 4 service offerings
+- `/services/blueprint-session` - Detailed page for MOAT Blueprint Session (£4,000 | 2 weeks)
+- `/services/foundation-build` - Detailed page for MOAT Foundation Build (£15,000–£50,000 | 3–6 months)
+- `/services/transformation-program` - Detailed page for MOAT Transformation Program (£40,000–£80,000 | 6–9 months)
+- `/services/strategic-advisory` - Detailed page for MOAT Strategic Advisory (£5,000–£15,000/month | Ongoing)
 - `/contact` - Consultation booking form
 - `/resources` - Placeholder for future content
 - `/faq` - Frequently Asked Questions

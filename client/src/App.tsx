@@ -6,6 +6,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
+import BlueprintSession from "@/pages/BlueprintSession";
+import FoundationBuild from "@/pages/FoundationBuild";
+import TransformationProgram from "@/pages/TransformationProgram";
+import StrategicAdvisory from "@/pages/StrategicAdvisory";
 import Contact from "@/pages/Contact";
 import Resources from "@/pages/Resources";
 import FAQ from "@/pages/FAQ";
@@ -31,6 +35,10 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
       <Route path="/services" component={Services} />
+      <Route path="/services/blueprint-session" component={BlueprintSession} />
+      <Route path="/services/foundation-build" component={FoundationBuild} />
+      <Route path="/services/transformation-program" component={TransformationProgram} />
+      <Route path="/services/strategic-advisory" component={StrategicAdvisory} />
       <Route path="/contact" component={Contact} />
       <Route path="/resources" component={Resources} />
       <Route path="/faq" component={FAQ} />

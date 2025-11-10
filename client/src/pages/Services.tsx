@@ -20,6 +20,7 @@ export default function Services() {
       ],
       forWhom: "Businesses exploring community for the first time or struggling to justify the investment.",
       cta1: "Learn More",
+      cta1Link: "/services/blueprint-session",
       cta2: "Book Session"
     },
     {
@@ -35,6 +36,7 @@ export default function Services() {
       ],
       outcome: "Your community begins generating its own energy, growth, and loyalty - without reliance on paid acquisition.",
       cta1: "Learn More",
+      cta1Link: "/services/foundation-build",
       cta2: "Book Discovery Call"
     },
     {
@@ -51,6 +53,7 @@ export default function Services() {
       ],
       outcome: "Your business becomes genuinely AI-proof—with pricing power, organic growth, and competitive positioning that can't be replicated, automated, or commoditised.",
       cta1: "Learn More",
+      cta1Link: "/services/transformation-program",
       cta2: "Book Transformation Call"
     },
     {
@@ -66,6 +69,7 @@ export default function Services() {
       ],
       forWhom: "Businesses with communities in place that need strategic elevation, not more 'engagement tactics.'",
       cta1: "Learn More",
+      cta1Link: "/services/strategic-advisory",
       cta2: "Book Consultation"
     }
   ];
@@ -161,7 +165,7 @@ export default function Services() {
                         {service.cta2}
                       </Button>
                     </a>
-                    <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+                    <Link href={service.cta1Link}>
                       <Button 
                         variant="outline" 
                         className="rounded-full px-6 py-3"
@@ -169,7 +173,7 @@ export default function Services() {
                       >
                         {service.cta1}
                       </Button>
-                    </a>
+                    </Link>
                   </div>
                 </CardContent>
               </Card>
