@@ -38,6 +38,22 @@ export default function Services() {
       cta2: "Book Discovery Call"
     },
     {
+      category: "Transform Your Business",
+      title: "MOAT Transformation Program",
+      description: "We redesign your business model with community as your core competitive advantage—transforming how you create value, retain customers, and defend against AI commoditisation.",
+      benefits: [
+        "Business model redesign & competitive moat analysis",
+        "Identity architecture & cultural operating system development",
+        "Founding member recruitment & community launch execution",
+        "Team training & MOAT methodology knowledge transfer",
+        "Integration across sales, product, and customer success",
+        "Measurement framework & executive defensibility reporting"
+      ],
+      outcome: "Your business becomes genuinely AI-proof—with pricing power, organic growth, and competitive positioning that can't be replicated, automated, or commoditised.",
+      cta1: "Learn More",
+      cta2: "Book Transformation Call"
+    },
+    {
       category: "Strengthen & Scale",
       title: "MOAT Strategic Advisory",
       description: "Ongoing strategic partnership to ensure your community evolves into a true competitive moat, not a marketing channel.",
@@ -57,6 +73,7 @@ export default function Services() {
   const pathFinder = [
     { situation: "You're exploring community", startHere: "MOAT Blueprint Session" },
     { situation: "You're ready to build from scratch", startHere: "MOAT Foundation Build" },
+    { situation: "You need complete business model transformation", startHere: "MOAT Transformation Program" },
     { situation: "You already have a community", startHere: "MOAT Strategic Advisory" }
   ];
 
