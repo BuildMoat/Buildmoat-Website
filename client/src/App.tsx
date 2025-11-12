@@ -16,6 +16,7 @@ import FAQ from "@/pages/FAQ";
 import Assessment from "@/pages/Assessment";
 import ProductAssessment from "@/pages/ProductAssessment";
 import Admin from "@/pages/Admin";
+import ProductAdmin from "@/pages/ProductAdmin";
 import Login from "@/pages/Login";
 import ForgotPassword from "@/pages/ForgotPassword";
 import ResetPassword from "@/pages/ResetPassword";
@@ -46,6 +47,7 @@ function Router() {
       <Route path="/assessment" component={Assessment} />
       <Route path="/product-assessment" component={ProductAssessment} />
       <Route path="/admin" component={Admin} />
+      <Route path="/admin/product" component={ProductAdmin} />
       <Route path="/login" component={Login} />
       <Route path="/forgot-password" component={ForgotPassword} />
       <Route path="/reset-password" component={ResetPassword} />

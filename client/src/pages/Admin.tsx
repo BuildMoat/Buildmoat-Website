@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Search, Mail, MailCheck, MailX, TrendingUp, Users, Target, LogOut } from "lucide-react";
+import { Search, Mail, MailCheck, MailX, TrendingUp, Users, Target, LogOut, LayoutDashboard } from "lucide-react";
 import { format } from "date-fns";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -182,17 +182,25 @@ export default function Admin() {
               Track and manage assessment leads
             </p>
           </div>
-          <Button
-            variant="outline"
-            size="default"
-            onClick={() => logoutMutation.mutate()}
-            disabled={logoutMutation.isPending}
-            data-testid="button-logout"
-            className="flex items-center gap-2"
-          >
-            <LogOut className="h-4 w-4" />
-            {logoutMutation.isPending ? "Logging out..." : "Logout"}
-          </Button>
+          <div className="flex gap-4">
+            <Link href="/admin/product">
+              <Button variant="outline" className="rounded-full" data-testid="button-product-dashboard">
+                <LayoutDashboard className="w-4 h-4 mr-2" />
+                Product Dashboard
+              </Button>
+            </Link>
+            <Button
+              variant="outline"
+              size="default"
+              onClick={() => logoutMutation.mutate()}
+              disabled={logoutMutation.isPending}
+              data-testid="button-logout"
+              className="flex items-center gap-2 rounded-full"
+            >
+              <LogOut className="h-4 w-4" />
+              {logoutMutation.isPending ? "Logging out..." : "Logout"}
+            </Button>
+          </div>
         </div>
 
         <div className="grid gap-4 md:grid-cols-4 mb-8">

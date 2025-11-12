@@ -1189,6 +1189,19 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
     }
   });
 
+  // Product Assessment admin dashboard endpoint (protected)
+  app.get("/api/admin/product-leads", requireAuth, async (req, res) => {
+    try {
+      const productLeadsWithAssessments = await storage.getProductLeadsWithAssessments();
+      return res.json(productLeadsWithAssessments);
+    } catch (error) {
+      console.error("Failed to fetch product leads:", error);
+      return res.status(500).json({ 
+        error: "Failed to fetch product leads data" 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

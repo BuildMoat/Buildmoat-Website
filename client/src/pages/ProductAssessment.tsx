@@ -224,7 +224,6 @@ export default function ProductAssessment() {
                       {option.example && (
                         <div className="text-sm text-muted-foreground">{option.example}</div>
                       )}
-                      <div className="text-xs text-muted-foreground mt-2">{option.points} points</div>
                     </button>
                   ))}
                 </div>
