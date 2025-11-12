@@ -7,9 +7,18 @@ import {
   type InsertAssessment,
   type AssessmentAnswer,
   type InsertAssessmentAnswer,
+  type ProductLead,
+  type InsertProductLead,
+  type ProductAssessment,
+  type InsertProductAssessment,
+  type ProductAssessmentAnswer,
+  type InsertProductAssessmentAnswer,
   leads,
   assessments,
   assessmentAnswers,
+  productLeads,
+  productAssessments,
+  productAssessmentAnswers,
   users
 } from "@shared/schema";
 import { randomUUID } from "crypto";
@@ -37,6 +46,22 @@ export interface LeadWithAssessment {
   completedAt: Date | null;
 }
 
+export interface ProductLeadWithAssessment {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  companyName: string;
+  productName: string;
+  role: string;
+  createdAt: Date;
+  assessmentId: string | null;
+  totalScore: number | null;
+  scoreBand: string | null;
+  emailStatus: string | null;
+  completedAt: Date | null;
+}
+
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
@@ -50,6 +75,12 @@ export interface IStorage {
   createAssessmentAnswers(answers: InsertAssessmentAnswer[]): Promise<AssessmentAnswer[]>;
   updateAssessmentEmailStatus(id: string, status: string): Promise<void>;
   getLeadsWithAssessments(): Promise<LeadWithAssessment[]>;
+  
+  createProductLead(lead: InsertProductLead): Promise<ProductLead>;
+  createProductAssessment(assessment: InsertProductAssessment): Promise<ProductAssessment>;
+  createProductAssessmentAnswers(answers: InsertProductAssessmentAnswer[]): Promise<ProductAssessmentAnswer[]>;
+  updateProductAssessmentEmailStatus(id: string, status: string): Promise<void>;
+  getProductLeadsWithAssessments(): Promise<ProductLeadWithAssessment[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -134,6 +165,51 @@ export class DatabaseStorage implements IStorage {
 
     return result as LeadWithAssessment[];
   }
+
+  async createProductLead(insertLead: InsertProductLead): Promise<ProductLead> {
+    const result = await db.insert(productLeads).values(insertLead).returning();
+    return result[0];
+  }
+
+  async createProductAssessment(insertAssessment: InsertProductAssessment): Promise<ProductAssessment> {
+    const result = await db.insert(productAssessments).values(insertAssessment).returning();
+    return result[0];
+  }
+
+  async createProductAssessmentAnswers(insertAnswers: InsertProductAssessmentAnswer[]): Promise<ProductAssessmentAnswer[]> {
+    const result = await db.insert(productAssessmentAnswers).values(insertAnswers).returning();
+    return result;
+  }
+
+  async updateProductAssessmentEmailStatus(id: string, status: string): Promise<void> {
+    await db.update(productAssessments)
+      .set({ emailStatus: status })
+      .where(eq(productAssessments.id, id));
+  }
+
+  async getProductLeadsWithAssessments(): Promise<ProductLeadWithAssessment[]> {
+    const result = await db
+      .select({
+        id: productLeads.id,
+        firstName: productLeads.firstName,
+        lastName: productLeads.lastName,
+        email: productLeads.email,
+        companyName: productLeads.companyName,
+        productName: productLeads.productName,
+        role: productLeads.role,
+        createdAt: productLeads.createdAt,
+        assessmentId: productAssessments.id,
+        totalScore: productAssessments.totalScore,
+        scoreBand: productAssessments.scoreBand,
+        emailStatus: productAssessments.emailStatus,
+        completedAt: productAssessments.completedAt,
+      })
+      .from(productLeads)
+      .leftJoin(productAssessments, eq(productLeads.id, productAssessments.leadId))
+      .orderBy(productLeads.createdAt);
+
+    return result as ProductLeadWithAssessment[];
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -141,12 +217,18 @@ export class MemStorage implements IStorage {
   private leads: Map<string, Lead>;
   private assessments: Map<string, Assessment>;
   private assessmentAnswers: Map<string, AssessmentAnswer>;
+  private productLeads: Map<string, ProductLead>;
+  private productAssessments: Map<string, ProductAssessment>;
+  private productAssessmentAnswers: Map<string, ProductAssessmentAnswer>;
 
   constructor() {
     this.users = new Map();
     this.leads = new Map();
     this.assessments = new Map();
     this.assessmentAnswers = new Map();
+    this.productLeads = new Map();
+    this.productAssessments = new Map();
+    this.productAssessmentAnswers = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -254,6 +336,75 @@ export class MemStorage implements IStorage {
         website: lead.website,
         location: lead.location,
         howDidYouHear: lead.howDidYouHear,
+        createdAt: lead.createdAt,
+        assessmentId: assessment?.id ?? null,
+        totalScore: assessment?.totalScore ?? null,
+        scoreBand: assessment?.scoreBand ?? null,
+        emailStatus: assessment?.emailStatus ?? null,
+        completedAt: assessment?.completedAt ?? null,
+      });
+    }
+    
+    return result.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  }
+
+  async createProductLead(insertLead: InsertProductLead): Promise<ProductLead> {
+    const id = randomUUID();
+    const lead: ProductLead = { 
+      ...insertLead, 
+      id, 
+      createdAt: new Date()
+    };
+    this.productLeads.set(id, lead);
+    return lead;
+  }
+
+  async createProductAssessment(insertAssessment: InsertProductAssessment): Promise<ProductAssessment> {
+    const id = randomUUID();
+    const assessment: ProductAssessment = { 
+      ...insertAssessment, 
+      id, 
+      completedAt: new Date(),
+      emailStatus: insertAssessment.emailStatus || "pending"
+    };
+    this.productAssessments.set(id, assessment);
+    return assessment;
+  }
+
+  async createProductAssessmentAnswers(insertAnswers: InsertProductAssessmentAnswer[]): Promise<ProductAssessmentAnswer[]> {
+    const answers: ProductAssessmentAnswer[] = insertAnswers.map(answer => {
+      const id = randomUUID();
+      const assessmentAnswer: ProductAssessmentAnswer = { ...answer, id };
+      this.productAssessmentAnswers.set(id, assessmentAnswer);
+      return assessmentAnswer;
+    });
+    return answers;
+  }
+
+  async updateProductAssessmentEmailStatus(id: string, status: string): Promise<void> {
+    const assessment = this.productAssessments.get(id);
+    if (assessment) {
+      assessment.emailStatus = status;
+      this.productAssessments.set(id, assessment);
+    }
+  }
+
+  async getProductLeadsWithAssessments(): Promise<ProductLeadWithAssessment[]> {
+    const result: ProductLeadWithAssessment[] = [];
+    const allLeads = Array.from(this.productLeads.values());
+    const allAssessments = Array.from(this.productAssessments.values());
+    
+    for (const lead of allLeads) {
+      const assessment = allAssessments.find((a) => a.leadId === lead.id);
+      
+      result.push({
+        id: lead.id,
+        firstName: lead.firstName,
+        lastName: lead.lastName,
+        email: lead.email,
+        companyName: lead.companyName,
+        productName: lead.productName,
+        role: lead.role,
         createdAt: lead.createdAt,
         assessmentId: assessment?.id ?? null,
         totalScore: assessment?.totalScore ?? null,
