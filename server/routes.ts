@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
 import { getUncachableSendGridClient } from "./sendgrid";
-import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema } from "@shared/schema";
+import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema } from "@shared/schema";
 import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
 import { randomUUID } from "crypto";
@@ -184,6 +184,211 @@ Founder, Build Moat
   <h3 style="color: #000; margin-top: 30px;">Ready to Build Your Moat?</h3>
   <p style="font-size: 15px; line-height: 1.6;">
     We help founder-led businesses like ${escapeHtml(companyName)} build AI-proof competitive 
+    advantages through strategic community design.
+  </p>
+  
+  <div style="text-align: center; margin: 30px 0;">
+    <a href="https://calendly.com/emekaogb/moat-fit-call" 
+       style="display: inline-block; background: #000; color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px;">
+      ${template.ctaText}
+    </a>
+  </div>
+  
+  <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+  
+  <p style="color: #666; font-size: 14px;">
+    Best regards,<br>
+    <strong>Emeka</strong><br>
+    Founder, Build Moat<br>
+    <a href="https://buildmoat.co.uk" style="color: #000;">buildmoat.co.uk</a>
+  </p>
+</div>
+  `.trim();
+
+  return {
+    subject: template.subject,
+    text,
+    html
+  };
+}
+
+function getProductAssessmentEmailTemplate(
+  firstName: string,
+  score: number,
+  scoreBand: string,
+  companyName: string,
+  productName: string
+): { subject: string; text: string; html: string } {
+  const templates = {
+    critical: {
+      subject: `Your Product AI Risk Score: ${score}/60 - CRITICAL RISK`,
+      intro: "Your product is almost entirely feature-based with minimal community infrastructure. AI will be able to replicate your core value proposition within months.",
+      whatThisMeans: "Users view your product as a tool, not a community. Switching costs are low, and you're likely competing primarily on price or feature checklists. Competitors can clone features rapidly using AI, and you have no defensible moat beyond temporary technical advantages.",
+      threats: [
+        "Competitors can clone features rapidly using AI",
+        "No defensible moat beyond temporary technical advantages",
+        "High vulnerability to price competition",
+        "User loyalty is transactional, not emotional",
+        "Churn risk is high when alternatives emerge"
+      ],
+      actions: [
+        "Stop the bleeding: Immediately audit Q3/Q4 roadmap - which features create user-to-user connections?",
+        "Create quick wins: Add community layers to existing features (sharing, templates, peer benchmarks)",
+        "Identify power users: Find your top 20 users and understand what makes them engaged",
+        "Start conversations: Begin collecting stories about how users help each other",
+        "Rethink metrics: Add community health metrics to your dashboard NOW"
+      ],
+      ctaText: "Book Emergency Strategy Call",
+      urgency: "You need strategic intervention. The MOAT Framework implementation isn't optional—it's survival."
+    },
+    high: {
+      subject: `Your Product AI Risk Score: ${score}/60 - HIGH RISK`,
+      intro: "You have some collaborative features and perhaps early signs of community, but your core value proposition is still rooted in functionality.",
+      whatThisMeans: "Users appreciate the product but don't identify strongly with it. You're vulnerable to well-funded competitors who can match features and add community. Community features exist but aren't core to your value proposition.",
+      threats: [
+        "Community features exist but aren't core to value prop",
+        "Growth still depends heavily on paid acquisition",
+        "Users could switch if offered better features or lower price",
+        "Limited network effects - user growth doesn't compound value",
+        "Community is an add-on, not the foundation"
+      ],
+      actions: [
+        "Assess what's working: Identify which features drive user-to-user interaction - double down on these",
+        "Create leadership pathways: Enable power users to mentor, curate, and contribute",
+        "Build connection infrastructure: Make it easy for users to find similar users",
+        "Shift storytelling: Start positioning community value in marketing, not just features",
+        "Test MOAT sprints: Run 2-3 sprints using MOAT-enhanced user stories"
+      ],
+      ctaText: "Book Strategy Call",
+      urgency: "You're at a turning point. Strategic focus on community now prevents crisis later."
+    },
+    moderate: {
+      subject: `Your Product AI Risk Score: ${score}/60 - MODERATE RISK`,
+      intro: "You've built meaningful community elements and users derive value from each other, not just features.",
+      whatThisMeans: "However, you're still vulnerable if a competitor builds similar community on top of better features. Your users have some tribal identity, but it's not yet the primary reason they stay.",
+      threats: [
+        "Community exists but competes with features for priority",
+        "Network effects are present but not maximized",
+        "User-generated value is growing but inconsistent",
+        "Some users are tribal, others are transactional",
+        "Roadmap still has too many commodity features"
+      ],
+      actions: [
+        "Accelerate what works: Find highest-engagement community features and scale them",
+        "Measure community health: Track connection rate, contribution rate, leadership emergence",
+        "Reduce feature parity focus: Cut 30% of competitor-matching from roadmap",
+        "Strengthen identity markers: Create more ways users signal belonging",
+        "Systematize MOAT thinking: Train entire product team on community-first development"
+      ],
+      ctaText: "Book Strategy Call",
+      urgency: "You're building right, but need to go deeper and faster. Competition is coming."
+    },
+    low: {
+      subject: `Your Product AI Risk Score: ${score}/60 - LOW RISK (Defensible)`,
+      intro: "Congratulations. Your product has transcended features and become a community-powered platform.",
+      whatThisMeans: "Users stay because of the relationships, reputation, and identity they've built—not because of your feature set. You have genuine network effects where each user makes the product more valuable for everyone.",
+      threats: [
+        "Community is core to value proposition",
+        "Strong network effects and organic growth",
+        "Users identify tribally with your product",
+        "Pricing power independent of features",
+        "High switching costs (emotional, not technical)",
+        "User-generated value compounds"
+      ],
+      actions: [
+        "Protect what matters: Ensure new features strengthen community, never isolate users",
+        "Expand the moat: Find adjacent use cases that deepen community bonds",
+        "Empower leaders: Give your power users more tools to mentor and contribute",
+        "Document patterns: Codify what makes your community work for future teams",
+        "Stay vigilant: Even strong communities need cultivation and care"
+      ],
+      ctaText: "Share Your Playbook",
+      urgency: "You've built something rare. Consider sharing your approach to help others."
+    }
+  };
+
+  const bandKey = scoreBand === "Critical Risk" ? "critical" 
+    : scoreBand === "High Risk" ? "high"
+    : scoreBand === "Moderate Risk" ? "moderate"
+    : "low";
+
+  const template = templates[bandKey];
+
+  const text = `
+Hi ${firstName},
+
+Thank you for completing the AI Commoditization Risk Assessment for ${productName}. Here are your results:
+
+YOUR SCORE: ${score}/60
+RISK LEVEL: ${scoreBand.toUpperCase()}
+
+${template.intro}
+
+WHAT THIS MEANS:
+${template.whatThisMeans}
+
+${bandKey === "low" ? "YOUR STRENGTHS:" : "KEY VULNERABILITIES:"}
+${template.threats.map((t, i) => `${i + 1}. ${t}`).join('\n')}
+
+${bandKey === "low" ? "MAINTENANCE PRIORITIES:" : "CRITICAL ACTIONS NEEDED:"}
+${template.actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}
+
+${template.urgency}
+
+READY TO BUILD YOUR PRODUCT MOAT?
+We help product teams like yours at ${companyName} build AI-proof competitive advantages through strategic community design.
+
+Book a strategy call: https://calendly.com/emekaogb/moat-fit-call
+
+Best regards,
+Emeka
+Founder, Build Moat
+buildmoat.co.uk
+  `.trim();
+
+  const html = `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <h1 style="color: #000; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 25px;">
+    Your Product AI Risk Assessment Results
+  </h1>
+  
+  <p style="font-size: 16px; line-height: 1.6;">Hi ${escapeHtml(firstName)},</p>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    Thank you for completing the AI Commoditization Risk Assessment for <strong>${escapeHtml(productName)}</strong>. Here are your results:
+  </p>
+  
+  <div style="background: #f5f5f5; border-left: 5px solid #000; padding: 20px; margin: 25px 0;">
+    <h2 style="color: #000; margin-top: 0;">YOUR SCORE: ${score}/60</h2>
+    <p style="font-size: 18px; font-weight: bold; margin: 10px 0;">${scoreBand.toUpperCase()}</p>
+  </div>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    ${template.intro}
+  </p>
+  
+  <h3 style="color: #000; margin-top: 30px;">What This Means:</h3>
+  <p style="font-size: 15px; line-height: 1.6;">
+    ${template.whatThisMeans}
+  </p>
+  
+  <h3 style="color: #000; margin-top: 30px;">${bandKey === "low" ? "Your Strengths:" : "Key Vulnerabilities:"}</h3>
+  <ul style="font-size: 15px; line-height: 1.8;">
+    ${template.threats.map(t => `<li>${t}</li>`).join('')}
+  </ul>
+  
+  <h3 style="color: #000; margin-top: 30px;">${bandKey === "low" ? "Maintenance Priorities:" : "Critical Actions Needed:"}</h3>
+  <ol style="font-size: 15px; line-height: 1.8;">
+    ${template.actions.map(a => `<li>${a}</li>`).join('')}
+  </ol>
+  
+  <div style="background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin: 25px 0;">
+    <p style="font-weight: bold; margin: 0;">${template.urgency}</p>
+  </div>
+  
+  <h3 style="color: #000; margin-top: 30px;">Ready to Build Your Product Moat?</h3>
+  <p style="font-size: 15px; line-height: 1.6;">
+    We help product teams like yours at ${escapeHtml(companyName)} build AI-proof competitive 
     advantages through strategic community design.
   </p>
   
@@ -784,6 +989,190 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
       return res.status(500).json({ 
         error: "Failed to process assessment. Please try again." 
       });
+    }
+  });
+
+  // Product Assessment submission endpoint
+  app.post("/api/product-assessments", async (req, res) => {
+    try {
+      const productAssessmentSchema = z.object({
+        lead: insertProductLeadSchema,
+        answers: z.array(z.object({
+          questionId: z.number().min(1).max(20),
+          selectedOptionIndex: z.number().min(0).max(3)
+        }))
+      });
+
+      const result = productAssessmentSchema.safeParse(req.body);
+      
+      if (!result.success) {
+        console.error("Product assessment validation error:", result.error);
+        return res.status(400).json({ 
+          error: "Invalid assessment data" 
+        });
+      }
+
+      const { lead, answers } = result.data;
+
+      // Verify all 20 questions are answered exactly once
+      const questionIds = answers.map(a => a.questionId);
+      const uniqueQuestions = new Set(questionIds);
+      
+      if (uniqueQuestions.size !== 20 || questionIds.length !== 20) {
+        return res.status(400).json({ 
+          error: "All 20 questions must be answered exactly once" 
+        });
+      }
+
+      // Verify question IDs are 1-20
+      const expectedQuestions = new Set(Array.from({ length: 20 }, (_, i) => i + 1));
+      const hasAllQuestions = Array.from(expectedQuestions).every(num => uniqueQuestions.has(num));
+      
+      if (!hasAllQuestions) {
+        return res.status(400).json({ 
+          error: "Invalid question IDs" 
+        });
+      }
+
+      // Import product assessment questions for server-side validation
+      const { productAssessmentQuestions, getProductScoreBand } = await import("@shared/productAssessmentQuestions");
+
+      // Validate and recalculate scores server-side
+      const validatedAnswers = answers.map(answer => {
+        const question = productAssessmentQuestions.find(q => q.id === answer.questionId);
+        
+        if (!question) {
+          throw new Error(`Invalid question ID: ${answer.questionId}`);
+        }
+
+        if (answer.selectedOptionIndex < 0 || answer.selectedOptionIndex >= question.options.length) {
+          throw new Error(`Invalid option index for question ${answer.questionId}`);
+        }
+
+        const selectedOption = question.options[answer.selectedOptionIndex];
+        
+        return {
+          questionNumber: answer.questionId,
+          section: question.section,
+          selectedOption: selectedOption.text,
+          points: selectedOption.points
+        };
+      });
+
+      // Calculate total score from validated answers
+      const totalScore = validatedAnswers.reduce((sum, answer) => sum + answer.points, 0);
+      const scoreBandObj = getProductScoreBand(totalScore);
+      const scoreBand = scoreBandObj.name;
+
+      // Create lead in database
+      const createdLead = await storage.createProductLead(lead);
+
+      // Create assessment record
+      const assessment = await storage.createProductAssessment({
+        leadId: createdLead.id,
+        totalScore,
+        scoreBand,
+        emailStatus: "pending"
+      });
+
+      // Create assessment answers using validated data
+      const answerRecords = validatedAnswers.map(answer => ({
+        assessmentId: assessment.id,
+        questionNumber: answer.questionNumber,
+        section: answer.section,
+        selectedOption: answer.selectedOption,
+        points: answer.points
+      }));
+
+      await storage.createProductAssessmentAnswers(answerRecords);
+
+      // Send email via SendGrid
+      try {
+        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
+
+        const emailTemplate = getProductAssessmentEmailTemplate(
+          lead.firstName,
+          totalScore,
+          scoreBand,
+          lead.companyName,
+          lead.productName
+        );
+
+        // Email 1: Results to submitter
+        const userResultsEmail = {
+          to: lead.email,
+          from: fromEmail,
+          subject: emailTemplate.subject,
+          text: emailTemplate.text,
+          html: emailTemplate.html
+        };
+
+        // Email 2: Notification to admin (hello@buildmoat.co.uk)
+        const adminNotificationEmail = {
+          to: "hello@buildmoat.co.uk",
+          from: fromEmail,
+          subject: `[Product Assessment] ${lead.firstName} ${lead.lastName} - Score: ${totalScore} (${scoreBand.toUpperCase()})`,
+          text: `
+New Product Assessment submission:
+
+Lead Information:
+- Name: ${lead.firstName} ${lead.lastName}
+- Email: ${lead.email}
+- Company: ${lead.companyName}
+- Product: ${lead.productName}
+- Role: ${lead.role}
+
+Assessment Results:
+- Total Score: ${totalScore}/60
+- Risk Level: ${scoreBand.toUpperCase()}
+- Email Status: sent
+
+View full details in the admin dashboard: https://buildmoat.co.uk/admin
+          `.trim(),
+          html: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Product Assessment Submission</h2>
+  
+  <div style="background: ${scoreBand === 'Low Risk' ? '#e6f7e6' : scoreBand === 'Moderate Risk' ? '#e6f2ff' : scoreBand === 'High Risk' ? '#fff3e6' : '#ffe6e6'}; padding: 15px; border-left: 4px solid ${scoreBand === 'Low Risk' ? '#28a745' : scoreBand === 'Moderate Risk' ? '#007bff' : scoreBand === 'High Risk' ? '#fd7e14' : '#dc3545'}; margin: 20px 0;">
+    <h3 style="margin: 0 0 10px 0;">Score: ${totalScore}/60</h3>
+    <p style="margin: 0; font-size: 18px; font-weight: bold;">${scoreBand.toUpperCase()}</p>
+  </div>
+  
+  <div style="margin: 20px 0;">
+    <h3>Lead Information</h3>
+    <p><strong>Name:</strong> ${escapeHtml(lead.firstName)} ${escapeHtml(lead.lastName)}</p>
+    <p><strong>Email:</strong> <a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></p>
+    <p><strong>Company:</strong> ${escapeHtml(lead.companyName)}</p>
+    <p><strong>Product:</strong> ${escapeHtml(lead.productName)}</p>
+    <p><strong>Role:</strong> ${escapeHtml(lead.role)}</p>
+  </div>
+  
+  <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
+  <p><a href="https://buildmoat.co.uk/admin" style="color: #000; font-weight: bold;">View full details in admin dashboard →</a></p>
+</div>
+          `.trim()
+        };
+
+        // Send both emails
+        await sgMail.send([userResultsEmail, adminNotificationEmail]);
+        await storage.updateProductAssessmentEmailStatus(assessment.id, "sent");
+
+        console.log(`Product assessment emails sent: results to ${lead.email}, notification to admin - score ${totalScore}`);
+      } catch (emailError) {
+        console.error("Failed to send product assessment emails:", emailError);
+        await storage.updateProductAssessmentEmailStatus(assessment.id, "failed");
+      }
+
+      return res.json({ 
+        success: true,
+        totalScore,
+        scoreBand
+      });
+    } catch (error) {
+      console.error("Product assessment submission error:", error);
+      return res.status(500).json({ 
+        error: "Failed to process product assessment. Please try again." 
+        });
     }
   });
 
