@@ -9,6 +9,7 @@ import Services from "@/pages/Services";
 import BlueprintSession from "@/pages/BlueprintSession";
 import FoundationBuild from "@/pages/FoundationBuild";
 import TransformationProgram from "@/pages/TransformationProgram";
+import ProductTransformation from "@/pages/ProductTransformation";
 import StrategicAdvisory from "@/pages/StrategicAdvisory";
 import Contact from "@/pages/Contact";
 import Resources from "@/pages/Resources";
@@ -40,6 +41,7 @@ function Router() {
       <Route path="/services/blueprint-session" component={BlueprintSession} />
       <Route path="/services/foundation-build" component={FoundationBuild} />
       <Route path="/services/transformation-program" component={TransformationProgram} />
+      <Route path="/services/product-transformation" component={ProductTransformation} />
       <Route path="/services/strategic-advisory" component={StrategicAdvisory} />
       <Route path="/contact" component={Contact} />
       <Route path="/resources" component={Resources} />

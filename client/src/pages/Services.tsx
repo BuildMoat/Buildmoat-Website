@@ -57,6 +57,21 @@ export default function Services() {
       cta2: "Book Transformation Call"
     },
     {
+      category: "Product Teams",
+      title: "Product MOAT-Enhanced Agile Transformation",
+      description: "A 12-week embedded programme that transforms product teams from shipping features to building defensible community moats. Integrated seamlessly into your existing Agile practices.",
+      benefits: [
+        "Strategic Clarity: Audit revealing which features AI will commoditize vs. what builds lasting moats",
+        "Team Capability: Product Managers certified in the MOAT Framework with enhanced Agile playbook",
+        "Measurable Impact: 15–25 community features shipped with live dashboard tracking",
+        "Competitive Advantage: Network effects that scale with growth and tribal identity creating emotional switching costs"
+      ],
+      forWhom: "Product-led SaaS organizations (£5M+ ARR) with 3–15 product teams facing commoditization or price pressure.",
+      cta1: "Learn More",
+      cta1Link: "/services/product-transformation",
+      cta2: "Book Discovery Call"
+    },
+    {
       category: "Strengthen & Scale",
       title: "MOAT Strategic Advisory",
       description: "Ongoing strategic partnership to ensure your community evolves into a true competitive moat, not a marketing channel.",
