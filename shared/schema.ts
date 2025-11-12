@@ -76,3 +76,55 @@ export const insertAssessmentAnswerSchema = createInsertSchema(assessmentAnswers
 
 export type InsertAssessmentAnswer = z.infer<typeof insertAssessmentAnswerSchema>;
 export type AssessmentAnswer = typeof assessmentAnswers.$inferSelect;
+
+export const productLeads = pgTable("product_leads", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  email: text("email").notNull(),
+  companyName: text("company_name").notNull(),
+  productName: text("product_name").notNull(),
+  role: text("role").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertProductLeadSchema = createInsertSchema(productLeads).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertProductLead = z.infer<typeof insertProductLeadSchema>;
+export type ProductLead = typeof productLeads.$inferSelect;
+
+export const productAssessments = pgTable("product_assessments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  leadId: varchar("lead_id").notNull().references(() => productLeads.id),
+  totalScore: integer("total_score").notNull(),
+  scoreBand: text("score_band").notNull(),
+  emailStatus: text("email_status").notNull().default("pending"),
+  completedAt: timestamp("completed_at").defaultNow().notNull(),
+});
+
+export const insertProductAssessmentSchema = createInsertSchema(productAssessments).omit({
+  id: true,
+  completedAt: true,
+});
+
+export type InsertProductAssessment = z.infer<typeof insertProductAssessmentSchema>;
+export type ProductAssessment = typeof productAssessments.$inferSelect;
+
+export const productAssessmentAnswers = pgTable("product_assessment_answers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  assessmentId: varchar("assessment_id").notNull().references(() => productAssessments.id),
+  questionNumber: integer("question_number").notNull(),
+  section: text("section").notNull(),
+  selectedOption: text("selected_option").notNull(),
+  points: integer("points").notNull(),
+});
+
+export const insertProductAssessmentAnswerSchema = createInsertSchema(productAssessmentAnswers).omit({
+  id: true,
+});
+
+export type InsertProductAssessmentAnswer = z.infer<typeof insertProductAssessmentAnswerSchema>;
+export type ProductAssessmentAnswer = typeof productAssessmentAnswers.$inferSelect;
