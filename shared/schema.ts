@@ -51,6 +51,11 @@ export const assessments = pgTable("assessments", {
   moatScore: integer("moat_score").notNull(),
   totalScore: integer("total_score").notNull(),
   scoreBand: text("score_band").notNull(),
+  // MOAT Category Scores (each 0-50)
+  missionAlignment: integer("mission_alignment").notNull(),
+  organicLeadership: integer("organic_leadership").notNull(),
+  authenticEngagement: integer("authentic_engagement").notNull(),
+  tribalIdentity: integer("tribal_identity").notNull(),
   emailStatus: text("email_status").notNull().default("pending"),
   completedAt: timestamp("completed_at").defaultNow().notNull(),
 });

@@ -905,9 +905,9 @@ hello@buildmoat.co.uk
           html: emailTemplate.html
         };
 
-        // Email 2: Notification to admin (hello@buildmoat.com) - CC functionality
+        // Email 2: Notification to admin (hello@buildmoat.co.uk) - CC functionality
         const adminNotificationEmail = {
-          to: "hello@buildmoat.com",
+          to: "hello@buildmoat.co.uk",
           from: fromEmail,
           subject: `[MOAT Assessment] ${lead.firstName} ${lead.lastName} - Threat: ${threatScore}/100 | MOAT: ${moatScore}/200`,
           text: `
@@ -985,7 +985,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         await sgMail.send([userResultsEmail, adminNotificationEmail]);
         await storage.updateAssessmentEmailStatus(assessment.id, "sent");
 
-        console.log(`Assessment emails sent: results to ${lead.email}, notification to hello@buildmoat.com - Threat: ${threatScore}, MOAT: ${moatScore}`);
+        console.log(`Assessment emails sent: results to ${lead.email}, notification to hello@buildmoat.co.uk - Threat: ${threatScore}, MOAT: ${moatScore}`);
       } catch (emailError) {
         console.error("Failed to send assessment emails:", emailError);
         await storage.updateAssessmentEmailStatus(assessment.id, "failed");
