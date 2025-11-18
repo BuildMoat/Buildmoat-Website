@@ -47,6 +47,8 @@ export type Lead = typeof leads.$inferSelect;
 export const assessments = pgTable("assessments", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   leadId: varchar("lead_id").notNull().references(() => leads.id),
+  threatScore: integer("threat_score").notNull(),
+  moatScore: integer("moat_score").notNull(),
   totalScore: integer("total_score").notNull(),
   scoreBand: text("score_band").notNull(),
   emailStatus: text("email_status").notNull().default("pending"),
@@ -66,7 +68,8 @@ export const assessmentAnswers = pgTable("assessment_answers", {
   assessmentId: varchar("assessment_id").notNull().references(() => assessments.id),
   questionNumber: integer("question_number").notNull(),
   category: text("category").notNull(),
-  selectedOption: text("selected_option").notNull(),
+  selectedOption: text("selected_option"),
+  sliderValue: integer("slider_value"),
   points: integer("points").notNull(),
 });
 

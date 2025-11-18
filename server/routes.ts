@@ -35,110 +35,70 @@ function escapeHtml(text: string): string {
 
 function getAssessmentEmailTemplate(
   firstName: string,
-  score: number,
-  scoreBand: string,
+  threatScore: number,
+  moatScore: number,
   companyName: string
 ): { subject: string; text: string; html: string } {
-  const templates = {
-    existential: {
-      subject: `Your MOAT Score: ${score}/100 - EXISTENTIAL THREAT`,
-      intro: "I'm going to be direct: your business is in serious danger. You have essentially no defensible advantages against AI commoditization or competitive pressure.",
-      whatThisMeans: "Without radical strategic changes immediately, your business may not survive the next 24 months. Within 18 months, AI will replicate everything you currently do. Your CAC will continue rising. Your margins will continue shrinking. You'll be forced to compete on price in a race to zero where everyone loses.",
-      recommendation: "Complete strategic transformation. You cannot iterate your way out of this. You need fundamental repositioning around defensible community-based advantages.",
-      nextSteps: [
-        "Book Free Emergency Assessment - 15 minutes to determine if your business is savable",
-        "Decide: Transform or exit - There is no 'status quo' option available to you"
-      ],
-      ctaText: "Book Emergency Strategy Call",
-      urgency: "DO NOT WAIT. Your window to build defensible advantages is measured in months, not years."
-    },
-    critical: {
-      subject: `Your MOAT Score: ${score}/100 - CRITICAL`,
-      intro: "Your business is highly vulnerable to AI disruption and competitive pressure. You're likely competing primarily on price or easily-replicable features.",
-      whatThisMeans: "You're in the danger zone. AI will commoditize your competitive advantages within 18-24 months. Rising CAC will erode your margins. You'll be forced into price competition that nobody wins. Without significant strategic changes, your business will struggle to survive.",
-      recommendation: "You need expert guidance immediately. Consider complete repositioning - fundamental strategic shift required. Build community moat or face commoditization. There's no middle path.",
-      nextSteps: [
-        "Get strategic clarity immediately - You need expert guidance, not tactics",
-        "Assess if your business is savable - Brutal honesty about viability",
-        "Consider complete repositioning - Fundamental strategic shift required",
-        "Build community moat or face commoditization - There's no middle path"
-      ],
-      ctaText: "Book Emergency Strategy Call",
-      urgency: "Your window to build defensible advantages is closing fast. Act now."
-    },
-    vulnerable: {
-      subject: `Your MOAT Score: ${score}/100 - VULNERABLE`,
-      intro: "Your business has concerning vulnerabilities. You're likely competing more on product/price than community/identity. AI commoditization and rising CAC pose significant threats to your business model.",
-      whatThisMeans: "In 18-24 months, AI will likely commoditize many of your current competitive advantages. You need to build defensible moats now, before it's too late.",
-      recommendation: "Start with strategy - Determine if community is your right defensive moat. Identify your tribe - Who shares beliefs that transcend your product? Build from foundation - Create community infrastructure from scratch. Shift positioning - Move from product-first to identity-first.",
-      nextSteps: [
-        "Book a Free 15-Minute Discovery Call - Assess whether community can save your business",
-        "Start building your moat - Your window to build defensible moats is closing"
-      ],
-      ctaText: "Book a Discovery Call",
-      urgency: "The time to act is now. You have 18-24 months to build defensibility."
-    },
-    defensible: {
-      subject: `Your MOAT Score: ${score}/100 - DEFENSIBLE`,
-      intro: "You have good fundamentals and some defensible advantages. You're building community elements, but there's room to strengthen your moat against AI disruption and competitive pressure.",
-      whatThisMeans: "You have solid customer relationships and some community elements emerging, but community not yet fully developed. Some competitive advantages could be AI-replicated. Loyalty may be rational more than tribal. Price competition could be a threat.",
-      recommendation: "Identify shared belief - What unites your customers beyond your product? Deepen engagement - Move from satisfaction to identity. Build tribal signals - Create ways for customers to recognize each other. Reduce CAC - Shift from paid acquisition to organic advocacy.",
-      nextSteps: [
-        "Book a MOAT Blueprint Session - 2-week strategic diagnostic",
-        "Strengthen your foundation - Build systematic community programs"
-      ],
-      ctaText: "Book a MOAT Blueprint Session",
-      urgency: "You have a foundation to build on. Act within the next 6-12 months."
-    },
-    fortress: {
-      subject: `Your MOAT Score: ${score}/100 - FORTRESS`,
-      intro: "Congratulations. You've built a genuinely defensible business. Your competitive advantages are rooted in community, relationships, and shared identity—the things AI cannot replicate.",
-      whatThisMeans: "You're positioned well for the AI-disrupted future with strong community with organic engagement, customer loyalty based on identity not just satisfaction, minimal vulnerability to AI commoditization, and sustainable competitive advantages.",
-      recommendation: "Deepen community ownership - Give members even more autonomy and leadership. Document your methodology - Turn your approach into teachable framework. Scale through community - Let your tribe recruit and advocate. Share your story - Your success can inspire others and attract ideal customers.",
-      nextSteps: [
-        "Book a Strategic Advisory Call - Discuss how to scale your defensible position",
-        "Continue systematizing - Document and formalize your community-building approach"
-      ],
-      ctaText: "Book a Strategic Advisory Call",
-      urgency: "You're exceptional. Focus on maintaining and expanding what works."
-    }
-  };
-
-  const template = templates[scoreBand as keyof typeof templates];
+  // Determine urgency level based on combination of threat and MOAT scores
+  const threatLevel = threatScore >= 76 ? "CRITICAL" : threatScore >= 51 ? "HIGH" : threatScore >= 26 ? "MODERATE" : "LOW";
+  const moatLevel = moatScore >= 151 ? "LEADER" : moatScore >= 101 ? "STRONG" : moatScore >= 51 ? "EMERGING" : "NO FOUNDATION";
+  
+  const subject = `Your Assessment Results: Threat ${threatScore}/100 | MOAT ${moatScore}/200`;
 
   const text = `
 Hi ${firstName},
 
-Thank you for completing the Build Moat Assessment. Here are your results:
+Thank you for completing the MOAT Readiness Assessment. Here are your results:
 
-YOUR MOAT SCORE: ${score}/100 - ${scoreBand.toUpperCase()}
-
-${template.intro}
+═══════════════════════════════════════
+YOUR THREAT SCORE: ${threatScore}/100 (${threatLevel})
+YOUR MOAT SCORE: ${moatScore}/200 (${moatLevel})
+═══════════════════════════════════════
 
 WHAT THIS MEANS:
 
-${template.whatThisMeans}
+Threat Score (${threatScore}/100):
+${threatScore >= 76 ? "CRITICAL THREAT - Your business faces existential crisis. Emergency response needed." : threatScore >= 51 ? "HIGH THREAT - Serious vulnerability to AI disruption. Urgent action required." : threatScore >= 26 ? "MODERATE THREAT - Warning signs appearing. Action needed soon." : "LOW THREAT - Stable position, but stay vigilant."}
 
-RECOMMENDED ACTIONS:
+MOAT Score (${moatScore}/200):
+${moatScore >= 151 ? "CATEGORY LEADER - Exceptional community moat. You've built something rare." : moatScore >= 101 ? "STRONG FOUNDATION - Significant community capabilities exist." : moatScore >= 51 ? "EMERGING POTENTIAL - Some community elements exist to build on." : "NO FOUNDATION - Starting from scratch with community building."}
 
-${template.recommendation}
+YOUR 90-DAY ROADMAP:
 
-NEXT STEPS:
+${threatScore >= 51 && moatScore < 100 ? 
+`1. EMERGENCY PRIORITY: You face high disruption threat with limited community defense.
+   - Immediate strategic assessment needed
+   - Begin identifying power users who could become advocates
+   - Audit your roadmap for community-building opportunities
 
-${template.nextSteps.map((step, idx) => `${idx + 1}. ${step}`).join('\n\n')}
+2. Consider booking a MOAT Audit to develop your emergency response plan.
+` : threatScore < 51 && moatScore >= 100 ? 
+`1. OPTIMIZE & EXPAND: You have good positioning - strengthen what works.
+   - Document your community playbook
+   - Expand leadership opportunities for power users
+   - Continue building authentic engagement
 
-${template.urgency}
+2. Book a Strategic Advisory Call to scale your advantages.
+` : 
+`1. BUILD YOUR FOUNDATION: Focus on creating systematic community advantages.
+   - Identify shared beliefs that unite your customers
+   - Create opportunities for customer-to-customer connection
+   - Build tribal identity markers
 
-READY TO BUILD YOUR MOAT?
+2. Book a MOAT Audit to develop your strategic roadmap.
+`}
+
+BOOK YOUR MOAT AUDIT:
+
+Ready to build your defensible competitive moat? Book a comprehensive MOAT Audit where we'll analyze your specific situation and create a custom 90-day roadmap.
+
+→ Book your MOAT Audit: https://calendly.com/buildmoat/moat-audit
 
 We help founder-led businesses like ${companyName} build AI-proof competitive advantages through strategic community design.
 
-Book your call to discuss your specific situation:
-https://calendly.com/emekaogb/moat-fit-call
-
 Best regards,
-Emeka
-Founder, Build Moat
+The Build Moat Team
+https://buildmoat.co.uk
   `.trim();
 
   const html = `
@@ -150,47 +110,66 @@ Founder, Build Moat
   <p style="font-size: 16px; line-height: 1.6;">Hi ${escapeHtml(firstName)},</p>
   
   <p style="font-size: 16px; line-height: 1.6;">
-    Thank you for completing the Build Moat Assessment. Here are your results:
+    Thank you for completing the MOAT Readiness Assessment. Here are your results:
   </p>
   
-  <div style="background: #f5f5f5; border-left: 5px solid #000; padding: 20px; margin: 25px 0;">
-    <h2 style="color: #000; margin-top: 0;">YOUR MOAT SCORE: ${score}/100</h2>
-    <p style="font-size: 18px; font-weight: bold; margin: 10px 0;">${scoreBand.toUpperCase()}</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0;">
+    <div style="background: ${threatScore >= 76 ? '#ffe6e6' : threatScore >= 51 ? '#fff3e6' : threatScore >= 26 ? '#fffbcc' : '#e6f7e6'}; border-left: 5px solid ${threatScore >= 76 ? '#dc3545' : threatScore >= 51 ? '#fd7e14' : threatScore >= 26 ? '#ffc107' : '#28a745'}; padding: 20px;">
+      <p style="text-transform: uppercase; font-size: 12px; margin: 0 0 5px 0; color: #666;">Threat Score</p>
+      <h2 style="color: #000; margin: 0; font-size: 36px;">${threatScore}/100</h2>
+      <p style="font-weight: bold; margin: 10px 0 0 0;">${threatLevel}</p>
+    </div>
+    <div style="background: ${moatScore >= 151 ? '#e6f7e6' : moatScore >= 101 ? '#e6f2ff' : moatScore >= 51 ? '#fffbcc' : '#ffe6e6'}; border-left: 5px solid ${moatScore >= 151 ? '#28a745' : moatScore >= 101 ? '#007bff' : moatScore >= 51 ? '#ffc107' : '#dc3545'}; padding: 20px;">
+      <p style="text-transform: uppercase; font-size: 12px; margin: 0 0 5px 0; color: #666;">MOAT Score</p>
+      <h2 style="color: #000; margin: 0; font-size: 36px;">${moatScore}/200</h2>
+      <p style="font-weight: bold; margin: 10px 0 0 0;">${moatLevel}</p>
+    </div>
   </div>
   
-  <p style="font-size: 16px; line-height: 1.6;">
-    ${template.intro}
-  </p>
-  
   <h3 style="color: #000; margin-top: 30px;">What This Means:</h3>
+  
+  <h4 style="color: #000; margin-top: 20px;">Threat Score (${threatScore}/100):</h4>
   <p style="font-size: 15px; line-height: 1.6;">
-    ${template.whatThisMeans}
+    ${threatScore >= 76 ? "<strong>CRITICAL THREAT</strong> - Your business faces existential crisis. Emergency response needed." : threatScore >= 51 ? "<strong>HIGH THREAT</strong> - Serious vulnerability to AI disruption. Urgent action required." : threatScore >= 26 ? "<strong>MODERATE THREAT</strong> - Warning signs appearing. Action needed soon." : "<strong>LOW THREAT</strong> - Stable position, but stay vigilant."}
   </p>
   
-  <h3 style="color: #000; margin-top: 30px;">Recommended Actions:</h3>
+  <h4 style="color: #000; margin-top: 20px;">MOAT Score (${moatScore}/200):</h4>
   <p style="font-size: 15px; line-height: 1.6;">
-    ${template.recommendation}
+    ${moatScore >= 151 ? "<strong>CATEGORY LEADER</strong> - Exceptional community moat. You've built something rare." : moatScore >= 101 ? "<strong>STRONG FOUNDATION</strong> - Significant community capabilities exist." : moatScore >= 51 ? "<strong>EMERGING POTENTIAL</strong> - Some community elements exist to build on." : "<strong>NO FOUNDATION</strong> - Starting from scratch with community building."}
   </p>
   
-  <h3 style="color: #000; margin-top: 30px;">Next Steps:</h3>
-  <ol style="font-size: 15px; line-height: 1.8;">
-    ${template.nextSteps.map(step => `<li>${step}</li>`).join('')}
-  </ol>
-  
-  <div style="background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin: 25px 0;">
-    <p style="font-weight: bold; margin: 0;">${template.urgency}</p>
+  <h3 style="color: #000; margin-top: 30px;">Your 90-Day Roadmap:</h3>
+  <div style="background: #f5f5f5; padding: 20px; margin: 20px 0;">
+    ${threatScore >= 51 && moatScore < 100 ? 
+    `<p><strong>EMERGENCY PRIORITY:</strong> You face high disruption threat with limited community defense.</p>
+     <ul style="line-height: 1.8;">
+       <li>Immediate strategic assessment needed</li>
+       <li>Begin identifying power users who could become advocates</li>
+       <li>Audit your roadmap for community-building opportunities</li>
+     </ul>` : threatScore < 51 && moatScore >= 100 ? 
+    `<p><strong>OPTIMIZE & EXPAND:</strong> You have good positioning - strengthen what works.</p>
+     <ul style="line-height: 1.8;">
+       <li>Document your community playbook</li>
+       <li>Expand leadership opportunities for power users</li>
+       <li>Continue building authentic engagement</li>
+     </ul>` : 
+    `<p><strong>BUILD YOUR FOUNDATION:</strong> Focus on creating systematic community advantages.</p>
+     <ul style="line-height: 1.8;">
+       <li>Identify shared beliefs that unite your customers</li>
+       <li>Create opportunities for customer-to-customer connection</li>
+       <li>Build tribal identity markers</li>
+     </ul>`}
   </div>
   
   <h3 style="color: #000; margin-top: 30px;">Ready to Build Your Moat?</h3>
   <p style="font-size: 15px; line-height: 1.6;">
-    We help founder-led businesses like ${escapeHtml(companyName)} build AI-proof competitive 
-    advantages through strategic community design.
+    We help founder-led businesses like ${escapeHtml(companyName)} build AI-proof competitive advantages through strategic community design.
   </p>
   
   <div style="text-align: center; margin: 30px 0;">
-    <a href="https://calendly.com/emekaogb/moat-fit-call" 
+    <a href="https://calendly.com/buildmoat/moat-audit" 
        style="display: inline-block; background: #000; color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px;">
-      ${template.ctaText}
+      Book Your MOAT Audit
     </a>
   </div>
   
@@ -198,15 +177,14 @@ Founder, Build Moat
   
   <p style="color: #666; font-size: 14px;">
     Best regards,<br>
-    <strong>Emeka</strong><br>
-    Founder, Build Moat<br>
+    <strong>The Build Moat Team</strong><br>
     <a href="https://buildmoat.co.uk" style="color: #000;">buildmoat.co.uk</a>
   </p>
 </div>
   `.trim();
 
   return {
-    subject: template.subject,
+    subject,
     text,
     html
   };
@@ -787,14 +765,19 @@ hello@buildmoat.co.uk
     }
   });
 
-  // Assessment submission endpoint
+  // Assessment submission endpoint (two-part assessment)
   app.post("/api/assessments", async (req, res) => {
     try {
       const assessmentSchema = z.object({
         lead: insertLeadSchema,
-        answers: z.array(z.object({
-          questionNumber: z.number().min(1).max(20),
-          selectedOptionIndex: z.number().min(0).max(4)
+        threatAnswers: z.array(z.object({
+          questionNumber: z.number().min(1).max(10),
+          selectedOptionIndex: z.number().min(0).max(4),
+          points: z.number().min(1).max(10)
+        })),
+        moatAnswers: z.array(z.object({
+          questionNumber: z.number().min(11).max(30),
+          sliderValue: z.number().min(1).max(10)
         }))
       });
 
@@ -807,37 +790,31 @@ hello@buildmoat.co.uk
         });
       }
 
-      const { lead, answers } = result.data;
+      const { lead, threatAnswers, moatAnswers } = result.data;
 
-      // Verify all 20 questions are answered exactly once
-      const questionNumbers = answers.map(a => a.questionNumber);
-      const uniqueQuestions = new Set(questionNumbers);
-      
-      if (uniqueQuestions.size !== 20 || questionNumbers.length !== 20) {
+      // Verify all 10 threat questions are answered
+      if (threatAnswers.length !== 10) {
         return res.status(400).json({ 
-          error: "All 20 questions must be answered exactly once" 
+          error: "All 10 threat questions must be answered" 
         });
       }
 
-      // Verify question numbers are 1-20
-      const expectedQuestions = new Set(Array.from({ length: 20 }, (_, i) => i + 1));
-      const hasAllQuestions = Array.from(expectedQuestions).every(num => uniqueQuestions.has(num));
-      
-      if (!hasAllQuestions) {
+      // Verify all 20 MOAT questions are answered
+      if (moatAnswers.length !== 20) {
         return res.status(400).json({ 
-          error: "Invalid question numbers" 
+          error: "All 20 MOAT questions must be answered" 
         });
       }
 
       // Import assessment questions for server-side validation
-      const { assessmentQuestions } = await import("@shared/assessmentQuestions");
+      const { threatQuestions, moatQuestions, getScoreBand } = await import("@shared/assessmentQuestions");
 
-      // Validate and recalculate scores server-side
-      const validatedAnswers = answers.map(answer => {
-        const question = assessmentQuestions.find(q => q.number === answer.questionNumber);
+      // Validate threat answers
+      const validatedThreatAnswers = threatAnswers.map(answer => {
+        const question = threatQuestions.find(q => q.number === answer.questionNumber);
         
-        if (!question) {
-          throw new Error(`Invalid question number: ${answer.questionNumber}`);
+        if (!question || !question.options) {
+          throw new Error(`Invalid threat question number: ${answer.questionNumber}`);
         }
 
         if (answer.selectedOptionIndex < 0 || answer.selectedOptionIndex >= question.options.length) {
@@ -850,31 +827,59 @@ hello@buildmoat.co.uk
           questionNumber: answer.questionNumber,
           category: question.category,
           selectedOption: selectedOption.text,
+          sliderValue: null,
           points: selectedOption.points
         };
       });
 
-      // Calculate total score from validated answers
-      const totalScore = validatedAnswers.reduce((sum, answer) => sum + answer.points, 0);
-      const scoreBand = getScoreBand(totalScore);
+      // Validate MOAT answers
+      const validatedMoatAnswers = moatAnswers.map(answer => {
+        const question = moatQuestions.find(q => q.number === answer.questionNumber);
+        
+        if (!question) {
+          throw new Error(`Invalid MOAT question number: ${answer.questionNumber}`);
+        }
+
+        if (answer.sliderValue < 1 || answer.sliderValue > 10) {
+          throw new Error(`Invalid slider value for question ${answer.questionNumber}`);
+        }
+        
+        return {
+          questionNumber: answer.questionNumber,
+          category: question.category,
+          selectedOption: null,
+          sliderValue: answer.sliderValue,
+          points: answer.sliderValue
+        };
+      });
+
+      // Calculate scores
+      const threatScore = validatedThreatAnswers.reduce((sum, answer) => sum + answer.points, 0);
+      const moatScore = validatedMoatAnswers.reduce((sum, answer) => sum + answer.points, 0);
+      const totalScore = threatScore; // For backward compatibility
+      const scoreBand = getScoreBand(threatScore, moatScore);
 
       // Create lead in database
       const createdLead = await storage.createLead(lead);
 
-      // Create assessment record
+      // Create assessment record with both scores
       const assessment = await storage.createAssessment({
         leadId: createdLead.id,
+        threatScore,
+        moatScore,
         totalScore,
         scoreBand,
         emailStatus: "pending"
       });
 
-      // Create assessment answers using validated data
-      const answerRecords = validatedAnswers.map(answer => ({
+      // Combine all answers for storage
+      const allAnswers = [...validatedThreatAnswers, ...validatedMoatAnswers];
+      const answerRecords = allAnswers.map(answer => ({
         assessmentId: assessment.id,
         questionNumber: answer.questionNumber,
         category: answer.category,
         selectedOption: answer.selectedOption,
+        sliderValue: answer.sliderValue,
         points: answer.points
       }));
 
@@ -886,8 +891,8 @@ hello@buildmoat.co.uk
 
         const emailTemplate = getAssessmentEmailTemplate(
           lead.firstName,
-          totalScore,
-          scoreBand,
+          threatScore,
+          moatScore,
           lead.companyName
         );
 
@@ -900,11 +905,11 @@ hello@buildmoat.co.uk
           html: emailTemplate.html
         };
 
-        // Email 2: Notification to admin (hello@buildmoat.co.uk)
+        // Email 2: Notification to admin (hello@buildmoat.com) - CC functionality
         const adminNotificationEmail = {
-          to: "hello@buildmoat.co.uk",
+          to: "hello@buildmoat.com",
           from: fromEmail,
-          subject: `[MOAT Assessment] ${lead.firstName} ${lead.lastName} - Score: ${totalScore} (${scoreBand.toUpperCase()})`,
+          subject: `[MOAT Assessment] ${lead.firstName} ${lead.lastName} - Threat: ${threatScore}/100 | MOAT: ${moatScore}/200`,
           text: `
 New MOAT Assessment submission:
 
@@ -919,8 +924,9 @@ Lead Information:
 - Website: ${lead.website || "Not provided"}
 
 Assessment Results:
-- Total Score: ${totalScore}/100
-- Score Band: ${scoreBand.toUpperCase()}
+- Threat Score: ${threatScore}/100
+- MOAT Score: ${moatScore}/200
+- Combined Score Band: ${scoreBand.toUpperCase()}
 - Email Status: sent
 
 Biggest Challenge:
@@ -935,9 +941,15 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
   <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New MOAT Assessment Submission</h2>
   
-  <div style="background: ${scoreBand === 'fortress' ? '#e6f7e6' : scoreBand === 'defensible' ? '#e6f2ff' : scoreBand === 'vulnerable' ? '#fff3e6' : '#ffe6e6'}; padding: 15px; border-left: 4px solid ${scoreBand === 'fortress' ? '#28a745' : scoreBand === 'defensible' ? '#007bff' : scoreBand === 'vulnerable' ? '#fd7e14' : '#dc3545'}; margin: 20px 0;">
-    <h3 style="margin: 0 0 10px 0;">Score: ${totalScore}/100</h3>
-    <p style="margin: 0; font-size: 18px; font-weight: bold;">${scoreBand.toUpperCase()}</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
+    <div style="background: ${threatScore >= 76 ? '#ffe6e6' : threatScore >= 51 ? '#fff3e6' : '#fffbcc'}; padding: 15px; border-left: 4px solid ${threatScore >= 76 ? '#dc3545' : threatScore >= 51 ? '#fd7e14' : '#ffc107'};">
+      <p style="margin: 0; font-size: 12px; text-transform: uppercase; color: #666;">Threat Score</p>
+      <h3 style="margin: 5px 0 0 0;">${threatScore}/100</h3>
+    </div>
+    <div style="background: ${moatScore >= 151 ? '#e6f7e6' : moatScore >= 101 ? '#e6f2ff' : '#fffbcc'}; padding: 15px; border-left: 4px solid ${moatScore >= 151 ? '#28a745' : moatScore >= 101 ? '#007bff' : '#ffc107'};">
+      <p style="margin: 0; font-size: 12px; text-transform: uppercase; color: #666;">MOAT Score</p>
+      <h3 style="margin: 5px 0 0 0;">${moatScore}/200</h3>
+    </div>
   </div>
   
   <div style="margin: 20px 0;">
@@ -973,7 +985,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         await sgMail.send([userResultsEmail, adminNotificationEmail]);
         await storage.updateAssessmentEmailStatus(assessment.id, "sent");
 
-        console.log(`Assessment emails sent: results to ${lead.email}, notification to admin - score ${totalScore}`);
+        console.log(`Assessment emails sent: results to ${lead.email}, notification to hello@buildmoat.com - Threat: ${threatScore}, MOAT: ${moatScore}`);
       } catch (emailError) {
         console.error("Failed to send assessment emails:", emailError);
         await storage.updateAssessmentEmailStatus(assessment.id, "failed");
@@ -981,8 +993,8 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
 
       return res.json({ 
         success: true,
-        totalScore,
-        scoreBand
+        threatScore,
+        moatScore
       });
     } catch (error) {
       console.error("Assessment submission error:", error);
