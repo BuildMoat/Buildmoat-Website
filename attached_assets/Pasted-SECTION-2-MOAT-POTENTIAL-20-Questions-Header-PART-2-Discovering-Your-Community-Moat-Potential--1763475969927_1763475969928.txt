@@ -1,0 +1,119 @@
+SECTION 2: MOAT POTENTIAL (20 Questions)
+Header: "PART 2: Discovering Your Community Moat Potential (10 minutes)"
+Instruction: Rate each statement from 1-10:
+
+1 = Strongly Disagree / Never
+10 = Strongly Agree / Always
+
+Be honest. This reveals what you CAN build, not what you SHOULD have built.
+
+MISSION ALIGNMENT (5 Questions)
+Question 11: Shared Beliefs
+Your most loyal customers share a common worldview or belief system that goes beyond just using your product.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 12: Mission Description
+Your customers would describe your company's mission in similar terms to how you describe it.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 13: Values-Driven Choice
+Customers choose you because you represent their values, not just because of your features or price.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 14: Belief Articulation
+You can clearly articulate what your customers believe that your competitors' customers don't.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 15: "They Get It" Factor
+Customers have described you as "getting it" or "understanding what we're about" beyond the product.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+ORGANIC LEADERSHIP (5 Questions)
+Question 16: Known Advocates
+You can name at least 20 customers who actively advocate for you without being paid or incentivized.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 17: Unpaid Content Creation
+Customers create content (posts, videos, articles, tutorials) about your product without you asking.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 18: Peer Teaching
+Your power users actively teach other users how to get value from your product, without your prompting.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 19: Defensive Advocacy
+Customers defend you in online comparisons, review threads, or competitive discussions.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 20: Ecosystem Building
+Advocates have built businesses, content platforms, or tools around your product ecosystem.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+AUTHENTIC ENGAGEMENT (5 Questions)
+Question 21: Peer-to-Peer Connection
+Your customers connect with EACH OTHER because of your product, not just with your company.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 22: Unprompted Interaction
+Engagement happens between customers that you didn't initiate, prompt, or orchestrate.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 23: Cultural Artifacts
+Your customers have created inside jokes, memes, traditions, or cultural artifacts about your product.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 24: Tribal Language
+Your community has developed its own language, terminology, or phrases that outsiders wouldn't understand.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 25: Genuine vs. Gamified
+Your engagement metrics reflect genuine human connection, not just gamified or automated actions.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+TRIBAL IDENTITY (5 Questions)
+Question 26: Self-Identification
+Customers say "I'm a [Your Company] person" rather than "I use [Your Company]".
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 27: Tribe Naming
+Your customers have a name for themselves (like "Notion nerds" or "Peloton riders").
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 28: Identity Integration
+Using your product is part of your customers' identity, not just their workflow or toolkit.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 29: Type of Person
+Customers see themselves as a certain TYPE of person because they use your product.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+Question 30: Identity Loss Fear
+If customers stopped using your product, they'd feel identity loss, not just utility loss.
+☐ 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10
+
+SCORING SYSTEM
+THREAT SCORE (0-100)
+Sum of Questions 1-10
+Interpretation:
+
+0-25: Low Threat - Stable position, not immediate disruption
+26-50: Moderate Threat - Warning signs appearing, action needed
+51-75: High Threat - Serious vulnerability, urgent action required
+76-100: Critical Threat - Existential crisis, emergency response needed
+
+
+MOAT SCORE (0-200)
+Sum of Questions 11-30 (each rated 1-10)
+Breakdown by Pillar:
+
+Mission Alignment: Q11-15 (Max 50 points)
+Organic Leadership: Q16-20 (Max 50 points)
+Authentic Engagement: Q21-25 (Max 50 points)
+Tribal Identity: Q26-30 (Max 50 points)
+
+Total MOAT Score Interpretation:
+
+0-50: No Foundation - Starting from scratch
+51-100: Emerging Potential - Some elements exist
+101-150: Strong Foundation - Significant capabilities
+151-200: Category Leader - Exceptional community moat

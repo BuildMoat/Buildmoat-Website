@@ -5,290 +5,414 @@ export interface AssessmentOption {
 
 export interface AssessmentQuestion {
   number: number;
+  section: "threat" | "moat";
   category: string;
   question: string;
-  options: AssessmentOption[];
+  options?: AssessmentOption[]; // For threat questions (multiple choice)
+  scaleType?: "1-10"; // For MOAT questions (slider)
 }
 
-export const assessmentQuestions: AssessmentQuestion[] = [
+// SECTION 1: THREAT ASSESSMENT (10 Questions)
+// Questions 1-10, each worth up to 10 points = 100 total
+export const threatQuestions: AssessmentQuestion[] = [
   {
     number: 1,
-    category: "Customer Acquisition & Loyalty",
-    question: "What is your current Customer Acquisition Cost (CAC) trend?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "How long does it take competitors to replicate your key features?",
     options: [
-      { text: "Declining (we're getting more efficient)", points: 5 },
-      { text: "Stable (roughly the same year-over-year)", points: 3 },
-      { text: "Rising slowly (10-30% increase annually)", points: 1 },
-      { text: "Rising significantly (30%+ increase annually)", points: 0 },
-      { text: "I don't track this metric", points: 0 }
+      { text: "12+ months / They haven't been able to replicate them", points: 1 },
+      { text: "6-12 months", points: 3 },
+      { text: "3-6 months", points: 6 },
+      { text: "1-3 months", points: 8 },
+      { text: "Less than 1 month / Differentiation is minimal", points: 10 }
     ]
   },
   {
     number: 2,
-    category: "Customer Acquisition & Loyalty",
-    question: "How do most of your new customers find you?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "How many AI-powered competitors have entered your space in the last 12 months?",
     options: [
-      { text: "Referrals from existing customers (organic word-of-mouth)", points: 5 },
-      { text: "Content/thought leadership (inbound)", points: 4 },
-      { text: "Direct outreach/sales team", points: 2 },
-      { text: "Paid advertising", points: 1 },
-      { text: "Mix of paid channels with declining efficiency", points: 0 }
+      { text: "None that I'm aware of", points: 1 },
+      { text: "1-2", points: 4 },
+      { text: "3-5", points: 7 },
+      { text: "6-10", points: 9 },
+      { text: "10+ or losing count", points: 10 }
     ]
   },
   {
     number: 3,
-    category: "Customer Acquisition & Loyalty",
-    question: "What percentage of your customers would actively recommend you to others?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "If a well-funded solo founder with AI tools (Cursor, Claude, ChatGPT) launched in your category tomorrow, how threatened would you be?",
     options: [
-      { text: "60%+ would enthusiastically recommend us", points: 5 },
-      { text: "40-60% would recommend us", points: 3 },
-      { text: "20-40% would recommend us", points: 2 },
-      { text: "Under 20% would recommend us", points: 1 },
-      { text: "I don't know", points: 0 }
+      { text: "Not at all—our advantage is structural and unreplicable", points: 1 },
+      { text: "Slightly—they'd struggle to scale what we've built", points: 3 },
+      { text: "Moderately—they could capture a niche segment", points: 6 },
+      { text: "Significantly—they could replicate our core value prop", points: 9 },
+      { text: "Extremely—this is already happening", points: 10 }
     ]
   },
   {
     number: 4,
-    category: "Customer Acquisition & Loyalty",
-    question: "If a competitor offered your customers 20% discount, what would happen?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "In customer comparison conversations, how often do features/capabilities determine the purchase decision?",
     options: [
-      { text: "Almost no one would switch", points: 5 },
-      { text: "Less than 10% would switch", points: 4 },
-      { text: "10-30% would switch", points: 2 },
-      { text: "30-50% would switch", points: 1 },
-      { text: "Most would seriously consider switching", points: 0 }
+      { text: "Rarely—customers choose us for identity/mission/community", points: 1 },
+      { text: "Sometimes—features matter but aren't the deciding factor", points: 3 },
+      { text: "Often—features heavily influence the decision", points: 6 },
+      { text: "Usually—we win or lose on feature comparison", points: 9 },
+      { text: "Always—it's purely a features/price decision", points: 10 }
     ]
   },
   {
     number: 5,
-    category: "Customer Acquisition & Loyalty",
-    question: "How would you describe your customer relationships?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "If a competitor launched tomorrow with 20% better features at the same price, what percentage of your customers would you lose?",
     options: [
-      { text: "They see us as part of their identity/community", points: 5 },
-      { text: "They're loyal advocates who recruit others", points: 4 },
-      { text: "They're satisfied repeat customers", points: 2 },
-      { text: "They're transactional - buy when they need us", points: 1 },
-      { text: "High churn, constantly replacing customers", points: 0 }
+      { text: "Less than 5%—our community/relationships are sticky", points: 1 },
+      { text: "5-15%—most would stay due to switching costs", points: 4 },
+      { text: "15-30%—features matter significantly", points: 7 },
+      { text: "30-50%—we'd be in serious trouble", points: 9 },
+      { text: "50%+—we'd face existential crisis", points: 10 }
     ]
   },
   {
     number: 6,
-    category: "Competitive Differentiation",
-    question: "What makes your business unique compared to competitors?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "Your Customer Acquisition Cost over the last 12 months has:",
     options: [
-      { text: "Our community/customer relationships (human connection)", points: 5 },
-      { text: "Our brand/values/mission alignment", points: 4 },
-      { text: "Our proprietary methodology or approach", points: 3 },
-      { text: "Our product features or technology", points: 1 },
-      { text: "Mainly our price or convenience", points: 0 }
+      { text: "Decreased significantly (organic growth accelerating)", points: 1 },
+      { text: "Decreased slightly or stayed flat", points: 3 },
+      { text: "Increased 10-30%", points: 6 },
+      { text: "Increased 30-75%", points: 9 },
+      { text: "Increased 75%+ or is unsustainable", points: 10 }
     ]
   },
   {
     number: 7,
-    category: "Competitive Differentiation",
-    question: "Could AI replicate your core competitive advantage within 24 months?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "What percentage of your new customers come from unprompted customer referrals?",
     options: [
-      { text: "No - our advantage is fundamentally human (relationships/community)", points: 5 },
-      { text: "Partially - some aspects are AI-proof", points: 3 },
-      { text: "Mostly - AI could replicate most of what we do", points: 1 },
-      { text: "Yes - AI will likely commoditize our main advantages", points: 0 },
-      { text: "I haven't thought about this", points: 0 }
+      { text: "30%+", points: 1 },
+      { text: "15-30%", points: 3 },
+      { text: "5-15%", points: 6 },
+      { text: "1-5%", points: 9 },
+      { text: "Less than 1%", points: 10 }
     ]
   },
   {
     number: 8,
-    category: "Competitive Differentiation",
-    question: "How do you primarily compete in your market?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "What percentage of your competitive advantage comes from features/capabilities vs. community/relationships/brand?",
     options: [
-      { text: "On shared values/identity with customers", points: 5 },
-      { text: "On unique approach/methodology", points: 4 },
-      { text: "On quality and customer experience", points: 2 },
-      { text: "On features and functionality", points: 1 },
-      { text: "On price", points: 0 }
+      { text: "20% features / 80% community-brand", points: 1 },
+      { text: "40% features / 60% community-brand", points: 4 },
+      { text: "60% features / 40% community-brand", points: 7 },
+      { text: "80% features / 20% community-brand", points: 9 },
+      { text: "90%+ features / community-brand is minimal", points: 10 }
     ]
   },
   {
     number: 9,
-    category: "Competitive Differentiation",
-    question: "How easily could competitors copy what you do?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "How would you describe your customers' price sensitivity?",
     options: [
-      { text: "Extremely difficult - requires community/relationships", points: 5 },
-      { text: "Difficult - requires unique insight/approach", points: 4 },
-      { text: "Moderately difficult - requires time/resources", points: 2 },
-      { text: "Fairly easy - mainly execution", points: 1 },
-      { text: "Very easy - technology/features can be copied", points: 0 }
+      { text: "Very low—they'd pay premium because of who we are", points: 1 },
+      { text: "Low—price matters but isn't primary factor", points: 3 },
+      { text: "Moderate—price is important consideration", points: 6 },
+      { text: "High—10-15% price difference would cause switching", points: 9 },
+      { text: "Extreme—they'll leave for any better price", points: 10 }
     ]
   },
   {
     number: 10,
-    category: "Competitive Differentiation",
-    question: "What happens when competitors lower their prices?",
+    section: "threat",
+    category: "Threat Assessment",
+    question: "When you discuss competitive threats in leadership meetings, what's the primary focus?",
     options: [
-      { text: "Our customers don't care, loyalty is irrational", points: 5 },
-      { text: "Minor impact, most customers stay", points: 4 },
-      { text: "Some customers consider switching", points: 2 },
-      { text: "Significant pressure to match prices", points: 1 },
-      { text: "We're forced into price wars", points: 0 }
-    ]
-  },
-  {
-    number: 11,
-    category: "Community & Belonging",
-    question: "Do you currently have a customer community?",
-    options: [
-      { text: "Yes, thriving with organic engagement and member-led activity", points: 5 },
-      { text: "Yes, active with moderate engagement", points: 3 },
-      { text: "Yes, but struggling with low engagement", points: 1 },
-      { text: "No, but we're building one", points: 2 },
-      { text: "No, and haven't considered it", points: 0 }
-    ]
-  },
-  {
-    number: 12,
-    category: "Community & Belonging",
-    question: "How do your customers identify with your brand?",
-    options: [
-      { text: "It's part of their identity - they display/advocate proudly", points: 5 },
-      { text: "They feel strong connection to our values/mission", points: 4 },
-      { text: "They like us and trust us", points: 3 },
-      { text: "They think we're good at what we do", points: 2 },
-      { text: "It's purely transactional", points: 0 }
-    ]
-  },
-  {
-    number: 13,
-    category: "Community & Belonging",
-    question: "Do your customers connect with each other (not just with you)?",
-    options: [
-      { text: "Yes, frequently - they've built relationships through us", points: 5 },
-      { text: "Yes, occasionally - we facilitate some connections", points: 3 },
-      { text: "Rarely - mostly individual relationships with us", points: 1 },
-      { text: "No - they only interact with our company", points: 0 },
-      { text: "I don't know", points: 0 }
-    ]
-  },
-  {
-    number: 14,
-    category: "Community & Belonging",
-    question: "What shared belief unites your customers beyond your product?",
-    options: [
-      { text: "Strong shared belief/values that transcend our product", points: 5 },
-      { text: "Some shared values align with our mission", points: 3 },
-      { text: "They share interest in our category/solution", points: 2 },
-      { text: "Mainly shared need for what we sell", points: 1 },
-      { text: "No shared belief, just transactional needs", points: 0 }
-    ]
-  },
-  {
-    number: 15,
-    category: "Community & Belonging",
-    question: "If you disappeared tomorrow, would your customers organize to recreate what you built?",
-    options: [
-      { text: "Absolutely - the community would self-organize", points: 5 },
-      { text: "Probably - core members would try", points: 3 },
-      { text: "Maybe - a few people might try", points: 1 },
-      { text: "No - they'd just find alternatives", points: 0 },
-      { text: "I don't know", points: 0 }
-    ]
-  },
-  {
-    number: 16,
-    category: "Strategic Positioning",
-    question: "How clear is your positioning to your ideal customer?",
-    options: [
-      { text: "Crystal clear - they immediately 'get' who we're for", points: 5 },
-      { text: "Mostly clear - some explanation needed", points: 3 },
-      { text: "Somewhat clear - requires significant explanation", points: 2 },
-      { text: "Unclear - we struggle to articulate it", points: 1 },
-      { text: "Very unclear - we're for 'everyone'", points: 0 }
-    ]
-  },
-  {
-    number: 17,
-    category: "Strategic Positioning",
-    question: "What percentage of your target market could articulate what you stand for?",
-    options: [
-      { text: "60%+ could clearly explain our mission/values", points: 5 },
-      { text: "40-60% have some idea", points: 3 },
-      { text: "20-40% might know", points: 2 },
-      { text: "Under 20% could articulate it", points: 1 },
-      { text: "I don't know / Very few", points: 0 }
-    ]
-  },
-  {
-    number: 18,
-    category: "Strategic Positioning",
-    question: "How do you view your business strategy for the next 3 years?",
-    options: [
-      { text: "Building AI-proof moat through community/relationships", points: 5 },
-      { text: "Focusing on unique methodology/approach", points: 4 },
-      { text: "Improving product and customer experience", points: 2 },
-      { text: "Keeping up with market/technology changes", points: 1 },
-      { text: "Uncertain / reactive to competition", points: 0 }
-    ]
-  },
-  {
-    number: 19,
-    category: "Strategic Positioning",
-    question: "Who is your primary competition?",
-    options: [
-      { text: "No real competition - we've created unique category", points: 5 },
-      { text: "Few direct competitors due to unique positioning", points: 4 },
-      { text: "Several competitors but we're differentiated", points: 3 },
-      { text: "Many competitors, differentiation is challenging", points: 1 },
-      { text: "Commoditized market, mainly compete on price", points: 0 }
-    ]
-  },
-  {
-    number: 20,
-    category: "Strategic Positioning",
-    question: "How sustainable is your competitive advantage over the next 5 years?",
-    options: [
-      { text: "Highly sustainable - built on relationships/community", points: 5 },
-      { text: "Sustainable - based on unique approach/values", points: 4 },
-      { text: "Moderately sustainable - requires constant innovation", points: 2 },
-      { text: "Questionable - vulnerable to disruption", points: 1 },
-      { text: "Unsustainable - AI/competitors will catch up", points: 0 }
+      { text: "How to deepen our community moat and tribal identity", points: 1 },
+      { text: "Balance of community building and feature development", points: 3 },
+      { text: "Mostly feature roadmap and competitive feature parity", points: 6 },
+      { text: "Almost entirely feature/price competition", points: 9 },
+      { text: "Crisis management—we're being commoditized rapidly", points: 10 }
     ]
   }
 ];
 
-export const getScoreBand = (score: number): string => {
-  if (score >= 80) return "fortress";
-  if (score >= 60) return "defensible";
-  if (score >= 40) return "vulnerable";
-  if (score >= 20) return "critical";
-  return "existential";
+// SECTION 2: MOAT POTENTIAL (20 Questions)
+// Questions 11-30, each rated 1-10 = 200 total
+export const moatQuestions: AssessmentQuestion[] = [
+  // MISSION ALIGNMENT (Questions 11-15)
+  {
+    number: 11,
+    section: "moat",
+    category: "Mission Alignment",
+    question: "Your most loyal customers share a common worldview or belief system that goes beyond just using your product.",
+    scaleType: "1-10"
+  },
+  {
+    number: 12,
+    section: "moat",
+    category: "Mission Alignment",
+    question: "Your customers would describe your company's mission in similar terms to how you describe it.",
+    scaleType: "1-10"
+  },
+  {
+    number: 13,
+    section: "moat",
+    category: "Mission Alignment",
+    question: "Customers choose you because you represent their values, not just because of your features or price.",
+    scaleType: "1-10"
+  },
+  {
+    number: 14,
+    section: "moat",
+    category: "Mission Alignment",
+    question: "You can clearly articulate what your customers believe that your competitors' customers don't.",
+    scaleType: "1-10"
+  },
+  {
+    number: 15,
+    section: "moat",
+    category: "Mission Alignment",
+    question: "Customers have described you as \"getting it\" or \"understanding what we're about\" beyond the product.",
+    scaleType: "1-10"
+  },
+  // ORGANIC LEADERSHIP (Questions 16-20)
+  {
+    number: 16,
+    section: "moat",
+    category: "Organic Leadership",
+    question: "You can name at least 20 customers who actively advocate for you without being paid or incentivized.",
+    scaleType: "1-10"
+  },
+  {
+    number: 17,
+    section: "moat",
+    category: "Organic Leadership",
+    question: "Customers create content (posts, videos, articles, tutorials) about your product without you asking.",
+    scaleType: "1-10"
+  },
+  {
+    number: 18,
+    section: "moat",
+    category: "Organic Leadership",
+    question: "Your power users actively teach other users how to get value from your product, without your prompting.",
+    scaleType: "1-10"
+  },
+  {
+    number: 19,
+    section: "moat",
+    category: "Organic Leadership",
+    question: "Customers defend you in online comparisons, review threads, or competitive discussions.",
+    scaleType: "1-10"
+  },
+  {
+    number: 20,
+    section: "moat",
+    category: "Organic Leadership",
+    question: "Advocates have built businesses, content platforms, or tools around your product ecosystem.",
+    scaleType: "1-10"
+  },
+  // AUTHENTIC ENGAGEMENT (Questions 21-25)
+  {
+    number: 21,
+    section: "moat",
+    category: "Authentic Engagement",
+    question: "Your customers connect with EACH OTHER because of your product, not just with your company.",
+    scaleType: "1-10"
+  },
+  {
+    number: 22,
+    section: "moat",
+    category: "Authentic Engagement",
+    question: "Engagement happens between customers that you didn't initiate, prompt, or orchestrate.",
+    scaleType: "1-10"
+  },
+  {
+    number: 23,
+    section: "moat",
+    category: "Authentic Engagement",
+    question: "Your customers have created inside jokes, memes, traditions, or cultural artifacts about your product.",
+    scaleType: "1-10"
+  },
+  {
+    number: 24,
+    section: "moat",
+    category: "Authentic Engagement",
+    question: "Your community has developed its own language, terminology, or phrases that outsiders wouldn't understand.",
+    scaleType: "1-10"
+  },
+  {
+    number: 25,
+    section: "moat",
+    category: "Authentic Engagement",
+    question: "Your engagement metrics reflect genuine human connection, not just gamified or automated actions.",
+    scaleType: "1-10"
+  },
+  // TRIBAL IDENTITY (Questions 26-30)
+  {
+    number: 26,
+    section: "moat",
+    category: "Tribal Identity",
+    question: "Customers say \"I'm a [Your Company] person\" rather than \"I use [Your Company]\".",
+    scaleType: "1-10"
+  },
+  {
+    number: 27,
+    section: "moat",
+    category: "Tribal Identity",
+    question: "Your customers have a name for themselves (like \"Notion nerds\" or \"Peloton riders\").",
+    scaleType: "1-10"
+  },
+  {
+    number: 28,
+    section: "moat",
+    category: "Tribal Identity",
+    question: "Using your product is part of your customers' identity, not just their workflow or toolkit.",
+    scaleType: "1-10"
+  },
+  {
+    number: 29,
+    section: "moat",
+    category: "Tribal Identity",
+    question: "Customers see themselves as a certain TYPE of person because they use your product.",
+    scaleType: "1-10"
+  },
+  {
+    number: 30,
+    section: "moat",
+    category: "Tribal Identity",
+    question: "If customers stopped using your product, they'd feel identity loss, not just utility loss.",
+    scaleType: "1-10"
+  }
+];
+
+// Combine all questions in order
+export const assessmentQuestions: AssessmentQuestion[] = [
+  ...threatQuestions,
+  ...moatQuestions
+];
+
+// Score band functions for Threat Score (0-100)
+export const getThreatScoreBand = (score: number): string => {
+  if (score >= 76) return "critical";
+  if (score >= 51) return "high";
+  if (score >= 26) return "moderate";
+  return "low";
+};
+
+export const threatScoreBandInfo = {
+  low: {
+    title: "LOW THREAT",
+    range: "0-25",
+    description: "Stable position, not immediate disruption",
+    color: "text-green-600"
+  },
+  moderate: {
+    title: "MODERATE THREAT",
+    range: "26-50",
+    description: "Warning signs appearing, action needed",
+    color: "text-yellow-600"
+  },
+  high: {
+    title: "HIGH THREAT",
+    range: "51-75",
+    description: "Serious vulnerability, urgent action required",
+    color: "text-orange-600"
+  },
+  critical: {
+    title: "CRITICAL THREAT",
+    range: "76-100",
+    description: "Existential crisis, emergency response needed",
+    color: "text-red-600"
+  }
+};
+
+// Score band functions for MOAT Score (0-200)
+export const getMoatScoreBand = (score: number): string => {
+  if (score >= 151) return "leader";
+  if (score >= 101) return "strong";
+  if (score >= 51) return "emerging";
+  return "none";
+};
+
+export const moatScoreBandInfo = {
+  none: {
+    title: "NO FOUNDATION",
+    range: "0-50",
+    description: "Starting from scratch",
+    color: "text-red-600"
+  },
+  emerging: {
+    title: "EMERGING POTENTIAL",
+    range: "51-100",
+    description: "Some elements exist",
+    color: "text-yellow-600"
+  },
+  strong: {
+    title: "STRONG FOUNDATION",
+    range: "101-150",
+    description: "Significant capabilities",
+    color: "text-blue-600"
+  },
+  leader: {
+    title: "CATEGORY LEADER",
+    range: "151-200",
+    description: "Exceptional community moat",
+    color: "text-green-600"
+  }
+};
+
+// Legacy function for backward compatibility (returns combined interpretation)
+export const getScoreBand = (threatScore: number, moatScore: number): string => {
+  const threat = getThreatScoreBand(threatScore);
+  const moat = getMoatScoreBand(moatScore);
+  
+  // Return a combined band based on both scores
+  if (threat === "critical" || moat === "none") return "existential";
+  if (threat === "high" || moat === "emerging") return "critical";
+  if (threat === "moderate" && moat === "strong") return "defensible";
+  if (threat === "low" && moat === "leader") return "fortress";
+  return "vulnerable";
 };
 
 export const scoreBandInfo = {
   existential: {
     title: "EXISTENTIAL THREAT",
-    range: "0-19",
+    range: "Critical Threat + No Foundation",
     description: "Your business is in serious danger. You have essentially no defensible advantages against AI commoditization or competitive pressure.",
     color: "text-red-700"
   },
   critical: {
     title: "CRITICAL",
-    range: "20-39",
+    range: "High Threat + Emerging Potential",
     description: "Your business is highly vulnerable to AI disruption and competitive pressure. You're likely competing primarily on price or easily-replicable features.",
     color: "text-red-600"
   },
   vulnerable: {
     title: "VULNERABLE",
-    range: "40-59",
+    range: "Mixed Threat + MOAT Levels",
     description: "Your business has concerning vulnerabilities. You're likely competing more on product/price than community/identity.",
     color: "text-orange-600"
   },
   defensible: {
     title: "DEFENSIBLE",
-    range: "60-79",
+    range: "Moderate Threat + Strong Foundation",
     description: "You have good fundamentals and some defensible advantages. You're building community elements, but there's room to strengthen your moat.",
     color: "text-blue-600"
   },
   fortress: {
     title: "FORTRESS",
-    range: "80-100",
+    range: "Low Threat + Category Leader",
     description: "Congratulations. You've built a genuinely defensible business. Your competitive advantages are rooted in community, relationships, and shared identity—the things AI cannot replicate.",
     color: "text-green-600"
   }

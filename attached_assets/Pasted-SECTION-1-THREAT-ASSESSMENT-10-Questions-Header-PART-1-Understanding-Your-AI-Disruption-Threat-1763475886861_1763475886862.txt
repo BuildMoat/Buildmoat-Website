@@ -1,0 +1,123 @@
+SECTION 1: THREAT ASSESSMENT (10 Questions)
+Header: "PART 1: Understanding Your AI Disruption Threat (5 minutes)"
+Instruction: Select the answer that best describes your current situation. Be brutally honest—this assessment only works if you are.
+
+Question 1: Feature Replication Speed
+How long does it take competitors to replicate your key features?
+
+ A. 12+ months / They haven't been able to replicate them (1 point)
+ B. 6-12 months (3 points)
+ C. 3-6 months (6 points)
+ D. 1-3 months (8 points)
+ E. Less than 1 month / Differentiation is minimal (10 points)
+
+
+Question 2: AI Competitive Pressure
+How many AI-powered competitors have entered your space in the last 12 months?
+
+ A. None that I'm aware of (1 point)
+ B. 1-2 (4 points)
+ C. 3-5 (7 points)
+ D. 6-10 (9 points)
+ E. 10+ or losing count (10 points)
+
+
+Question 3: Solo Founder Threat
+If a well-funded solo founder with AI tools (Cursor, Claude, ChatGPT) launched in your category tomorrow, how threatened would you be?
+
+ A. Not at all—our advantage is structural and unreplicable (1 point)
+ B. Slightly—they'd struggle to scale what we've built (3 points)
+ C. Moderately—they could capture a niche segment (6 points)
+ D. Significantly—they could replicate our core value prop (9 points)
+ E. Extremely—this is already happening (10 points)
+
+
+Question 4: Feature-Driven Decisions
+In customer comparison conversations, how often do features/capabilities determine the purchase decision?
+
+ A. Rarely—customers choose us for identity/mission/community (1 point)
+ B. Sometimes—features matter but aren't the deciding factor (3 points)
+ C. Often—features heavily influence the decision (6 points)
+ D. Usually—we win or lose on feature comparison (9 points)
+ E. Always—it's purely a features/price decision (10 points)
+
+
+Question 5: Customer Switching Behavior
+If a competitor launched tomorrow with 20% better features at the same price, what percentage of your customers would you lose?
+
+ A. Less than 5%—our community/relationships are sticky (1 point)
+ B. 5-15%—most would stay due to switching costs (4 points)
+ C. 15-30%—features matter significantly (7 points)
+ D. 30-50%—we'd be in serious trouble (9 points)
+ E. 50%+—we'd face existential crisis (10 points)
+
+
+Question 6: CAC Trend
+Your Customer Acquisition Cost over the last 12 months has:
+
+ A. Decreased significantly (organic growth accelerating) (1 point)
+ B. Decreased slightly or stayed flat (3 points)
+ C. Increased 10-30% (6 points)
+ D. Increased 30-75% (9 points)
+ E. Increased 75%+ or is unsustainable (10 points)
+
+
+Question 7: Referral Rate
+What percentage of your new customers come from unprompted customer referrals?
+
+ A. 30%+ (1 point)
+ B. 15-30% (3 points)
+ C. 5-15% (6 points)
+ D. 1-5% (9 points)
+ E. Less than 1% (10 points)
+
+
+Question 8: Competitive Advantage Source
+What percentage of your competitive advantage comes from features/capabilities vs. community/relationships/brand?
+
+ A. 20% features / 80% community-brand (1 point)
+ B. 40% features / 60% community-brand (4 points)
+ C. 60% features / 40% community-brand (7 points)
+ D. 80% features / 20% community-brand (9 points)
+ E. 90%+ features / community-brand is minimal (10 points)
+
+
+Question 9: Price Sensitivity
+How would you describe your customers' price sensitivity?
+
+ A. Very low—they'd pay premium because of who we are (1 point)
+ B. Low—price matters but isn't primary factor (3 points)
+ C. Moderate—price is important consideration (6 points)
+ D. High—10-15% price difference would cause switching (9 points)
+ E. Extreme—they'll leave for any better price (10 points)
+
+
+Question 10: Leadership Urgency
+When you discuss competitive threats in leadership meetings, what's the primary focus?
+
+ A. How to deepen our community moat and tribal identity (1 point)
+ B. Balance of community building and feature development (3 points)
+ C. Mostly feature roadmap and competitive feature parity (6 points)
+ D. Almost entirely feature/price competition (9 points)
+ E. Crisis management—we're being commoditized rapidly (10 points)
+
+
+THREAT SCORE CALCULATION: _____ / 100
+
+TRANSITION SCREEN
+YOUR THREAT SCORE: [XX]/100
+
+[Visual indicator showing their position]
+
+Now let's assess what community moat 
+you can build to defend yourself.
+
+This next section takes 10 minutes and will reveal:
+→ Your hidden organic advocates
+→ Your tribal identity potential  
+→ Your authentic engagement opportunities
+→ Your mission alignment strength
+
+Ready? Let's continue.
+
+[CONTINUE TO PART 2]
