@@ -174,16 +174,27 @@ export default function Assessment() {
       <div className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-16">
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <p className="text-sm uppercase tracking-wider text-muted-foreground mb-4">
+            <div className="text-center mb-16 space-y-6">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight" data-testid="heading-assessment">
                 THE MOAT READINESS ASSESSMENT
-              </p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" data-testid="heading-assessment">
-                How exposed are you to AI disruption, and what community moat can you build to defend yourself?
               </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                15 minutes | 30 questions | Personalized strategy roadmap
-              </p>
+              <h3 className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+                How exposed are you to AI disruption, and what community moat can you build to defend yourself?
+              </h3>
+              <div className="flex items-center justify-center gap-3 text-sm text-muted-foreground pt-4">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-foreground/60"></span>
+                  15 minutes
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-foreground/60"></span>
+                  30 questions
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-foreground/60"></span>
+                  Personalized roadmap
+                </span>
+              </div>
             </div>
 
             <Card className="mb-8">
