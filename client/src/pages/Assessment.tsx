@@ -10,9 +10,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { assessmentQuestions, getScoreBand, scoreBandInfo } from "@shared/assessmentQuestions";
+import { 
+  assessmentQuestions, 
+  threatQuestions, 
+  moatQuestions,
+  getThreatScoreBand, 
+  getMoatScoreBand,
+  threatScoreBandInfo, 
+  moatScoreBandInfo 
+} from "@shared/assessmentQuestions";
 import { insertLeadSchema } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { CheckCircle2, ArrowRight } from "lucide-react";
@@ -27,13 +36,26 @@ const leadFormSchema = insertLeadSchema.extend({
 
 type LeadFormData = z.infer<typeof leadFormSchema>;
 
-type Step = "intro" | "questions" | "leadForm" | "confirmation";
+type Step = "intro" | "threatQuestions" | "transition" | "moatQuestions" | "leadForm" | "confirmation";
+
+// Store answers for both types of questions
+interface ThreatAnswer {
+  optionText: string;
+  optionIndex: number;
+  points: number;
+}
+
+interface MoatAnswer {
+  sliderValue: number; // 1-10
+}
 
 export default function Assessment() {
   const [step, setStep] = useState<Step>("intro");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, { optionText: string; optionIndex: number }>>({});
-  const [totalScore, setTotalScore] = useState(0);
+  const [threatAnswers, setThreatAnswers] = useState<Record<number, ThreatAnswer>>({});
+  const [moatAnswers, setMoatAnswers] = useState<Record<number, MoatAnswer>>({});
+  const [threatScore, setThreatScore] = useState(0);
+  const [moatScore, setMoatScore] = useState(0);
   const { toast } = useToast();
 
   const form = useForm<LeadFormData>({
@@ -55,17 +77,19 @@ export default function Assessment() {
   const submitAssessment = useMutation({
     mutationFn: async (data: {
       lead: LeadFormData;
-      answers: Array<{ questionNumber: number; selectedOptionIndex: number }>;
+      threatAnswers: Array<{ questionNumber: number; selectedOptionIndex: number; points: number }>;
+      moatAnswers: Array<{ questionNumber: number; sliderValue: number }>;
     }) => {
       const response = await apiRequest("POST", "/api/assessments", data);
       return response.json();
     },
-    onSuccess: (data: { totalScore: number }) => {
-      setTotalScore(data.totalScore);
+    onSuccess: (data: { threatScore: number; moatScore: number }) => {
+      setThreatScore(data.threatScore);
+      setMoatScore(data.moatScore);
       setStep("confirmation");
       toast({
         title: "Assessment Complete!",
-        description: "Check your email for your detailed MOAT score and recommendations."
+        description: "Check your email for your detailed results and recommendations."
       });
     },
     onError: () => {
@@ -77,14 +101,33 @@ export default function Assessment() {
     }
   });
 
-  const handleAnswerSelect = (questionNumber: number, optionIndex: number, optionText: string) => {
-    setAnswers(prev => ({ ...prev, [questionNumber]: { optionText, optionIndex } }));
+  const handleThreatAnswerSelect = (questionNumber: number, optionIndex: number, optionText: string, points: number) => {
+    setThreatAnswers(prev => ({ ...prev, [questionNumber]: { optionText, optionIndex, points } }));
   };
 
-  const handleNext = () => {
-    if (currentQuestionIndex < assessmentQuestions.length - 1) {
+  const handleMoatAnswerSelect = (questionNumber: number, sliderValue: number) => {
+    setMoatAnswers(prev => ({ ...prev, [questionNumber]: { sliderValue } }));
+  };
+
+  const handleNextThreat = () => {
+    if (currentQuestionIndex < threatQuestions.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
+      // Calculate threat score
+      const score = Object.values(threatAnswers).reduce((sum, answer) => sum + answer.points, 0);
+      setThreatScore(score);
+      setCurrentQuestionIndex(0); // Reset for MOAT questions
+      setStep("transition");
+    }
+  };
+
+  const handleNextMoat = () => {
+    if (currentQuestionIndex < moatQuestions.length - 1) {
+      setCurrentQuestionIndex(prev => prev + 1);
+    } else {
+      // Calculate MOAT score
+      const score = Object.values(moatAnswers).reduce((sum, answer) => sum + answer.sliderValue, 0);
+      setMoatScore(score);
       setStep("leadForm");
     }
   };
@@ -96,21 +139,25 @@ export default function Assessment() {
   };
 
   const handleLeadFormSubmit = async (data: LeadFormData) => {
-    const formattedAnswers = Object.entries(answers).map(([questionNumber, answer]) => ({
+    const formattedThreatAnswers = Object.entries(threatAnswers).map(([questionNumber, answer]) => ({
       questionNumber: parseInt(questionNumber),
-      selectedOptionIndex: answer.optionIndex
+      selectedOptionIndex: answer.optionIndex,
+      points: answer.points
+    }));
+
+    const formattedMoatAnswers = Object.entries(moatAnswers).map(([questionNumber, answer]) => ({
+      questionNumber: parseInt(questionNumber),
+      sliderValue: answer.sliderValue
     }));
 
     await submitAssessment.mutateAsync({
       lead: data,
-      answers: formattedAnswers
+      threatAnswers: formattedThreatAnswers,
+      moatAnswers: formattedMoatAnswers
     });
   };
 
-  const progress = ((Object.keys(answers).length) / assessmentQuestions.length) * 100;
-  const currentQuestion = assessmentQuestions[currentQuestionIndex];
-  const isAnswered = answers[currentQuestion.number] !== undefined;
-
+  // Intro screen
   if (step === "intro") {
     return (
       <div className="min-h-screen bg-background">
@@ -164,7 +211,7 @@ export default function Assessment() {
               <Button 
                 size="lg" 
                 className="rounded-full px-12 py-6 text-lg"
-                onClick={() => setStep("questions")}
+                onClick={() => setStep("threatQuestions")}
                 data-testid="button-start-assessment"
               >
                 START ASSESSMENT
@@ -232,18 +279,31 @@ export default function Assessment() {
     );
   }
 
-  if (step === "questions") {
+  // Threat Questions (Section 1)
+  if (step === "threatQuestions") {
+    const currentQuestion = threatQuestions[currentQuestionIndex];
+    const isAnswered = threatAnswers[currentQuestion.number] !== undefined;
+    const progress = ((Object.keys(threatAnswers).length) / threatQuestions.length) * 100;
+
     return (
       <div className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-8">
           <div className="max-w-3xl mx-auto">
             <div className="mb-8">
+              <div className="text-center mb-4">
+                <p className="text-sm uppercase tracking-wider text-muted-foreground mb-2">
+                  PART 1: Understanding Your AI Disruption Threat (5 minutes)
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Select the answer that best describes your current situation. Be brutally honest—this assessment only works if you are.
+                </p>
+              </div>
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm font-medium">
-                  Question {currentQuestionIndex + 1} of {assessmentQuestions.length}
+                  Question {currentQuestionIndex + 1} of {threatQuestions.length}
                 </span>
                 <span className="text-sm font-medium">
-                  {Object.keys(answers).length} answered
+                  {Object.keys(threatAnswers).length} answered
                 </span>
               </div>
               <Progress value={progress} className="h-2" />
@@ -253,7 +313,7 @@ export default function Assessment() {
               <CardContent className="pt-6">
                 <div className="mb-4">
                   <span className="text-sm font-medium text-muted-foreground">
-                    {currentQuestion.category}
+                    Threat Assessment
                   </span>
                 </div>
                 <h2 className="text-2xl font-bold mb-6" data-testid={`question-${currentQuestion.number}`}>
@@ -261,12 +321,12 @@ export default function Assessment() {
                 </h2>
 
                 <div className="space-y-3">
-                  {currentQuestion.options.map((option, idx) => (
+                  {currentQuestion.options && currentQuestion.options.map((option, idx) => (
                     <button
                       key={idx}
-                      onClick={() => handleAnswerSelect(currentQuestion.number, idx, option.text)}
+                      onClick={() => handleThreatAnswerSelect(currentQuestion.number, idx, option.text, option.points)}
                       className={`w-full text-left p-4 rounded-md border-2 transition-all hover-elevate ${
-                        answers[currentQuestion.number]?.optionIndex === idx
+                        threatAnswers[currentQuestion.number]?.optionIndex === idx
                           ? "border-primary bg-primary/5"
                           : "border-border"
                       }`}
@@ -290,12 +350,12 @@ export default function Assessment() {
                 Previous
               </Button>
               <Button
-                onClick={handleNext}
+                onClick={handleNextThreat}
                 disabled={!isAnswered}
                 className="rounded-full"
                 data-testid="button-next"
               >
-                {currentQuestionIndex === assessmentQuestions.length - 1 ? "Complete" : "Next"}
+                {currentQuestionIndex === threatQuestions.length - 1 ? "See My Threat Score" : "Next"}
               </Button>
             </div>
           </div>
@@ -304,6 +364,167 @@ export default function Assessment() {
     );
   }
 
+  // Transition Screen
+  if (step === "transition") {
+    const threatBand = getThreatScoreBand(threatScore);
+    const threatInfo = threatScoreBandInfo[threatBand as keyof typeof threatScoreBandInfo];
+
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mx-auto text-center">
+            <Card>
+              <CardContent className="pt-12 pb-12">
+                <h2 className="text-2xl font-bold mb-4 uppercase tracking-wide">Your Threat Score:</h2>
+                <div className="mb-8">
+                  <div className="text-6xl font-bold mb-4" data-testid="text-threat-score">
+                    {threatScore}/100
+                  </div>
+                  <div className={`text-2xl font-semibold mb-2 ${threatInfo.color}`}>
+                    {threatInfo.title}
+                  </div>
+                  <p className="text-muted-foreground">
+                    {threatInfo.description}
+                  </p>
+                </div>
+
+                <div className="border-t border-b py-6 mb-8">
+                  <h3 className="text-xl font-semibold mb-4">
+                    Now let's assess what community moat you can build to defend yourself.
+                  </h3>
+                  <p className="text-muted-foreground mb-4">
+                    This next section takes 10 minutes and will reveal:
+                  </p>
+                  <ul className="space-y-2 text-left max-w-md mx-auto">
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Your hidden organic advocates</span>
+                    </li>
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Your tribal identity potential</span>
+                    </li>
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Your authentic engagement opportunities</span>
+                    </li>
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Your mission alignment strength</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <Button 
+                  size="lg" 
+                  className="rounded-full px-12 py-6 text-lg"
+                  onClick={() => {
+                    setCurrentQuestionIndex(0);
+                    setStep("moatQuestions");
+                  }}
+                  data-testid="button-continue-to-part-2"
+                >
+                  CONTINUE TO PART 2
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // MOAT Questions (Section 2)
+  if (step === "moatQuestions") {
+    const currentQuestion = moatQuestions[currentQuestionIndex];
+    const isAnswered = moatAnswers[currentQuestion.number] !== undefined;
+    const progress = ((Object.keys(moatAnswers).length) / moatQuestions.length) * 100;
+    const currentSliderValue = moatAnswers[currentQuestion.number]?.sliderValue || 5;
+
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="container mx-auto px-4 py-8">
+          <div className="max-w-3xl mx-auto">
+            <div className="mb-8">
+              <div className="text-center mb-4">
+                <p className="text-sm uppercase tracking-wider text-muted-foreground mb-2">
+                  PART 2: Discovering Your Community MOAT Potential (10 minutes)
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Rate each statement from 1-10 where 1 = Strongly Disagree / Never and 10 = Strongly Agree / Always
+                </p>
+              </div>
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-sm font-medium">
+                  Question {currentQuestionIndex + 1} of {moatQuestions.length}
+                </span>
+                <span className="text-sm font-medium">
+                  {Object.keys(moatAnswers).length} answered
+                </span>
+              </div>
+              <Progress value={progress} className="h-2" />
+            </div>
+
+            <Card className="mb-6">
+              <CardContent className="pt-6">
+                <div className="mb-4">
+                  <span className="text-sm font-medium text-muted-foreground">
+                    {currentQuestion.category}
+                  </span>
+                </div>
+                <h2 className="text-2xl font-bold mb-8" data-testid={`question-${currentQuestion.number}`}>
+                  {currentQuestion.question}
+                </h2>
+
+                <div className="space-y-6">
+                  <div className="flex justify-between text-sm text-muted-foreground mb-2">
+                    <span>1 - Strongly Disagree</span>
+                    <span>10 - Strongly Agree</span>
+                  </div>
+                  <Slider
+                    min={1}
+                    max={10}
+                    step={1}
+                    value={[currentSliderValue]}
+                    onValueChange={(value) => handleMoatAnswerSelect(currentQuestion.number, value[0])}
+                    className="my-4"
+                    data-testid={`slider-${currentQuestion.number}`}
+                  />
+                  <div className="text-center">
+                    <div className="text-4xl font-bold" data-testid={`slider-value-${currentQuestion.number}`}>
+                      {currentSliderValue}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <div className="flex justify-between gap-4">
+              <Button
+                variant="outline"
+                onClick={handlePrevious}
+                disabled={currentQuestionIndex === 0}
+                className="rounded-full"
+                data-testid="button-previous"
+              >
+                Previous
+              </Button>
+              <Button
+                onClick={handleNextMoat}
+                disabled={!isAnswered}
+                className="rounded-full"
+                data-testid="button-next"
+              >
+                {currentQuestionIndex === moatQuestions.length - 1 ? "Complete Assessment" : "Next"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Lead Form
   if (step === "leadForm") {
     return (
       <div className="min-h-screen bg-background">
@@ -320,7 +541,7 @@ export default function Assessment() {
               <div className="space-y-2 text-left max-w-md mx-auto mb-8">
                 <div className="flex items-start">
                   <CheckCircle2 className="w-5 h-5 mr-2 mt-1 flex-shrink-0" />
-                  <span>Defensibility Score (0-100)</span>
+                  <span>Threat Score (0-100) & MOAT Score (0-200)</span>
                 </div>
                 <div className="flex items-start">
                   <CheckCircle2 className="w-5 h-5 mr-2 mt-1 flex-shrink-0" />
@@ -328,7 +549,11 @@ export default function Assessment() {
                 </div>
                 <div className="flex items-start">
                   <CheckCircle2 className="w-5 h-5 mr-2 mt-1 flex-shrink-0" />
-                  <span>Detailed vulnerability analysis</span>
+                  <span>90-Day Roadmap</span>
+                </div>
+                <div className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 mr-2 mt-1 flex-shrink-0" />
+                  <span>Strategic Position Analysis</span>
                 </div>
               </div>
             </div>
@@ -397,36 +622,15 @@ export default function Assessment() {
                       <SelectContent>
                         <SelectItem value="Founder/Owner">Founder/Owner</SelectItem>
                         <SelectItem value="CEO/Managing Director">CEO/Managing Director</SelectItem>
-                        <SelectItem value="CMO/VP Marketing">CMO/VP Marketing</SelectItem>
-                        <SelectItem value="Head of Growth">Head of Growth</SelectItem>
-                        <SelectItem value="Director/Manager">Director/Manager</SelectItem>
+                        <SelectItem value="VP/Head of Marketing">VP/Head of Marketing</SelectItem>
+                        <SelectItem value="VP/Head of Product">VP/Head of Product</SelectItem>
+                        <SelectItem value="Other C-Suite">Other C-Suite</SelectItem>
+                        <SelectItem value="Senior Leadership">Senior Leadership</SelectItem>
                         <SelectItem value="Other">Other</SelectItem>
                       </SelectContent>
                     </Select>
                     {form.formState.errors.role && (
                       <p className="text-sm text-destructive mt-1">{form.formState.errors.role.message}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <Label htmlFor="industry">Industry *</Label>
-                    <Select onValueChange={(value) => form.setValue("industry", value)}>
-                      <SelectTrigger data-testid="select-industry">
-                        <SelectValue placeholder="Select industry" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="B2B SaaS/Technology">B2B SaaS/Technology</SelectItem>
-                        <SelectItem value="Professional Services">Professional Services</SelectItem>
-                        <SelectItem value="E-commerce/Retail">E-commerce/Retail</SelectItem>
-                        <SelectItem value="Healthcare">Healthcare</SelectItem>
-                        <SelectItem value="Financial Services">Financial Services</SelectItem>
-                        <SelectItem value="Education">Education</SelectItem>
-                        <SelectItem value="Manufacturing">Manufacturing</SelectItem>
-                        <SelectItem value="Other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    {form.formState.errors.industry && (
-                      <p className="text-sm text-destructive mt-1">{form.formState.errors.industry.message}</p>
                     )}
                   </div>
 
@@ -437,11 +641,12 @@ export default function Assessment() {
                         <SelectValue placeholder="Select company size" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1-10">1-10 employees</SelectItem>
-                        <SelectItem value="11-50">11-50 employees</SelectItem>
-                        <SelectItem value="51-200">51-200 employees</SelectItem>
-                        <SelectItem value="201-500">201-500 employees</SelectItem>
-                        <SelectItem value="501+">501+ employees</SelectItem>
+                        <SelectItem value="Just me">Just me</SelectItem>
+                        <SelectItem value="2-10 employees">2-10 employees</SelectItem>
+                        <SelectItem value="11-50 employees">11-50 employees</SelectItem>
+                        <SelectItem value="51-200 employees">51-200 employees</SelectItem>
+                        <SelectItem value="201-500 employees">201-500 employees</SelectItem>
+                        <SelectItem value="500+ employees">500+ employees</SelectItem>
                       </SelectContent>
                     </Select>
                     {form.formState.errors.companySize && (
@@ -450,13 +655,35 @@ export default function Assessment() {
                   </div>
 
                   <div>
+                    <Label htmlFor="industry">Industry *</Label>
+                    <Select onValueChange={(value) => form.setValue("industry", value)}>
+                      <SelectTrigger data-testid="select-industry">
+                        <SelectValue placeholder="Select industry" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="SaaS/Software">SaaS/Software</SelectItem>
+                        <SelectItem value="E-commerce/Retail">E-commerce/Retail</SelectItem>
+                        <SelectItem value="Professional Services">Professional Services</SelectItem>
+                        <SelectItem value="Education/Training">Education/Training</SelectItem>
+                        <SelectItem value="Healthcare">Healthcare</SelectItem>
+                        <SelectItem value="Financial Services">Financial Services</SelectItem>
+                        <SelectItem value="Manufacturing">Manufacturing</SelectItem>
+                        <SelectItem value="Media/Publishing">Media/Publishing</SelectItem>
+                        <SelectItem value="Other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    {form.formState.errors.industry && (
+                      <p className="text-sm text-destructive mt-1">{form.formState.errors.industry.message}</p>
+                    )}
+                  </div>
+
+                  <div>
                     <Label htmlFor="biggestChallenge">What's your biggest challenge right now? *</Label>
                     <Textarea
                       id="biggestChallenge"
                       {...form.register("biggestChallenge")}
-                      placeholder="e.g., Rising customer acquisition costs, low retention, commoditization pressure..."
-                      className="resize-none"
-                      rows={3}
+                      placeholder="Tell us about your most pressing business challenge..."
+                      rows={4}
                       data-testid="input-biggestChallenge"
                     />
                     {form.formState.errors.biggestChallenge && (
@@ -465,61 +692,39 @@ export default function Assessment() {
                   </div>
 
                   <div>
-                    <Label htmlFor="howDidYouHear">How did you hear about us?</Label>
-                    <Select onValueChange={(value) => form.setValue("howDidYouHear", value)}>
-                      <SelectTrigger data-testid="select-howDidYouHear">
-                        <SelectValue placeholder="Select an option" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="LinkedIn">LinkedIn</SelectItem>
-                        <SelectItem value="X (Twitter)">X (Twitter)</SelectItem>
-                        <SelectItem value="Search Engine">Search Engine</SelectItem>
-                        <SelectItem value="Referral">Referral</SelectItem>
-                        <SelectItem value="Newsletter">Newsletter</SelectItem>
-                        <SelectItem value="Other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <Label htmlFor="howDidYouHear">How did you hear about us? (optional)</Label>
+                    <Input
+                      id="howDidYouHear"
+                      {...form.register("howDidYouHear")}
+                      placeholder="e.g., LinkedIn, Google, Referral..."
+                      data-testid="input-howDidYouHear"
+                    />
                   </div>
 
-                  <div className="border-t pt-6">
-                    <div className="flex items-start space-x-3">
-                      <Checkbox
-                        id="consent"
-                        checked={form.watch("consentToEmail")}
-                        onCheckedChange={(checked) => form.setValue("consentToEmail", checked as boolean)}
-                        data-testid="checkbox-consent"
-                      />
-                      <div className="flex-1">
-                        <Label
-                          htmlFor="consent"
-                          className="text-sm font-normal cursor-pointer"
-                        >
-                          I agree to receive my results and occasional emails from BuildMoat. Unsubscribe anytime.
-                        </Label>
-                        {form.formState.errors.consentToEmail && (
-                          <p className="text-sm text-destructive mt-1">{form.formState.errors.consentToEmail.message}</p>
-                        )}
-                      </div>
-                    </div>
+                  <div className="flex items-start space-x-2">
+                    <Checkbox
+                      id="consentToEmail"
+                      checked={form.watch("consentToEmail")}
+                      onCheckedChange={(checked) => form.setValue("consentToEmail", checked === true)}
+                      data-testid="checkbox-consent"
+                    />
+                    <Label htmlFor="consentToEmail" className="text-sm leading-relaxed">
+                      I agree to receive my assessment results via email and occasional insights about building defensible competitive advantages. *
+                    </Label>
                   </div>
+                  {form.formState.errors.consentToEmail && (
+                    <p className="text-sm text-destructive mt-1">{form.formState.errors.consentToEmail.message}</p>
+                  )}
 
                   <Button
                     type="submit"
                     size="lg"
                     className="w-full rounded-full"
                     disabled={submitAssessment.isPending}
-                    data-testid="button-submit-assessment"
+                    data-testid="button-submit"
                   >
-                    {submitAssessment.isPending ? "Submitting..." : (
-                      <>
-                        Get My Results <ArrowRight className="ml-2 h-4 w-4" />
-                      </>
-                    )}
+                    {submitAssessment.isPending ? "Submitting..." : "Get My Results"}
                   </Button>
-
-                  <p className="text-sm text-center text-muted-foreground">
-                    Your information is secure and will never be shared.
-                  </p>
                 </form>
               </CardContent>
             </Card>
@@ -529,69 +734,106 @@ export default function Assessment() {
     );
   }
 
+  // Confirmation/Results Screen
   if (step === "confirmation") {
-    const scoreBand = getScoreBand(totalScore);
-    const bandInfo = scoreBandInfo[scoreBand as keyof typeof scoreBandInfo];
+    const threatBand = getThreatScoreBand(threatScore);
+    const moatBand = getMoatScoreBand(moatScore);
+    const threatInfo = threatScoreBandInfo[threatBand as keyof typeof threatScoreBandInfo];
+    const moatInfo = moatScoreBandInfo[moatBand as keyof typeof moatScoreBandInfo];
 
     return (
       <div className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-16">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="mb-8">
-              <CheckCircle2 className="w-20 h-20 mx-auto mb-6 text-green-600" />
-              <h2 className="text-4xl font-bold mb-4">Assessment Complete!</h2>
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-12">
+              <h1 className="text-4xl md:text-5xl font-bold mb-4">Your Assessment Results</h1>
+              <p className="text-lg text-muted-foreground">
+                Check your email for your detailed analysis and recommendations.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
+              <Card>
+                <CardContent className="pt-6">
+                  <h3 className="text-sm uppercase tracking-wide text-muted-foreground mb-2">Threat Score</h3>
+                  <div className="text-5xl font-bold mb-3" data-testid="text-final-threat-score">
+                    {threatScore}/100
+                  </div>
+                  <div className={`text-xl font-semibold mb-2 ${threatInfo.color}`}>
+                    {threatInfo.title}
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    {threatInfo.description}
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="pt-6">
+                  <h3 className="text-sm uppercase tracking-wide text-muted-foreground mb-2">MOAT Score</h3>
+                  <div className="text-5xl font-bold mb-3" data-testid="text-final-moat-score">
+                    {moatScore}/200
+                  </div>
+                  <div className={`text-xl font-semibold mb-2 ${moatInfo.color}`}>
+                    {moatInfo.title}
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    {moatInfo.description}
+                  </p>
+                </CardContent>
+              </Card>
             </div>
 
             <Card className="mb-8">
               <CardContent className="pt-6">
-                <div className="mb-6">
-                  <div className="text-6xl font-bold mb-4" data-testid="score-value">{totalScore}</div>
-                  <div className={`text-2xl font-semibold ${bandInfo.color}`} data-testid="score-band">
-                    {bandInfo.title}
+                <h3 className="text-2xl font-bold mb-4">What's Next?</h3>
+                <div className="space-y-4">
+                  <div className="flex items-start">
+                    <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0 text-primary" />
+                    <div>
+                      <p className="font-semibold">Check Your Email</p>
+                      <p className="text-sm text-muted-foreground">We've sent your detailed results and recommendations.</p>
+                    </div>
                   </div>
-                  <div className="text-muted-foreground mt-2">
-                    Score Range: {bandInfo.range}
+                  <div className="flex items-start">
+                    <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0 text-primary" />
+                    <div>
+                      <p className="font-semibold">Review Your 90-Day Roadmap</p>
+                      <p className="text-sm text-muted-foreground">Specific actions tailored to your scores and situation.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start">
+                    <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0 text-primary" />
+                    <div>
+                      <p className="font-semibold">Book a MOAT Audit</p>
+                      <p className="text-sm text-muted-foreground">Get expert guidance on building your defensible moat.</p>
+                    </div>
                   </div>
                 </div>
 
-                <p className="text-lg mb-6">
-                  {bandInfo.description}
-                </p>
-
-                <div className="bg-muted/50 p-6 rounded-md">
-                  <p className="font-semibold mb-2">What's Next?</p>
-                  <p className="text-sm text-muted-foreground">
-                    We've sent your detailed MOAT assessment results to your email. This includes:
-                  </p>
-                  <ul className="text-sm text-left mt-4 space-y-2">
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
-                      <span>Category-by-category breakdown of your scores</span>
-                    </li>
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
-                      <span>Specific recommendations for strengthening your moat</span>
-                    </li>
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
-                      <span>Action steps you can take immediately</span>
-                    </li>
-                  </ul>
+                <div className="mt-8 text-center">
+                  <Button 
+                    size="lg" 
+                    className="rounded-full px-12"
+                    asChild
+                    data-testid="button-book-audit"
+                  >
+                    <a href="https://calendly.com/buildmoat/moat-audit" target="_blank" rel="noopener noreferrer">
+                      Book Your MOAT Audit
+                    </a>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
 
-            <div className="space-y-4">
-              <p className="text-lg font-semibold">
-                Ready to build your competitive moat?
-              </p>
+            <div className="text-center">
               <Button
-                size="lg"
-                className="rounded-full px-12"
-                onClick={() => window.open("https://calendly.com/emekaogb/moat-fit-call", "_blank")}
-                data-testid="button-book-call"
+                variant="outline"
+                onClick={() => window.location.href = "/"}
+                className="rounded-full"
+                data-testid="button-home"
               >
-                Book a MOAT Fit Call
+                Back to Home
               </Button>
             </div>
           </div>
