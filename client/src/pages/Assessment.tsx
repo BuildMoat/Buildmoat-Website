@@ -117,59 +117,114 @@ export default function Assessment() {
         <div className="container mx-auto px-4 py-16">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h1 className="text-5xl md:text-6xl font-bold mb-6" data-testid="heading-assessment">
-                Is Your Business AI-Proof? Take the MOAT Assessment
+              <p className="text-sm uppercase tracking-wider text-muted-foreground mb-4">
+                THE MOAT READINESS ASSESSMENT
+              </p>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" data-testid="heading-assessment">
+                How exposed are you to AI disruption, and what community moat can you build to defend yourself?
               </h1>
-              <p className="text-2xl text-muted-foreground mb-4">
-                In 5 minutes, discover how defensible your business is against AI disruption and competitive pressure.
+              <p className="text-xl text-muted-foreground mb-8">
+                15 minutes | 30 questions | Personalized strategy roadmap
               </p>
             </div>
 
             <Card className="mb-8">
               <CardContent className="pt-6">
-                <p className="text-lg mb-6">
-                  Most businesses have 18-24 months before AI commoditizes their competitive advantages. This assessment evaluates your current defensibility across four critical dimensions and provides a personalized score with specific recommendations.
-                </p>
-
-                <div className="space-y-4 mb-6">
-                  <h3 className="text-xl font-semibold">What you'll get:</h3>
-                  <ul className="space-y-2">
+                <div className="space-y-4 mb-8">
+                  <h3 className="text-2xl font-semibold">Discover:</h3>
+                  <ul className="space-y-3">
                     <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 mr-2 mt-1 flex-shrink-0" />
-                      <span>Your MOAT Score (0-100)</span>
+                      <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0" />
+                      <span className="text-lg"><strong>Your Threat Score (0-100):</strong> How vulnerable you are to AI commoditization</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 mr-2 mt-1 flex-shrink-0" />
-                      <span>Competitive vulnerability analysis</span>
+                      <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0" />
+                      <span className="text-lg"><strong>Your MOAT Score (0-200):</strong> What defensible community advantage you can build</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 mr-2 mt-1 flex-shrink-0" />
-                      <span>Specific recommendations for building defensibility</span>
+                      <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0" />
+                      <span className="text-lg"><strong>Your Strategic Position:</strong> Where you stand and what to do next</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 mr-2 mt-1 flex-shrink-0" />
-                      <span>Comparison to industry benchmarks</span>
+                      <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0" />
+                      <span className="text-lg"><strong>Your 90-Day Roadmap:</strong> Exact next steps based on your unique situation</span>
                     </li>
                   </ul>
                 </div>
 
-                <div className="flex items-center justify-between text-sm text-muted-foreground border-t pt-4">
-                  <span>Time: 5 minutes</span>
-                  <span>Cost: Free</span>
-                  <span>Email required for results</span>
+                <div className="text-center py-4 border-t border-b">
+                  <p className="text-muted-foreground">
+                    Used by CEOs and Founders at companies from £1M-£50M revenue
+                  </p>
                 </div>
               </CardContent>
             </Card>
 
-            <div className="text-center">
+            <div className="text-center mb-12">
               <Button 
                 size="lg" 
                 className="rounded-full px-12 py-6 text-lg"
                 onClick={() => setStep("questions")}
                 data-testid="button-start-assessment"
               >
-                Start Assessment
+                START ASSESSMENT
               </Button>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              <Card>
+                <CardContent className="pt-6">
+                  <h3 className="text-xl font-bold mb-4">THREAT ASSESSMENT</h3>
+                  <ul className="space-y-3 text-muted-foreground">
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>How fast competitors can replicate your features</span>
+                    </li>
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Customer switching behavior and loyalty</span>
+                    </li>
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>CAC trends and acquisition vulnerability</span>
+                    </li>
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Timeline until commoditization</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="pt-6">
+                  <h3 className="text-xl font-bold mb-4">MOAT POTENTIAL</h3>
+                  <ul className="space-y-3 text-muted-foreground">
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Mission Alignment opportunities</span>
+                    </li>
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Organic Leadership hidden in your base</span>
+                    </li>
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Authentic Engagement infrastructure gaps</span>
+                    </li>
+                    <li className="flex items-start">
+                      <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Tribal Identity possibilities</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="text-center mt-8">
+              <p className="text-lg text-muted-foreground">
+                Your personalized results in 15 minutes.
+              </p>
             </div>
           </div>
         </div>
