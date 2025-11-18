@@ -123,7 +123,18 @@ export default function Assessment() {
 
   const handleNextMoat = () => {
     if (currentQuestionIndex < moatQuestions.length - 1) {
-      setCurrentQuestionIndex(prev => prev + 1);
+      const nextIndex = currentQuestionIndex + 1;
+      const nextQuestion = moatQuestions[nextIndex];
+      
+      // Initialize next question with default value if not already answered
+      setMoatAnswers(prev => {
+        if (prev[nextQuestion.number] === undefined) {
+          return { ...prev, [nextQuestion.number]: { sliderValue: 5 } };
+        }
+        return prev;
+      });
+      
+      setCurrentQuestionIndex(nextIndex);
     } else {
       // Calculate MOAT score
       const score = Object.values(moatAnswers).reduce((sum, answer) => sum + answer.sliderValue, 0);
@@ -420,6 +431,14 @@ export default function Assessment() {
                   className="rounded-full px-12 py-6 text-lg"
                   onClick={() => {
                     setCurrentQuestionIndex(0);
+                    // Initialize first MOAT question with default value
+                    const firstMoatQuestion = moatQuestions[0];
+                    setMoatAnswers(prev => {
+                      if (prev[firstMoatQuestion.number] === undefined) {
+                        return { ...prev, [firstMoatQuestion.number]: { sliderValue: 5 } };
+                      }
+                      return prev;
+                    });
                     setStep("moatQuestions");
                   }}
                   data-testid="button-continue-to-part-2"
