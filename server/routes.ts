@@ -33,6 +33,49 @@ function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (char) => map[char] || char);
 }
 
+// Helper function to subscribe email to Beehiiv newsletter
+async function subscribeToNewsletter(email: string, source: string = "assessment"): Promise<{ success: boolean; error?: string }> {
+  try {
+    const apiKey = process.env.BEEHIIV_API_KEY;
+    const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
+
+    if (!apiKey || !publicationId) {
+      console.error("Beehiiv credentials not configured");
+      return { success: false, error: "Newsletter service not configured" };
+    }
+
+    const beehiivResponse = await fetch(
+      `https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`,
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email,
+          reactivate_existing: false,
+          send_welcome_email: true,
+          utm_source: source,
+          double_opt_in_override: "not_set"
+        })
+      }
+    );
+
+    if (!beehiivResponse.ok) {
+      const errorData = await beehiivResponse.json();
+      console.error("Beehiiv API error:", errorData);
+      return { success: false, error: errorData.message || "Failed to subscribe" };
+    }
+
+    console.log(`Successfully subscribed ${email} to newsletter (source: ${source})`);
+    return { success: true };
+  } catch (error: any) {
+    console.error("Newsletter subscription error:", error);
+    return { success: false, error: error.message || "Unexpected error" };
+  }
+}
+
 function getAssessmentEmailTemplate(
   firstName: string,
   threatScore: number,
@@ -582,41 +625,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const { email } = result.data;
       
-      // Get Beehiiv API credentials from environment
-      const apiKey = process.env.BEEHIIV_API_KEY;
-      const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
-
-      if (!apiKey || !publicationId) {
-        console.error("Beehiiv credentials not configured");
+      // Use helper function to subscribe
+      const subscriptionResult = await subscribeToNewsletter(email, "website_footer");
+      
+      if (!subscriptionResult.success) {
         return res.status(500).json({ 
-          error: "Newsletter service not configured" 
-        });
-      }
-
-      // Call Beehiiv API to subscribe
-      const beehiivResponse = await fetch(
-        `https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`,
-        {
-          method: "POST",
-          headers: {
-            "Authorization": `Bearer ${apiKey}`,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            email,
-            reactivate_existing: false,
-            send_welcome_email: true,
-            utm_source: "website_footer",
-            double_opt_in_override: "not_set"
-          })
-        }
-      );
-
-      if (!beehiivResponse.ok) {
-        const errorData = await beehiivResponse.json();
-        console.error("Beehiiv API error:", errorData);
-        return res.status(500).json({ 
-          error: "Failed to subscribe. Please try again." 
+          error: subscriptionResult.error || "Failed to subscribe. Please try again." 
         });
       }
 
@@ -905,6 +919,12 @@ hello@buildmoat.co.uk
       }));
 
       await storage.createAssessmentAnswers(answerRecords);
+
+      // Automatically subscribe to newsletter (non-blocking - don't fail assessment if this fails)
+      subscribeToNewsletter(lead.email, "moat_assessment").catch(error => {
+        console.error(`Failed to subscribe ${lead.email} to newsletter:`, error);
+        // Continue with assessment - don't block on newsletter subscription failure
+      });
 
       // Send email via SendGrid
       try {
