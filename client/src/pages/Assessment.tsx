@@ -25,6 +25,7 @@ import {
 import { insertLeadSchema } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import logoUrl from "@assets/The-Moat-logo_1762421522052.png";
 
 const leadFormSchema = insertLeadSchema.extend({
   role: z.string().min(1, "Please select your role"),
@@ -174,10 +175,18 @@ export default function Assessment() {
       <div className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-16">
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-16 space-y-6">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight" data-testid="heading-assessment">
+            <div className="text-center mb-16 space-y-8">
+              <div className="flex justify-center mb-8">
+                <img 
+                  src={logoUrl} 
+                  alt="Build Moat Logo" 
+                  className="h-16 md:h-20 w-auto"
+                  data-testid="img-logo"
+                />
+              </div>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight" data-testid="heading-assessment">
                 THE MOAT READINESS ASSESSMENT
-              </h1>
+              </h2>
               <h3 className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
                 How exposed are you to AI disruption, and what community moat can you build to defend yourself?
               </h3>
