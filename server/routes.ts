@@ -859,16 +859,37 @@ hello@buildmoat.co.uk
       const totalScore = threatScore; // For backward compatibility
       const scoreBand = getScoreBand(threatScore, moatScore);
 
+      // Calculate MOAT category scores
+      const missionAlignment = validatedMoatAnswers
+        .filter(a => a.category === "Mission Alignment")
+        .reduce((sum, answer) => sum + answer.points, 0);
+      
+      const organicLeadership = validatedMoatAnswers
+        .filter(a => a.category === "Organic Leadership")
+        .reduce((sum, answer) => sum + answer.points, 0);
+      
+      const authenticEngagement = validatedMoatAnswers
+        .filter(a => a.category === "Authentic Engagement")
+        .reduce((sum, answer) => sum + answer.points, 0);
+      
+      const tribalIdentity = validatedMoatAnswers
+        .filter(a => a.category === "Tribal Identity")
+        .reduce((sum, answer) => sum + answer.points, 0);
+
       // Create lead in database
       const createdLead = await storage.createLead(lead);
 
-      // Create assessment record with both scores
+      // Create assessment record with both scores and category breakdowns
       const assessment = await storage.createAssessment({
         leadId: createdLead.id,
         threatScore,
         moatScore,
         totalScore,
         scoreBand,
+        missionAlignment,
+        organicLeadership,
+        authenticEngagement,
+        tribalIdentity,
         emailStatus: "pending"
       });
 

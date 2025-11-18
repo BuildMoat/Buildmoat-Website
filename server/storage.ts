@@ -40,8 +40,14 @@ export interface LeadWithAssessment {
   howDidYouHear: string | null;
   createdAt: Date;
   assessmentId: string | null;
+  threatScore: number | null;
+  moatScore: number | null;
   totalScore: number | null;
   scoreBand: string | null;
+  missionAlignment: number | null;
+  organicLeadership: number | null;
+  authenticEngagement: number | null;
+  tribalIdentity: number | null;
   emailStatus: string | null;
   completedAt: Date | null;
 }
@@ -300,7 +306,12 @@ export class MemStorage implements IStorage {
   async createAssessmentAnswers(insertAnswers: InsertAssessmentAnswer[]): Promise<AssessmentAnswer[]> {
     const answers: AssessmentAnswer[] = insertAnswers.map(answer => {
       const id = randomUUID();
-      const assessmentAnswer: AssessmentAnswer = { ...answer, id };
+      const assessmentAnswer: AssessmentAnswer = { 
+        ...answer,
+        id,
+        selectedOption: answer.selectedOption ?? null,
+        sliderValue: answer.sliderValue ?? null
+      };
       this.assessmentAnswers.set(id, assessmentAnswer);
       return assessmentAnswer;
     });
@@ -338,8 +349,14 @@ export class MemStorage implements IStorage {
         howDidYouHear: lead.howDidYouHear,
         createdAt: lead.createdAt,
         assessmentId: assessment?.id ?? null,
+        threatScore: assessment?.threatScore ?? null,
+        moatScore: assessment?.moatScore ?? null,
         totalScore: assessment?.totalScore ?? null,
         scoreBand: assessment?.scoreBand ?? null,
+        missionAlignment: assessment?.missionAlignment ?? null,
+        organicLeadership: assessment?.organicLeadership ?? null,
+        authenticEngagement: assessment?.authenticEngagement ?? null,
+        tribalIdentity: assessment?.tribalIdentity ?? null,
         emailStatus: assessment?.emailStatus ?? null,
         completedAt: assessment?.completedAt ?? null,
       });

@@ -40,8 +40,14 @@ interface LeadWithAssessment {
   howDidYouHear: string | null;
   createdAt: Date;
   assessmentId: string | null;
+  threatScore: number | null;
+  moatScore: number | null;
   totalScore: number | null;
   scoreBand: string | null;
+  missionAlignment: number | null;
+  organicLeadership: number | null;
+  authenticEngagement: number | null;
+  tribalIdentity: number | null;
   emailStatus: string | null;
   completedAt: Date | null;
 }
