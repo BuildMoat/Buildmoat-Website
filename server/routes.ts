@@ -856,7 +856,7 @@ hello@buildmoat.co.uk
       // Calculate scores
       const threatScore = validatedThreatAnswers.reduce((sum, answer) => sum + answer.points, 0);
       const moatScore = validatedMoatAnswers.reduce((sum, answer) => sum + answer.points, 0);
-      const totalScore = threatScore; // For backward compatibility
+      const totalScore = threatScore + moatScore; // Combined score out of 300
       const scoreBand = getScoreBand(threatScore, moatScore);
 
       // Calculate MOAT category scores

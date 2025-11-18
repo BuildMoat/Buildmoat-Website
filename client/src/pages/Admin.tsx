@@ -351,7 +351,9 @@ export default function Admin() {
                     <TableHead>Name</TableHead>
                     <TableHead>Company</TableHead>
                     <TableHead>Email</TableHead>
-                    <TableHead>Score</TableHead>
+                    <TableHead>Threat Score</TableHead>
+                    <TableHead>MOAT Score</TableHead>
+                    <TableHead>Total</TableHead>
                     <TableHead>Band</TableHead>
                     <TableHead>Email</TableHead>
                     <TableHead>Challenge</TableHead>
@@ -362,7 +364,7 @@ export default function Admin() {
                 <TableBody>
                   {filteredLeads.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={9} className="text-center text-muted-foreground">
+                      <TableCell colSpan={11} className="text-center text-muted-foreground">
                         No leads found
                       </TableCell>
                     </TableRow>
@@ -375,8 +377,34 @@ export default function Admin() {
                         <TableCell>{lead.companyName}</TableCell>
                         <TableCell>{lead.email}</TableCell>
                         <TableCell>
+                          {lead.threatScore !== null ? (
+                            <div className="flex flex-col">
+                              <span className="font-semibold">{lead.threatScore}/100</span>
+                            </div>
+                          ) : (
+                            <span className="text-muted-foreground">-</span>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          {lead.moatScore !== null ? (
+                            <div className="flex flex-col gap-1">
+                              <span className="font-semibold">{lead.moatScore}/200</span>
+                              {lead.missionAlignment !== null && (
+                                <div className="text-xs text-muted-foreground space-y-0.5">
+                                  <div>Mission: {lead.missionAlignment}/50</div>
+                                  <div>Leadership: {lead.organicLeadership}/50</div>
+                                  <div>Engagement: {lead.authenticEngagement}/50</div>
+                                  <div>Identity: {lead.tribalIdentity}/50</div>
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="text-muted-foreground">-</span>
+                          )}
+                        </TableCell>
+                        <TableCell>
                           {lead.totalScore !== null ? (
-                            <span className="font-semibold">{lead.totalScore}</span>
+                            <span className="font-semibold">{lead.totalScore}/300</span>
                           ) : (
                             <span className="text-muted-foreground">-</span>
                           )}
