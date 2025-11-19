@@ -14,7 +14,7 @@ export default function Hero() {
       
       <div className="relative z-10 px-6 lg:px-12 max-w-6xl mx-auto text-center">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8 text-white tracking-tight" data-testid="text-hero-headline">
-          Build the moat AI cannot cross
+          Build The Moat AI Cannot Cross
         </h1>
         <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
           We help founder-led businesses build AI-proof competitive moats through community. Turn customers into defensible communities that competitors cannot copy.
