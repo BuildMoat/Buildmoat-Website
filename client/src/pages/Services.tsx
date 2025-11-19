@@ -10,8 +10,8 @@ export default function Services() {
   const services = [
     {
       category: "Where You Start",
-      title: "MOAT Blueprint Session",
-      description: "A focused strategic diagnostic to determine if community can become your defensible moat - and how to activate it within 90 days.",
+      title: "MOAT Blueprint Session: Moat-Building Strategy Workshop",
+      description: "A focused moat-building strategy workshop to determine if community can become your defensible moat - and how to activate it within 90 days.",
       benefits: [
         "Clear go/no-go decision on community as strategy",
         "An identity-based community positioning statement",
@@ -25,8 +25,8 @@ export default function Services() {
     },
     {
       category: "Build the Foundation",
-      title: "MOAT Foundation Build",
-      description: "We guide you through designing, launching, and activating your community from zero into a functioning, identity-led network.",
+      title: "MOAT Foundation Build: Community Strategy for AI-Native Startups",
+      description: "Our AI-proof community design service guides you through designing, launching, and activating your community from zero into a functioning, identity-led network.",
       benefits: [
         "Community positioning & purpose design",
         "Founding member identification & outreach strategy",
@@ -73,8 +73,8 @@ export default function Services() {
     },
     {
       category: "Strengthen & Scale",
-      title: "MOAT Strategic Advisory",
-      description: "Ongoing strategic partnership to ensure your community evolves into a true competitive moat, not a marketing channel.",
+      title: "MOAT Strategic Advisory: Community-Led Growth Advisory",
+      description: "Our community-led growth advisory provides ongoing strategic partnership to ensure your community evolves into a true competitive moat, not a marketing channel.",
       benefits: [
         "Monthly strategic steering sessions",
         "Defensibility scoring & executive reporting",
@@ -112,10 +112,10 @@ export default function Services() {
           {/* Hero Section */}
           <div className="mb-16 max-w-4xl">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-services-headline">
-              Strategic Community Services for AI-Proof Competitive Advantage
+              Community Consulting for Startups: AI-Proof Community Design Services
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              We help founder-led and growth-stage organizations build communities that function as defensible moats - reducing CAC, increasing loyalty, and making price competition irrelevant.
+              We help founder-led businesses and AI-native startups build a community moat for your product through community strategy, moat-building strategy workshops, and community-led growth advisory that make price competition irrelevant.
             </p>
             <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
               <Button 
