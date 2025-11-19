@@ -25,7 +25,7 @@ export default function Services() {
     },
     {
       category: "Build the Foundation",
-      title: "MOAT Foundation Build: Community Strategy for AI-Native Startups",
+      title: "MOAT Foundation Build: Community Strategy for Established Businesses",
       description: "Our AI-proof community design service guides you through designing, launching, and activating your community from zero into a functioning, identity-led network.",
       benefits: [
         "Community positioning & purpose design",
@@ -112,21 +112,21 @@ export default function Services() {
           {/* Hero Section */}
           <div className="mb-16 max-w-4xl">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-services-headline">
-              Community Consulting for Startups: AI-Proof Community Design Services
+              Strategic Business Consulting: Building AI-Proof Competitive Advantages Through Community Moats
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              We help founder-led businesses and AI-native startups build a community moat for your product through community strategy, moat-building strategy workshops, and community-led growth advisory that make price competition irrelevant.
+              We help established businesses build a community moat for your product through community strategy, moat-building strategy workshops, and community-led growth advisory that make price competition irrelevant.
             </p>
-            <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+            <Link href="/assessment">
               <Button 
                 variant="default" 
                 className="rounded-full px-8 py-6 text-base group"
                 data-testid="button-services-cta"
               >
-                <span>Book a Moat Fit Call</span>
+                <span>Take Readiness Assessment</span>
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-            </a>
+            </Link>
           </div>
 
           {/* Services Grid */}
