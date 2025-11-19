@@ -188,7 +188,7 @@ export default function Assessment() {
                 THE MOAT READINESS ASSESSMENT
               </h2>
               <h3 className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                How exposed are you to AI disruption, and what community moat can you build to defend yourself?
+                How exposed are you to AI commoditization of products? Discover how to build a moat in the AI era when AI copies your product.
               </h3>
               <div className="flex items-center justify-center gap-3 text-sm text-muted-foreground pt-4">
                 <span className="flex items-center gap-1.5">
@@ -213,11 +213,11 @@ export default function Assessment() {
                   <ul className="space-y-3">
                     <li className="flex items-start">
                       <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0" />
-                      <span className="text-lg"><strong>Your Threat Score (0-100):</strong> How vulnerable you are to AI commoditization</span>
+                      <span className="text-lg"><strong>Your Threat Score (0-100):</strong> Measure AI commoditization and competitive advantage risk when AI copies your product</span>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0" />
-                      <span className="text-lg"><strong>Your MOAT Score (0-200):</strong> What defensible community advantage you can build</span>
+                      <span className="text-lg"><strong>Your MOAT Score (0-200):</strong> Product moats vs AI competitors - what community as a defensible advantage you can build</span>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle2 className="w-5 h-5 mr-3 mt-1 flex-shrink-0" />
@@ -252,15 +252,15 @@ export default function Assessment() {
             <div className="grid md:grid-cols-2 gap-8">
               <Card>
                 <CardContent className="pt-6">
-                  <h3 className="text-xl font-bold mb-4">THREAT ASSESSMENT</h3>
+                  <h3 className="text-xl font-bold mb-4">THREAT ASSESSMENT: Product Moats vs AI Competitors</h3>
                   <ul className="space-y-3 text-muted-foreground">
                     <li className="flex items-start">
                       <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
-                      <span>How fast competitors can replicate your features</span>
+                      <span>How fast AI competitors can replicate your features</span>
                     </li>
                     <li className="flex items-start">
                       <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
-                      <span>Customer switching behavior and loyalty</span>
+                      <span>Losing product differentiation to AI and customer loyalty</span>
                     </li>
                     <li className="flex items-start">
                       <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
@@ -268,7 +268,7 @@ export default function Assessment() {
                     </li>
                     <li className="flex items-start">
                       <ArrowRight className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
-                      <span>Timeline until commoditization</span>
+                      <span>Timeline until AI commoditization</span>
                     </li>
                   </ul>
                 </CardContent>
