@@ -44,7 +44,7 @@ export default function OurApproachNew() {
             <CardContent className="p-8">
               <div className="space-y-3 text-lg">
                 <p>This is not community management.</p>
-                <p className="font-bold text-xl">This is community-led growth strategy for defensible startups in the age of AI.</p>
+                <p className="font-bold text-xl">This is community-led growth strategy for defensible businesses in the age of AI.</p>
               </div>
             </CardContent>
           </Card>

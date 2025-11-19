@@ -77,7 +77,7 @@ export default function MoatFramework() {
           <section className="mb-20">
             <h2 className="text-4xl md:text-5xl font-bold mb-8">What Is The MOAT Framework for Product Development?</h2>
             <p className="text-xl opacity-80 mb-6 leading-relaxed">
-              The MOAT Framework is a community-led product development framework and practical system for building defensible startups in the age of AI through community-based competitive advantage.
+              The MOAT Framework is a community-led product development framework and practical system for building defensible businesses in the age of AI through community-based competitive advantage.
             </p>
             <p className="text-xl opacity-80 mb-4 leading-relaxed">In an environment where AI commoditization means AI can:</p>
             <ul className="text-xl opacity-80 mb-6 ml-6 space-y-2">
