@@ -13,7 +13,7 @@ export default function OurApproachNew() {
     <section className="py-16 px-6 lg:px-12">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-8" data-testid="text-approach-headline">
-          Our Approach
+          Our Approach: The MOAT Framework
         </h2>
         
         <div className="space-y-8">
@@ -21,13 +21,13 @@ export default function OurApproachNew() {
             <CardContent className="p-8">
               <div className="space-y-4 text-lg">
                 <p>We don't "grow communities."</p>
-                <p className="font-bold text-xl">We design competitive moats around shared identity and belief.</p>
+                <p className="font-bold text-xl">We design AI-proof competitive moats around shared identity and belief using community-led product development.</p>
               </div>
             </CardContent>
           </Card>
 
           <div>
-            <h3 className="text-xl font-semibold mb-6">The Moat Framework focuses on:</h3>
+            <h3 className="text-xl font-semibold mb-6">The MOAT Framework for community moat building focuses on:</h3>
             <div className="grid md:grid-cols-2 gap-6">
               {framework.map((item, index) => (
                 <Card key={index} className="hover-elevate" data-testid={`framework-item-${index}`}>
@@ -44,7 +44,7 @@ export default function OurApproachNew() {
             <CardContent className="p-8">
               <div className="space-y-3 text-lg">
                 <p>This is not community management.</p>
-                <p className="font-bold text-xl">This is strategic defensibility.</p>
+                <p className="font-bold text-xl">This is community-led growth strategy for defensible startups in the age of AI.</p>
               </div>
             </CardContent>
           </Card>

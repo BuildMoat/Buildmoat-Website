@@ -5,10 +5,10 @@ export default function FinalCTA() {
     <section className="py-32 px-6 lg:px-12 bg-foreground text-background">
       <div className="max-w-6xl mx-auto text-center">
         <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8">
-          Ready to build your<br />competitive moat?
+          Ready to build a community moat<br />around your product?
         </h2>
         <p className="text-lg md:text-xl mb-12 text-background/80 max-w-2xl mx-auto">
-          Book a Moat Fit Call to discover if community can become your strategic advantage.
+          Book a Moat Fit Call to discover how community-led competitive advantage can protect your product in the AI era.
         </p>
         <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
           <button 

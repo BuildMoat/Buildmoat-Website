@@ -14,10 +14,10 @@ export default function Hero() {
       
       <div className="relative z-10 px-6 lg:px-12 max-w-6xl mx-auto text-center">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8 text-white tracking-tight" data-testid="text-hero-headline">
-          AI is commoditising your category.<br />Build a moat before you need one.
+          AI commoditization is erasing your competitive advantage.<br />Build a community moat before you need one.
         </h1>
         <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
-          We help founder-led businesses build AI-proof competitive moats by turning customers into communities competitors cannot copy.
+          We help founder-led businesses build AI-proof competitive moats through community. Turn customers into defensible communities that competitors cannot copy.
         </p>
         <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
           <Button 

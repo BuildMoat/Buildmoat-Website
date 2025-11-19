@@ -19,13 +19,13 @@ export default function StrategicThreatNew() {
     <section className="py-16 px-6 lg:px-12">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-8" data-testid="text-threat-headline">
-          The Strategic Threat
+          The Strategic Threat: AI Commoditization of Products
         </h2>
         
         <div className="grid md:grid-cols-2 gap-8">
           <Card className="hover-elevate">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-6">AI is collapsing differentiation.</h3>
+              <h3 className="text-2xl font-bold mb-6">Losing product differentiation to AI.</h3>
               <div className="space-y-3">
                 {threats.map((threat, index) => (
                   <p key={index} className="text-base text-muted-foreground" data-testid={`threat-${index}`}>
