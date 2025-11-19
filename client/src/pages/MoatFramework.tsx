@@ -75,20 +75,20 @@ export default function MoatFramework() {
 
           {/* What Is Section */}
           <section className="mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold mb-8">What Is The MOAT Framework?</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-8">What Is The MOAT Framework for Product Development?</h2>
             <p className="text-xl opacity-80 mb-6 leading-relaxed">
-              The MOAT Framework is a practical, repeatable system for building defensible businesses through community-based competitive advantage.
+              The MOAT Framework is a community-led product development framework and practical system for building defensible startups in the age of AI through community-based competitive advantage.
             </p>
-            <p className="text-xl opacity-80 mb-4 leading-relaxed">In an environment where AI can:</p>
+            <p className="text-xl opacity-80 mb-4 leading-relaxed">In an environment where AI commoditization means AI can:</p>
             <ul className="text-xl opacity-80 mb-6 ml-6 space-y-2">
-              <li>Copy features</li>
-              <li>Automate operations</li>
-              <li>Erase cost advantages</li>
+              <li>Copy features instantly</li>
+              <li>Automate operations faster</li>
+              <li>Erase cost advantages overnight</li>
             </ul>
             <p className="text-xl font-medium opacity-90 mb-8 leading-relaxed">
-              community becomes the moat that remains.
+              community as a moat becomes the only defensible advantage that remains.
             </p>
-            <p className="text-xl opacity-80 mb-8 leading-relaxed">The framework is built on four pillars.</p>
+            <p className="text-xl opacity-80 mb-8 leading-relaxed">The MOAT Framework community moat is built on four strategic pillars.</p>
 
             {/* Four Pillars Grid */}
             <div className="grid md:grid-cols-2 gap-6 mb-12">
@@ -170,9 +170,9 @@ export default function MoatFramework() {
 
           {/* Origins Section */}
           <section className="mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold mb-8">Origins: From Economic Moats To Community Moats</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-8">Origins: How to Build a Moat in the AI Era</h2>
             <p className="text-xl opacity-80 mb-6 leading-relaxed">
-              For more than three decades, Warren Buffett's economic moat concept helped investors identify companies with durable advantages.
+              For more than three decades, Warren Buffett's economic moat concept helped investors identify companies with durable advantages. But AI commoditization and competitive advantage now require a different approach.
             </p>
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               <div>
@@ -341,13 +341,13 @@ export default function MoatFramework() {
 
           {/* How It Works Section */}
           <section className="mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold mb-12">How The MOAT Framework Works In Practice</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-12">How The MOAT Framework Works: Community-Led Growth Framework</h2>
             
             {/* Community Moats Compound */}
             <div className="mb-12">
-              <h3 className="text-3xl font-bold mb-6">Community Moats Compound</h3>
+              <h3 className="text-3xl font-bold mb-6">How to Build a Community Moat Around Your Product</h3>
               <p className="text-xl opacity-80 mb-6 leading-relaxed">
-                Community moats grow stronger as the community expands. Every additional aligned member increases the value of the whole.
+                Community-led moats grow stronger as the community expands. Every additional aligned member increases the value of the whole. This is the essence of community-led retention strategy.
               </p>
               <p className="text-lg opacity-80 mb-4 leading-relaxed">A typical trajectory:</p>
               <ul className="text-lg opacity-80 ml-6 space-y-2">
@@ -385,8 +385,8 @@ export default function MoatFramework() {
 
             {/* The Growth Flywheel */}
             <div className="mb-12">
-              <h3 className="text-3xl font-bold mb-6">The Growth Flywheel</h3>
-              <p className="text-xl opacity-80 mb-6 leading-relaxed">The framework creates a self reinforcing flywheel:</p>
+              <h3 className="text-3xl font-bold mb-6">The Community-Led Growth Flywheel</h3>
+              <p className="text-xl opacity-80 mb-6 leading-relaxed">The MOAT Framework for product development creates a self reinforcing community-led growth framework:</p>
               <Card>
                 <CardContent className="p-8">
                   <ol className="text-lg opacity-80 space-y-3 ml-6">
