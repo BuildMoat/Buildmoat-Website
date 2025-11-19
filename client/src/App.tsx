@@ -16,6 +16,7 @@ import Resources from "@/pages/Resources";
 import FAQ from "@/pages/FAQ";
 import Assessment from "@/pages/Assessment";
 import ProductAssessment from "@/pages/ProductAssessment";
+import MoatFramework from "@/pages/MoatFramework";
 import Admin from "@/pages/Admin";
 import ProductAdmin from "@/pages/ProductAdmin";
 import Login from "@/pages/Login";
@@ -46,6 +47,7 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/resources" component={Resources} />
       <Route path="/faq" component={FAQ} />
+      <Route path="/moat-framework" component={MoatFramework} />
       <Route path="/assessment" component={Assessment} />
       <Route path="/product-assessment" component={ProductAssessment} />
       <Route path="/admin" component={Admin} />
