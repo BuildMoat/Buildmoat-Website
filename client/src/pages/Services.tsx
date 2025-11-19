@@ -112,7 +112,7 @@ export default function Services() {
           {/* Hero Section */}
           <div className="mb-16 max-w-4xl">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-services-headline">
-              Strategic Business Consulting: Building AI-Proof Competitive Advantages Through Community Moats
+              From Commoditized Features To Defensible Community
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
               We help established businesses build a community moat for your product through community strategy, moat-building strategy workshops, and community-led growth advisory that make price competition irrelevant.
