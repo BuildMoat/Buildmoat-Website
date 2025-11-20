@@ -115,18 +115,8 @@ export default function Services() {
               From Commoditized Features To Defensible Community
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              We help established businesses build a community moat for your product through community strategy, moat-building strategy workshops, and community-led growth advisory that make price competition irrelevant.
+              MOAT Audits, transformation programs, and strategic advisory for £1M-£50M businesses facing AI commoditization.
             </p>
-            <Link href="/assessment">
-              <Button 
-                variant="default" 
-                className="rounded-full px-8 py-6 text-base group"
-                data-testid="button-services-cta"
-              >
-                <span>Take Readiness Assessment</span>
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </Link>
           </div>
 
           {/* Services Grid */}
