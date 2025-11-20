@@ -6,6 +6,7 @@ Build Moat is a strategic consulting website focused on helping established busi
 
 ## Recent Changes (November 2025)
 
+- **Google Analytics Integration**: Implemented GA4 tracking with measurement ID G-E0N28WEC59, including automatic SPA page view tracking on route changes
 - **Hero Section Updated**: Main page hero now features "Build The Moat AI Cannot Cross" with metrics-focused subheadline emphasizing 30-50% CAC reduction and category leadership for £1M-£50M businesses
 - **Services Page Updated**: Hero subheadline changed to "MOAT Audits, transformation programs, and strategic advisory for £1M-£50M businesses facing AI commoditization" with CTA button removed for cleaner design
 - **FAQ Page Expansion**: Comprehensive FAQ page with 19 questions across 5 categories (About The MOAT Framework, Timeline & Results, Applicability & Fit, Working With BuildMoat, Still Unsure?)
