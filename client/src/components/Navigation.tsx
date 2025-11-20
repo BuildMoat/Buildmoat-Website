@@ -67,7 +67,7 @@ export default function Navigation() {
               className="hidden md:block px-6 py-3 text-sm rounded-full"
               data-testid="button-book-assessment"
             >
-              Book Assessment
+              Book Audit Session
             </Button>
           </a>
 
