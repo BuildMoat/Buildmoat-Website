@@ -4,8 +4,66 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowRight, Check } from "lucide-react";
+import { useEffect } from "react";
 
 export default function CommunityAudit() {
+  // SEO: Set page title and meta description with cleanup
+  useEffect(() => {
+    // Save original values
+    const originalTitle = document.title;
+    const metaDescription = document.querySelector('meta[name="description"]');
+    const originalDescription = metaDescription?.getAttribute("content") || "";
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const originalOgTitle = ogTitle?.getAttribute("content") || "";
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    const originalOgDescription = ogDescription?.getAttribute("content") || "";
+    const twitterTitle = document.querySelector('meta[property="twitter:title"]');
+    const originalTwitterTitle = twitterTitle?.getAttribute("content") || "";
+    const twitterDescription = document.querySelector('meta[property="twitter:description"]');
+    const originalTwitterDescription = twitterDescription?.getAttribute("content") || "";
+
+    // Set new values
+    document.title = "Community Strategy Audit - Strengthen Your Existing Community | Build Moat";
+    
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        "Transform your existing community into a defensible strategic moat using The MOAT Framework™. Deep analysis and 90-day roadmap for £1M-£50M businesses."
+      );
+    }
+
+    if (ogTitle) {
+      ogTitle.setAttribute("content", "Community Strategy Audit - Strengthen Your Existing Community");
+    }
+
+    if (ogDescription) {
+      ogDescription.setAttribute(
+        "content",
+        "Transform your existing community into a defensible strategic moat using The MOAT Framework™. Deep analysis and 90-day roadmap for £1M-£50M businesses."
+      );
+    }
+
+    if (twitterTitle) {
+      twitterTitle.setAttribute("content", "Community Strategy Audit - Strengthen Your Existing Community");
+    }
+
+    if (twitterDescription) {
+      twitterDescription.setAttribute(
+        "content",
+        "Transform your existing community into a defensible strategic moat using The MOAT Framework™."
+      );
+    }
+
+    // Cleanup: Restore original values when component unmounts
+    return () => {
+      document.title = originalTitle;
+      if (metaDescription) metaDescription.setAttribute("content", originalDescription);
+      if (ogTitle) ogTitle.setAttribute("content", originalOgTitle);
+      if (ogDescription) ogDescription.setAttribute("content", originalOgDescription);
+      if (twitterTitle) twitterTitle.setAttribute("content", originalTwitterTitle);
+      if (twitterDescription) twitterDescription.setAttribute("content", originalTwitterDescription);
+    };
+  }, []);
   const whatWeDo = [
     {
       number: "1",

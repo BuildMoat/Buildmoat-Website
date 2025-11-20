@@ -22,8 +22,9 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link href="/assessment">
             <Button 
+              size="lg"
               variant="default" 
-              className="text-base px-10 py-6 rounded-full border-4 border-white"
+              className="backdrop-blur-md bg-black/40 text-white"
               data-testid="button-hero-assessment"
             >
               Take MOAT Readiness Assessment
@@ -31,8 +32,9 @@ export default function Hero() {
           </Link>
           <Link href="/community-audit">
             <Button 
+              size="lg"
               variant="outline" 
-              className="text-base px-10 py-6 rounded-full border-4 border-white bg-white/10 backdrop-blur-md text-white hover:bg-white/20"
+              className="backdrop-blur-md bg-black/40 text-white"
               data-testid="button-hero-community-audit"
             >
               Audit Your Community Strategy
