@@ -26,9 +26,14 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
+import { initGA } from "./lib/analytics";
+import { useAnalytics } from "./hooks/use-analytics";
 
 function Router() {
   const [location] = useLocation();
+
+  // Track page views when routes change (Google Analytics integration)
+  useAnalytics();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -63,6 +68,15 @@ function Router() {
 }
 
 function App() {
+  // Initialize Google Analytics when app loads (Google Analytics integration)
+  useEffect(() => {
+    if (!import.meta.env.VITE_GA_MEASUREMENT_ID) {
+      console.warn('Missing required Google Analytics key: VITE_GA_MEASUREMENT_ID');
+    } else {
+      initGA();
+    }
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
