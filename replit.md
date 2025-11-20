@@ -2,7 +2,16 @@
 
 ## Overview
 
-Build Moat is a marketing and consulting website focused on helping founder-led businesses create AI-proof competitive advantages through strategic community design. The platform introduces the MOAT Framework, a methodology for transforming customers into loyal, defensible communities. It is a full-stack TypeScript application with a React frontend and Express backend, designed to showcase community strategy services and facilitate client engagement through consultation bookings. The project's ambition is to provide services that enable businesses to build unique, community-driven competitive moats that are resilient to AI commoditization.
+Build Moat is a strategic consulting website focused on helping established businesses (£1M-£50M revenue) create AI-proof competitive advantages through strategic community design. The platform introduces the MOAT Framework™, a trademarked methodology for transforming customers into loyal, defensible communities. It is a full-stack TypeScript application with a React frontend and Express backend, designed to showcase community strategy services and facilitate client engagement through consultation bookings. The project's ambition is to provide services that enable businesses to build unique, community-driven competitive moats that are resilient to AI commoditization.
+
+## Recent Changes (November 2025)
+
+- **Hero Section Updated**: Main page hero now features "Build The Moat AI Cannot Cross" with metrics-focused subheadline emphasizing 30-50% CAC reduction and category leadership for £1M-£50M businesses
+- **Services Page Updated**: Hero subheadline changed to "MOAT Audits, transformation programs, and strategic advisory for £1M-£50M businesses facing AI commoditization" with CTA button removed for cleaner design
+- **FAQ Page Expansion**: Comprehensive FAQ page with 19 questions across 5 categories (About The MOAT Framework, Timeline & Results, Applicability & Fit, Working With BuildMoat, Still Unsure?)
+- **SEO Optimization**: Complete site-wide SEO optimization with meta tags, Open Graph, Twitter cards, and natural keyword integration
+- **Positioning Shift**: All "startup" references removed site-wide, repositioned for established businesses (£1M-£50M revenue)
+- **Framework Page Enhancement**: Full author details added (Emeka Ogbonnaya with LinkedIn link, profile image, and links to Broxtown, Hertstown, and The MOAT newsletter)
 
 ## User Preferences
 
