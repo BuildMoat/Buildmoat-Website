@@ -40,8 +40,10 @@ export const trackPageView = (url: string) => {
   const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
   if (!measurementId) return;
   
-  window.gtag('config', measurementId, {
-    page_path: url
+  // Send page_view event for SPA navigation
+  window.gtag('event', 'page_view', {
+    page_path: url,
+    page_title: document.title
   });
 };
 
