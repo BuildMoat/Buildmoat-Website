@@ -19,15 +19,26 @@ export default function Hero() {
         <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
           Strategic consulting to help £1M-£50M businesses build community-based competitive moats that reduce CAC by 30-50% and achieve category leadership.
         </p>
-        <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
-          <Button 
-            variant="default" 
-            className="text-base px-10 py-6 rounded-full border-4 border-white"
-            data-testid="button-hero-cta"
-          >
-            Book a Moat Fit Call
-          </Button>
-        </a>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <Link href="/assessment">
+            <Button 
+              variant="default" 
+              className="text-base px-10 py-6 rounded-full border-4 border-white"
+              data-testid="button-hero-assessment"
+            >
+              Take MOAT Readiness Assessment
+            </Button>
+          </Link>
+          <Link href="/community-audit">
+            <Button 
+              variant="outline" 
+              className="text-base px-10 py-6 rounded-full border-4 border-white bg-white/10 backdrop-blur-md text-white hover:bg-white/20"
+              data-testid="button-hero-community-audit"
+            >
+              Audit Your Community Strategy
+            </Button>
+          </Link>
+        </div>
       </div>
     </section>
   );
