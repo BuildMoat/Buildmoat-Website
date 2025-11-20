@@ -11,6 +11,7 @@ import FoundationBuild from "@/pages/FoundationBuild";
 import TransformationProgram from "@/pages/TransformationProgram";
 import ProductTransformation from "@/pages/ProductTransformation";
 import StrategicAdvisory from "@/pages/StrategicAdvisory";
+import CommunityAudit from "@/pages/CommunityAudit";
 import Contact from "@/pages/Contact";
 import Resources from "@/pages/Resources";
 import FAQ from "@/pages/FAQ";
@@ -49,6 +50,7 @@ function Router() {
       <Route path="/services/transformation-program" component={TransformationProgram} />
       <Route path="/services/product-transformation" component={ProductTransformation} />
       <Route path="/services/strategic-advisory" component={StrategicAdvisory} />
+      <Route path="/community-audit" component={CommunityAudit} />
       <Route path="/contact" component={Contact} />
       <Route path="/resources" component={Resources} />
       <Route path="/faq" component={FAQ} />
