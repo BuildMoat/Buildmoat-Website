@@ -54,7 +54,7 @@ export default function OurApproach() {
             </div>
             
             <div className="space-y-5">
-              <p className="font-bold mb-6">The MOAT Framework:</p>
+              <p className="font-bold mb-6">The MOAT Framework<sup>™</sup>:</p>
               {framework.map((item, index) => {
                 const Icon = item.icon;
                 return (

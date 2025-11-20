@@ -260,7 +260,7 @@ function getProductAssessmentEmailTemplate(
         "Rethink metrics: Add community health metrics to your dashboard NOW"
       ],
       ctaText: "Book Emergency Strategy Call",
-      urgency: "You need strategic intervention. The MOAT Framework implementation isn't optional—it's survival."
+      urgency: "You need strategic intervention. The MOAT Framework™ implementation isn't optional—it's survival."
     },
     high: {
       subject: `Your Product AI Risk Score: ${score}/60 - HIGH RISK`,

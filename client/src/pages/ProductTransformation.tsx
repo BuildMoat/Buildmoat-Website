@@ -17,7 +17,7 @@ export default function ProductTransformation() {
     {
       title: "Team Capability",
       items: [
-        "Product Managers certified in the MOAT Framework",
+        "Product Managers certified in The MOAT Framework<sup>™</sup>",
         "Enhanced Agile playbook (user stories, backlog, sprint planning)",
         "Design pattern library for community-driven features",
         "Self-sufficient teams sustaining MOAT practices"
@@ -98,7 +98,7 @@ export default function ProductTransformation() {
               We work directly inside your Agile workflows—sprint planning, backlog grooming, user stories, standups—to systematically replace commoditizable features with community-building infrastructure.
             </p>
             <p className="text-lg leading-relaxed">
-              This isn't a separate "community initiative." It's a complete transformation of how your product teams think, plan, and ship—embedding the MOAT Framework directly into your existing practices.
+              This isn't a separate "community initiative." It's a complete transformation of how your product teams think, plan, and ship—embedding The MOAT Framework<sup>™</sup> directly into your existing practices.
             </p>
           </div>
 
@@ -145,7 +145,7 @@ export default function ProductTransformation() {
                     </div>
                     <div className="flex items-start gap-3">
                       <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                      <p className="text-base">Includes all MOAT Framework training and certification</p>
+                      <p className="text-base">Includes all MOAT Framework<sup>™</sup> training and certification</p>
                     </div>
                     <div className="flex items-start gap-3">
                       <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />

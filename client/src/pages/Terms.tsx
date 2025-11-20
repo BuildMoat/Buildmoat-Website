@@ -19,7 +19,7 @@ export default function Terms() {
             <p>
               Build Moat provides strategic consultancy services focused on helping founder-led 
               businesses build defensible competitive advantages through community design. Our 
-              services include the MOAT Framework methodology, assessments, and consulting.
+              services include The MOAT Framework<sup>™</sup> methodology, assessments, and consulting.
             </p>
           </section>
 
@@ -102,7 +102,7 @@ export default function Terms() {
               property laws.
             </p>
             <p className="mb-4">
-              The MOAT Framework and related methodologies are proprietary to Build Moat. 
+              The MOAT Framework<sup>™</sup> and related methodologies are proprietary to Build Moat. 
               Client deliverables and ownership of work product will be specified in individual 
               service agreements.
             </p>

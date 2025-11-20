@@ -12,7 +12,7 @@ export default function WorksSection() {
       image: threatImage,
     },
     {
-      title: "The MOAT Framework",
+      title: "The MOAT Framework™",
       category: "Strategy",
       description: "A systematic approach to building defensible community moats",
       image: frameworkImage,

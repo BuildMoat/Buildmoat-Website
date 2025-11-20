@@ -128,9 +128,9 @@ export default function About() {
 
           {/* The MOAT Framework */}
           <div className="mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold mb-6">The MOAT Framework</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-6">The MOAT Framework<sup>™</sup></h2>
             <p className="text-lg mb-6">
-              We developed the MOAT Framework to help organizations build communities that serve as defensible business moats:
+              We developed The MOAT Framework<sup>™</sup> to help organizations build communities that serve as defensible business moats:
             </p>
             <Card className="hover-elevate">
               <CardContent className="p-0">

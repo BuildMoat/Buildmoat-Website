@@ -29,11 +29,11 @@ export default function FAQ() {
           <Accordion type="multiple" defaultValue={["about-moat-framework"]} className="space-y-6">
             {/* Category 1: About The MOAT Framework */}
             <div className="border border-foreground/10 rounded-sm p-6" data-testid="category-moat-framework">
-              <h2 className="text-2xl font-bold mb-6">About The MOAT Framework</h2>
+              <h2 className="text-2xl font-bold mb-6">About The MOAT Framework<sup>™</sup></h2>
               <Accordion type="single" collapsible className="space-y-4">
                 <AccordionItem value="trademarked" className="border-b border-foreground/10">
                   <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline" data-testid="question-trademarked">
-                    Is The MOAT Framework trademarked?
+                    Is The MOAT Framework<sup>™</sup> trademarked?
                   </AccordionTrigger>
                   <AccordionContent className="text-base text-muted-foreground pt-4 pb-2">
                     Yes. The MOAT Framework™ is a trademark of BuildMoat. The acronym and structure (Mission Alignment, Organic Leadership, Authentic Engagement, Tribal Identity) are original to BuildMoat.
@@ -42,7 +42,7 @@ export default function FAQ() {
 
                 <AccordionItem value="what-is-moat-framework" className="border-b border-foreground/10">
                   <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline" data-testid="question-moat-framework">
-                    What is the MOAT Framework?
+                    What is The MOAT Framework<sup>™</sup>?
                   </AccordionTrigger>
                   <AccordionContent className="text-base text-muted-foreground pt-4 pb-2">
                     <div className="space-y-3">
@@ -62,7 +62,7 @@ export default function FAQ() {
                   <AccordionContent className="text-base text-muted-foreground pt-4 pb-2">
                     <div className="space-y-3">
                       <p>Buffett's idea helps investors identify defensible companies.</p>
-                      <p className="font-semibold">The MOAT Framework helps builders create defensible companies.</p>
+                      <p className="font-semibold">The MOAT Framework<sup>™</sup> helps builders create defensible companies.</p>
                       <p>Both are useful, and they complement each other. Traditional moats matter less as AI removes structural advantages. Community moats matter more as identity and belonging become the real sources of defensibility.</p>
                     </div>
                   </AccordionContent>
@@ -82,7 +82,7 @@ export default function FAQ() {
 
                 <AccordionItem value="applies-to-every-company" className="border-b-0">
                   <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline" data-testid="question-applies-every-company">
-                    Does the MOAT Framework apply to every company?
+                    Does The MOAT Framework<sup>™</sup> apply to every company?
                   </AccordionTrigger>
                   <AccordionContent className="text-base text-muted-foreground pt-4 pb-2">
                     <div className="space-y-3">

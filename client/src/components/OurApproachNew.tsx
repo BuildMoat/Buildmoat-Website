@@ -13,7 +13,7 @@ export default function OurApproachNew() {
     <section className="py-16 px-6 lg:px-12">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-8" data-testid="text-approach-headline">
-          Our Approach: The MOAT Framework
+          Our Approach: The MOAT Framework<sup>™</sup>
         </h2>
         
         <div className="space-y-8">
@@ -27,7 +27,7 @@ export default function OurApproachNew() {
           </Card>
 
           <div>
-            <h3 className="text-xl font-semibold mb-6">The MOAT Framework for community moat building focuses on:</h3>
+            <h3 className="text-xl font-semibold mb-6">The MOAT Framework<sup>™</sup> for community moat building focuses on:</h3>
             <div className="grid md:grid-cols-2 gap-6">
               {framework.map((item, index) => (
                 <Card key={index} className="hover-elevate" data-testid={`framework-item-${index}`}>

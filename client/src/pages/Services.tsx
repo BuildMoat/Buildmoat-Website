@@ -62,7 +62,7 @@ export default function Services() {
       description: "A 12-week embedded programme that transforms product teams from shipping features to building defensible community moats. Integrated seamlessly into your existing Agile practices.",
       benefits: [
         "Strategic Clarity: Audit revealing which features AI will commoditize vs. what builds lasting moats",
-        "Team Capability: Product Managers certified in the MOAT Framework with enhanced Agile playbook",
+        "Team Capability: Product Managers certified in The MOAT Framework<sup>™</sup> with enhanced Agile playbook",
         "Measurable Impact: 15–25 community features shipped with live dashboard tracking",
         "Competitive Advantage: Network effects that scale with growth and tribal identity creating emotional switching costs"
       ],
