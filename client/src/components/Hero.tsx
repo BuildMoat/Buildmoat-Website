@@ -24,7 +24,7 @@ export default function Hero() {
             <Button 
               size="lg"
               variant="default" 
-              className="backdrop-blur-md bg-white text-black font-bold border-2 border-white rounded-full hover:bg-black hover:text-white transition-colors duration-300"
+              className="backdrop-blur-md bg-white text-black font-bold border-2 border-white rounded-full hover:bg-black hover:text-white transition-colors duration-300 px-10 py-6 text-lg"
               data-testid="button-hero-services"
             >
               How Can We Help You?
@@ -34,7 +34,7 @@ export default function Hero() {
             <Button 
               size="lg"
               variant="outline" 
-              className="backdrop-blur-md bg-black/40 text-white font-bold border-2 border-white rounded-full hover:bg-white hover:text-black transition-colors duration-300"
+              className="backdrop-blur-md bg-black/40 text-white font-bold border-2 border-white rounded-full hover:bg-white hover:text-black transition-colors duration-300 px-10 py-6 text-lg"
               data-testid="button-hero-assessment"
             >
               Take MOAT Readiness Assessment
