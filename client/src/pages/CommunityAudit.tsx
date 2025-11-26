@@ -23,34 +23,34 @@ export default function CommunityAudit() {
     const originalTwitterDescription = twitterDescription?.getAttribute("content") || "";
 
     // Set new values
-    document.title = "Community Strategy Audit - Strengthen Your Existing Community | Build Moat";
+    document.title = "MOAT Audit Session - 60-Minute Strategic Diagnostic | Build Moat";
     
     if (metaDescription) {
       metaDescription.setAttribute(
         "content",
-        "Transform your existing community into a defensible strategic moat using The MOAT Framework™. Deep analysis and 90-day roadmap for £1M-£50M businesses."
+        "Identify where your business is vulnerable and what you must build to create a defensible moat. 60-minute strategic diagnostic with personalized roadmap."
       );
     }
 
     if (ogTitle) {
-      ogTitle.setAttribute("content", "Community Strategy Audit - Strengthen Your Existing Community");
+      ogTitle.setAttribute("content", "MOAT Audit Session - 60-Minute Strategic Diagnostic");
     }
 
     if (ogDescription) {
       ogDescription.setAttribute(
         "content",
-        "Transform your existing community into a defensible strategic moat using The MOAT Framework™. Deep analysis and 90-day roadmap for £1M-£50M businesses."
+        "Identify where your business is vulnerable and what you must build to create a defensible moat. 60-minute strategic diagnostic with personalized roadmap."
       );
     }
 
     if (twitterTitle) {
-      twitterTitle.setAttribute("content", "Community Strategy Audit - Strengthen Your Existing Community");
+      twitterTitle.setAttribute("content", "MOAT Audit Session - 60-Minute Strategic Diagnostic");
     }
 
     if (twitterDescription) {
       twitterDescription.setAttribute(
         "content",
-        "Transform your existing community into a defensible strategic moat using The MOAT Framework™."
+        "Strategic diagnostic to identify vulnerabilities and build defensible competitive advantage."
       );
     }
 
@@ -64,78 +64,6 @@ export default function CommunityAudit() {
       if (twitterDescription) twitterDescription.setAttribute("content", originalTwitterDescription);
     };
   }, []);
-  const whatWeDo = [
-    {
-      number: "1",
-      title: "Assess the strategic strength of your current community",
-      description: "We analyse your customer base, engagement patterns and behavioural signals to identify:",
-      points: [
-        "Hidden advocates",
-        "Weak points in your community structure",
-        "Opportunities to drive defensibility",
-        "Gaps between activity and business outcomes"
-      ]
-    },
-    {
-      number: "2",
-      title: "Apply The MOAT Framework™ to strengthen your foundations",
-      description: "We help you build the four pillars within your existing community:",
-      points: [
-        "Mission Alignment – ensure members share the same beliefs",
-        "Organic Leadership – activate advocates who recruit and teach",
-        "Authentic Engagement – deepen peer-to-peer connection",
-        "Tribal Identity – build belonging that keeps customers loyal"
-      ]
-    },
-    {
-      number: "3",
-      title: "Build a roadmap for community-led growth",
-      description: "You get a strategic plan that links community activity directly to:",
-      points: [
-        "Lower customer acquisition cost (CAC)",
-        "Reduced churn",
-        "Higher customer lifetime value",
-        "Stronger competitive differentiation"
-      ]
-    },
-    {
-      number: "4",
-      title: "Support leadership with metrics that matter",
-      description: "Most communities lack clear measurement. We give you executive-grade community metrics, including:",
-      points: [
-        "Advocate identification rate",
-        "Community defence score",
-        "Organic referral percentage",
-        "Tribal language adoption",
-        "LTV difference between members and non-members"
-      ]
-    }
-  ];
-
-  const whatThisDelivers = [
-    "A catalyst for organic growth",
-    "A retention engine",
-    "A source of identity-based loyalty",
-    "A differentiator AI cannot copy",
-    "A defensible moat in an increasingly competitive market"
-  ];
-
-  const hasButLacks = {
-    has: [
-      "Customer communities",
-      "User groups",
-      "Member networks",
-      "Ambassadors or advocates",
-      "Social or product-led audiences"
-    ],
-    lacks: [
-      "A strategic plan",
-      "Governance",
-      "Clear metrics",
-      "Executive alignment",
-      "A path to defensibility"
-    ]
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -145,169 +73,213 @@ export default function CommunityAudit() {
         <div className="max-w-5xl mx-auto">
           {/* Hero Section */}
           <div className="mb-16">
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-tight mb-6" data-testid="text-community-audit-headline">
-              Strengthen Your Existing Community
+            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-tight mb-4" data-testid="text-moat-audit-headline">
+              MOAT Audit Session
             </h1>
             <p className="text-2xl md:text-3xl font-bold mb-8">
-              Turn community activity into a defensible strategic moat.
+              £500 | 60-Minute Strategic Diagnostic
             </p>
           </div>
 
-          {/* Introduction */}
+          {/* The Challenge */}
           <div className="mb-16">
-            <p className="text-xl leading-relaxed mb-6 font-bold">
-              Most organisations already have a community.
-            </p>
-            <p className="text-xl leading-relaxed mb-6 font-bold">
-              Very few turn it into competitive advantage.
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">The Challenge</h2>
             <p className="text-lg leading-relaxed mb-4">
-              You may have customers gathering around your product. You may have active user groups, advocates, events or online spaces. But without structure and strategic intent, these communities remain underused assets.
-            </p>
-            <p className="text-lg leading-relaxed">
-              BuildMoat helps you transform them into AI-proof defensibility using The MOAT Framework™.
+              You sense your business is exposed. Competitors can copy your product. AI can replicate your content. Customers have no real reason to stay. You know you need something defensible—but you're not sure what that looks like for your business, or where to even start building it.
             </p>
           </div>
 
-          {/* Why This Service Exists */}
+          {/* What It Is */}
           <div className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Why This Service Exists</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">What It Is</h2>
             <p className="text-lg leading-relaxed mb-4">
-              AI is flattening traditional competitive advantages. Features, speed and efficiency can be copied.
+              A 60-minute diagnostic session to identify exactly where your business is vulnerable and what you must build to create a defensible moat.
             </p>
-            <p className="text-xl font-bold mb-4">
-              But your community cannot be replicated.
-            </p>
-            <p className="text-lg leading-relaxed mb-4">
-              The organisations that win are not the ones with the biggest audiences, but the ones with the strongest tribes.
-            </p>
-            <p className="text-lg leading-relaxed mb-4">
-              If you already have community activity, you're closer than most.
-            </p>
-            <p className="text-xl font-bold">
-              We help you turn what you already have into a moat competitors cannot cross.
-            </p>
-          </div>
-
-          {/* What We Do */}
-          <div className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8">What We Do for Organisations With Existing Communities</h2>
-            <div className="space-y-8">
-              {whatWeDo.map((item, index) => (
-                <Card key={index} className="hover-elevate" data-testid={`what-we-do-${index}`}>
-                  <CardContent className="p-8">
-                    <div className="flex gap-6">
-                      <div className="flex-shrink-0">
-                        <div className="w-12 h-12 rounded-sm bg-foreground text-background flex items-center justify-center text-2xl font-bold">
-                          {item.number}
-                        </div>
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                        <p className="text-base leading-relaxed mb-4">{item.description}</p>
-                        <div className="space-y-2">
-                          {item.points.map((point, idx) => (
-                            <div key={idx} className="flex items-start gap-3">
-                              <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                              <p className="text-base">{point}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            <p className="text-base leading-relaxed mt-6 text-muted-foreground">
-              These metrics prove impact in a boardroom, not just in a Slack channel.
-            </p>
-          </div>
-
-          {/* What This Delivers */}
-          <div className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">What This Delivers</h2>
             <p className="text-lg leading-relaxed mb-6">
-              With stronger strategy and structure, your existing community becomes:
+              Whether you're starting from zero or already have an audience, customers, or community, we'll assess your current position against the MOAT Framework and map the path from exposed to protected.
             </p>
-            <div className="space-y-3 mb-6">
-              {whatThisDelivers.map((item, index) => (
-                <div key={index} className="flex items-start gap-3">
-                  <Check className="w-5 h-5 mt-1 flex-shrink-0" />
-                  <p className="text-lg">{item}</p>
-                </div>
-              ))}
+            
+            <h3 className="text-2xl font-bold mb-6">The MOAT Framework</h3>
+            <div className="grid md:grid-cols-2 gap-6 mb-6">
+              <Card>
+                <CardContent className="p-6">
+                  <h4 className="font-bold mb-2">Mission Alignment</h4>
+                  <p className="text-base">A cause worth belonging to</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-6">
+                  <h4 className="font-bold mb-2">Organic Leadership + Ownership Architecture</h4>
+                  <p className="text-base">The founder leads naturally while the community feels co-owned. This creates both warmth and structure.</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-6">
+                  <h4 className="font-bold mb-2">Authentic Engagement + Audience Activation</h4>
+                  <p className="text-base">Real human connection meets smart participation engineering. This turns interaction into compounding behaviour.</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-6">
+                  <h4 className="font-bold mb-2">Tribal Identity + Trust Transformations</h4>
+                  <p className="text-base">A shared identity combined with the emotional transformation that locks people in. This is where defensibility is born.</p>
+                </CardContent>
+              </Card>
             </div>
-            <p className="text-xl font-bold">
-              Community stops being "engagement" and becomes infrastructure.
-            </p>
+
+            <Card className="bg-accent/5 border-l-4 border-l-foreground">
+              <CardContent className="p-6">
+                <p className="text-lg leading-relaxed">
+                  Come prepared to look at your business honestly. Leave with clarity, direction, and next-step actions.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* What You'll Gain */}
+          <div className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">What You'll Gain</h2>
+            <div className="space-y-6">
+              <Card>
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-bold mb-3">Vulnerability Assessment</h3>
+                  <p className="text-base leading-relaxed">
+                    A clear-eyed view of where your business is exposed—the gaps competitors and AI can exploit, and the assets you're underutilising.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-bold mb-3">Defensibility Audit</h3>
+                  <p className="text-base leading-relaxed">
+                    An evaluation of what you already have that could become a moat, and what's missing from your competitive foundation.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-bold mb-3">Personalised Moat Roadmap</h3>
+                  <p className="text-base leading-relaxed">
+                    The exact steps needed to turn your audience, customers, or members into a competitive advantage that cannot be copied. Sequenced, specific, and actionable.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
 
           {/* Who This Is For */}
           <div className="mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Who This Is For</h2>
             <p className="text-lg leading-relaxed mb-6">
-              This service is built for organisations that already have:
+              Founders and business leaders who:
             </p>
-            
-            <div className="grid md:grid-cols-2 gap-8 mb-6">
-              <Card className="hover-elevate">
+            <div className="space-y-3 mb-6">
+              {[
+                "Feel exposed to competition or AI disruption but aren't sure how to respond",
+                "Have an audience or customer base that isn't translating into defensibility",
+                "Are starting from zero and want to build strategically from day one",
+                "Need clarity before committing time and resources to community building"
+              ].map((item, index) => (
+                <div key={index} className="flex items-start gap-3">
+                  <Check className="w-5 h-5 mt-1 flex-shrink-0" />
+                  <p className="text-lg">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* The Session Process */}
+          <div className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">The Session Process</h2>
+            <div className="space-y-4">
+              <Card>
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-4">Already Have</h3>
-                  <div className="space-y-2">
-                    {hasButLacks.has.map((item, index) => (
-                      <div key={index} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-foreground" />
-                        <p className="text-base">{item}</p>
-                      </div>
-                    ))}
-                  </div>
+                  <h3 className="font-bold mb-2">Vulnerability Assessment</h3>
+                  <p className="text-base">Where your business is exposed and what's at risk</p>
                 </CardContent>
               </Card>
-
-              <Card className="hover-elevate bg-muted/30">
+              <Card>
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-4">But Lack</h3>
-                  <div className="space-y-2">
-                    {hasButLacks.lacks.map((item, index) => (
-                      <div key={index} className="flex items-start gap-3">
-                        <div className="w-5 h-5 mt-0.5 flex-shrink-0 border-2 border-muted-foreground rounded-sm"></div>
-                        <p className="text-base text-muted-foreground">{item}</p>
-                      </div>
-                    ))}
-                  </div>
+                  <h3 className="font-bold mb-2">Defensibility Audit</h3>
+                  <p className="text-base">What you have, what's missing, what's possible</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-6">
+                  <h3 className="font-bold mb-2">Roadmap Development</h3>
+                  <p className="text-base">Personalised action plan with sequenced next steps</p>
                 </CardContent>
               </Card>
             </div>
+          </div>
 
-            <p className="text-xl font-bold">
-              If your community is active but not strategic, this is for you.
+          {/* What Happens Next */}
+          <div className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">What Happens Next</h2>
+            <p className="text-lg leading-relaxed mb-4">
+              You'll leave with your personalised Moat Roadmap—a clear document outlining your vulnerabilities, your defensibility opportunities, and the exact steps to start building a competitive advantage that competitors and AI cannot replicate.
+            </p>
+            <p className="text-xl font-bold leading-relaxed">
+              No more guessing. No more feeling exposed. Just clarity and a path forward.
             </p>
           </div>
 
-          {/* The Next Step */}
+          {/* Investment Summary */}
           <div className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">The Next Step</h2>
-            <p className="text-xl leading-relaxed mb-8 font-bold">
-              Your existing community is already an asset.<br />
-              We help you turn it into a moat.
-            </p>
-            <p className="text-lg leading-relaxed mb-8">
-              Choose your next step:
-            </p>
+            <Card className="mb-12 bg-muted/30">
+              <CardContent className="p-8">
+                <div className="grid md:grid-cols-4 gap-6">
+                  <div>
+                    <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Investment</p>
+                    <p className="text-2xl font-bold">£500</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Duration</p>
+                    <p className="text-2xl font-bold">60 minutes</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Format</p>
+                    <p className="text-2xl font-bold">Virtual</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Deliverable</p>
+                    <p className="text-2xl font-bold">Personalised Roadmap</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
 
+          {/* CTA Section */}
+          <div className="mb-16">
+            <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
+              <Button 
+                size="lg"
+                className="rounded-full px-10 py-6 text-lg"
+                data-testid="button-book-moat-audit"
+              >
+                Book Your MOAT Audit Session
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </a>
+          </div>
+
+          {/* Next Steps */}
+          <div className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">Next Steps</h2>
+            
             <div className="space-y-6">
               <Card className="hover-elevate">
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between gap-6">
                     <div className="flex-1">
-                      <h3 className="text-xl font-bold mb-2">Book a Community Moat Audit</h3>
+                      <h3 className="text-xl font-bold mb-2">Ready to get started?</h3>
                       <p className="text-base text-muted-foreground mb-4">
-                        A deep analysis of your current community and a 90-day roadmap for strengthening it.
+                        Book your 60-minute MOAT Audit Session to identify your vulnerabilities and map your path to defensibility.
                       </p>
-                      <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+                      <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
                         <Button variant="default" className="gap-2" data-testid="button-book-audit">
-                          Book Community Audit
+                          Book Audit
                           <ArrowRight className="w-4 h-4" />
                         </Button>
                       </a>
@@ -320,9 +292,9 @@ export default function CommunityAudit() {
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between gap-6">
                     <div className="flex-1">
-                      <h3 className="text-xl font-bold mb-2">Take the MOAT Readiness Assessment</h3>
+                      <h3 className="text-xl font-bold mb-2">Want to explore your options first?</h3>
                       <p className="text-base text-muted-foreground mb-4">
-                        See how your community performs against the four pillars.
+                        Take the MOAT Readiness Assessment to see how your business scores against the four pillars.
                       </p>
                       <Link href="/assessment">
                         <Button variant="outline" className="gap-2" data-testid="button-take-assessment">
@@ -341,7 +313,7 @@ export default function CommunityAudit() {
                     <div className="flex-1">
                       <h3 className="text-xl font-bold mb-2">Speak with a BuildMoat Advisor</h3>
                       <p className="text-base text-muted-foreground mb-4">
-                        Explore how to evolve your community into a defensible advantage.
+                        Have questions about the MOAT Audit or want to discuss your specific situation first?
                       </p>
                       <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
                         <Button variant="outline" className="gap-2" data-testid="button-speak-advisor">
