@@ -343,7 +343,7 @@ export default function CommunityAudit() {
                       <p className="text-base text-muted-foreground mb-4">
                         Explore how to evolve your community into a defensible advantage.
                       </p>
-                      <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+                      <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
                         <Button variant="outline" className="gap-2" data-testid="button-speak-advisor">
                           Book Consultation
                           <ArrowRight className="w-4 h-4" />
