@@ -1,9 +1,13 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 
 export default function Navigation() {
   const [location] = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <nav className="fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-md border-b border-foreground/10 z-50">
@@ -84,7 +88,7 @@ export default function Navigation() {
           <button
             className="md:hidden text-foreground"
             data-testid="button-mobile-menu"
-            onClick={() => console.log('Mobile menu toggle')}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -93,6 +97,70 @@ export default function Navigation() {
             </svg>
           </button>
         </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden border-t border-foreground/10 bg-background/95 backdrop-blur-md" data-testid="mobile-menu">
+            <div className="px-6 py-4 space-y-3">
+              <Link href="/about" onClick={closeMenu}>
+                <div className={`cursor-pointer text-base font-medium py-2 ${
+                  location === "/about" ? "opacity-100" : "opacity-70"
+                }`} data-testid="link-about-mobile">
+                  About
+                </div>
+              </Link>
+              <Link href="/moat-framework" onClick={closeMenu}>
+                <div className={`cursor-pointer text-base font-medium py-2 ${
+                  location === "/moat-framework" ? "opacity-100" : "opacity-70"
+                }`} data-testid="link-framework-mobile">
+                  Framework
+                </div>
+              </Link>
+              <Link href="/services" onClick={closeMenu}>
+                <div className={`cursor-pointer text-base font-medium py-2 ${
+                  location === "/services" ? "opacity-100" : "opacity-70"
+                }`} data-testid="link-services-mobile">
+                  Services
+                </div>
+              </Link>
+              <Link href="/resources" onClick={closeMenu}>
+                <div className={`cursor-pointer text-base font-medium py-2 ${
+                  location === "/resources" ? "opacity-100" : "opacity-70"
+                }`} data-testid="link-resources-mobile">
+                  Resources
+                </div>
+              </Link>
+              <Link href="/contact" onClick={closeMenu}>
+                <div className={`cursor-pointer text-base font-medium py-2 ${
+                  location === "/contact" ? "opacity-100" : "opacity-70"
+                }`} data-testid="link-contact-mobile">
+                  Contact
+                </div>
+              </Link>
+
+              <div className="pt-4 border-t border-foreground/10 space-y-3">
+                <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+                  <Button 
+                    variant="default" 
+                    className="w-full px-6 py-3 text-sm rounded-full"
+                    data-testid="button-book-assessment-mobile"
+                  >
+                    Book Audit Session
+                  </Button>
+                </a>
+                <Link href="/login" onClick={closeMenu}>
+                  <Button 
+                    variant="outline" 
+                    className="w-full px-6 py-3 text-sm rounded-full"
+                    data-testid="button-login-mobile"
+                  >
+                    Login
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </nav>
   );
