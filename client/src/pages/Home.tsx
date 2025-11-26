@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import StrategicThreatNew from "@/components/StrategicThreatNew";
 import DefensiveAdvantageNew from "@/components/DefensiveAdvantageNew";
 import OurApproachNew from "@/components/OurApproachNew";
-import BlueprintSection from "@/components/BlueprintSection";
 import WhoWeWorkWith from "@/components/WhoWeWorkWith";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
@@ -16,7 +15,6 @@ export default function Home() {
       <StrategicThreatNew />
       <DefensiveAdvantageNew />
       <OurApproachNew />
-      <BlueprintSection />
       <WhoWeWorkWith />
       <FinalCTA />
       <Footer />
