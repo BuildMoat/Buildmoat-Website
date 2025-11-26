@@ -759,7 +759,7 @@ export default function MoatFramework() {
                     <li>A 90 day execution roadmap</li>
                     <li>Clear financial scenarios and expected ROI</li>
                   </ul>
-                  <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+                  <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
                     <Button size="lg" className="rounded-full" data-testid="button-book-audit">
                       Book Your MOAT Audit
                       <ArrowRight className="ml-2 h-5 w-5" />
@@ -824,7 +824,7 @@ export default function MoatFramework() {
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
                   </Link>
-                  <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+                  <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
                     <Button size="lg" variant="outline" className="rounded-full bg-transparent border-background text-background hover:bg-background/10" data-testid="button-cta-audit">
                       Book Your MOAT Audit
                       <ArrowRight className="ml-2 h-5 w-5" />

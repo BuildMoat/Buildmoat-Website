@@ -61,7 +61,7 @@ export default function Navigation() {
             </Link>
           </div>
 
-          <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+          <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
             <Button 
               variant="default" 
               className="hidden md:block px-6 py-3 text-sm rounded-full"
