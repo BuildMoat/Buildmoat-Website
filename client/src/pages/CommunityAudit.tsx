@@ -76,7 +76,7 @@ export default function CommunityAudit() {
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-tight mb-4" data-testid="text-moat-audit-headline">
               MOAT Audit Session
             </h1>
-            <p className="text-2xl md:text-3xl font-bold mb-8">
+            <p className="text-3xl md:text-4xl font-bold mb-8">
               £500 | 60-Minute Strategic Diagnostic
             </p>
           </div>
