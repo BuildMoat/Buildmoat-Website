@@ -9,9 +9,27 @@ import teamImage from '@assets/stock_images/diverse_professional_4ae33aa9.jpg';
 export default function Services() {
   const services = [
     {
+      category: "Strengthen Your Community",
+      title: "MOAT Audit Session",
+      description: "A deep analysis of your current community and a 90-day roadmap for strengthening it. Turn community activity into a defensible strategic moat using The MOAT Framework™.",
+      benefits: [
+        "Strategic strength assessment of your current community",
+        "Hidden advocates and weak points identification",
+        "Gaps between activity and business outcomes analysis",
+        "Mission Alignment, Organic Leadership, Authentic Engagement & Tribal Identity review",
+        "Executive-grade community metrics: Advocate identification rate, Community defence score, Organic referral percentage",
+        "90-day roadmap for community-led growth"
+      ],
+      outcome: "Your existing community becomes a catalyst for organic growth, a retention engine, a source of identity-based loyalty, and a defensible moat AI cannot copy.",
+      cta1: "Learn More",
+      cta1Link: "/community-audit",
+      cta2: "Book MOAT Audit Session",
+      cta2Link: "https://calendly.com/emekaogb/moat-audit-session"
+    },
+    {
       category: "Where You Start",
-      title: "MOAT Blueprint Session: Moat-Building Strategy Workshop",
-      description: "A focused moat-building strategy workshop to determine if community can become your defensible moat - and how to activate it within 90 days.",
+      title: "MOAT Blueprint Workshop: 4-Hour Moat-Building Strategy Session",
+      description: "A focused 4-hour moat-building strategy workshop to determine if community can become your defensible moat - and how to activate it within 90 days.",
       benefits: [
         "Clear go/no-go decision on community as strategy",
         "An identity-based community positioning statement",
@@ -21,7 +39,8 @@ export default function Services() {
       forWhom: "Businesses exploring community for the first time or struggling to justify the investment.",
       cta1: "Learn More",
       cta1Link: "/services/blueprint-session",
-      cta2: "Book Session"
+      cta2: "Book Moat Blueprint Workshop",
+      cta2Link: "https://calendly.com/emekaogb/community-moat-blueprint"
     },
     {
       category: "Build the Foundation",
@@ -37,7 +56,8 @@ export default function Services() {
       outcome: "Your community begins generating its own energy, growth, and loyalty - without reliance on paid acquisition.",
       cta1: "Learn More",
       cta1Link: "/services/foundation-build",
-      cta2: "Book Discovery Call"
+      cta2: "Get In Touch",
+      cta2Link: "/contact"
     },
     {
       category: "Transform Your Business",
@@ -54,7 +74,8 @@ export default function Services() {
       outcome: "Your business becomes genuinely AI-proof—with pricing power, organic growth, and competitive positioning that can't be replicated, automated, or commoditised.",
       cta1: "Learn More",
       cta1Link: "/services/transformation-program",
-      cta2: "Book Transformation Call"
+      cta2: "Get In Touch",
+      cta2Link: "/contact"
     },
     {
       category: "Product Teams",
@@ -62,14 +83,15 @@ export default function Services() {
       description: "A 12-week embedded programme that transforms product teams from shipping features to building defensible community moats. Integrated seamlessly into your existing Agile practices.",
       benefits: [
         "Strategic Clarity: Audit revealing which features AI will commoditize vs. what builds lasting moats",
-        "Team Capability: Product Managers certified in The MOAT Framework<sup>™</sup> with enhanced Agile playbook",
+        "Team Capability: Product Managers certified in The MOAT Framework™ with enhanced Agile playbook",
         "Measurable Impact: 15–25 community features shipped with live dashboard tracking",
         "Competitive Advantage: Network effects that scale with growth and tribal identity creating emotional switching costs"
       ],
       forWhom: "Product-led SaaS organizations (£5M+ ARR) with 3–15 product teams facing commoditization or price pressure.",
       cta1: "Learn More",
       cta1Link: "/services/product-transformation",
-      cta2: "Book Discovery Call"
+      cta2: "Get In Touch",
+      cta2Link: "/contact"
     },
     {
       category: "Strengthen & Scale",
@@ -85,15 +107,17 @@ export default function Services() {
       forWhom: "Businesses with communities in place that need strategic elevation, not more 'engagement tactics.'",
       cta1: "Learn More",
       cta1Link: "/services/strategic-advisory",
-      cta2: "Book Consultation"
+      cta2: "Get In Touch",
+      cta2Link: "/contact"
     }
   ];
 
   const pathFinder = [
-    { situation: "You're exploring community", startHere: "MOAT Blueprint Session" },
+    { situation: "You already have a community to strengthen", startHere: "MOAT Audit Session" },
+    { situation: "You're exploring community for the first time", startHere: "MOAT Blueprint Workshop" },
     { situation: "You're ready to build from scratch", startHere: "MOAT Foundation Build" },
     { situation: "You need complete business model transformation", startHere: "MOAT Transformation Program" },
-    { situation: "You already have a community", startHere: "MOAT Strategic Advisory" }
+    { situation: "You need ongoing strategic guidance", startHere: "MOAT Strategic Advisory" }
   ];
 
   const proofPoints = [
@@ -161,15 +185,27 @@ export default function Services() {
                   )}
 
                   <div className="flex flex-wrap gap-4 pt-6">
-                    <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
-                      <Button 
-                        variant="default" 
-                        className="rounded-full px-6 py-3"
-                        data-testid={`button-${service.cta2.toLowerCase().replace(/\s+/g, '-')}`}
-                      >
-                        {service.cta2}
-                      </Button>
-                    </a>
+                    {service.cta2Link?.startsWith('http') ? (
+                      <a href={service.cta2Link} target="_blank" rel="noopener noreferrer">
+                        <Button 
+                          variant="default" 
+                          className="rounded-full px-6 py-3"
+                          data-testid={`button-${service.cta2.toLowerCase().replace(/\s+/g, '-')}`}
+                        >
+                          {service.cta2}
+                        </Button>
+                      </a>
+                    ) : (
+                      <Link href={service.cta2Link || "/contact"}>
+                        <Button 
+                          variant="default" 
+                          className="rounded-full px-6 py-3"
+                          data-testid={`button-${service.cta2.toLowerCase().replace(/\s+/g, '-')}`}
+                        >
+                          {service.cta2}
+                        </Button>
+                      </Link>
+                    )}
                     <Link href={service.cta1Link}>
                       <Button 
                         variant="outline" 

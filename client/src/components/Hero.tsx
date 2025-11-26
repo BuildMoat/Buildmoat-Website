@@ -17,27 +17,27 @@ export default function Hero() {
           Build The Moat AI Cannot Cross
         </h1>
         <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
-          Strategic consulting to help £1M-£50M businesses build community-based competitive moats that reduce CAC by 30-50% and achieve category leadership.
+          Build an uncopyable community that lowers acquisition cost and locks in loyal customers.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Link href="/assessment">
+          <Link href="/services">
             <Button 
               size="lg"
               variant="default" 
-              className="backdrop-blur-md bg-black/40 text-white border-2 border-white rounded-full hover:bg-white hover:text-black transition-colors duration-300"
-              data-testid="button-hero-assessment"
+              className="backdrop-blur-md bg-white text-black font-bold border-2 border-white rounded-full hover:bg-black hover:text-white transition-colors duration-300"
+              data-testid="button-hero-services"
             >
-              Take MOAT Readiness Assessment
+              How Can We Help You?
             </Button>
           </Link>
-          <Link href="/community-audit">
+          <Link href="/assessment">
             <Button 
               size="lg"
               variant="outline" 
-              className="backdrop-blur-md bg-white/10 text-white border-2 border-white rounded-full hover:bg-white hover:text-black transition-colors duration-300"
-              data-testid="button-hero-community-audit"
+              className="backdrop-blur-md bg-black/40 text-white font-bold border-2 border-white rounded-full hover:bg-white hover:text-black transition-colors duration-300"
+              data-testid="button-hero-assessment"
             >
-              Audit Your Community Strategy
+              Take MOAT Readiness Assessment
             </Button>
           </Link>
         </div>

@@ -40,10 +40,10 @@ export default function BlueprintSession() {
           {/* Header */}
           <div className="mb-12">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4" data-testid="text-blueprint-headline">
-              MOAT Blueprint Session
+              MOAT Blueprint Workshop
             </h1>
             <p className="text-2xl md:text-3xl text-muted-foreground mb-8">
-              £4,000 | 2-Week Strategic Diagnostic
+              £4,000 | 4-Hour Strategy Workshop
             </p>
           </div>
 
@@ -59,10 +59,10 @@ export default function BlueprintSession() {
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">What It Is</h2>
             <p className="text-lg leading-relaxed mb-4">
-              A focused strategic diagnostic to determine if community can become your defensible moat—and how to activate it within 90 days.
+              A focused 4-hour strategy workshop to determine if community can become your defensible moat—and how to activate it within 90 days.
             </p>
             <p className="text-lg leading-relaxed">
-              Over two weeks, we'll dissect your business model, competitive landscape, and customer dynamics to answer one critical question: Can community become your AI-proof competitive advantage?
+              In this intensive session, we'll dissect your business model, competitive landscape, and customer dynamics to answer one critical question: Can community become your AI-proof competitive advantage?
             </p>
           </div>
 
@@ -97,21 +97,21 @@ export default function BlueprintSession() {
 
           {/* The Process */}
           <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-6">The Process</h2>
+            <h2 className="text-3xl font-bold mb-6">The Workshop Process</h2>
             <div className="space-y-6">
               <Card className="hover-elevate">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-3">Week 1: Deep Diagnostic</h3>
+                  <h3 className="text-xl font-bold mb-3">Hour 1-2: Deep Diagnostic</h3>
                   <p className="text-base leading-relaxed text-muted-foreground">
-                    Business model analysis, stakeholder interviews, competitive assessment, MOAT Assessment review
+                    Business model analysis, competitive assessment, MOAT Assessment review, customer dynamics mapping
                   </p>
                 </CardContent>
               </Card>
               <Card className="hover-elevate">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-3">Week 2: Strategy Synthesis</h3>
+                  <h3 className="text-xl font-bold mb-3">Hour 3-4: Strategy Synthesis</h3>
                   <p className="text-base leading-relaxed text-muted-foreground">
-                    Positioning development, roadmap creation, narrative refinement, leadership presentation
+                    Positioning development, 90-day roadmap creation, strategic narrative refinement, leadership presentation framework
                   </p>
                 </CardContent>
               </Card>
@@ -122,7 +122,7 @@ export default function BlueprintSession() {
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">What Happens Next</h2>
             <p className="text-lg leading-relaxed mb-4">
-              At the end of two weeks, you'll have everything you need to either:
+              At the end of the workshop, you'll have everything you need to either:
             </p>
             <div className="space-y-3 mb-6">
               <div className="flex items-start gap-3">
@@ -146,8 +146,8 @@ export default function BlueprintSession() {
                   <p className="text-2xl font-bold">£4,000</p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Timeline</p>
-                  <p className="text-2xl font-bold">2 weeks</p>
+                  <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Duration</p>
+                  <p className="text-2xl font-bold">4 hours</p>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Format</p>
@@ -162,13 +162,13 @@ export default function BlueprintSession() {
 
           {/* CTA */}
           <div className="text-center">
-            <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+            <a href="https://calendly.com/emekaogb/community-moat-blueprint" target="_blank" rel="noopener noreferrer">
               <Button 
                 variant="default" 
                 className="rounded-full px-10 py-6 text-lg group"
                 data-testid="button-blueprint-cta"
               >
-                <span>Book Your Blueprint Session</span>
+                <span>Book Your Blueprint Workshop</span>
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </a>
