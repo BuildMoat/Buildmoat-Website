@@ -126,7 +126,7 @@ export default function Contact() {
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wider mb-4">Location</h3>
                   <p className="text-base text-muted-foreground">
-                    London, United Kingdom
+                    Hertfordshire, UK
                   </p>
                 </div>
               </div>
