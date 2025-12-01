@@ -71,7 +71,7 @@ export default function Navigation() {
               className="hidden md:block px-6 py-3 text-sm rounded-full"
               data-testid="button-book-assessment"
             >
-              Book Audit Session
+              Book Diagnostic
             </Button>
           </a>
 
@@ -145,7 +145,7 @@ export default function Navigation() {
                     className="w-full px-6 py-3 text-sm rounded-full"
                     data-testid="button-book-assessment-mobile"
                   >
-                    Book Audit Session
+                    Book Diagnostic
                   </Button>
                 </a>
                 <Link href="/login" onClick={closeMenu}>
