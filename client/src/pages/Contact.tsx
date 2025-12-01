@@ -104,10 +104,10 @@ export default function Contact() {
             {/* Left Column - Info */}
             <div className="lg:pt-8">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-contact-headline">
-                Let's Build Your Competitive Moat Together
+                Build What AI Can't Copy
               </h1>
               <p className="text-lg text-muted-foreground mb-12 max-w-md">
-                Ready to turn your customers into a community that competitors cannot replicate? Let's discuss whether community can become your defensible advantage.
+                Ready to stop competing on capabilities and start building defensibility? Let's discuss what that looks like for your business.
               </p>
 
               {/* Contact Info */}
