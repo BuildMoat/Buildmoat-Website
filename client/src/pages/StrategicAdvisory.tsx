@@ -11,12 +11,12 @@ export default function StrategicAdvisory() {
       description: "Direct access to cut through the noise, refocus on what actually builds defensibility, and make high-stakes decisions with confidence."
     },
     {
-      title: "Defensibility Scoring & Executive Reporting",
-      description: "Quarterly measurement against the MOAT framework with board-ready reporting that proves community isn't a cost center—it's your competitive advantage."
+      title: "Defensibility Scoring and Executive Reporting",
+      description: "Quarterly measurement against the MOAT framework with board-ready reporting that proves community isn't a cost center: it's your competitive advantage."
     },
     {
-      title: "Cultural Identity & Belonging Development",
-      description: "The nuanced work that transforms \"people who bought from us\" into \"people who belong with us\"—the difference between retention and religion."
+      title: "Identity Architecture and Belonging Development",
+      description: "The nuanced work that transforms \"people who bought from us\" into \"people who belong with us\": the difference between retention and religion."
     },
     {
       title: "Team Coaching on MOAT Methodology",
@@ -24,16 +24,21 @@ export default function StrategicAdvisory() {
     },
     {
       title: "On-Call Guidance for Strategic Decisions",
-      description: "When you're facing platform migrations, pricing changes, partnership opportunities, or competitive threats—you have someone who understands your community strategy in your corner."
+      description: "When you're facing platform migrations, pricing changes, partnership opportunities, or competitive threats: you have someone who understands your community strategy in your corner."
+    },
+    {
+      title: "Assessment of Additional Moat Opportunities",
+      description: "Evaluation of distribution, data, ecosystem and workflow embedding opportunities to compound your defensive position."
     }
   ];
 
   const forWhom = [
-    "An active community already in place (not starting from zero)",
+    "Defensibility foundations already in place (not starting from zero)",
     "Moved past the \"let's just try community\" phase",
     "Leadership who understands community is strategic, not tactical",
     "A team executing well but lacking strategic direction",
-    "Realized engagement metrics don't equal competitive advantage"
+    "Realised engagement metrics don't equal competitive advantage",
+    "Building multiple moat types who need ongoing guidance"
   ];
 
   const outcomes = [
@@ -60,11 +65,25 @@ export default function StrategicAdvisory() {
           {/* Header */}
           <div className="mb-12">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4" data-testid="text-advisory-headline">
-              MOAT Strategic Advisory
+              Strategic Advisory
             </h1>
-            <p className="text-2xl md:text-3xl text-muted-foreground mb-8">
-              £5,000–£15,000/month | Ongoing Strategic Partnership
+            <p className="text-2xl md:text-3xl font-bold mb-4">
+              Ongoing partnership for building and strengthening your moat
             </p>
+            <p className="text-xl text-muted-foreground">
+              £5,000-£15,000/month | Ongoing Strategic Partnership
+            </p>
+          </div>
+
+          {/* What It Is */}
+          <div className="mb-12">
+            <Card className="border-l-4 border-l-foreground">
+              <CardContent className="p-8">
+                <p className="text-lg leading-relaxed">
+                  Continuous strategic guidance to ensure your defensibility assets evolve into true competitive moats: not vanity metrics or engagement theatre.
+                </p>
+              </CardContent>
+            </Card>
           </div>
 
           {/* The Challenge */}
@@ -81,21 +100,7 @@ export default function StrategicAdvisory() {
             </p>
             <p className="text-xl font-bold mb-4">Busy doesn't equal defensible.</p>
             <p className="text-lg leading-relaxed">
-              Without strategic oversight, communities plateau. They become glorified email lists with Slack channels—easy to replicate, impossible to justify at budget time.
-            </p>
-          </div>
-
-          {/* What It Is */}
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-6">What It Is</h2>
-            <p className="text-lg leading-relaxed mb-4">
-              Ongoing strategic partnership to ensure your community evolves into a true competitive moat, not just another distribution channel.
-            </p>
-            <p className="text-lg leading-relaxed mb-4">
-              This isn't community management. It's not about helping you run more events or post more content. This is about ensuring your community creates compounding strategic advantage that competitors can't copy and customers can't leave.
-            </p>
-            <p className="text-lg leading-relaxed font-bold">
-              Think of it as having a Chief Community Strategist without the £150K salary and equity package.
+              Without strategic oversight, communities plateau. They become glorified email lists with Slack channels: easy to replicate, impossible to justify at budget time.
             </p>
           </div>
 
@@ -116,8 +121,8 @@ export default function StrategicAdvisory() {
 
           {/* Who This Is For */}
           <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-6">Who This Is For</h2>
-            <p className="text-lg leading-relaxed mb-6">Businesses that have:</p>
+            <h2 className="text-3xl font-bold mb-6">Best For</h2>
+            <p className="text-lg leading-relaxed mb-6">Businesses with defensibility foundations that need strategic partnership to compound their advantage over time. Businesses that have:</p>
             <div className="space-y-3 mb-6">
               {forWhom.map((item, index) => (
                 <div key={index} className="flex items-start gap-3">
@@ -126,17 +131,18 @@ export default function StrategicAdvisory() {
                 </div>
               ))}
             </div>
-            <p className="text-lg font-bold">
-              This is not for: Organizations that need help with event planning, content creation, or community management. You have those capabilities. You need strategic elevation.
-            </p>
           </div>
 
           {/* The Outcome */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">The Outcome</h2>
-            <p className="text-xl leading-relaxed mb-6 font-bold">
-              Your community stops being a nice-to-have and becomes genuinely difficult to compete against.
-            </p>
+            <Card className="bg-foreground text-background mb-6">
+              <CardContent className="p-8">
+                <p className="text-xl leading-relaxed font-bold">
+                  Your community stops being a nice-to-have and becomes genuinely difficult to compete against.
+                </p>
+              </CardContent>
+            </Card>
             <p className="text-lg leading-relaxed mb-6">Over 6-12 months, you'll see:</p>
             <div className="space-y-3 mb-6">
               {outcomes.map((item, index) => (
@@ -147,7 +153,7 @@ export default function StrategicAdvisory() {
               ))}
             </div>
             <p className="text-lg leading-relaxed">
-              You'll have a community that competitors study but can't replicate—because it's not about features, it's about belonging.
+              You'll have a community that competitors study but can't replicate: because it's not about features, it's about belonging.
             </p>
           </div>
 
@@ -164,7 +170,7 @@ export default function StrategicAdvisory() {
               ))}
             </div>
             <p className="text-lg font-bold">
-              This is strategic oversight for organizations serious about making community their unfair advantage.
+              This is strategic oversight for organisations serious about making community their unfair advantage.
             </p>
           </div>
 
@@ -174,7 +180,7 @@ export default function StrategicAdvisory() {
               <div className="grid md:grid-cols-3 gap-6">
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Investment</p>
-                  <p className="text-2xl font-bold">£5,000–£15,000/month</p>
+                  <p className="text-2xl font-bold">£5,000-£15,000/month</p>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Commitment</p>

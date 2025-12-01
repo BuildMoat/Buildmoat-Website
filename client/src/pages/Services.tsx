@@ -16,7 +16,7 @@ export default function Services() {
         "Strategic strength assessment of your current community",
         "Hidden advocates and weak points identification",
         "Gaps between activity and business outcomes analysis",
-        "Mission Alignment, Organic Leadership, Authentic Engagement & Tribal Identity review",
+        "Mission Alignment, Organic Leadership, Authentic Engagement and Tribal Identity review",
         "Executive-grade community metrics: Advocate identification rate, Community defence score, Organic referral percentage",
         "Personalised Moat Roadmap for defensibility building"
       ],
@@ -44,16 +44,17 @@ export default function Services() {
     },
     {
       category: "Build the Foundation",
-      title: "MOAT Foundation Build: Community Strategy for Established Businesses",
-      description: "Our AI-proof community design service guides you through designing, launching, and activating your community from zero into a functioning, identity-led network.",
+      title: "Defensibility Foundation Programme",
+      description: "From zero to functioning moat in 90 days. We guide you through designing, launching, and activating your first community-enabled defensive asset: an identity-led network that generates growth without paid acquisition.",
       benefits: [
-        "Community positioning & purpose design",
-        "Founding member identification & outreach strategy",
-        "Platform selection & setup",
+        "Defensibility positioning and purpose design",
+        "Founding member identification and outreach strategy",
+        "Platform selection and setup",
         "Rituals, programming, and activation architecture",
         "First 90 days of launch execution"
       ],
-      outcome: "Your community begins generating its own energy, growth, and loyalty - without reliance on paid acquisition.",
+      outcome: "A functioning community that generates its own energy, growth, and loyalty: your first layer of defensibility against AI commoditisation.",
+      forWhom: "Established businesses ready to build community-enabled defensibility from the ground up.",
       cta1: "Learn More",
       cta1Link: "/services/foundation-build",
       cta2: "Get In Touch",
@@ -61,17 +62,20 @@ export default function Services() {
     },
     {
       category: "Transform Your Business",
-      title: "MOAT Transformation Program",
-      description: "We redesign your business model with community as your core competitive advantage—transforming how you create value, retain customers, and defend against AI commoditisation.",
+      title: "Defensibility Transformation Programme",
+      description: "Rebuild your business around what AI can't copy. We redesign your competitive architecture with defensibility at the core: transforming how you create value, retain customers, and protect against commoditisation.",
       benefits: [
-        "Business model redesign & competitive moat analysis",
-        "Identity architecture & cultural operating system development",
-        "Founding member recruitment & community launch execution",
-        "Team training & MOAT methodology knowledge transfer",
+        "Business model redesign and competitive moat analysis",
+        "Identity architecture and cultural operating system development",
+        "Founding member recruitment and community launch execution",
+        "Team training and MOAT methodology knowledge transfer",
         "Integration across sales, product, and customer success",
-        "Measurement framework & executive defensibility reporting"
+        "Measurement framework and executive defensibility reporting"
       ],
-      outcome: "Your business becomes genuinely AI-proof—with pricing power, organic growth, and competitive positioning that can't be replicated, automated, or commoditised.",
+      outcome: "A business with genuine defensibility: pricing power, organic growth, and competitive positioning that cannot be replicated, automated, or commoditised.",
+      investment: "From £180,000",
+      timeline: "9-12 months",
+      forWhom: "£1M-£50M businesses ready for comprehensive defensibility transformation.",
       cta1: "Learn More",
       cta1Link: "/services/transformation-program",
       cta2: "Get In Touch",
@@ -79,32 +83,33 @@ export default function Services() {
     },
     {
       category: "Product Teams",
-      title: "Product MOAT-Enhanced Agile Transformation",
-      description: "A 12-week embedded programme that transforms product teams from shipping features to building defensible community moats. Integrated seamlessly into your existing Agile practices.",
+      title: "Product Defensibility Programme",
+      description: "Transform product teams from shipping features to building moats. A 12-week embedded programme that equips product teams to build defensibility into everything they ship. Integrated seamlessly into your existing Agile practices.",
       benefits: [
-        "Strategic Clarity: Audit revealing which features AI will commoditize vs. what builds lasting moats",
-        "Team Capability: Product Managers certified in The MOAT Framework™ with enhanced Agile playbook",
-        "Measurable Impact: 15–25 community features shipped with live dashboard tracking",
-        "Competitive Advantage: Network effects that scale with growth and tribal identity creating emotional switching costs"
+        "Strategic Clarity: Audit revealing which capabilities AI will commoditise versus what builds lasting moats",
+        "Team Capability: Product Managers certified in The MOAT Framework™ with an enhanced Agile playbook for defensibility",
+        "Measurable Impact: 15-25 defensibility features shipped with live dashboard tracking",
+        "Competitive Advantage: Network effects that scale with growth and tribal identity creating switching costs competitors cannot overcome"
       ],
-      forWhom: "Product-led SaaS organizations (£5M+ ARR) with 3–15 product teams facing commoditization or price pressure.",
+      forWhom: "Product-led SaaS organisations (£5M+ ARR) with 3-15 product teams facing commoditisation or price pressure.",
       cta1: "Learn More",
       cta1Link: "/services/product-transformation",
       cta2: "Get In Touch",
       cta2Link: "/contact"
     },
     {
-      category: "Strengthen & Scale",
-      title: "MOAT Strategic Advisory: Community-Led Growth Advisory",
-      description: "Our community-led growth advisory provides ongoing strategic partnership to ensure your community evolves into a true competitive moat, not a marketing channel.",
+      category: "Strengthen and Scale",
+      title: "Strategic Advisory",
+      description: "Ongoing partnership for building and strengthening your moat. Continuous strategic guidance to ensure your defensibility assets evolve into true competitive moats: not vanity metrics or engagement theatre.",
       benefits: [
         "Monthly strategic steering sessions",
-        "Defensibility scoring & executive reporting",
-        "Cultural identity & belonging development",
+        "Defensibility scoring and executive reporting",
+        "Identity architecture and belonging development",
         "Team coaching on MOAT methodology",
-        "On-call guidance for strategic decisions"
+        "On-call guidance for strategic decisions",
+        "Assessment of additional moat opportunities (distribution, data, ecosystem)"
       ],
-      forWhom: "Businesses with communities in place that need strategic elevation, not more 'engagement tactics.'",
+      forWhom: "Businesses with defensibility foundations that need strategic partnership to compound their advantage over time.",
       cta1: "Learn More",
       cta1Link: "/services/strategic-advisory",
       cta2: "Get In Touch",
@@ -115,9 +120,9 @@ export default function Services() {
   const pathFinder = [
     { situation: "You already have a community to strengthen", startHere: "AI Defensibility Diagnostic" },
     { situation: "You're exploring defensibility strategy for the first time", startHere: "Defensibility Strategy Workshop" },
-    { situation: "You're ready to build from scratch", startHere: "MOAT Foundation Build" },
-    { situation: "You need complete business model transformation", startHere: "MOAT Transformation Program" },
-    { situation: "You need ongoing strategic guidance", startHere: "MOAT Strategic Advisory" }
+    { situation: "You're ready to build from scratch", startHere: "Defensibility Foundation Programme" },
+    { situation: "You need complete business model transformation", startHere: "Defensibility Transformation Programme" },
+    { situation: "You need ongoing strategic guidance", startHere: "Strategic Advisory" }
   ];
 
   const proofPoints = [
@@ -136,18 +141,16 @@ export default function Services() {
           {/* Hero Section */}
           <div className="mb-16 max-w-4xl">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-services-headline">
-              From Commoditized Features To Defensible Advantage
+              The Defensibility Layer Your AI Transformation Is Missing
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              MOAT Audits, transformation programs, and strategic advisory for £1M-£50M businesses facing AI commoditization.
+              Diagnostics, workshops, and transformation programmes for businesses building lasting competitive advantage.
             </p>
 
             {/* Defensibility Layer Section */}
             <Card className="mb-12 bg-muted/30 hover-elevate">
               <CardContent className="p-8">
-                <h2 className="text-2xl md:text-3xl font-bold mb-8">The Defensibility Layer Your AI Strategy Is Missing</h2>
-                
-                <p className="text-lg font-bold mb-6">We identify and build the moats AI cannot replicate:</p>
+                <h2 className="text-2xl md:text-3xl font-bold mb-8">We identify and build the moats AI cannot replicate:</h2>
                 
                 <div className="grid md:grid-cols-2 gap-4 mb-8">
                   <div className="flex items-start gap-3">
@@ -198,7 +201,7 @@ export default function Services() {
 
                   <div className="mb-6">
                     <h3 className="text-lg font-semibold mb-4">
-                      {service.outcome ? 'Includes:' : service.forWhom ? 'You Gain:' : 'You Receive:'}
+                      {service.outcome ? 'Includes:' : 'You Gain:'}
                     </h3>
                     <div className="space-y-3">
                       {service.benefits.map((benefit, idx) => (
@@ -217,9 +220,26 @@ export default function Services() {
                     </div>
                   )}
 
+                  {(service.investment || service.timeline) && (
+                    <div className="mb-6 pt-6 border-t border-foreground/10 flex gap-8">
+                      {service.investment && (
+                        <div>
+                          <p className="text-sm font-semibold text-muted-foreground uppercase mb-1">Investment</p>
+                          <p className="text-lg font-bold">{service.investment}</p>
+                        </div>
+                      )}
+                      {service.timeline && (
+                        <div>
+                          <p className="text-sm font-semibold text-muted-foreground uppercase mb-1">Timeline</p>
+                          <p className="text-lg font-bold">{service.timeline}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {service.forWhom && (
                     <div className="mb-6 pt-6 border-t border-foreground/10">
-                      <p className="text-base font-semibold mb-2">Who This Is For:</p>
+                      <p className="text-base font-semibold mb-2">Best For:</p>
                       <p className="text-base">{service.forWhom}</p>
                     </div>
                   )}
@@ -296,7 +316,7 @@ export default function Services() {
                 <div className="grid md:grid-cols-2 gap-8 items-center">
                   <div>
                     <p className="text-lg mb-6">
-                      We built <span className="font-bold">BroxTown</span> and <span className="font-bold">HertsTown</span> from zero - without paid acquisition - using the same framework:
+                      We built <span className="font-bold">BroxTown</span> and <span className="font-bold">HertsTown</span> from zero, without paid acquisition, using the same framework:
                     </p>
                     <div className="space-y-3 mb-8">
                       {proofPoints.map((point, index) => (

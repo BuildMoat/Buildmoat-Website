@@ -8,45 +8,26 @@ export default function ProductTransformation() {
   const whatYouGain = [
     {
       title: "Strategic Clarity",
-      items: [
-        "Audit revealing which features AI will commoditize vs. what builds lasting moats",
-        "MOAT baseline scorecard across Mission, Leadership, Engagement, and Identity",
-        "12-month community roadmap aligned with business goals"
-      ]
+      description: "Audit revealing which capabilities AI will commoditise versus what builds lasting moats."
     },
     {
       title: "Team Capability",
-      items: [
-        "Product Managers certified in The MOAT Framework<sup>™</sup>",
-        "Enhanced Agile playbook (user stories, backlog, sprint planning)",
-        "Design pattern library for community-driven features",
-        "Self-sufficient teams sustaining MOAT practices"
-      ]
+      description: "Product Managers certified in The MOAT Framework™ with an enhanced Agile playbook for defensibility."
     },
     {
       title: "Measurable Impact",
-      items: [
-        "15–25 community features shipped",
-        "Live dashboard tracking connection, contribution, and leadership metrics",
-        "Proven uplift in retention, referrals, and pricing power",
-        "Transformation report with ROI"
-      ]
+      description: "15-25 defensibility features shipped with live dashboard tracking."
     },
     {
       title: "Competitive Advantage",
-      items: [
-        "Network effects that scale with growth",
-        "Tribal identity creating emotional switching costs",
-        "Organic leadership that AI cannot replicate",
-        "Distinct market positioning beyond feature parity"
-      ]
+      description: "Network effects that scale with growth and tribal identity creating switching costs competitors cannot overcome."
     }
   ];
 
   const idealFor = [
-    "Product-led SaaS organizations with £5M+ ARR",
-    "Teams of 3–15 product managers",
-    "Facing commoditization or price pressure",
+    "Product-led SaaS organisations with £5M+ ARR",
+    "Teams of 3-15 product managers",
+    "Facing commoditisation or price pressure",
     "Seeing competitors replicate features faster with AI",
     "Struggling to differentiate beyond features",
     "Ready to embed defensibility into Agile delivery"
@@ -67,57 +48,53 @@ export default function ProductTransformation() {
           {/* Header */}
           <div className="mb-12">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4" data-testid="text-product-transformation-headline">
-              Product MOAT-Enhanced Agile Transformation
+              Product Defensibility Programme
             </h1>
-            <p className="text-2xl md:text-3xl text-muted-foreground mb-8">
+            <p className="text-2xl md:text-3xl font-bold mb-4">
+              Transform product teams from shipping features to building moats
+            </p>
+            <p className="text-xl text-muted-foreground">
               12-Week Embedded Programme
             </p>
+          </div>
+
+          {/* What It Is */}
+          <div className="mb-12">
+            <Card className="border-l-4 border-l-foreground">
+              <CardContent className="p-8">
+                <p className="text-lg leading-relaxed mb-4">
+                  A 12-week embedded programme that equips product teams to build defensibility into everything they ship. Integrated seamlessly into your existing Agile practices.
+                </p>
+                <p className="text-lg leading-relaxed font-bold">
+                  Your competitors' AI can replicate features. It cannot replicate the identity layers, contribution loops, and network effects your teams will learn to build.
+                </p>
+              </CardContent>
+            </Card>
           </div>
 
           {/* The Challenge */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
             <p className="text-lg leading-relaxed mb-4">
-              Your product teams are shipping features faster than ever. But AI is commoditizing them just as quickly.
+              Your product teams are shipping features faster than ever. But AI is commoditising them just as quickly.
             </p>
             <p className="text-lg leading-relaxed mb-4">
               Competitors replicate your roadmap in months. Your features become table stakes before they drive revenue. Differentiation feels impossible when everyone has access to the same AI tools.
             </p>
             <p className="text-lg leading-relaxed">
-              You don't need to ship more features. You need to build community infrastructure that creates genuine moats—network effects, tribal identity, and organic leadership that AI cannot replicate.
-            </p>
-          </div>
-
-          {/* What It Is */}
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-6">What It Is</h2>
-            <p className="text-xl leading-relaxed mb-4 font-bold">
-              A 12-week embedded programme that transforms product teams from shipping features to building defensible community moats.
-            </p>
-            <p className="text-lg leading-relaxed mb-4">
-              We work directly inside your Agile workflows—sprint planning, backlog grooming, user stories, standups—to systematically replace commoditizable features with community-building infrastructure.
-            </p>
-            <p className="text-lg leading-relaxed">
-              This isn't a separate "community initiative." It's a complete transformation of how your product teams think, plan, and ship—embedding The MOAT Framework<sup>™</sup> directly into your existing practices.
+              You don't need to ship more features. You need to build defensibility infrastructure that creates genuine moats: network effects, tribal identity, and organic leadership that AI cannot replicate.
             </p>
           </div>
 
           {/* What You Gain */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-8">What You Gain</h2>
-            <div className="space-y-6">
-              {whatYouGain.map((section, index) => (
+            <div className="grid md:grid-cols-2 gap-4">
+              {whatYouGain.map((item, index) => (
                 <Card key={index} className="hover-elevate">
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-4">{section.title}</h3>
-                    <div className="space-y-2">
-                      {section.items.map((item, idx) => (
-                        <div key={idx} className="flex items-start gap-3">
-                          <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                          <p className="text-base">{item}</p>
-                        </div>
-                      ))}
-                    </div>
+                    <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+                    <p className="text-base text-muted-foreground">{item.description}</p>
                   </CardContent>
                 </Card>
               ))}
@@ -130,7 +107,7 @@ export default function ProductTransformation() {
             <div className="space-y-6">
               <Card className="hover-elevate">
                 <CardContent className="p-6">
-                  <div className="flex justify-between items-start mb-4">
+                  <div className="flex justify-between items-start mb-4 flex-wrap gap-4">
                     <h3 className="text-xl font-bold">Core Programme</h3>
                     <span className="text-2xl font-bold">£120,000</span>
                   </div>
@@ -145,7 +122,7 @@ export default function ProductTransformation() {
                     </div>
                     <div className="flex items-start gap-3">
                       <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                      <p className="text-base">Includes all MOAT Framework<sup>™</sup> training and certification</p>
+                      <p className="text-base">Includes all MOAT Framework™ training and certification</p>
                     </div>
                     <div className="flex items-start gap-3">
                       <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
@@ -157,7 +134,7 @@ export default function ProductTransformation() {
 
               <Card className="hover-elevate">
                 <CardContent className="p-6">
-                  <div className="flex justify-between items-start mb-4">
+                  <div className="flex justify-between items-start mb-4 flex-wrap gap-4">
                     <h3 className="text-xl font-bold">Enterprise Programme</h3>
                     <span className="text-2xl font-bold">£180,000</span>
                   </div>
@@ -182,7 +159,7 @@ export default function ProductTransformation() {
                 </CardContent>
               </Card>
 
-              <Card className="border-primary/20">
+              <Card>
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold mb-3">Flexible Payment Options</h3>
                   <div className="space-y-2">
@@ -204,15 +181,15 @@ export default function ProductTransformation() {
             </div>
           </div>
 
-          {/* Ideal For */}
+          {/* Best For */}
           <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-6">Ideal For</h2>
+            <h2 className="text-3xl font-bold mb-6">Best For</h2>
             <Card className="hover-elevate">
               <CardContent className="p-6">
                 <div className="space-y-3">
                   {idealFor.map((item, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-primary" />
+                      <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
                       <p className="text-base">{item}</p>
                     </div>
                   ))}
@@ -224,12 +201,12 @@ export default function ProductTransformation() {
           {/* Not A Fit If */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">Not A Fit If</h2>
-            <Card className="border-destructive/20">
+            <Card>
               <CardContent className="p-6">
                 <div className="space-y-3">
                   {notAFitIf.map((item, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <div className="w-5 h-5 mt-0.5 flex-shrink-0 rounded-full border-2 border-destructive" />
+                      <div className="w-5 h-5 mt-0.5 flex-shrink-0 rounded-full border-2 border-muted-foreground" />
                       <p className="text-base text-muted-foreground">{item}</p>
                     </div>
                   ))}

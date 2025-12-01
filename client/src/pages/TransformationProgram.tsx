@@ -5,51 +5,49 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Check } from "lucide-react";
 
 export default function TransformationProgram() {
-  const phases = [
+  const included = [
+    "Business model redesign and competitive moat analysis",
+    "Identity architecture and cultural operating system development",
+    "Founding member recruitment and community launch execution",
+    "Team training and MOAT methodology knowledge transfer",
+    "Integration across sales, product, and customer success",
+    "Measurement framework and executive defensibility reporting"
+  ];
+
+  const moatTypes = [
     {
-      title: "Phase 1: Strategic Foundation",
-      duration: "Weeks 1-8",
-      items: [
-        "Business model redesign with community as the core engine",
-        "Competitive moat analysis and defensibility mapping",
-        "Identity architecture development",
-        "Stakeholder alignment and internal buy-in"
-      ]
+      title: "Community-Enabled Defensibility",
+      description: "The primary mechanism: identity, belonging, and human connection that compounds into switching costs."
     },
     {
-      title: "Phase 2: Community Build",
-      duration: "Weeks 9-20",
-      items: [
-        "Founding member strategy and recruitment",
-        "Platform architecture and technical setup",
-        "Ritual and programming design",
-        "Cultural operating system development"
-      ]
+      title: "Distribution Moats",
+      description: "Owned audiences and attention that AI cannot access."
     },
     {
-      title: "Phase 3: Activation & Evolution",
-      duration: "Weeks 21-36",
-      items: [
-        "Launch execution and momentum building",
-        "Team training and knowledge transfer",
-        "Measurement framework and executive reporting",
-        "Integration across business functions",
-        "Organic growth engine development"
-      ]
+      title: "Proprietary Data",
+      description: "Behavioural insights and patterns competitors cannot replicate."
+    },
+    {
+      title: "Ecosystem Control",
+      description: "Platforms and dependencies that create structural lock-in."
+    },
+    {
+      title: "Workflow Embedding",
+      description: "Operational integration that makes switching painful."
     }
   ];
 
   const forWhom = [
-    "See community as existential strategy, not marketing tactics",
+    "See defensibility as existential strategy, not marketing tactics",
     "Have secured budget and leadership commitment",
     "Are willing to redesign how they create value",
     "Understand this is measured in years of defensibility, not months of engagement"
   ];
 
   const outcomes = [
-    "Strategic defensibility that survives AI commoditisation",
-    "Organic growth driven by member advocacy",
     "Pricing power because customers buy belonging, not features",
+    "Organic growth driven by member advocacy",
+    "Competitive positioning that cannot be replicated, automated, or commoditised",
     "Cultural depth that makes you genuinely irreplaceable"
   ];
 
@@ -62,11 +60,25 @@ export default function TransformationProgram() {
           {/* Header */}
           <div className="mb-12">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4" data-testid="text-transformation-headline">
-              MOAT Transformation Program
+              Defensibility Transformation Programme
             </h1>
-            <p className="text-2xl md:text-3xl text-muted-foreground mb-8">
-              £40,000–£80,000 | 6–9 Months
+            <p className="text-2xl md:text-3xl font-bold mb-4">
+              Rebuild your business around what AI can't copy
             </p>
+            <p className="text-xl text-muted-foreground">
+              From £180,000 | 9-12 Months
+            </p>
+          </div>
+
+          {/* What It Is */}
+          <div className="mb-12">
+            <Card className="border-l-4 border-l-foreground">
+              <CardContent className="p-8">
+                <p className="text-lg leading-relaxed">
+                  We redesign your competitive architecture with defensibility at the core: transforming how you create value, retain customers, and protect against commoditisation.
+                </p>
+              </CardContent>
+            </Card>
           </div>
 
           {/* The Challenge */}
@@ -76,79 +88,49 @@ export default function TransformationProgram() {
               AI is commoditising your expertise. Competitors copy your features in months. Your customers can't tell you apart.
             </p>
             <p className="text-lg leading-relaxed">
-              You don't need a community initiative. You need a moat—something so deeply embedded in your business that competitors can't replicate it even when they see exactly what you're doing.
+              You don't need a community initiative. You need a moat: something so deeply embedded in your business that competitors can't replicate it even when they see exactly what you're doing.
             </p>
           </div>
 
-          {/* What It Is */}
+          {/* Moat Types */}
           <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-6">What It Is</h2>
-            <p className="text-xl leading-relaxed mb-4 font-bold">
-              The complete program to transform community from a marketing experiment into your primary competitive advantage.
+            <h2 className="text-3xl font-bold mb-6">Multiple Moat Integration</h2>
+            <p className="text-lg leading-relaxed mb-6">
+              Community-enabled defensibility is the primary mechanism, but we assess and integrate other moats where relevant:
             </p>
-            <p className="text-lg leading-relaxed">
-              Over 6-9 months, we rebuild your business around community—shifting from transactional relationships to tribal belonging, from feature differentiation to identity alignment, from paid acquisition to organic advocacy.
-            </p>
-          </div>
-
-          {/* What's Included */}
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-8">What's Included</h2>
-            <div className="space-y-6">
-              {phases.map((phase, index) => (
+            <div className="grid md:grid-cols-2 gap-4">
+              {moatTypes.map((moat, index) => (
                 <Card key={index} className="hover-elevate">
                   <CardContent className="p-6">
-                    <div className="flex justify-between items-start mb-4">
-                      <h3 className="text-xl font-bold">{phase.title}</h3>
-                      <span className="text-sm font-semibold text-muted-foreground uppercase">{phase.duration}</span>
-                    </div>
-                    <div className="space-y-2">
-                      {phase.items.map((item, idx) => (
-                        <div key={idx} className="flex items-start gap-3">
-                          <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                          <p className="text-base">{item}</p>
-                        </div>
-                      ))}
-                    </div>
+                    <h3 className="text-lg font-bold mb-2">{moat.title}</h3>
+                    <p className="text-base text-muted-foreground">{moat.description}</p>
                   </CardContent>
                 </Card>
               ))}
             </div>
           </div>
 
-          {/* Service Tiers */}
+          {/* What's Included */}
           <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-8">Service Tiers</h2>
-            <div className="space-y-6">
-              <Card className="hover-elevate">
-                <CardContent className="p-6">
-                  <div className="flex justify-between items-start mb-4">
-                    <h3 className="text-xl font-bold">Standard</h3>
-                    <span className="text-2xl font-bold">£40,000–£60,000</span>
-                  </div>
-                  <p className="text-base leading-relaxed text-muted-foreground">
-                    Complete transformation with strategic guidance, implementation support, and team training.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card className="hover-elevate">
-                <CardContent className="p-6">
-                  <div className="flex justify-between items-start mb-4">
-                    <h3 className="text-xl font-bold">Premium</h3>
-                    <span className="text-2xl font-bold">£65,000–£80,000</span>
-                  </div>
-                  <p className="text-base leading-relaxed text-muted-foreground">
-                    Everything in Standard, plus extensive stakeholder management for complex organizations navigating board dynamics, cross-functional dependencies, or significant internal resistance.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
+            <h2 className="text-3xl font-bold mb-8">What's Included</h2>
+            <Card className="hover-elevate">
+              <CardContent className="p-6">
+                <div className="space-y-3">
+                  {included.map((item, index) => (
+                    <div key={index} className="flex items-start gap-3">
+                      <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                      <p className="text-base">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
           {/* Who This Is For */}
           <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-6">Who This Is For</h2>
-            <p className="text-lg leading-relaxed mb-6">Organizations that:</p>
+            <h2 className="text-3xl font-bold mb-6">Best For</h2>
+            <p className="text-lg leading-relaxed mb-6">£1M-£50M businesses ready for comprehensive defensibility transformation. Organisations that:</p>
             <div className="space-y-3">
               {forWhom.map((item, index) => (
                 <div key={index} className="flex items-start gap-3">
@@ -162,9 +144,13 @@ export default function TransformationProgram() {
           {/* The Outcome */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">The Outcome</h2>
-            <p className="text-xl leading-relaxed mb-6 font-bold">
-              A business model that competitors can't replicate:
-            </p>
+            <Card className="bg-foreground text-background mb-6">
+              <CardContent className="p-8">
+                <p className="text-xl leading-relaxed font-bold">
+                  A business with genuine defensibility: pricing power, organic growth, and competitive positioning that cannot be replicated, automated, or commoditised.
+                </p>
+              </CardContent>
+            </Card>
             <div className="space-y-3 mb-6">
               {outcomes.map((item, index) => (
                 <div key={index} className="flex items-start gap-3">
@@ -191,12 +177,11 @@ export default function TransformationProgram() {
               <div className="grid md:grid-cols-3 gap-6 mb-6">
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Investment</p>
-                  <p className="text-xl font-bold mb-1">Standard: £40,000–£60,000</p>
-                  <p className="text-xl font-bold">Premium: £65,000–£80,000</p>
+                  <p className="text-2xl font-bold">From £180,000</p>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Timeline</p>
-                  <p className="text-2xl font-bold">6–9 months</p>
+                  <p className="text-2xl font-bold">9-12 months</p>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground uppercase mb-2">Format</p>
@@ -204,7 +189,7 @@ export default function TransformationProgram() {
                 </div>
               </div>
               <p className="text-base leading-relaxed text-muted-foreground">
-                If community reduces your CAC by 30% and increases retention by 20%, it pays for itself quickly. This isn't cost—it's strategic investment in defensible competitive advantage.
+                For businesses where AI commoditisation represents an existential threat, and defensibility is the strategic priority. The ROI is measured in sustainable competitive advantage, not marketing metrics.
               </p>
             </CardContent>
           </Card>
