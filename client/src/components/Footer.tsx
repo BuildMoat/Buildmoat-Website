@@ -68,10 +68,10 @@ export default function Footer() {
       <div className="bg-black text-white py-20 px-6 lg:px-12">
         <div className="max-w-2xl mx-auto text-center">
           <h3 className="text-2xl md:text-3xl font-bold mb-4">
-            Join The Moat Newsletter
+            Join The MOAT Newsletter
           </h3>
           <p className="text-white/70 mb-6">
-            Get weekly insights on building AI-proof competitive moats through strategic community design
+            Weekly strategies for building defensibility into your business before AI makes it irrelevant.
           </p>
           <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
             <Input
@@ -158,15 +158,15 @@ export default function Footer() {
             <p className="text-sm uppercase tracking-widest mb-6 font-medium">Resources</p>
             <div className="space-y-3">
               <Link href="/assessment" data-testid="link-footer-assessment">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">The Moat Assessment</p>
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">AI Defensibility Assessment</p>
               </Link>
               <br />
               <Link href="/product-assessment" data-testid="link-footer-product-assessment">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Product Assessment</p>
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">AI Product Readiness Assessment</p>
               </Link>
               <br />
               <a href="https://the-moat.beehiiv.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-newsletter">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Newsletter</p>
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">The MOAT Newsletter</p>
               </a>
             </div>
           </div>

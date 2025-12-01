@@ -1,35 +1,44 @@
+import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Shield, Target, Users, Sparkles, Clock } from "lucide-react";
 import communityImage from '@assets/stock_images/community_people_con_39b674f3.jpg';
 
 export default function About() {
   const frameworkData = [
     { 
-      pillar: "M - Mission Alignment", 
-      function: "Define the belief that binds the community." 
+      pillar: "M: Mission Alignment", 
+      function: "Shared belief that competitors cannot manufacture." 
     },
     { 
-      pillar: "O - Organic Leadership", 
-      function: "Structure growth without centralized control." 
+      pillar: "O: Organic Leadership and Ownership Architecture", 
+      function: "Advocacy and co-ownership that money cannot buy." 
     },
     { 
-      pillar: "A - Authentic Engagement", 
-      function: "Create belonging, not manufactured interaction." 
+      pillar: "A: Authentic Engagement and Audience Activation", 
+      function: "Human connection that compounds into switching costs." 
     },
     { 
-      pillar: "T - Tribal Identity", 
-      function: "Forge identity strong enough to create advocacy." 
+      pillar: "T: Tribal Identity and Trust Transformations", 
+      function: "Identity-level loyalty that makes leaving feel like loss." 
     }
   ];
 
   const comparisonData = [
     { typical: "Optimises engagement metrics", buildmoat: "Builds competitive defensibility" },
-    { typical: "Uses community management language", buildmoat: "Speaks CAC, LTV, margin, and survival" },
+    { typical: "Treats community as marketing", buildmoat: "Treats community as strategic infrastructure" },
     { typical: "Starts with platforms and content", buildmoat: "Starts with identity and belonging" },
-    { typical: "Treats community as marketing", buildmoat: "Treats community as moat" }
+    { typical: "Speaks engagement language", buildmoat: "Speaks acquisition cost, lifetime value and survival" },
+    { typical: "Separate from AI strategy", buildmoat: "Completes AI strategy" }
+  ];
+
+  const whoWeWorkWith = [
+    "Founders who understand that capabilities alone will not protect them",
+    "Executives responsible for AI transformation who need a defensibility layer",
+    "Product leaders watching their features become commoditised",
+    "Boards asking serious questions about sustainable advantage in the age of AI"
   ];
 
   return (
@@ -39,137 +48,146 @@ export default function About() {
       <main className="pt-32 pb-20 px-6 lg:px-12">
         <div className="max-w-5xl mx-auto">
           {/* Hero */}
-          <div className="mb-16">
+          <div className="mb-20">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-about-headline">
-              We Help Businesses Build Moats That AI Cannot Replicate.
+              About BuildMoat
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground">
-              The future belongs to businesses that create belonging, not just products.
+            <p className="text-3xl md:text-4xl font-bold mb-8">
+              We Build What AI Cannot Copy
             </p>
           </div>
 
-          {/* The Shift */}
-          <Card className="hover-elevate mb-12">
-            <CardContent className="p-8 md:p-10">
-              <h2 className="text-2xl md:text-3xl font-bold mb-6">The Shift</h2>
-              <div className="space-y-4 text-lg">
-                <p>AI is collapsing differentiation faster than most businesses can respond.</p>
-                <div className="space-y-2 text-muted-foreground">
-                  <p>Features can be copied.</p>
-                  <p>Pricing can be undercut.</p>
-                  <p>Customer experience can be automated.</p>
-                </div>
-                <p className="pt-4 font-bold">But shared identity and belonging cannot be replicated.</p>
-                <p className="text-xl font-bold pt-4">The only defensible strategic advantage left is community as moat.</p>
-              </div>
-            </CardContent>
-          </Card>
+          {/* The Gap */}
+          <section className="mb-16">
+            <Card className="border-l-4 border-l-foreground">
+              <CardContent className="p-8 md:p-10">
+                <p className="text-xl font-medium mb-6 leading-relaxed">
+                  AI transformation has a hidden gap.
+                </p>
+                <p className="text-lg opacity-80 leading-relaxed mb-4">
+                  Every organisation is investing in capabilities. So are their competitors. The technology gap is shrinking, not expanding. AI is accelerating parity, not preventing it.
+                </p>
+                <p className="text-lg opacity-80 leading-relaxed">
+                  BuildMoat fills the strategic gap most AI programmes overlook. We build the defensibility layer that sustains competitive advantage when capabilities reach parity. That layer is human. It is cultural. It is structural. It is the part of your business AI cannot copy.
+                </p>
+              </CardContent>
+            </Card>
+          </section>
 
-          {/* Where This Began */}
-          <Card className="hover-elevate mb-12 bg-muted/30">
-            <CardContent className="p-8 md:p-10">
-              <h2 className="text-2xl md:text-3xl font-bold mb-6">Where This Began</h2>
-              <div className="space-y-4 text-lg">
-                <p>We didn't learn community from frameworks, conferences, or marketing theory.</p>
-                <p className="font-semibold">We learned by building communities from scratch, with no budget, no platform, and no authority:</p>
-                <div className="pl-6 space-y-2 text-muted-foreground">
-                  <p>WhatsApp groups</p>
-                  <p>Local business networks</p>
-                  <p>Grassroots interest communities</p>
-                </div>
-                <div className="pt-6 space-y-3">
-                  <p className="font-semibold">What we saw was consistent:</p>
-                  <div className="pl-6 space-y-2">
-                    <p>People will move mountains for shared identity.</p>
-                    <p>Belonging produces loyalty that money cannot buy.</p>
-                    <p>Communities can scale without central control when identity is strong.</p>
-                  </div>
-                </div>
-                <p className="pt-6 font-bold">This insight became the foundation of our work.</p>
+          {/* The Problem We Exist To Solve */}
+          <section className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">The Problem We Exist To Solve</h2>
+            
+            <div className="space-y-6 mb-8">
+              <p className="text-2xl font-bold">AI is collapsing differentiation across every sector.</p>
+              
+              <div className="space-y-3 text-lg opacity-80">
+                <p>Features that once took years to replicate can now be cloned in weeks.</p>
+                <p>Efficiency gains that once created cost advantages spread instantly.</p>
+                <p>The capabilities you build today are the capabilities your competitors will match tomorrow.</p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+            
+            <Card>
+              <CardContent className="p-8">
+                <p className="text-xl opacity-80 leading-relaxed mb-4">
+                  Most AI transformation focuses on adoption.
+                </p>
+                <p className="text-xl font-bold leading-relaxed mb-4">
+                  Almost none focuses on what happens next.
+                </p>
+                <p className="text-lg opacity-80 leading-relaxed">
+                  That next stage is when the market compresses, products converge and competition becomes brutal.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <p className="text-xl font-medium mt-8 leading-relaxed">
+              BuildMoat exists to solve that problem. We design the competitive architecture that keeps you ahead when AI has made everything else equal.
+            </p>
+          </section>
 
-          {/* Proof in Practice */}
-          <Card className="hover-elevate mb-12">
-            <CardContent className="p-8 md:p-10">
-              <div className="grid md:grid-cols-2 gap-8 items-center">
-                <div>
-                  <h2 className="text-2xl md:text-3xl font-bold mb-6">Proof in Practice</h2>
-                  <div className="space-y-4 text-lg">
-                    <p>We applied these principles to create two hyperlocal communities:</p>
-                    <div className="text-2xl font-bold my-6">
-                      <p>BroxTown</p>
-                      <p>HertsTown</p>
-                    </div>
-                    <div className="space-y-2">
-                      <p>Both built without paid acquisition.</p>
-                      <p>Both now serve as economic ecosystems of collaboration and support.</p>
-                    </div>
-                    <div className="pt-6">
-                      <p className="font-semibold mb-4">Both demonstrate the predictable pattern:</p>
-                      <p className="text-xl font-bold">When identity is clear, community grows itself.</p>
-                    </div>
-                    <p className="pt-6 font-bold">This is not theoretical.<br />
-                    It is lived. It is repeatable. It is strategically weaponizable.</p>
-                  </div>
-                </div>
-                <div>
-                  <img 
-                    src={communityImage} 
-                    alt="Community collaboration" 
-                    className="w-full h-auto object-cover rounded-sm"
-                    data-testid="image-community"
-                  />
-                </div>
+          {/* Our Perspective */}
+          <section className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">Our Perspective</h2>
+            
+            <div className="grid md:grid-cols-2 gap-8 items-start mb-8">
+              <div>
+                <p className="text-lg opacity-80 leading-relaxed mb-6">
+                  After 15 years in product, payments and strategy across Accenture, Mastercard, BMO Capital Markets, MUFG and the Bank of England, Emeka saw the same pattern everywhere. Features become commodities, and AI accelerates the erosion.
+                </p>
+                <p className="text-lg opacity-80 leading-relaxed mb-6">
+                  High performing companies with superior technology are being copied and undercut.
+                </p>
+                <p className="text-lg font-medium leading-relaxed">
+                  The organisations that remain resilient are not the ones with better features. They are the ones with assets competitors cannot replicate.
+                </p>
               </div>
-            </CardContent>
-          </Card>
+              <div>
+                <img 
+                  src={communityImage} 
+                  alt="Community collaboration" 
+                  className="w-full h-auto object-cover"
+                  data-testid="image-community"
+                />
+              </div>
+            </div>
+            
+            <Card className="bg-foreground text-background">
+              <CardContent className="p-8">
+                <p className="text-lg leading-relaxed mb-4">
+                  The conclusion became unavoidable.
+                </p>
+                <p className="text-2xl font-bold leading-relaxed mb-4">
+                  Technology can be copied. Identity, trust, belonging and human connection cannot.
+                </p>
+                <p className="text-lg opacity-90 leading-relaxed">
+                  BuildMoat was created to turn this insight into a structured competitive methodology.
+                </p>
+              </CardContent>
+            </Card>
+          </section>
 
           {/* The MOAT Framework */}
-          <div className="mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold mb-6">The MOAT Framework<sup>™</sup></h2>
-            <p className="text-lg mb-6">
-              We developed The MOAT Framework<sup>™</sup> to help organizations build communities that serve as defensible business moats:
+          <section className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">The MOAT Framework™</h2>
+            <p className="text-xl opacity-80 mb-8 leading-relaxed">
+              The MOAT Framework is our structured system for building AI-proof competitive moats.
             </p>
-            <Card className="hover-elevate">
+            
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
+              {frameworkData.map((item, index) => (
+                <Card key={index} className="hover-elevate">
+                  <CardContent className="p-6">
+                    <h3 className="text-lg font-bold mb-2">{item.pillar}</h3>
+                    <p className="text-base opacity-80">{item.function}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            
+            <div className="space-y-4 text-lg opacity-80 leading-relaxed">
+              <p>
+                Community-enabled defensibility is one powerful moat.
+              </p>
+              <p>
+                We also integrate distribution strength, proprietary behavioural data, workflow embedding and ecosystem control. Every organisation needs a different combination. We help you identify and build the mix that protects your business from AI-driven parity.
+              </p>
+            </div>
+          </section>
+
+          {/* How We Are Different */}
+          <section className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">How We Are Different</h2>
+            
+            <Card className="mb-8">
               <CardContent className="p-0">
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
                       <tr className="border-b border-foreground/10 bg-muted/20">
-                        <th className="text-left p-4 font-semibold text-sm">Pillar</th>
-                        <th className="text-left p-4 font-semibold text-sm">Function</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {frameworkData.map((item, index) => (
-                        <tr key={index} className="border-b border-foreground/10 last:border-b-0">
-                          <td className="p-4 font-semibold text-sm">{item.pillar}</td>
-                          <td className="p-4 text-sm">{item.function}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </CardContent>
-            </Card>
-            <p className="text-lg font-bold mt-6">
-              This framework transforms community from communications into strategy.
-            </p>
-          </div>
-
-          {/* Why BuildMoat Is Different */}
-          <div className="mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold mb-6">Why BuildMoat Is Different</h2>
-            <Card className="hover-elevate bg-muted/30">
-              <CardContent className="p-0">
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="border-b border-foreground/10">
-                        <th className="text-left p-4 font-semibold text-sm">Typical Community Consulting</th>
-                        <th className="text-left p-4 font-semibold text-sm">BuildMoat</th>
+                        <th className="text-left p-4 font-semibold text-sm">Typical Approach</th>
+                        <th className="text-left p-4 font-semibold text-sm">BuildMoat Approach</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -184,37 +202,91 @@ export default function About() {
                 </div>
               </CardContent>
             </Card>
-            <p className="text-lg font-bold mt-6">
-              This is not about hype.<br />
-              This is about structural business survival in an AI-driven market.
+            
+            <div className="space-y-4">
+              <p className="text-xl font-bold">This is not community management.</p>
+              <p className="text-xl font-bold">This is AI defensibility strategy.</p>
+              <p className="text-lg opacity-80">It is the missing layer that makes your AI investment sustainable.</p>
+            </div>
+          </section>
+
+          {/* Who We Work With */}
+          <section className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">Who We Work With</h2>
+            
+            <div className="space-y-4 mb-8">
+              {whoWeWorkWith.map((item, index) => (
+                <div key={index} className="flex items-start gap-4">
+                  <Shield className="w-5 h-5 mt-1 flex-shrink-0 opacity-70" />
+                  <p className="text-lg opacity-80">{item}</p>
+                </div>
+              ))}
+            </div>
+            
+            <p className="text-xl font-medium leading-relaxed">
+              If you see the parity curve coming, we are the partner who helps you stay ahead of it.
             </p>
-          </div>
+          </section>
+
+          {/* The Window */}
+          <section className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">The Window</h2>
+            
+            <Card className="border-l-4 border-l-foreground mb-8">
+              <CardContent className="p-8">
+                <div className="flex items-start gap-4">
+                  <Clock className="w-8 h-8 flex-shrink-0 opacity-70" />
+                  <div>
+                    <p className="text-xl font-bold mb-4">There is a timing advantage.</p>
+                    <p className="text-lg opacity-80 leading-relaxed mb-4">
+                      Businesses that start building defensibility now will hold positions competitors cannot replicate within 18 to 24 months.
+                    </p>
+                    <p className="text-lg opacity-80 leading-relaxed">
+                      Those who delay will end up competing on capabilities that everyone shares.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <p className="text-2xl font-bold">
+              Moats compound. The earlier they are built, the wider the gap becomes.
+            </p>
+          </section>
 
           {/* Final CTA */}
-          <Card className="hover-elevate bg-foreground text-background">
-            <CardContent className="p-10 md:p-12 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                If Your Advantage Is Weakening - Now Is the Time
-              </h2>
-              <p className="text-lg mb-6 max-w-3xl mx-auto">
-                The businesses building communities today will have impenetrable competitive moats in 24 months.
-              </p>
-              <p className="text-lg mb-10">
-                Those who wait will compete on price and commoditization.
-              </p>
-              <p className="text-xl font-bold mb-8">Choose your side.</p>
-              <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
-                <Button 
-                  variant="outline" 
-                  className="rounded-full px-10 py-6 text-lg bg-background text-foreground border-background hover:bg-background/90 group"
-                  data-testid="button-about-cta"
-                >
-                  <span>Book a Free Moat Assessment</span>
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </a>
-            </CardContent>
-          </Card>
+          <section>
+            <Card className="bg-foreground text-background">
+              <CardContent className="p-10 md:p-12 text-center">
+                <h2 className="text-3xl md:text-4xl font-bold mb-8">
+                  Ready to build an AI-proof competitive moat?
+                </h2>
+                
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Link href="/assessment">
+                    <Button 
+                      variant="outline" 
+                      className="px-8 py-6 text-lg bg-background text-foreground border-background hover:bg-background/90"
+                      data-testid="button-about-assessment"
+                    >
+                      Take the AI Defensibility Assessment
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </Button>
+                  </Link>
+                  <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
+                    <Button 
+                      variant="outline" 
+                      className="px-8 py-6 text-lg border-background/50 text-background hover:bg-background/10"
+                      data-testid="button-about-diagnostic"
+                    >
+                      Book Your Diagnostic
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </Button>
+                  </a>
+                </div>
+              </CardContent>
+            </Card>
+          </section>
         </div>
       </main>
       
