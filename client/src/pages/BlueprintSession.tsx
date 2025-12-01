@@ -40,7 +40,7 @@ export default function BlueprintSession() {
           {/* Header */}
           <div className="mb-12">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4" data-testid="text-blueprint-headline">
-              MOAT Blueprint Workshop
+              Defensibility Strategy Workshop
             </h1>
             <p className="text-2xl md:text-3xl text-muted-foreground mb-8">
               £4,000 | 4-Hour Strategy Workshop

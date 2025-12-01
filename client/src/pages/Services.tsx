@@ -10,36 +10,36 @@ export default function Services() {
   const services = [
     {
       category: "Strengthen Your Community",
-      title: "MOAT Audit Session",
-      description: "A deep analysis of your current community and a 90-day roadmap for strengthening it. Turn community activity into a defensible strategic moat using The MOAT Framework™.",
+      title: "AI Defensibility Diagnostic",
+      description: "A 60-minute session to identify where your business is exposed to AI commoditisation and what defensibility layers you need to build. Leave with a personalised Moat Roadmap.",
       benefits: [
         "Strategic strength assessment of your current community",
         "Hidden advocates and weak points identification",
         "Gaps between activity and business outcomes analysis",
         "Mission Alignment, Organic Leadership, Authentic Engagement & Tribal Identity review",
         "Executive-grade community metrics: Advocate identification rate, Community defence score, Organic referral percentage",
-        "90-day roadmap for community-led growth"
+        "Personalised Moat Roadmap for defensibility building"
       ],
       outcome: "Your existing community becomes a catalyst for organic growth, a retention engine, a source of identity-based loyalty, and a defensible moat AI cannot copy.",
       cta1: "Learn More",
       cta1Link: "/community-audit",
-      cta2: "Book MOAT Audit Session",
+      cta2: "Book AI Defensibility Diagnostic",
       cta2Link: "https://calendly.com/emekaogb/moat-audit-session"
     },
     {
       category: "Where You Start",
-      title: "MOAT Blueprint Workshop: 4-Hour Moat-Building Strategy Session",
-      description: "A focused 4-hour moat-building strategy workshop to determine if community can become your defensible moat - and how to activate it within 90 days.",
+      title: "Defensibility Strategy Workshop",
+      description: "A 4-hour strategic deep-dive to determine which moats are right for your business and create a 90-day activation roadmap. Includes board-ready strategic narrative.",
       benefits: [
-        "Clear go/no-go decision on community as strategy",
-        "An identity-based community positioning statement",
+        "Clear go/no-go decision on defensibility as strategy",
+        "An identity-based moat positioning statement",
         "90-Day Activation Roadmap",
-        "Leadership-ready strategic narrative"
+        "Board-ready strategic narrative"
       ],
-      forWhom: "Businesses exploring community for the first time or struggling to justify the investment.",
+      forWhom: "Businesses exploring defensibility strategy for the first time or struggling to justify the investment.",
       cta1: "Learn More",
       cta1Link: "/services/blueprint-session",
-      cta2: "Book Moat Blueprint Workshop",
+      cta2: "Book Defensibility Strategy Workshop",
       cta2Link: "https://calendly.com/emekaogb/community-moat-blueprint"
     },
     {
@@ -113,8 +113,8 @@ export default function Services() {
   ];
 
   const pathFinder = [
-    { situation: "You already have a community to strengthen", startHere: "MOAT Audit Session" },
-    { situation: "You're exploring community for the first time", startHere: "MOAT Blueprint Workshop" },
+    { situation: "You already have a community to strengthen", startHere: "AI Defensibility Diagnostic" },
+    { situation: "You're exploring defensibility strategy for the first time", startHere: "Defensibility Strategy Workshop" },
     { situation: "You're ready to build from scratch", startHere: "MOAT Foundation Build" },
     { situation: "You need complete business model transformation", startHere: "MOAT Transformation Program" },
     { situation: "You need ongoing strategic guidance", startHere: "MOAT Strategic Advisory" }

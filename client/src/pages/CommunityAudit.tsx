@@ -23,28 +23,28 @@ export default function CommunityAudit() {
     const originalTwitterDescription = twitterDescription?.getAttribute("content") || "";
 
     // Set new values
-    document.title = "MOAT Audit Session - 60-Minute Strategic Diagnostic | Build Moat";
+    document.title = "AI Defensibility Diagnostic - 60-Minute Strategic Diagnostic | Build Moat";
     
     if (metaDescription) {
       metaDescription.setAttribute(
         "content",
-        "Identify where your business is vulnerable and what you must build to create a defensible moat. 60-minute strategic diagnostic with personalized roadmap."
+        "Identify where your business is exposed to AI commoditisation and what defensibility layers you need to build. 60-minute diagnostic with personalised Moat Roadmap."
       );
     }
 
     if (ogTitle) {
-      ogTitle.setAttribute("content", "MOAT Audit Session - 60-Minute Strategic Diagnostic");
+      ogTitle.setAttribute("content", "AI Defensibility Diagnostic - 60-Minute Strategic Diagnostic");
     }
 
     if (ogDescription) {
       ogDescription.setAttribute(
         "content",
-        "Identify where your business is vulnerable and what you must build to create a defensible moat. 60-minute strategic diagnostic with personalized roadmap."
+        "Identify where your business is exposed to AI commoditisation and what defensibility layers you need to build. 60-minute diagnostic with personalised Moat Roadmap."
       );
     }
 
     if (twitterTitle) {
-      twitterTitle.setAttribute("content", "MOAT Audit Session - 60-Minute Strategic Diagnostic");
+      twitterTitle.setAttribute("content", "AI Defensibility Diagnostic - 60-Minute Strategic Diagnostic");
     }
 
     if (twitterDescription) {
@@ -74,7 +74,7 @@ export default function CommunityAudit() {
           {/* Hero Section */}
           <div className="mb-16">
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-tight mb-4" data-testid="text-moat-audit-headline">
-              MOAT Audit Session
+              AI Defensibility Diagnostic
             </h1>
             <p className="text-3xl md:text-4xl font-bold mb-8">
               £500 | 60-Minute Strategic Diagnostic
@@ -258,7 +258,7 @@ export default function CommunityAudit() {
                 className="rounded-full px-10 py-6 text-lg"
                 data-testid="button-book-moat-audit"
               >
-                Book Your MOAT Audit Session
+                Book Your AI Defensibility Diagnostic
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </a>
@@ -275,11 +275,11 @@ export default function CommunityAudit() {
                     <div className="flex-1">
                       <h3 className="text-xl font-bold mb-2">Ready to get started?</h3>
                       <p className="text-base text-muted-foreground mb-4">
-                        Book your 60-minute MOAT Audit Session to identify your vulnerabilities and map your path to defensibility.
+                        Book your 60-minute AI Defensibility Diagnostic to identify where you're exposed and map your defensibility path.
                       </p>
                       <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
                         <Button variant="default" className="gap-2" data-testid="button-book-audit">
-                          Book Audit
+                          Book Diagnostic
                           <ArrowRight className="w-4 h-4" />
                         </Button>
                       </a>
