@@ -136,11 +136,51 @@ export default function Services() {
           {/* Hero Section */}
           <div className="mb-16 max-w-4xl">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-services-headline">
-              From Commoditized Features To Defensible Community
+              From Commoditized Features To Defensible Advantage
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
               MOAT Audits, transformation programs, and strategic advisory for £1M-£50M businesses facing AI commoditization.
             </p>
+
+            {/* Defensibility Layer Section */}
+            <Card className="mb-12 bg-muted/30 hover-elevate">
+              <CardContent className="p-8">
+                <h2 className="text-2xl md:text-3xl font-bold mb-8">The Defensibility Layer Your AI Strategy Is Missing</h2>
+                
+                <p className="text-lg font-bold mb-6">We identify and build the moats AI cannot replicate:</p>
+                
+                <div className="grid md:grid-cols-2 gap-4 mb-8">
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="font-bold">Community-Enabled Defensibility</p>
+                      <p className="text-muted-foreground">Identity, belonging, and human connection competitors can't copy</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="font-bold">Distribution Moats</p>
+                      <p className="text-muted-foreground">Owned audiences and attention AI can't access</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="font-bold">Ecosystem Control</p>
+                      <p className="text-muted-foreground">Platforms and dependencies that create lock-in</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="font-bold">Workflow Embedding</p>
+                      <p className="text-muted-foreground">Operational integration that makes switching painful</p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
           {/* Services Grid */}

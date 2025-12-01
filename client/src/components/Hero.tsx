@@ -13,12 +13,17 @@ export default function Hero() {
       </div>
       
       <div className="relative z-10 px-6 lg:px-12 max-w-6xl mx-auto text-center">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8 text-white tracking-tight" data-testid="text-hero-headline">
-          Build The Moat AI Cannot Cross
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 text-white tracking-tight" data-testid="text-hero-headline">
+          Your AI Transformation Has a Gap
         </h1>
-        <p className="text-xl md:text-2xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
-          Build an uncopyable community that lowers acquisition cost and locks in loyal customers.
+        <p className="text-xl md:text-2xl leading-relaxed mb-6 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
+          You're investing in AI capabilities. So are your competitors. What's your plan for when everyone has the same AI?
         </p>
+
+        <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/80 font-light">
+          BuildMoat helps founders and business leaders build the defensibility layer that AI transformation programmes miss—the assets competitors can't copy even when they match your AI capabilities.
+        </p>
+
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link href="/services">
             <Button 
