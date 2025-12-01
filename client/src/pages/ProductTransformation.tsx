@@ -221,13 +221,13 @@ export default function ProductTransformation() {
               <p className="text-xl mb-6">
                 Ready to transform your product teams from feature factories to moat builders?
               </p>
-              <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+              <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
                 <Button 
                   size="lg" 
                   className="rounded-full px-12 group"
                   data-testid="button-book-discovery-call"
                 >
-                  <span>Book Your Discovery Call</span>
+                  <span>Book discovery call</span>
                   <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                 </Button>
               </a>

@@ -187,13 +187,13 @@ export default function FoundationBuild() {
 
           {/* CTA */}
           <div className="text-center">
-            <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+            <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
               <Button 
                 variant="default" 
                 className="rounded-full px-10 py-6 text-lg group"
                 data-testid="button-foundation-cta"
               >
-                <span>Book Discovery Call</span>
+                <span>Book discovery call</span>
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </a>

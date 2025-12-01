@@ -23,8 +23,8 @@ export default function Services() {
       outcome: "Your existing community becomes a catalyst for organic growth, a retention engine, a source of identity-based loyalty, and a defensible moat AI cannot copy.",
       cta1: "Learn More",
       cta1Link: "/community-audit",
-      cta2: "Book AI Defensibility Diagnostic",
-      cta2Link: "https://calendly.com/emekaogb/moat-audit-session"
+      cta2: "Book discovery call",
+      cta2Link: "https://calendly.com/emekaogb/30min"
     },
     {
       category: "Where You Start",
@@ -39,8 +39,8 @@ export default function Services() {
       forWhom: "Businesses exploring defensibility strategy for the first time or struggling to justify the investment.",
       cta1: "Learn More",
       cta1Link: "/services/blueprint-session",
-      cta2: "Book Defensibility Strategy Workshop",
-      cta2Link: "https://calendly.com/emekaogb/community-moat-blueprint"
+      cta2: "Book discovery call",
+      cta2Link: "https://calendly.com/emekaogb/30min"
     },
     {
       category: "Build the Foundation",
@@ -57,8 +57,8 @@ export default function Services() {
       forWhom: "Established businesses ready to build community-enabled defensibility from the ground up.",
       cta1: "Learn More",
       cta1Link: "/services/foundation-build",
-      cta2: "Get In Touch",
-      cta2Link: "/contact"
+      cta2: "Book discovery call",
+      cta2Link: "https://calendly.com/emekaogb/30min"
     },
     {
       category: "Transform Your Business",
@@ -73,13 +73,12 @@ export default function Services() {
         "Measurement framework and executive defensibility reporting"
       ],
       outcome: "A business with genuine defensibility: pricing power, organic growth, and competitive positioning that cannot be replicated, automated, or commoditised.",
-      investment: "From £180,000",
       timeline: "9-12 months",
       forWhom: "£1M-£50M businesses ready for comprehensive defensibility transformation.",
       cta1: "Learn More",
       cta1Link: "/services/transformation-program",
-      cta2: "Get In Touch",
-      cta2Link: "/contact"
+      cta2: "Book discovery call",
+      cta2Link: "https://calendly.com/emekaogb/30min"
     },
     {
       category: "Product Teams",
@@ -94,8 +93,8 @@ export default function Services() {
       forWhom: "Product-led SaaS organisations (£5M+ ARR) with 3-15 product teams facing commoditisation or price pressure.",
       cta1: "Learn More",
       cta1Link: "/services/product-transformation",
-      cta2: "Get In Touch",
-      cta2Link: "/contact"
+      cta2: "Book discovery call",
+      cta2Link: "https://calendly.com/emekaogb/30min"
     },
     {
       category: "Strengthen and Scale",
@@ -112,8 +111,8 @@ export default function Services() {
       forWhom: "Businesses with defensibility foundations that need strategic partnership to compound their advantage over time.",
       cta1: "Learn More",
       cta1Link: "/services/strategic-advisory",
-      cta2: "Get In Touch",
-      cta2Link: "/contact"
+      cta2: "Book discovery call",
+      cta2Link: "https://calendly.com/emekaogb/30min"
     }
   ];
 
@@ -220,20 +219,10 @@ export default function Services() {
                     </div>
                   )}
 
-                  {(service.investment || service.timeline) && (
-                    <div className="mb-6 pt-6 border-t border-foreground/10 flex gap-8">
-                      {service.investment && (
-                        <div>
-                          <p className="text-sm font-semibold text-muted-foreground uppercase mb-1">Investment</p>
-                          <p className="text-lg font-bold">{service.investment}</p>
-                        </div>
-                      )}
-                      {service.timeline && (
-                        <div>
-                          <p className="text-sm font-semibold text-muted-foreground uppercase mb-1">Timeline</p>
-                          <p className="text-lg font-bold">{service.timeline}</p>
-                        </div>
-                      )}
+                  {service.timeline && (
+                    <div className="mb-6 pt-6 border-t border-foreground/10">
+                      <p className="text-sm font-semibold text-muted-foreground uppercase mb-1">Timeline</p>
+                      <p className="text-lg font-bold">{service.timeline}</p>
                     </div>
                   )}
 
@@ -349,13 +338,13 @@ export default function Services() {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Build a moat before you need one.
             </h2>
-            <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+            <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
               <Button 
                 variant="default" 
                 className="rounded-full px-10 py-6 text-lg group"
                 data-testid="button-services-final-cta"
               >
-                <span>Book a Moat Fit Call</span>
+                <span>Book discovery call</span>
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </a>
