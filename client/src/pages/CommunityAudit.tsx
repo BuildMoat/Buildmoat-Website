@@ -85,7 +85,7 @@ export default function CommunityAudit() {
           <div className="mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">The Challenge</h2>
             <p className="text-lg leading-relaxed mb-4">
-              You sense your business is exposed. Competitors can copy your product. AI can replicate your content. Customers have no real reason to stay. You know you need something defensible—but you're not sure what that looks like for your business, or where to even start building it.
+              You sense your business is exposed. Competitors can copy your product. AI can replicate your content. Customers have no real reason to stay. You know you need something defensible, but you're not sure what that looks like for your business, or where to even start building it.
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export default function CommunityAudit() {
                 <CardContent className="p-8">
                   <h3 className="text-xl font-bold mb-3">Vulnerability Assessment</h3>
                   <p className="text-base leading-relaxed">
-                    A clear-eyed view of where your business is exposed—the gaps competitors and AI can exploit, and the assets you're underutilising.
+                    A clear-eyed view of where your business is exposed: the gaps competitors and AI can exploit, and the assets you're underutilising.
                   </p>
                 </CardContent>
               </Card>
@@ -217,7 +217,7 @@ export default function CommunityAudit() {
           <div className="mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">What Happens Next</h2>
             <p className="text-lg leading-relaxed mb-4">
-              You'll leave with your personalised Moat Roadmap—a clear document outlining your vulnerabilities, your defensibility opportunities, and the exact steps to start building a competitive advantage that competitors and AI cannot replicate.
+              You'll leave with your personalised Moat Roadmap: a clear document outlining your vulnerabilities, your defensibility opportunities, and the exact steps to start building a competitive advantage that competitors and AI cannot replicate.
             </p>
             <p className="text-xl font-bold leading-relaxed">
               No more guessing. No more feeling exposed. Just clarity and a path forward.

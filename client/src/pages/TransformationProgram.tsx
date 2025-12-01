@@ -6,7 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 
 export default function TransformationProgram() {
   const included = [
-    "Business model redesign and competitive moat analysis",
+    "Competitive moat analysis and business model redesign",
     "Identity architecture and cultural operating system development",
     "Founding member recruitment and community launch execution",
     "Team training and MOAT methodology knowledge transfer",
@@ -17,11 +17,11 @@ export default function TransformationProgram() {
   const moatTypes = [
     {
       title: "Community-Enabled Defensibility",
-      description: "The primary mechanism: identity, belonging, and human connection that compounds into switching costs."
+      description: "Identity, belonging, and human connection that compounds into switching costs."
     },
     {
       title: "Distribution Moats",
-      description: "Owned audiences and attention that AI cannot access."
+      description: "Owned audiences and attention AI cannot access."
     },
     {
       title: "Proprietary Data",
@@ -29,7 +29,7 @@ export default function TransformationProgram() {
     },
     {
       title: "Ecosystem Control",
-      description: "Platforms and dependencies that create structural lock-in."
+      description: "Platforms and dependencies creating structural lock-in."
     },
     {
       title: "Workflow Embedding",
@@ -40,13 +40,13 @@ export default function TransformationProgram() {
   const forWhom = [
     "See defensibility as existential strategy, not marketing tactics",
     "Have secured budget and leadership commitment",
-    "Are willing to redesign how they create value",
+    "Willing to redesign how you create value",
     "Understand this is measured in years of defensibility, not months of engagement"
   ];
 
   const outcomes = [
     "Pricing power because customers buy belonging, not features",
-    "Organic growth driven by member advocacy",
+    "Organic growth driven by advocacy, not acquisition spend",
     "Competitive positioning that cannot be replicated, automated, or commoditised",
     "Cultural depth that makes you genuinely irreplaceable"
   ];
@@ -75,7 +75,7 @@ export default function TransformationProgram() {
             <Card className="border-l-4 border-l-foreground">
               <CardContent className="p-8">
                 <p className="text-lg leading-relaxed">
-                  We redesign your competitive architecture with defensibility at the core: transforming how you create value, retain customers, and protect against commoditisation.
+                  We redesign your competitive architecture with defensibility at the core, transforming how you create value, retain customers, and protect against commoditisation.
                 </p>
               </CardContent>
             </Card>
@@ -85,14 +85,14 @@ export default function TransformationProgram() {
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
             <p className="text-lg leading-relaxed mb-4">
-              AI is commoditising your expertise. Competitors copy your features in months. Your customers can't tell you apart.
+              AI is commoditising your expertise. Competitors copy your capabilities in months. Customers can't tell you apart.
             </p>
             <p className="text-lg leading-relaxed">
-              You don't need a community initiative. You need a moat: something so deeply embedded in your business that competitors can't replicate it even when they see exactly what you're doing.
+              You don't need a community initiative. You need a moat: something so deeply embedded that competitors can't replicate it even when they see exactly what you're doing.
             </p>
           </div>
 
-          {/* Moat Types */}
+          {/* Multiple Moat Integration */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">Multiple Moat Integration</h2>
             <p className="text-lg leading-relaxed mb-6">
@@ -130,7 +130,7 @@ export default function TransformationProgram() {
           {/* Who This Is For */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">Best For</h2>
-            <p className="text-lg leading-relaxed mb-6">£1M-£50M businesses ready for comprehensive defensibility transformation. Organisations that:</p>
+            <p className="text-lg leading-relaxed mb-6">£1M-£50M businesses ready for comprehensive transformation:</p>
             <div className="space-y-3">
               {forWhom.map((item, index) => (
                 <div key={index} className="flex items-start gap-3">
@@ -162,10 +162,10 @@ export default function TransformationProgram() {
             <Card className="bg-muted/30 border-l-4 border-l-foreground">
               <CardContent className="p-6">
                 <p className="text-lg leading-relaxed mb-3">
-                  You'll have answered: "Why would anyone choose us when AI can do this cheaper and faster?"
+                  You'll have answered: "Why would anyone choose us when AI can do this cheaper?"
                 </p>
                 <p className="text-xl font-bold">
-                  Because what you've built can't be automated, copied, or commoditised.
+                  Because what you've built can't be automated or copied.
                 </p>
               </CardContent>
             </Card>
@@ -188,9 +188,6 @@ export default function TransformationProgram() {
                   <p className="text-2xl font-bold">Weekly + Hands-on</p>
                 </div>
               </div>
-              <p className="text-base leading-relaxed text-muted-foreground">
-                For businesses where AI commoditisation represents an existential threat, and defensibility is the strategic priority. The ROI is measured in sustainable competitive advantage, not marketing metrics.
-              </p>
             </CardContent>
           </Card>
 

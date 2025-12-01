@@ -7,46 +7,44 @@ import { ArrowRight, Check, X } from "lucide-react";
 export default function StrategicAdvisory() {
   const whatYouGain = [
     {
-      title: "Monthly Strategic Steering Sessions",
-      description: "Direct access to cut through the noise, refocus on what actually builds defensibility, and make high-stakes decisions with confidence."
+      title: "Monthly Strategic Steering",
+      description: "Direct access to cut through noise, refocus on what actually builds defensibility, and make high-stakes decisions with confidence."
     },
     {
       title: "Defensibility Scoring and Executive Reporting",
-      description: "Quarterly measurement against the MOAT framework with board-ready reporting that proves community isn't a cost center: it's your competitive advantage."
+      description: "Quarterly measurement against the MOAT Framework with board-ready reporting that proves this isn't a cost centre. It's competitive infrastructure."
     },
     {
-      title: "Identity Architecture and Belonging Development",
-      description: "The nuanced work that transforms \"people who bought from us\" into \"people who belong with us\": the difference between retention and religion."
+      title: "Identity Architecture Development",
+      description: "The nuanced work that transforms customers into believers. The difference between retention and loyalty competitors cannot replicate."
     },
     {
-      title: "Team Coaching on MOAT Methodology",
-      description: "Your internal team learns to think strategically about community, not just tactically. They stop asking \"what content should we post?\" and start asking \"what makes us irreplaceable?\""
+      title: "Team Capability Building",
+      description: "Your team learns to think strategically about defensibility, not tactically. They stop asking \"what should we post?\" and start asking \"what makes us irreplaceable?\""
     },
     {
-      title: "On-Call Guidance for Strategic Decisions",
-      description: "When you're facing platform migrations, pricing changes, partnership opportunities, or competitive threats: you have someone who understands your community strategy in your corner."
+      title: "On-Call Strategic Guidance",
+      description: "When facing platform changes, pricing decisions, partnership opportunities, or competitive threats, you have someone who understands your defensive architecture in your corner."
     },
     {
-      title: "Assessment of Additional Moat Opportunities",
-      description: "Evaluation of distribution, data, ecosystem and workflow embedding opportunities to compound your defensive position."
+      title: "Multi-Moat Assessment",
+      description: "Ongoing evaluation of distribution, data, ecosystem, and workflow embedding opportunities to compound your position."
     }
   ];
 
   const forWhom = [
-    "Defensibility foundations already in place (not starting from zero)",
-    "Moved past the \"let's just try community\" phase",
-    "Leadership who understands community is strategic, not tactical",
-    "A team executing well but lacking strategic direction",
-    "Realised engagement metrics don't equal competitive advantage",
-    "Building multiple moat types who need ongoing guidance"
+    "Past the \"let's try this\" phase",
+    "Leadership who understands defensibility is strategic, not tactical",
+    "Teams executing well but lacking strategic direction",
+    "Building multiple moat types requiring ongoing guidance"
   ];
 
   const outcomes = [
-    "Strategic clarity on how community drives business outcomes beyond \"engagement\"",
-    "Executive confidence in community as a defendable competitive advantage",
-    "Team maturity from community managers to strategic community builders",
-    "Measurable defensibility that proves ROI in terms that matter to the board",
-    "Cultural depth that makes switching costs emotional, not just financial"
+    "Strategic clarity on how defensibility drives business outcomes",
+    "Executive confidence in your competitive architecture",
+    "Team evolution from tactical execution to strategic thinking",
+    "Measurable defensibility that proves ROI in terms boards understand",
+    "Switching costs that are emotional, not just financial"
   ];
 
   const notFor = [
@@ -71,7 +69,7 @@ export default function StrategicAdvisory() {
               Ongoing partnership for building and strengthening your moat
             </p>
             <p className="text-xl text-muted-foreground">
-              £5,000-£15,000/month | Ongoing Strategic Partnership
+              £5,000-£15,000/month | Minimum 6 months
             </p>
           </div>
 
@@ -80,7 +78,7 @@ export default function StrategicAdvisory() {
             <Card className="border-l-4 border-l-foreground">
               <CardContent className="p-8">
                 <p className="text-lg leading-relaxed">
-                  Continuous strategic guidance to ensure your defensibility assets evolve into true competitive moats: not vanity metrics or engagement theatre.
+                  Continuous strategic guidance to ensure your defensibility assets compound into genuine competitive moats, not vanity metrics or engagement theatre.
                 </p>
               </CardContent>
             </Card>
@@ -90,17 +88,17 @@ export default function StrategicAdvisory() {
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
             <p className="text-lg leading-relaxed mb-4">
-              You've built a community. It's active. Members are engaged. Leadership is happy.
+              You've built defensibility foundations. Activity is happening. Leadership is satisfied.
             </p>
             <p className="text-lg leading-relaxed mb-4">
-              But here's the problem: you're not sure if you're building a moat or just a really expensive marketing channel.
+              But you're not sure if you're building a moat or just an expensive distraction.
             </p>
             <p className="text-lg leading-relaxed mb-4">
-              Your team is focused on engagement metrics, event attendance, and content calendars. Meanwhile, your competitors are studying your playbook and your differentiation is eroding faster than your community is growing.
+              Your team tracks engagement metrics while competitors study your playbook. Differentiation erodes faster than your defensive position strengthens.
             </p>
             <p className="text-xl font-bold mb-4">Busy doesn't equal defensible.</p>
             <p className="text-lg leading-relaxed">
-              Without strategic oversight, communities plateau. They become glorified email lists with Slack channels: easy to replicate, impossible to justify at budget time.
+              Without strategic oversight, defensibility initiatives plateau. They become easy to replicate and impossible to justify at budget time.
             </p>
           </div>
 
@@ -122,7 +120,7 @@ export default function StrategicAdvisory() {
           {/* Who This Is For */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">Best For</h2>
-            <p className="text-lg leading-relaxed mb-6">Businesses with defensibility foundations that need strategic partnership to compound their advantage over time. Businesses that have:</p>
+            <p className="text-lg leading-relaxed mb-6">Organisations with defensibility foundations already in place that need strategic partnership to compound their advantage:</p>
             <div className="space-y-3 mb-6">
               {forWhom.map((item, index) => (
                 <div key={index} className="flex items-start gap-3">
@@ -139,11 +137,11 @@ export default function StrategicAdvisory() {
             <Card className="bg-foreground text-background mb-6">
               <CardContent className="p-8">
                 <p className="text-xl leading-relaxed font-bold">
-                  Your community stops being a nice-to-have and becomes genuinely difficult to compete against.
+                  Your defensive assets stop being nice-to-have and become genuinely difficult to compete against.
                 </p>
               </CardContent>
             </Card>
-            <p className="text-lg leading-relaxed mb-6">Over 6-12 months, you'll see:</p>
+            <p className="text-lg leading-relaxed mb-6">Over 6-12 months:</p>
             <div className="space-y-3 mb-6">
               {outcomes.map((item, index) => (
                 <div key={index} className="flex items-start gap-3">
@@ -153,14 +151,13 @@ export default function StrategicAdvisory() {
               ))}
             </div>
             <p className="text-lg leading-relaxed">
-              You'll have a community that competitors study but can't replicate: because it's not about features, it's about belonging.
+              You'll have a position competitors study but cannot replicate, because it's not about features.
             </p>
           </div>
 
           {/* What This Isn't */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">What This Isn't</h2>
-            <p className="text-lg leading-relaxed mb-6">This is not:</p>
             <div className="space-y-3 mb-6">
               {notFor.map((item, index) => (
                 <div key={index} className="flex items-start gap-3">
@@ -170,7 +167,7 @@ export default function StrategicAdvisory() {
               ))}
             </div>
             <p className="text-lg font-bold">
-              This is strategic oversight for organisations serious about making community their unfair advantage.
+              This is strategic oversight for organisations serious about defensibility as competitive advantage.
             </p>
           </div>
 

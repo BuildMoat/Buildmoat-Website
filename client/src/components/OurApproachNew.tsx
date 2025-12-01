@@ -5,7 +5,7 @@ export default function OurApproachNew() {
   const frameworkPillars = [
     { 
       title: "Mission Alignment", 
-      description: "A cause worth belonging to—positioning that creates believers, not just customers." 
+      description: "A cause worth belonging to. Positioning that creates believers, not just customers." 
     },
     { 
       title: "Organic Leadership + Ownership Architecture", 
@@ -17,7 +17,7 @@ export default function OurApproachNew() {
     },
     { 
       title: "Tribal Identity + Trust Transformations", 
-      description: "Shared identity combined with emotional transformation. This is where defensibility is born—and where AI cannot follow." 
+      description: "Shared identity combined with emotional transformation. This is where defensibility is born, and where AI cannot follow." 
     },
   ];
 
@@ -41,7 +41,7 @@ export default function OurApproachNew() {
             <CardContent className="p-8">
               <div className="space-y-4">
                 <p className="text-lg">We don't help you adopt AI.</p>
-                <p className="font-bold text-xl">We build what happens after—the defensibility layer your AI transformation is missing.</p>
+                <p className="font-bold text-xl">We build what happens after: the defensibility layer your AI transformation is missing.</p>
                 <p className="text-lg leading-relaxed">
                   While your competitors race to implement the same AI capabilities, we design the competitive architecture they cannot copy: the moats that sustain advantage when everyone has the same technology.
                 </p>
@@ -71,7 +71,7 @@ export default function OurApproachNew() {
                   <p className="font-bold text-lg mb-1">This is not AI implementation.</p>
                 </div>
                 <p className="text-lg">
-                  This is AI defensibility strategy—building the assets that protect your business when features become commodities.
+                  This is AI defensibility strategy: building the assets that protect your business when features become commodities.
                 </p>
               </div>
             </CardContent>

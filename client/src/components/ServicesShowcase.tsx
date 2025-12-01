@@ -48,7 +48,7 @@ export default function ServicesShowcase() {
 
         <div className="text-center pt-12 border-t border-foreground/10">
           <p className="text-lg leading-relaxed mb-8 max-w-3xl mx-auto">
-            From discovery to launch, we craft every project with intention—aligning creativity with strategy to deliver meaningful results that last, evolve, and connect.
+            From discovery to launch, we craft every project with intention: aligning creativity with strategy to deliver meaningful results that last, evolve, and connect.
           </p>
           <Link href="/services">
             <button className="inline-flex items-center gap-2 text-base font-medium hover-elevate px-6 py-3" data-testid="link-view-services">

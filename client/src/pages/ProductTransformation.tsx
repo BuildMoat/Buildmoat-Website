@@ -2,7 +2,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 
 export default function ProductTransformation() {
   const whatYouGain = [
@@ -20,7 +20,7 @@ export default function ProductTransformation() {
     },
     {
       title: "Competitive Advantage",
-      description: "Network effects that scale with growth and tribal identity creating switching costs competitors cannot overcome."
+      description: "Network effects that scale with growth and switching costs competitors cannot overcome."
     }
   ];
 
@@ -29,7 +29,6 @@ export default function ProductTransformation() {
     "Teams of 3-15 product managers",
     "Facing commoditisation or price pressure",
     "Seeing competitors replicate features faster with AI",
-    "Struggling to differentiate beyond features",
     "Ready to embed defensibility into Agile delivery"
   ];
 
@@ -54,7 +53,7 @@ export default function ProductTransformation() {
               Transform product teams from shipping features to building moats
             </p>
             <p className="text-xl text-muted-foreground">
-              12-Week Embedded Programme
+              £120,000-£180,000 | 12-16 Weeks
             </p>
           </div>
 
@@ -76,13 +75,13 @@ export default function ProductTransformation() {
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
             <p className="text-lg leading-relaxed mb-4">
-              Your product teams are shipping features faster than ever. But AI is commoditising them just as quickly.
+              Your product teams ship features faster than ever. AI commoditises them just as quickly.
             </p>
             <p className="text-lg leading-relaxed mb-4">
-              Competitors replicate your roadmap in months. Your features become table stakes before they drive revenue. Differentiation feels impossible when everyone has access to the same AI tools.
+              Competitors replicate your roadmap in months. Features become table stakes before they drive revenue. Differentiation feels impossible when everyone has the same AI tools.
             </p>
             <p className="text-lg leading-relaxed">
-              You don't need to ship more features. You need to build defensibility infrastructure that creates genuine moats: network effects, tribal identity, and organic leadership that AI cannot replicate.
+              You don't need to ship more features. You need to build defensibility infrastructure: network effects, identity layers, and switching costs that AI cannot replicate.
             </p>
           </div>
 
@@ -122,7 +121,7 @@ export default function ProductTransformation() {
                     </div>
                     <div className="flex items-start gap-3">
                       <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                      <p className="text-base">Includes all MOAT Framework™ training and certification</p>
+                      <p className="text-base">MOAT Framework™ training and certification</p>
                     </div>
                     <div className="flex items-start gap-3">
                       <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
@@ -173,7 +172,7 @@ export default function ProductTransformation() {
                     </div>
                     <div className="flex items-start gap-3">
                       <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                      <p className="text-base">Monthly installments</p>
+                      <p className="text-base">Monthly instalments</p>
                     </div>
                   </div>
                 </CardContent>
@@ -206,7 +205,7 @@ export default function ProductTransformation() {
                 <div className="space-y-3">
                   {notAFitIf.map((item, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <div className="w-5 h-5 mt-0.5 flex-shrink-0 rounded-full border-2 border-muted-foreground" />
+                      <X className="w-5 h-5 mt-0.5 flex-shrink-0 text-muted-foreground" />
                       <p className="text-base text-muted-foreground">{item}</p>
                     </div>
                   ))}

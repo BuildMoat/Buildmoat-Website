@@ -43,7 +43,7 @@ export default function ProofSection() {
           <div className="bg-muted/50 p-8 md:p-12">
             <blockquote className="space-y-6">
               <p className="text-xl md:text-2xl font-semibold leading-relaxed">
-                "If it works locally, it works globally — because it is human, not technology-dependent."
+                "If it works locally, it works globally. Because it is human, not technology-dependent."
               </p>
               <p className="text-lg text-muted-foreground">
                 This framework has been battle-tested in real communities, not theoretical case studies.

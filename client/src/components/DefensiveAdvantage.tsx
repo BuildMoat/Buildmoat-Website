@@ -22,7 +22,7 @@ export default function DefensiveAdvantage() {
                 </div>
                 <div className="flex items-start gap-3">
                   <Users className="w-5 h-5 mt-1 flex-shrink-0" />
-                  <p>Customers don't just buy from them — they belong to them</p>
+                  <p>Customers don't just buy from them. They belong to them</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <Lock className="w-5 h-5 mt-1 flex-shrink-0" />

@@ -21,7 +21,7 @@ export default function Hero() {
         </p>
 
         <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/80 font-light">
-          BuildMoat helps founders and business leaders build the defensibility layer that AI transformation programmes miss—the assets competitors can't copy even when they match your AI capabilities.
+          BuildMoat helps founders and business leaders build the defensibility layer that AI transformation programmes miss: the assets competitors can't copy even when they match your AI capabilities.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

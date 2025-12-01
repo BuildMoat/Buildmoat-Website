@@ -8,7 +8,7 @@ export default function BlueprintSession() {
   const whatYouGain = [
     {
       title: "Clear Go/No-Go Decision on Community as Strategy",
-      description: "Not every business should build community. You'll know definitively whether this is your path—and have the evidence to justify it to stakeholders."
+      description: "Not every business should build community. You'll know definitively whether this is your path and have the evidence to justify it to stakeholders."
     },
     {
       title: "Identity-Based Community Positioning Statement",
@@ -16,7 +16,7 @@ export default function BlueprintSession() {
     },
     {
       title: "90-Day Activation Roadmap",
-      description: "A concrete, sequenced plan to launch your community strategy without disrupting current operations. No theory—just the specific actions, ownership, and milestones."
+      description: "A concrete, sequenced plan to launch your community strategy without disrupting current operations. No theory, just the specific actions, ownership, and milestones."
     },
     {
       title: "Leadership-Ready Strategic Narrative",
@@ -51,7 +51,7 @@ export default function BlueprintSession() {
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
             <p className="text-lg leading-relaxed">
-              You know AI is commoditising your industry. You've heard community might be the answer. But you're not sure if it actually makes sense for your business—or how to make it work without wasting six months and £50,000 finding out.
+              You know AI is commoditising your industry. You've heard community might be the answer. But you're not sure if it actually makes sense for your business, or how to make it work without wasting six months and £50,000 finding out.
             </p>
           </div>
 
@@ -59,7 +59,7 @@ export default function BlueprintSession() {
           <div className="mb-12">
             <h2 className="text-3xl font-bold mb-6">What It Is</h2>
             <p className="text-lg leading-relaxed mb-4">
-              A focused 4-hour strategy workshop to determine if community can become your defensible moat—and how to activate it within 90 days.
+              A focused 4-hour strategy workshop to determine if community can become your defensible moat, and how to activate it within 90 days.
             </p>
             <p className="text-lg leading-relaxed">
               In this intensive session, we'll dissect your business model, competitive landscape, and customer dynamics to answer one critical question: Can community become your AI-proof competitive advantage?
@@ -155,7 +155,7 @@ export default function BlueprintSession() {
                 </div>
               </div>
               <p className="text-base leading-relaxed text-muted-foreground">
-                If community reduces your CAC by 30% and increases retention by 20%, it pays for itself quickly. This isn't cost—it's strategic investment in defensible competitive advantage.
+                If community reduces your CAC by 30% and increases retention by 20%, it pays for itself quickly. This isn't cost. It's strategic investment in defensible competitive advantage.
               </p>
             </CardContent>
           </Card>

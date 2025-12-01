@@ -326,7 +326,7 @@ export default function Assessment() {
                   PART 1: Understanding Your AI Disruption Threat (5 minutes)
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Select the answer that best describes your current situation. Be brutally honest—this assessment only works if you are.
+                  Select the answer that best describes your current situation. Be brutally honest. This assessment only works if you are.
                 </p>
               </div>
               <div className="flex justify-between items-center mb-2">
