@@ -16,12 +16,8 @@ export default function Hero() {
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 text-white tracking-tight" data-testid="text-hero-headline">
           AI-Era Defensibility Is Human-Powered
         </h1>
-        <p className="text-xl md:text-2xl leading-relaxed mb-6 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
+        <p className="text-xl md:text-2xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
           Strategic Defensibility Through Community
-        </p>
-
-        <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/80 font-light">
-          BuildMoat helps founders and business leaders build the defensibility layer that AI transformation programmes miss: the assets competitors can't copy even when they match your AI capabilities.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
