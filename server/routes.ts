@@ -91,7 +91,7 @@ function getAssessmentEmailTemplate(
   const text = `
 Hi ${firstName},
 
-Thank you for completing the MOAT Readiness Assessment. Here are your results:
+Thank you for completing the AI Defensibility Assessment. Here are your results:
 
 ═══════════════════════════════════════
 YOUR THREAT SCORE: ${threatScore}/100 (${threatLevel})
@@ -114,28 +114,28 @@ ${threatScore >= 51 && moatScore < 100 ?
    - Begin identifying power users who could become advocates
    - Audit your roadmap for community-building opportunities
 
-2. Consider booking a MOAT Audit to develop your emergency response plan.
+2. Consider booking a Defensibility Diagnostic to develop your emergency response plan.
 ` : threatScore < 51 && moatScore >= 100 ? 
 `1. OPTIMIZE & EXPAND: You have good positioning - strengthen what works.
    - Document your community playbook
    - Expand leadership opportunities for power users
    - Continue building authentic engagement
 
-2. Book a Strategic Advisory Call to scale your advantages.
+2. Book a Defensibility Strategy Workshop to scale your advantages.
 ` : 
 `1. BUILD YOUR FOUNDATION: Focus on creating systematic community advantages.
    - Identify shared beliefs that unite your customers
    - Create opportunities for customer-to-customer connection
    - Build tribal identity markers
 
-2. Book a MOAT Audit to develop your strategic roadmap.
+2. Book a Defensibility Diagnostic to develop your strategic roadmap.
 `}
 
-BOOK YOUR MOAT AUDIT:
+BOOK YOUR DEFENSIBILITY DIAGNOSTIC:
 
-Ready to build your defensible competitive moat? Book a comprehensive MOAT Audit where we'll analyze your specific situation and create a custom 90-day roadmap.
+Ready to build your defensible competitive moat? Book a comprehensive Defensibility Diagnostic where we'll analyze your specific situation and create a custom 90-day roadmap.
 
-→ Book your MOAT Audit: https://calendly.com/buildmoat/moat-audit
+→ Book Your Defensibility Diagnostic: https://calendly.com/emekaogb/ai-defensibility-diagnostic
 
 We help founder-led businesses like ${companyName} build AI-proof competitive advantages through strategic community design.
 
@@ -147,13 +147,13 @@ https://buildmoat.co.uk
   const html = `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
   <h1 style="color: #000; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 25px;">
-    Your MOAT Assessment Results
+    Your Defensibility Assessment Results
   </h1>
   
   <p style="font-size: 16px; line-height: 1.6;">Hi ${escapeHtml(firstName)},</p>
   
   <p style="font-size: 16px; line-height: 1.6;">
-    Thank you for completing the MOAT Readiness Assessment. Here are your results:
+    Thank you for completing the AI Defensibility Assessment. Here are your results:
   </p>
   
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0;">
@@ -210,10 +210,45 @@ https://buildmoat.co.uk
   </p>
   
   <div style="text-align: center; margin: 30px 0;">
-    <a href="https://calendly.com/buildmoat/moat-audit" 
+    <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" 
        style="display: inline-block; background: #000; color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px;">
-      Book Your MOAT Audit
+      Book Your Defensibility Diagnostic
     </a>
+  </div>
+
+  <h3 style="color: #000; margin-top: 40px; margin-bottom: 20px;">Explore More Resources</h3>
+  
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+    <a href="https://buildmoat.co.uk/assessment" style="text-decoration: none; color: inherit;">
+      <div style="background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); border-radius: 8px; overflow: hidden;">
+        <div style="padding: 20px;">
+          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">AI Defensibility Assessment</h4>
+          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Measure your business exposure to AI commoditisation.</p>
+        </div>
+      </div>
+    </a>
+    <a href="https://buildmoat.co.uk/product-assessment" style="text-decoration: none; color: inherit;">
+      <div style="background: linear-gradient(135deg, #2a2a2a 0%, #444 100%); border-radius: 8px; overflow: hidden;">
+        <div style="padding: 20px;">
+          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">AI Product Readiness Assessment</h4>
+          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Evaluate your product's defensibility against AI replication.</p>
+        </div>
+      </div>
+    </a>
+    <a href="https://buildmoat.beehiiv.com" style="text-decoration: none; color: inherit;">
+      <div style="background: linear-gradient(135deg, #0a0a0a 0%, #222 100%); border-radius: 8px; overflow: hidden;">
+        <div style="padding: 20px;">
+          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">The BuildMoat Newsletter</h4>
+          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Weekly strategies for building defensibility into your business.</p>
+        </div>
+      </div>
+    </a>
+    <div style="background: linear-gradient(135deg, #3a3a3a 0%, #555 100%); border-radius: 8px; overflow: hidden; opacity: 0.7;">
+      <div style="padding: 20px;">
+        <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">MOAT Implementation Playbook</h4>
+        <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Step-by-step guide to building your moat. <em>Coming soon.</em></p>
+      </div>
+    </div>
   </div>
   
   <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
@@ -259,7 +294,8 @@ function getProductAssessmentEmailTemplate(
         "Start conversations: Begin collecting stories about how users help each other",
         "Rethink metrics: Add community health metrics to your dashboard NOW"
       ],
-      ctaText: "Book Emergency Strategy Call",
+      ctaText: "Book Your Defensibility Diagnostic",
+      ctaLink: "https://calendly.com/emekaogb/ai-defensibility-diagnostic",
       urgency: "You need strategic intervention. The MOAT Framework™ implementation isn't optional—it's survival."
     },
     high: {
@@ -280,7 +316,8 @@ function getProductAssessmentEmailTemplate(
         "Shift storytelling: Start positioning community value in marketing, not just features",
         "Test MOAT sprints: Run 2-3 sprints using MOAT-enhanced user stories"
       ],
-      ctaText: "Book Strategy Call",
+      ctaText: "Book Your Defensibility Diagnostic",
+      ctaLink: "https://calendly.com/emekaogb/ai-defensibility-diagnostic",
       urgency: "You're at a turning point. Strategic focus on community now prevents crisis later."
     },
     moderate: {
@@ -301,7 +338,8 @@ function getProductAssessmentEmailTemplate(
         "Strengthen identity markers: Create more ways users signal belonging",
         "Systematize MOAT thinking: Train entire product team on community-first development"
       ],
-      ctaText: "Book Strategy Call",
+      ctaText: "Book Defensibility Strategy Workshop",
+      ctaLink: "https://calendly.com/emekaogb/defensibility-strategy-workshop",
       urgency: "You're building right, but need to go deeper and faster. Competition is coming."
     },
     low: {
@@ -324,6 +362,7 @@ function getProductAssessmentEmailTemplate(
         "Stay vigilant: Even strong communities need cultivation and care"
       ],
       ctaText: "Share Your Playbook",
+      ctaLink: "https://calendly.com/emekaogb/defensibility-strategy-workshop",
       urgency: "You've built something rare. Consider sharing your approach to help others."
     }
   };
@@ -359,7 +398,7 @@ ${template.urgency}
 READY TO BUILD YOUR PRODUCT MOAT?
 We help product teams like yours at ${companyName} build AI-proof competitive advantages through strategic community design.
 
-Book a strategy call: https://calendly.com/emekaogb/moat-fit-call
+→ ${template.ctaText}: ${template.ctaLink}
 
 Best regards,
 Emeka
@@ -414,10 +453,45 @@ buildmoat.co.uk
   </p>
   
   <div style="text-align: center; margin: 30px 0;">
-    <a href="https://calendly.com/emekaogb/moat-fit-call" 
+    <a href="${template.ctaLink}" 
        style="display: inline-block; background: #000; color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px;">
       ${template.ctaText}
     </a>
+  </div>
+
+  <h3 style="color: #000; margin-top: 40px; margin-bottom: 20px;">Explore More Resources</h3>
+  
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+    <a href="https://buildmoat.co.uk/assessment" style="text-decoration: none; color: inherit;">
+      <div style="background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); border-radius: 8px; overflow: hidden;">
+        <div style="padding: 20px;">
+          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">AI Defensibility Assessment</h4>
+          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Measure your business exposure to AI commoditisation.</p>
+        </div>
+      </div>
+    </a>
+    <a href="https://buildmoat.co.uk/product-assessment" style="text-decoration: none; color: inherit;">
+      <div style="background: linear-gradient(135deg, #2a2a2a 0%, #444 100%); border-radius: 8px; overflow: hidden;">
+        <div style="padding: 20px;">
+          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">AI Product Readiness Assessment</h4>
+          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Evaluate your product's defensibility against AI replication.</p>
+        </div>
+      </div>
+    </a>
+    <a href="https://buildmoat.beehiiv.com" style="text-decoration: none; color: inherit;">
+      <div style="background: linear-gradient(135deg, #0a0a0a 0%, #222 100%); border-radius: 8px; overflow: hidden;">
+        <div style="padding: 20px;">
+          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">The BuildMoat Newsletter</h4>
+          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Weekly strategies for building defensibility into your business.</p>
+        </div>
+      </div>
+    </a>
+    <div style="background: linear-gradient(135deg, #3a3a3a 0%, #555 100%); border-radius: 8px; overflow: hidden; opacity: 0.7;">
+      <div style="padding: 20px;">
+        <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">MOAT Implementation Playbook</h4>
+        <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Step-by-step guide to building your moat. <em>Coming soon.</em></p>
+      </div>
+    </div>
   </div>
   
   <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
@@ -722,7 +796,7 @@ Hi ${name},
 Thank you for reaching out to Build Moat. We've received your message and will get back to you within 24 hours.
 
 In the meantime, feel free to explore our resources:
-- Take the MOAT Assessment: https://buildmoat.co.uk/assessment
+- Take the AI Defensibility Assessment: https://buildmoat.co.uk/assessment
 - Subscribe to The BuildMoat Newsletter: https://buildmoat.beehiiv.com
 
 Best regards,
@@ -744,7 +818,7 @@ hello@buildmoat.co.uk
   
   <p>In the meantime, feel free to explore our resources:</p>
   <ul>
-    <li><a href="https://buildmoat.co.uk/assessment" style="color: #000;">Take the MOAT Assessment</a></li>
+    <li><a href="https://buildmoat.co.uk/assessment" style="color: #000;">Take the AI Defensibility Assessment</a></li>
     <li><a href="https://buildmoat.beehiiv.com" style="color: #000;">Subscribe to The BuildMoat Newsletter</a></li>
   </ul>
   
@@ -950,9 +1024,9 @@ hello@buildmoat.co.uk
         const adminNotificationEmail = {
           to: "hello@buildmoat.co.uk",
           from: fromEmail,
-          subject: `[MOAT Assessment] ${lead.firstName} ${lead.lastName} - Threat: ${threatScore}/100 | MOAT: ${moatScore}/200`,
+          subject: `[Defensibility Assessment] ${lead.firstName} ${lead.lastName} - Threat: ${threatScore}/100 | MOAT: ${moatScore}/200`,
           text: `
-New MOAT Assessment submission:
+New Defensibility Assessment submission:
 
 Lead Information:
 - Name: ${lead.firstName} ${lead.lastName}
@@ -980,7 +1054,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
           `.trim(),
           html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New MOAT Assessment Submission</h2>
+  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Defensibility Assessment Submission</h2>
   
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
     <div style="background: ${threatScore >= 76 ? '#ffe6e6' : threatScore >= 51 ? '#fff3e6' : '#fffbcc'}; padding: 15px; border-left: 4px solid ${threatScore >= 76 ? '#dc3545' : threatScore >= 51 ? '#fd7e14' : '#ffc107'};">
