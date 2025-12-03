@@ -117,6 +117,21 @@ export default function MoatFramework() {
     }
   ];
 
+  const aiTransformationCaseStudies = [
+    {
+      company: "Deloitte UK",
+      tool: "PairD",
+      description: "Deployed an internal AI assistant called PairD to their audit practice. Initial adoption was underwhelming—around 25% of staff engaged with it. Then they built community infrastructure: AI champions, cross-team prompt sharing, regular learning sessions. Adoption jumped to 75%. Over 1.1 million prompts generated.",
+      insight: "The tool didn't change. The social architecture around it did."
+    },
+    {
+      company: "Microsoft",
+      tool: "AI Councils",
+      description: "Formed employee-led AI councils across functions in 2025. Not IT governance committees—cross-functional communities that guide strategy, share use cases, and embed AI into culture. The result: AI adoption driven across teams rather than siloed in technology functions.",
+      insight: "The governance didn't slow things down. It created shared ownership that accelerated adoption."
+    }
+  ];
+
   const strongFit = [
     "SaaS & software",
     "Professional services & advisory firms",
@@ -478,7 +493,7 @@ export default function MoatFramework() {
           <section className="mb-24">
             <h2 className="text-4xl md:text-5xl font-bold mb-10">Case Studies</h2>
             
-            <div className="space-y-6">
+            <div className="space-y-6 mb-16">
               {caseStudies.map((study, index) => (
                 <Card key={index} className="hover-elevate">
                   <CardContent className="p-8">
@@ -490,6 +505,28 @@ export default function MoatFramework() {
                           {study.note && <span className="text-base font-normal opacity-60 ml-2">{study.note}</span>}
                         </h3>
                         <p className="text-lg opacity-80 leading-relaxed">{study.description}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <h3 className="text-3xl md:text-4xl font-bold mb-8">AI Transformation Case Studies</h3>
+            
+            <div className="space-y-6">
+              {aiTransformationCaseStudies.map((study, index) => (
+                <Card key={index} className="hover-elevate">
+                  <CardContent className="p-8">
+                    <div className="flex items-start gap-4">
+                      <Zap className="w-8 h-8 flex-shrink-0 opacity-70" />
+                      <div>
+                        <h3 className="text-2xl font-bold mb-1">
+                          {study.company}
+                          <span className="text-base font-normal opacity-60 ml-2">({study.tool})</span>
+                        </h3>
+                        <p className="text-lg opacity-80 leading-relaxed mb-4">{study.description}</p>
+                        <p className="text-lg font-medium leading-relaxed">{study.insight}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -618,7 +655,7 @@ export default function MoatFramework() {
           </section>
 
           {/* Final CTA */}
-          <section className="text-center">
+          <section className="text-center mb-24">
             <h2 className="text-3xl md:text-4xl font-bold mb-8">Ready to Build Your Defensibility?</h2>
             <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
               <Button size="lg" className="px-10 py-6 text-lg" data-testid="button-final-cta">
@@ -626,6 +663,36 @@ export default function MoatFramework() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </a>
+          </section>
+
+          {/* About BuildMoat */}
+          <section className="mb-16">
+            <Card>
+              <CardContent className="p-10 md:p-12">
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">About BuildMoat</h2>
+                
+                <div className="space-y-4 mb-10">
+                  <p className="text-xl opacity-80 leading-relaxed">
+                    BuildMoat is a strategy consultancy that helps organisations build the one competitive advantage AI cannot erase: community.
+                  </p>
+                  <p className="text-xl opacity-80 leading-relaxed">
+                    We work with CEOs, transformation leaders, and executive teams to turn fragmented audiences into high-value ecosystems that drive retention, insight, advocacy, and lasting capability.
+                  </p>
+                  <p className="text-xl font-medium leading-relaxed">
+                    The MOAT Framework is the proprietary methodology at the centre of everything we do.
+                  </p>
+                </div>
+
+                <div className="pt-8 border-t border-foreground/10">
+                  <p className="text-sm opacity-60 leading-relaxed mb-2">
+                    The MOAT Framework is a proprietary methodology developed by BuildMoat. "MOAT Framework" and "BuildMoat" are trademarks of Hertstown Media Ltd.
+                  </p>
+                  <p className="text-sm opacity-60">
+                    © 2025 Hertstown Media Ltd. All rights reserved.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
           </section>
 
         </div>

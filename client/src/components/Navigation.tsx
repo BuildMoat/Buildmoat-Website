@@ -39,7 +39,7 @@ export default function Navigation() {
               <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
                 location === "/moat-framework" ? "opacity-100" : "opacity-70"
               }`}>
-                Framework
+                MOAT Framework
               </span>
             </Link>
             <Link href="/services" data-testid="link-services">
@@ -113,7 +113,7 @@ export default function Navigation() {
                 <div className={`cursor-pointer text-base font-medium py-2 ${
                   location === "/moat-framework" ? "opacity-100" : "opacity-70"
                 }`} data-testid="link-framework-mobile">
-                  Framework
+                  MOAT Framework
                 </div>
               </Link>
               <Link href="/services" onClick={closeMenu}>
