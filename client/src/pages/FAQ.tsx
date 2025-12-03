@@ -123,13 +123,13 @@ export default function FAQ() {
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
-              <a href="https://calendly.com/emekaogb/moat-fit-call" target="_blank" rel="noopener noreferrer">
+              <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" target="_blank" rel="noopener noreferrer">
                 <Button 
                   variant="outline" 
                   className="px-8"
                   data-testid="button-book-call"
                 >
-                  Book a Moat Fit Call
+                  Book Diagnostic Call
                 </Button>
               </a>
             </div>
