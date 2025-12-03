@@ -23,49 +23,53 @@ export default function MoatFramework() {
     {
       letter: "M",
       title: "Mission Alignment",
-      subtitle: "Belief as a Competitive Asset",
-      description: "Customers stay when they believe what you believe, not just when they use what you sell. Competitors can clone your features. They cannot clone your shared mission, cultural purpose or the identity customers form around it.",
-      indicators: [
-        "Customers describe you using mission language, not functionality.",
-        "They stay despite cheaper or more powerful alternatives.",
-        "They articulate beliefs that differentiate them from typical buyers in the category."
+      subtitle: "Community begins with purpose",
+      description: "Mission Alignment transforms your value proposition from what you do into what you stand for. Organisations with strong Mission Alignment give people something to believe in, not just something to buy or use. Members join because they share a vision, not just because they need a product. This creates emotional investment that survives feature parity and price competition.",
+      keyQuestions: [
+        "What does your organisation stand for beyond its commercial offering?",
+        "Can customers and employees articulate why your mission matters to them?",
+        "Does your purpose create a sense of shared endeavour?"
       ],
+      internalApplication: "Connect AI transformation to purpose beyond efficiency. Transformation becomes a movement when people understand why it matters, not just what they're expected to do.",
       icon: Target
     },
     {
       letter: "O",
-      title: "Organic Leadership & Ownership Architecture",
-      subtitle: "Co-ownership that cannot be manufactured",
-      description: "This pillar designs environments where founders lead naturally and customers feel genuine co-ownership. When customers advocate publicly, build around your product, teach others, defend your brand and identify as part-owners, competitors cannot replicate that dynamic.",
-      indicators: [
-        "Advocates create high-quality content on your behalf.",
-        "Customers defend you in debates and comparisons.",
-        "People build careers, services or businesses around your ecosystem."
+      title: "Organic Leadership",
+      subtitle: "Credibility from contribution, not title",
+      description: "Sustainable communities are not managed from the centre. They are led by members whose credibility comes from genuine contribution, not job title. Organic Leadership identifies and activates the people who already believe in your mission and demonstrate it through their actions. These leaders have influence you cannot manufacture: their reputation is built within the community, and their advocacy is authentic because it serves their own identity.",
+      keyQuestions: [
+        "Who are your most passionate advocates and contributors?",
+        "Are they visible, recognised, and empowered to lead?",
+        "Do community members follow people, or just consume content?"
       ],
+      internalApplication: "Identify employees already experimenting and succeeding with AI. Elevate them into visible roles. Champions with genuine credibility drive adoption faster than mandates or training programmes.",
       icon: Users
     },
     {
       letter: "A",
-      title: "Authentic Engagement & Audience Activation",
-      subtitle: "Human connection engineered for structural advantage",
-      description: "AI can automate communication, but it cannot replace community connection. This pillar builds participation systems where customers form connections with each other, not just with the company. Every meaningful interaction creates switching costs competitors cannot counter.",
-      indicators: [
-        "Peer collaboration and support becomes normal.",
-        "Rituals and traditions emerge organically.",
-        "The community stays active even when the brand is silent."
+      title: "Authentic Engagement",
+      subtitle: "Value for members, not just the organisation",
+      description: "Engagement that serves only the organisation eventually dies. Engagement that serves members sustains itself. Authentic Engagement designs interactions where members create value for each other, not just for your brand. This means enabling people to build on each other's contributions, form relationships independent of your platform, and invest something of themselves that they cannot easily take elsewhere.",
+      keyQuestions: [
+        "Can members connect with and learn from each other?",
+        "Do members create content, share knowledge, or build reputation within your community?",
+        "What would members lose by leaving, beyond access to your product?"
       ],
+      internalApplication: "Design peer-to-peer learning structures. Enable employees to share experiments, build on each other's work, and form cross-functional relationships. Communities of practice, guilds, and learning pods create engagement that compounds.",
       icon: Sparkles
     },
     {
       letter: "T",
-      title: "Tribal Identity & Trust Transformations",
-      subtitle: "Identity is the highest form of defensibility",
-      description: "When customers say, \"I'm a ___ kind of person,\" your brand becomes part of their self-concept. To leave, they would need to leave their community (and part of their identity). That is the deepest moat in business.",
-      indicators: [
-        "Customers adopt shared labels for themselves.",
-        "They speak in identity language, not product features.",
-        "Leaving feels like a loss, not a simple switch."
+      title: "Tribal Identity",
+      subtitle: "The culmination of Mission, Leadership, and Engagement",
+      description: "When members see themselves as part of something, they behave differently than when they are merely customers or employees. Tribal Identity creates shared language, visible signals of membership, and in-group recognition. It transforms rational transactions into emotional belonging. Members stay not because of features or incentives, but because leaving would mean abandoning part of who they are.",
+      keyQuestions: [
+        "What does it mean to be \"one of us\"?",
+        "Is there shared language, ritual, or recognition that distinguishes members?",
+        "Do members identify with the community, or just use the product?"
       ],
+      internalApplication: "Cultivate shared vocabulary around AI use. Create visible recognition for contribution. Build belonging that extends beyond job function. Identity creates discretionary effort that compliance cannot.",
       icon: Shield
     }
   ];
@@ -176,66 +180,47 @@ export default function MoatFramework() {
               The MOAT Framework™
             </h1>
             <p className="text-2xl md:text-3xl font-medium mb-10 opacity-90 leading-relaxed">
-              The Operating System for Building AI-Proof, Defensible Businesses
+              A systematic methodology for building community-based competitive advantage
             </p>
+            
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Why Community Is Now Strategic Infrastructure</h2>
             
             <div className="space-y-4 mb-10">
               <p className="text-xl opacity-80 leading-relaxed">
-                Technology gets copied. AI accelerates that copying.
+                In an era where AI commoditises products, features, and even customer experiences, sustainable competitive advantage requires something technology cannot replicate: human relationships at scale.
               </p>
               <p className="text-xl opacity-80 leading-relaxed">
-                Features replicate. Products converge. Margins collapse.
+                The MOAT Framework is BuildMoat's proprietary methodology for transforming fragmented audiences into defensible community assets. Developed through extensive research and application across industries, it provides a structured approach to building the only competitive moat that strengthens over time and cannot be copied through capital or code.
               </p>
             </div>
             
-            <p className="text-xl opacity-80 mb-6 leading-relaxed max-w-4xl">
-              The businesses that win in the AI era are not the ones with the best tools, the fastest models or the most features. They are the ones that build what competitors cannot copy, even when everyone has identical AI capabilities.
+            <p className="text-xl font-medium mb-6 leading-relaxed">
+              The framework applies equally to two strategic imperatives:
             </p>
             
-            <Card className="border-l-4 border-l-foreground">
-              <CardContent className="p-8">
-                <p className="text-xl font-medium leading-relaxed">
-                  The MOAT Framework™ is a structured methodology for building that defensibility. It is how modern organisations create competitive architecture that strengthens as AI commoditises the market around them.
-                </p>
-              </CardContent>
-            </Card>
-          </section>
-
-          {/* The Core Problem */}
-          <section className="mb-24">
-            <h2 className="text-4xl md:text-5xl font-bold mb-8">The Core Problem</h2>
-            
-            <div className="space-y-6 mb-10">
-              <p className="text-2xl font-bold">AI levels the playing field.</p>
-              <p className="text-xl opacity-80 leading-relaxed">
-                Anything built without defensibility becomes temporary advantage.
-              </p>
-              <p className="text-xl opacity-80 leading-relaxed">
-                What once took competitors years to replicate now takes months.
-              </p>
-              <p className="text-xl opacity-80 leading-relaxed">
-                What once took months now takes days.
-              </p>
+            <div className="grid md:grid-cols-2 gap-6">
+              <Card>
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-bold mb-3">External defensibility</h3>
+                  <p className="text-lg opacity-80 leading-relaxed">
+                    Building customer and partner communities that create switching costs, drive organic growth, and survive competitive pressure.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-bold mb-3">Internal transformation</h3>
+                  <p className="text-lg opacity-80 leading-relaxed">
+                    Building the cultural and social infrastructure that converts AI investment into organisational capability.
+                  </p>
+                </CardContent>
+              </Card>
             </div>
-            
-            <Card>
-              <CardContent className="p-8">
-                <p className="text-xl opacity-80 leading-relaxed mb-4">
-                  Most companies pour investment into capability building.
-                </p>
-                <p className="text-xl font-medium leading-relaxed mb-4">
-                  The MOAT Framework™ focuses on what happens after capability parity.
-                </p>
-                <p className="text-xl font-bold leading-relaxed">
-                  This is where competitive advantage is either protected, or erased.
-                </p>
-              </CardContent>
-            </Card>
           </section>
 
           {/* The Four Pillars */}
           <section className="mb-24">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">The Four Pillars of AI-Era Defensibility</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">The Four Pillars of MOAT</h2>
             <p className="text-xl opacity-80 mb-12 leading-relaxed">
               The MOAT Framework™ builds defensibility through four human-powered pillars that AI cannot replicate and competitors cannot reverse-engineer.
             </p>
@@ -255,16 +240,21 @@ export default function MoatFramework() {
                           {pillar.description}
                         </p>
                         
-                        <div>
-                          <p className="font-semibold mb-3 text-sm uppercase tracking-wide opacity-60">Indicators of strength:</p>
+                        <div className="mb-6">
+                          <p className="font-semibold mb-3 text-sm uppercase tracking-wide opacity-60">Key questions:</p>
                           <ul className="space-y-2">
-                            {pillar.indicators.map((indicator, idx) => (
+                            {pillar.keyQuestions.map((question, idx) => (
                               <li key={idx} className="flex items-start gap-3">
                                 <CheckCircle2 className="h-5 w-5 mt-0.5 flex-shrink-0 opacity-70" />
-                                <span className="text-base opacity-80">{indicator}</span>
+                                <span className="text-base opacity-80">{question}</span>
                               </li>
                             ))}
                           </ul>
+                        </div>
+
+                        <div className="bg-muted/50 p-4 rounded-sm">
+                          <p className="font-semibold mb-2 text-sm uppercase tracking-wide opacity-60">Internal application:</p>
+                          <p className="text-base opacity-80 leading-relaxed">{pillar.internalApplication}</p>
                         </div>
                       </div>
                     </div>
@@ -272,6 +262,45 @@ export default function MoatFramework() {
                 </Card>
               ))}
             </div>
+          </section>
+
+          {/* How the Pillars Work Together */}
+          <section className="mb-24">
+            <h2 className="text-4xl md:text-5xl font-bold mb-8">How the Pillars Work Together</h2>
+            
+            <p className="text-xl opacity-80 mb-8 leading-relaxed">
+              The MOAT Framework is not a checklist. The four pillars are interdependent and reinforcing:
+            </p>
+            
+            <div className="space-y-4 mb-10">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-foreground text-background flex items-center justify-center text-lg font-bold flex-shrink-0">M</div>
+                <p className="text-lg opacity-80 pt-2"><span className="font-bold">Mission</span> attracts people who care about the same things.</p>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-foreground text-background flex items-center justify-center text-lg font-bold flex-shrink-0">O</div>
+                <p className="text-lg opacity-80 pt-2"><span className="font-bold">Leadership</span> emerges from those who embody the mission most visibly.</p>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-foreground text-background flex items-center justify-center text-lg font-bold flex-shrink-0">A</div>
+                <p className="text-lg opacity-80 pt-2"><span className="font-bold">Engagement</span> creates the interactions where leadership is demonstrated and relationships form.</p>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-foreground text-background flex items-center justify-center text-lg font-bold flex-shrink-0">T</div>
+                <p className="text-lg opacity-80 pt-2"><span className="font-bold">Identity</span> crystallises when mission, leadership, and engagement combine into belonging.</p>
+              </div>
+            </div>
+            
+            <Card className="bg-foreground text-background">
+              <CardContent className="p-8">
+                <p className="text-xl leading-relaxed mb-4">
+                  Weakness in any pillar undermines the others.
+                </p>
+                <p className="text-xl font-bold leading-relaxed">
+                  Strength in all four creates compounding advantage that competitors cannot easily replicate.
+                </p>
+              </CardContent>
+            </Card>
           </section>
 
           {/* How It Works: The Defensibility Trajectory */}
