@@ -121,7 +121,7 @@ export default function ProductAssessment() {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
               <h1 className="text-5xl md:text-6xl font-bold mb-6" data-testid="heading-product-assessment">
-                The AI Commoditization Risk Assessment
+                The AI Product Readiness Assessment
               </h1>
               <p className="text-2xl text-muted-foreground mb-4">
                 For Product Managers Building in the Age of AI
@@ -264,7 +264,7 @@ export default function ProductAssessment() {
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold mb-4" data-testid="heading-product-results">See Your Results</h2>
               <div className="border-t-2 border-b-2 border-border py-4 mb-4">
-                <p className="text-lg">You've completed the Product Assessment!</p>
+                <p className="text-lg">You've completed the AI Product Readiness Assessment!</p>
               </div>
               <p className="text-lg mb-6">
                 Enter your details below to get your:

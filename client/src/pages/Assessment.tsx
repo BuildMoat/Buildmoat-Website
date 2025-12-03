@@ -185,7 +185,7 @@ export default function Assessment() {
                 />
               </div>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight" data-testid="heading-assessment">
-                THE MOAT READINESS ASSESSMENT
+                THE AI DEFENSIBILITY ASSESSMENT
               </h2>
               <h3 className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
                 How exposed are you to AI commoditization of products? Discover how to build a moat in the AI era when AI copies your product.
@@ -572,7 +572,7 @@ export default function Assessment() {
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold mb-4" data-testid="heading-results">See Your Results</h2>
               <div className="border-t-2 border-b-2 border-border py-4 mb-4">
-                <p className="text-lg">You've completed the MOAT Assessment!</p>
+                <p className="text-lg">You've completed the AI Defensibility Assessment!</p>
               </div>
               <p className="text-lg mb-6">
                 Enter your details below to get your:
