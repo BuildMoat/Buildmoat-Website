@@ -38,7 +38,7 @@ export default function Hero() {
               className="backdrop-blur-md bg-black/40 text-white font-bold border-2 border-white rounded-full hover:bg-white hover:text-black transition-colors duration-300 px-10 py-6 text-lg"
               data-testid="button-hero-assessment"
             >
-              Take MOAT Readiness Assessment
+              Take Defensibility Assessment
             </Button>
           </Link>
         </div>
