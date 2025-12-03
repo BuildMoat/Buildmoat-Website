@@ -216,41 +216,6 @@ https://buildmoat.co.uk
     </a>
   </div>
 
-  <h3 style="color: #000; margin-top: 40px; margin-bottom: 20px;">Explore More Resources</h3>
-  
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
-    <a href="https://buildmoat.co.uk/assessment" style="text-decoration: none; color: inherit;">
-      <div style="background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); border-radius: 8px; overflow: hidden;">
-        <div style="padding: 20px;">
-          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">AI Defensibility Assessment</h4>
-          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Measure your business exposure to AI commoditisation.</p>
-        </div>
-      </div>
-    </a>
-    <a href="https://buildmoat.co.uk/product-assessment" style="text-decoration: none; color: inherit;">
-      <div style="background: linear-gradient(135deg, #2a2a2a 0%, #444 100%); border-radius: 8px; overflow: hidden;">
-        <div style="padding: 20px;">
-          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">AI Product Readiness Assessment</h4>
-          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Evaluate your product's defensibility against AI replication.</p>
-        </div>
-      </div>
-    </a>
-    <a href="https://buildmoat.beehiiv.com" style="text-decoration: none; color: inherit;">
-      <div style="background: linear-gradient(135deg, #0a0a0a 0%, #222 100%); border-radius: 8px; overflow: hidden;">
-        <div style="padding: 20px;">
-          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">The BuildMoat Newsletter</h4>
-          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Weekly strategies for building defensibility into your business.</p>
-        </div>
-      </div>
-    </a>
-    <div style="background: linear-gradient(135deg, #3a3a3a 0%, #555 100%); border-radius: 8px; overflow: hidden; opacity: 0.7;">
-      <div style="padding: 20px;">
-        <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">MOAT Implementation Playbook</h4>
-        <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Step-by-step guide to building your moat. <em>Coming soon.</em></p>
-      </div>
-    </div>
-  </div>
-  
   <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
   
   <p style="color: #666; font-size: 14px;">
@@ -459,41 +424,6 @@ buildmoat.co.uk
     </a>
   </div>
 
-  <h3 style="color: #000; margin-top: 40px; margin-bottom: 20px;">Explore More Resources</h3>
-  
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
-    <a href="https://buildmoat.co.uk/assessment" style="text-decoration: none; color: inherit;">
-      <div style="background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); border-radius: 8px; overflow: hidden;">
-        <div style="padding: 20px;">
-          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">AI Defensibility Assessment</h4>
-          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Measure your business exposure to AI commoditisation.</p>
-        </div>
-      </div>
-    </a>
-    <a href="https://buildmoat.co.uk/product-assessment" style="text-decoration: none; color: inherit;">
-      <div style="background: linear-gradient(135deg, #2a2a2a 0%, #444 100%); border-radius: 8px; overflow: hidden;">
-        <div style="padding: 20px;">
-          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">AI Product Readiness Assessment</h4>
-          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Evaluate your product's defensibility against AI replication.</p>
-        </div>
-      </div>
-    </a>
-    <a href="https://buildmoat.beehiiv.com" style="text-decoration: none; color: inherit;">
-      <div style="background: linear-gradient(135deg, #0a0a0a 0%, #222 100%); border-radius: 8px; overflow: hidden;">
-        <div style="padding: 20px;">
-          <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">The BuildMoat Newsletter</h4>
-          <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Weekly strategies for building defensibility into your business.</p>
-        </div>
-      </div>
-    </a>
-    <div style="background: linear-gradient(135deg, #3a3a3a 0%, #555 100%); border-radius: 8px; overflow: hidden; opacity: 0.7;">
-      <div style="padding: 20px;">
-        <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 14px;">MOAT Implementation Playbook</h4>
-        <p style="color: #ccc; margin: 0; font-size: 12px; line-height: 1.4;">Step-by-step guide to building your moat. <em>Coming soon.</em></p>
-      </div>
-    </div>
-  </div>
-  
   <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
   
   <p style="color: #666; font-size: 14px;">
