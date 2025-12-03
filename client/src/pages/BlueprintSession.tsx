@@ -168,7 +168,7 @@ export default function BlueprintSession() {
                 className="rounded-full px-10 py-6 text-lg group"
                 data-testid="button-blueprint-cta"
               >
-                <span>Book Your Blueprint Workshop</span>
+                <span>Book Your Defensibility Strategy Workshop</span>
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </a>

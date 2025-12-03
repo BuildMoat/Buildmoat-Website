@@ -14,10 +14,10 @@ export default function Hero() {
       
       <div className="relative z-10 px-6 lg:px-12 max-w-6xl mx-auto text-center">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 text-white tracking-tight" data-testid="text-hero-headline">
-          Your AI Transformation Has a Gap
+          AI-Era Defensibility Is Human-Powered
         </h1>
         <p className="text-xl md:text-2xl leading-relaxed mb-6 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
-          You're investing in AI capabilities. So are your competitors. What's your plan for when everyone has the same AI?
+          Strategic Defensibility Through Community
         </p>
 
         <p className="text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/80 font-light">

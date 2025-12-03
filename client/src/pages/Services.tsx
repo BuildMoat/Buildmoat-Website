@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowRight, Check } from "lucide-react";
-import teamImage from '@assets/stock_images/diverse_professional_4ae33aa9.jpg';
 
 export default function Services() {
   const services = [
@@ -23,8 +22,8 @@ export default function Services() {
       outcome: "Your existing community becomes a catalyst for organic growth, a retention engine, a source of identity-based loyalty, and a defensible moat AI cannot copy.",
       cta1: "Learn More",
       cta1Link: "/community-audit",
-      cta2: "Book discovery call",
-      cta2Link: "https://calendly.com/emekaogb/30min"
+      cta2: "Book Your AI Defensibility Diagnostic",
+      cta2Link: "https://calendly.com/emekaogb/ai-defensibility-diagnostic"
     },
     {
       category: "Where You Start",
@@ -39,8 +38,8 @@ export default function Services() {
       forWhom: "Businesses exploring defensibility strategy for the first time or struggling to justify the investment.",
       cta1: "Learn More",
       cta1Link: "/services/blueprint-session",
-      cta2: "Book discovery call",
-      cta2Link: "https://calendly.com/emekaogb/30min"
+      cta2: "Book Your Defensibility Strategy Workshop",
+      cta2Link: "https://calendly.com/emekaogb/defensibility-strategy-workshop"
     },
     {
       category: "Build the Foundation",
@@ -124,12 +123,6 @@ export default function Services() {
     { situation: "You need ongoing strategic guidance", startHere: "Strategic Advisory" }
   ];
 
-  const proofPoints = [
-    "95%+ retention",
-    "Members recruit members",
-    "Value exchanges happen inside the community",
-    "CAC effectively drops to zero"
-  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -292,42 +285,6 @@ export default function Services() {
                       ))}
                     </tbody>
                   </table>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Proof Section */}
-          <div className="mb-20">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Proof</h2>
-            <Card className="hover-elevate bg-muted/30">
-              <CardContent className="p-8 md:p-10">
-                <div className="grid md:grid-cols-2 gap-8 items-center">
-                  <div>
-                    <p className="text-lg mb-6">
-                      We built <span className="font-bold">BroxTown</span> and <span className="font-bold">HertsTown</span> from zero, without paid acquisition, using the same framework:
-                    </p>
-                    <div className="space-y-3 mb-8">
-                      {proofPoints.map((point, index) => (
-                        <div key={index} className="flex items-start gap-3">
-                          <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                          <p className="text-base">{point}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="text-xl font-bold pt-6 border-t border-foreground/10">
-                      Community is not a marketing tactic.<br />
-                      It is strategic defense.
-                    </p>
-                  </div>
-                  <div>
-                    <img 
-                      src={teamImage} 
-                      alt="Professional team collaboration" 
-                      className="w-full h-auto object-cover rounded-sm"
-                      data-testid="image-team"
-                    />
-                  </div>
                 </div>
               </CardContent>
             </Card>
