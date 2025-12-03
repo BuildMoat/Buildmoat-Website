@@ -636,7 +636,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       return res.json({ 
         success: true,
-        message: "Successfully subscribed to The Moat newsletter!" 
+        message: "Successfully subscribed to The BuildMoat newsletter!" 
       });
     } catch (error) {
       console.error("Newsletter subscription error:", error);
@@ -723,7 +723,7 @@ Thank you for reaching out to Build Moat. We've received your message and will g
 
 In the meantime, feel free to explore our resources:
 - Take the MOAT Assessment: https://buildmoat.co.uk/assessment
-- Subscribe to The Moat newsletter: https://buildmoat.beehiiv.com
+- Subscribe to The BuildMoat Newsletter: https://buildmoat.beehiiv.com
 
 Best regards,
 The Build Moat Team
@@ -745,7 +745,7 @@ hello@buildmoat.co.uk
   <p>In the meantime, feel free to explore our resources:</p>
   <ul>
     <li><a href="https://buildmoat.co.uk/assessment" style="color: #000;">Take the MOAT Assessment</a></li>
-    <li><a href="https://buildmoat.beehiiv.com" style="color: #000;">Subscribe to The Moat newsletter</a></li>
+    <li><a href="https://buildmoat.beehiiv.com" style="color: #000;">Subscribe to The BuildMoat Newsletter</a></li>
   </ul>
   
   <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">

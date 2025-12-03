@@ -40,7 +40,7 @@ export default function Footer() {
 
       if (response.ok) {
         toast({
-          title: "Welcome to The Moat!",
+          title: "Welcome to BuildMoat!",
           description: "You're successfully subscribed. Check your inbox for a confirmation email with your first insights on building AI-proof competitive moats."
         });
         setEmail("");
@@ -68,7 +68,7 @@ export default function Footer() {
       <div className="bg-black text-white py-20 px-6 lg:px-12">
         <div className="max-w-2xl mx-auto text-center">
           <h3 className="text-2xl md:text-3xl font-bold mb-4">
-            Join The MOAT Newsletter
+            Join The BuildMoat Newsletter
           </h3>
           <p className="text-white/70 mb-6">
             Weekly strategies for building defensibility into your business before AI makes it irrelevant.
@@ -166,7 +166,7 @@ export default function Footer() {
               </Link>
               <br />
               <a href="https://buildmoat.beehiiv.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-newsletter">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">The MOAT Newsletter</p>
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">The BuildMoat Newsletter</p>
               </a>
             </div>
           </div>
