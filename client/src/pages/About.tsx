@@ -73,6 +73,28 @@ export default function About() {
             </div>
           </div>
 
+          {/* Mission & Vision */}
+          <section className="mb-20">
+            <div className="grid md:grid-cols-2 gap-6">
+              <Card className="border-l-4 border-l-foreground">
+                <CardContent className="p-8">
+                  <h2 className="text-xl font-bold mb-4">Our Mission</h2>
+                  <p className="text-lg opacity-80 leading-relaxed">
+                    To help organisations build community-based competitive moats that AI cannot replicate.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card className="border-l-4 border-l-foreground">
+                <CardContent className="p-8">
+                  <h2 className="text-xl font-bold mb-4">Our Vision</h2>
+                  <p className="text-lg opacity-80 leading-relaxed">
+                    To establish community as the core strategic infrastructure of modern organisations.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </section>
+
           {/* The Gap */}
           <section className="mb-20">
             <Card className="border-l-4 border-l-foreground">

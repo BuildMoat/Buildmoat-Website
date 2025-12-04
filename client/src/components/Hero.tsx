@@ -13,11 +13,14 @@ export default function Hero() {
       </div>
       
       <div className="relative z-10 px-6 lg:px-12 max-w-6xl mx-auto text-center">
+        <p className="text-sm md:text-base font-semibold tracking-[0.3em] mb-6 text-white/80" data-testid="text-hero-welcome">
+          WELCOME TO BUILDMOAT
+        </p>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 text-white tracking-tight" data-testid="text-hero-headline">
-          AI-Era Defensibility Is Human-Powered
+          We Show You How To Build Community-Based Moat
         </h1>
         <p className="text-xl md:text-2xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
-          Strategic Defensibility Through Community
+          AI-Era Defensibility is Human-Powered: Strategic Defensibility Through Community.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -28,7 +31,7 @@ export default function Hero() {
               className="backdrop-blur-md bg-white text-black font-bold border-2 border-white rounded-full hover:bg-black hover:text-white transition-colors duration-300 px-10 py-6 text-lg"
               data-testid="button-hero-services"
             >
-              How Can We Help You?
+              Learn More
             </Button>
           </Link>
           <Link href="/assessment">
