@@ -1102,7 +1102,18 @@ export default function MoatFramework() {
           <section className="mb-16">
             <Card>
               <CardContent className="p-10 md:p-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-6">About BuildMoat</h2>
+                <h2 className="text-3xl md:text-4xl font-bold mb-8">About BuildMoat</h2>
+                
+                <div className="grid md:grid-cols-2 gap-6 mb-8">
+                  <div className="bg-muted/50 p-6 rounded-sm">
+                    <p className="font-semibold mb-2 text-sm uppercase tracking-wide opacity-60">Mission</p>
+                    <p className="text-lg leading-relaxed">To help organisations create community-based competitive moats that AI cannot replicate.</p>
+                  </div>
+                  <div className="bg-muted/50 p-6 rounded-sm">
+                    <p className="font-semibold mb-2 text-sm uppercase tracking-wide opacity-60">Vision</p>
+                    <p className="text-lg leading-relaxed">To make community the new strategic infrastructure of modern organisations.</p>
+                  </div>
+                </div>
                 
                 <div className="space-y-4 mb-10">
                   <p className="text-xl opacity-80 leading-relaxed">
@@ -1114,6 +1125,17 @@ export default function MoatFramework() {
                   <p className="text-xl font-medium leading-relaxed">
                     The MOAT Framework is the proprietary methodology at the centre of everything we do.
                   </p>
+                </div>
+                
+                <div className="flex flex-wrap gap-6 mb-10">
+                  <div>
+                    <p className="font-semibold mb-1 text-sm uppercase tracking-wide opacity-60">Contact</p>
+                    <a href="mailto:hello@buildmoat.co.uk" className="text-lg hover:opacity-70 transition-opacity">hello@buildmoat.co.uk</a>
+                  </div>
+                  <div>
+                    <p className="font-semibold mb-1 text-sm uppercase tracking-wide opacity-60">Web</p>
+                    <a href="https://buildmoat.co.uk" className="text-lg hover:opacity-70 transition-opacity">buildmoat.co.uk</a>
+                  </div>
                 </div>
 
                 <div className="pt-8 border-t border-foreground/10">
