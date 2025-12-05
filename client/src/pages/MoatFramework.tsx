@@ -264,6 +264,137 @@ export default function MoatFramework() {
             </div>
           </section>
 
+          {/* Tactics by Pillar */}
+          <section className="mb-24">
+            <h2 className="text-4xl md:text-5xl font-bold mb-10">Tactics by Pillar</h2>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              <Card className="hover-elevate">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-10 h-10 bg-foreground text-background flex items-center justify-center text-lg font-bold flex-shrink-0">M</div>
+                    <h3 className="text-2xl font-bold">Mission Alignment</h3>
+                  </div>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">State your purpose in one clear fight</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Stress-test it with your most vocal believers</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Make every touchpoint reinforce the mission</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Remove any messaging that contradicts it</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Turn your purpose into a narrative spine for content</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+              
+              <Card className="hover-elevate">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-10 h-10 bg-foreground text-background flex items-center justify-center text-lg font-bold flex-shrink-0">O</div>
+                    <h3 className="text-2xl font-bold">Organic Leadership</h3>
+                  </div>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Identify the top five people already contributing</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Give them insider access and real influence</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Spotlight their work publicly</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Create pathways for emerging leaders</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Build a council or advisory group that shapes the community</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+              
+              <Card className="hover-elevate">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-10 h-10 bg-foreground text-background flex items-center justify-center text-lg font-bold flex-shrink-0">A</div>
+                    <h3 className="text-2xl font-bold">Authentic Engagement</h3>
+                  </div>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Build member-to-member formats, not brand-to-member</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Create rituals that repeat on a schedule</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Develop challenges, showcases, or working groups</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Build a simple reputation system</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Encourage co-creation and co-teaching</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+              
+              <Card className="hover-elevate">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-10 h-10 bg-foreground text-background flex items-center justify-center text-lg font-bold flex-shrink-0">T</div>
+                    <h3 className="text-2xl font-bold">Tribal Identity</h3>
+                  </div>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Establish shared vocabulary</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Create visible membership signals</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Celebrate contributions aggressively</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Build lore: stories that define "us"</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2.5 flex-shrink-0" />
+                      <span className="text-base opacity-80">Make leaving feel like losing status</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </section>
+
           {/* How the Pillars Work Together */}
           <section className="mb-24">
             <h2 className="text-4xl md:text-5xl font-bold mb-8">How the Pillars Work Together</h2>
@@ -674,6 +805,63 @@ export default function MoatFramework() {
                 </CardContent>
               </Card>
             </div>
+          </section>
+
+          {/* The Mindset Shift */}
+          <section className="mb-24">
+            <h2 className="text-4xl md:text-5xl font-bold mb-10">The Mindset Shift</h2>
+            
+            <div className="space-y-6 mb-10">
+              <Card className="hover-elevate">
+                <CardContent className="p-6">
+                  <p className="text-lg font-bold mb-2">From community as marketing to community as infrastructure.</p>
+                  <p className="text-base opacity-80">Marketing is rented attention. Community is owned advantage.</p>
+                </CardContent>
+              </Card>
+              
+              <Card className="hover-elevate">
+                <CardContent className="p-6">
+                  <p className="text-lg font-bold mb-2">From vanity engagement metrics to investment metrics.</p>
+                  <p className="text-base opacity-80">Likes and views do not build moats. Reputation and relationships do.</p>
+                </CardContent>
+              </Card>
+              
+              <Card className="hover-elevate">
+                <CardContent className="p-6">
+                  <p className="text-lg font-bold mb-2">From managing participants to enabling participants.</p>
+                  <p className="text-base opacity-80">Control is a bottleneck. Enablement scales.</p>
+                </CardContent>
+              </Card>
+              
+              <Card className="hover-elevate">
+                <CardContent className="p-6">
+                  <p className="text-lg font-bold mb-2">From appointed leaders to emergent leaders.</p>
+                  <p className="text-base opacity-80">Title is not credibility. Contribution is credibility.</p>
+                </CardContent>
+              </Card>
+              
+              <Card className="hover-elevate">
+                <CardContent className="p-6">
+                  <p className="text-lg font-bold mb-2">From broadcast to facilitation.</p>
+                  <p className="text-base opacity-80">Stop shouting. Build space for members to talk to each other.</p>
+                </CardContent>
+              </Card>
+              
+              <Card className="hover-elevate">
+                <CardContent className="p-6">
+                  <p className="text-lg font-bold mb-2">From customers to tribe members.</p>
+                  <p className="text-base opacity-80">Customers leave when a cheaper option appears. Tribe members stay because leaving hurts their identity.</p>
+                </CardContent>
+              </Card>
+            </div>
+            
+            <Card className="bg-foreground text-background">
+              <CardContent className="p-8">
+                <p className="text-xl italic leading-relaxed">
+                  "If your community relies on you posting every day, you don't have a community. You have an audience with fatigue."
+                </p>
+              </CardContent>
+            </Card>
           </section>
 
           {/* Beyond Community: Full Moat Architecture */}
