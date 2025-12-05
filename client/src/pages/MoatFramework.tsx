@@ -218,6 +218,35 @@ export default function MoatFramework() {
             </div>
           </section>
 
+          {/* The Formula */}
+          <section className="mb-24">
+            <h2 className="text-4xl md:text-5xl font-bold mb-10">The Formula</h2>
+            
+            <div className="space-y-8 mb-10">
+              <div>
+                <p className="text-2xl md:text-3xl font-bold mb-2">
+                  AI Transformation = Technology + Operating Model + Community
+                </p>
+                <p className="text-lg opacity-70 italic">(Only the last one compounds.)</p>
+              </div>
+              
+              <div>
+                <p className="text-2xl md:text-3xl font-bold mb-2">
+                  Business Defensibility = Product + Ecosystem + Identity
+                </p>
+                <p className="text-lg opacity-70 italic">(Identity is the only sticky one.)</p>
+              </div>
+            </div>
+            
+            <Card className="bg-foreground text-background">
+              <CardContent className="p-8">
+                <p className="text-xl font-bold leading-relaxed">
+                  The MOAT Framework builds both simultaneously.
+                </p>
+              </CardContent>
+            </Card>
+          </section>
+
           {/* The Four Pillars */}
           <section className="mb-24">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">The Four Pillars of MOAT</h2>
