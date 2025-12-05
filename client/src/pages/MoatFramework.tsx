@@ -489,6 +489,193 @@ export default function MoatFramework() {
             </div>
           </section>
 
+          {/* Framework Inputs & Outputs */}
+          <section className="mb-24">
+            <h2 className="text-4xl md:text-5xl font-bold mb-10">Framework Inputs & Outputs</h2>
+            
+            {/* Inputs */}
+            <div className="mb-16">
+              <h3 className="text-3xl md:text-4xl font-bold mb-4">Inputs: What You Need Before Anything Works</h3>
+              <p className="text-xl opacity-80 mb-8 leading-relaxed">
+                These are the non-negotiables. Without them, nothing downstream will hold.
+              </p>
+              
+              <div className="space-y-4">
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">1</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Existing Audience</h4>
+                        <p className="text-base opacity-80 leading-relaxed">Your starting pool. Customers, users, partners, employees, or residents. You are not creating believers from zero.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">2</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Purpose Clarity</h4>
+                        <p className="text-base opacity-80 leading-relaxed">You must articulate why you exist beyond revenue. It must solve a tension. If it sounds like a corporate slogan, that is failure.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">3</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Identified Believers</h4>
+                        <p className="text-base opacity-80 leading-relaxed">People already showing unusual passion. Early adopters, repeat buyers, power users. They become your ignition spark.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">4</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Engagement Infrastructure</h4>
+                        <p className="text-base opacity-80 leading-relaxed">A place or rhythm where interaction happens. Platforms, rituals, recurring formats, group calls, or challenges.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">5</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Leadership Commitment</h4>
+                        <p className="text-base opacity-80 leading-relaxed">Executives must support the mission with resources and narrative discipline. If leadership contradicts the mission, the moat collapses.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">6</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Narrative Discipline</h4>
+                        <p className="text-base opacity-80 leading-relaxed">You must remove any message that fights the mission. Founders rarely do this. The ones who skip it end up with noisy, weak communities.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+            
+            {/* Outputs */}
+            <div>
+              <h3 className="text-3xl md:text-4xl font-bold mb-4">Outputs: What You Get When the Framework Works</h3>
+              <p className="text-xl opacity-80 mb-8 leading-relaxed">
+                These outputs create defensibility. They create economic value that competitors cannot copy.
+              </p>
+              
+              <div className="space-y-4 mb-10">
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">1</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Switching Costs</h4>
+                        <p className="text-base opacity-80 leading-relaxed mb-2"><span className="font-semibold">External:</span> Users invest in relationships, reputation, identity.</p>
+                        <p className="text-base opacity-80 leading-relaxed"><span className="font-semibold">Internal:</span> Employees invest in networks and knowledge flows.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">2</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Organic Growth</h4>
+                        <p className="text-base opacity-80 leading-relaxed">Members recruit members. Adoption spreads through peer influence. Acquisition costs drop.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">3</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Collective Intelligence</h4>
+                        <p className="text-base opacity-80 leading-relaxed">Customers feed the product with insights. Teams learn from each other. Knowledge compounds.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">4</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Crisis Resilience</h4>
+                        <p className="text-base opacity-80 leading-relaxed">The community protects the brand during mistakes, shocks, or attacks. Internal culture absorbs disruptions.</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-8 h-8 bg-foreground text-background flex items-center justify-center font-bold text-sm flex-shrink-0">5</div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-2">Identity Lock-In</h4>
+                        <p className="text-base opacity-80 leading-relaxed mb-2"><span className="font-semibold">External:</span> "I am a [brand] person."</p>
+                        <p className="text-base opacity-80 leading-relaxed"><span className="font-semibold">Internal:</span> "This is how we work here."</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+              
+              <Card className="bg-foreground text-background">
+                <CardContent className="p-8">
+                  <h4 className="text-xl font-bold mb-4">Business Translation</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 mt-0.5 flex-shrink-0 opacity-80" />
+                      <span className="text-base opacity-90">Higher retention</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 mt-0.5 flex-shrink-0 opacity-80" />
+                      <span className="text-base opacity-90">Lower acquisition cost</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 mt-0.5 flex-shrink-0 opacity-80" />
+                      <span className="text-base opacity-90">Faster adoption of new products</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 mt-0.5 flex-shrink-0 opacity-80" />
+                      <span className="text-base opacity-90">Insulation from competitors</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 mt-0.5 flex-shrink-0 opacity-80" />
+                      <span className="text-base opacity-90">A story no one can steal</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </section>
+
           {/* Beyond Community: Full Moat Architecture */}
           <section className="mb-24">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">Beyond Community: Full Moat Architecture</h2>
