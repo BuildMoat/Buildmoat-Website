@@ -132,12 +132,20 @@ export default function Services() {
         <div className="max-w-6xl mx-auto">
           {/* Hero Section */}
           <div className="mb-16 max-w-4xl">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-services-headline">
-              The Defensibility Layer Your AI Transformation Is Missing
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4" data-testid="text-services-headline">
+              Stop building audiences. Start building moats.
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10">
+            <p className="text-xl md:text-2xl font-medium mb-4">
+              We architect community systems that create identity, belonging, and defensibility.
+            </p>
+            <p className="text-lg md:text-xl text-muted-foreground mb-8">
               Diagnostics, workshops, and transformation programmes for businesses building lasting competitive advantage.
             </p>
+            <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" className="text-lg px-8 py-6" data-testid="button-hero-book-diagnostic">
+                Book Your AI Defensibility Diagnostics
+              </Button>
+            </a>
 
             {/* Defensibility Layer Section */}
             <Card className="mb-12 bg-muted/30 hover-elevate">
