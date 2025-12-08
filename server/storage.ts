@@ -13,13 +13,16 @@ import {
   type InsertProductAssessment,
   type ProductAssessmentAnswer,
   type InsertProductAssessmentAnswer,
+  type WaitlistEmail,
+  type InsertWaitlistEmail,
   leads,
   assessments,
   assessmentAnswers,
   productLeads,
   productAssessments,
   productAssessmentAnswers,
-  users
+  users,
+  waitlistEmails
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from "./db";
@@ -87,6 +90,9 @@ export interface IStorage {
   createProductAssessmentAnswers(answers: InsertProductAssessmentAnswer[]): Promise<ProductAssessmentAnswer[]>;
   updateProductAssessmentEmailStatus(id: string, status: string): Promise<void>;
   getProductLeadsWithAssessments(): Promise<ProductLeadWithAssessment[]>;
+  
+  createWaitlistEmail(email: InsertWaitlistEmail): Promise<WaitlistEmail>;
+  getWaitlistEmails(): Promise<WaitlistEmail[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -222,6 +228,16 @@ export class DatabaseStorage implements IStorage {
 
     return result as ProductLeadWithAssessment[];
   }
+
+  async createWaitlistEmail(insertEmail: InsertWaitlistEmail): Promise<WaitlistEmail> {
+    const result = await db.insert(waitlistEmails).values(insertEmail).returning();
+    return result[0];
+  }
+
+  async getWaitlistEmails(): Promise<WaitlistEmail[]> {
+    const result = await db.select().from(waitlistEmails).orderBy(waitlistEmails.createdAt);
+    return result;
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -232,6 +248,7 @@ export class MemStorage implements IStorage {
   private productLeads: Map<string, ProductLead>;
   private productAssessments: Map<string, ProductAssessment>;
   private productAssessmentAnswers: Map<string, ProductAssessmentAnswer>;
+  private waitlistEmailsMap: Map<string, WaitlistEmail>;
 
   constructor() {
     this.users = new Map();
@@ -241,6 +258,7 @@ export class MemStorage implements IStorage {
     this.productLeads = new Map();
     this.productAssessments = new Map();
     this.productAssessmentAnswers = new Map();
+    this.waitlistEmailsMap = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -438,6 +456,22 @@ export class MemStorage implements IStorage {
     }
     
     return result.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  }
+
+  async createWaitlistEmail(insertEmail: InsertWaitlistEmail): Promise<WaitlistEmail> {
+    const id = randomUUID();
+    const waitlistEmail: WaitlistEmail = {
+      ...insertEmail,
+      id,
+      source: insertEmail.source ?? "workshop-jan-2026",
+      createdAt: new Date()
+    };
+    this.waitlistEmailsMap.set(id, waitlistEmail);
+    return waitlistEmail;
+  }
+
+  async getWaitlistEmails(): Promise<WaitlistEmail[]> {
+    return Array.from(this.waitlistEmailsMap.values()).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
   }
 }
 
