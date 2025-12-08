@@ -193,7 +193,7 @@ export default function Assessment() {
               <div className="flex items-center justify-center gap-3 text-sm text-muted-foreground pt-4">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-foreground/60"></span>
-                  15 minutes
+                  Less than 5 minutes
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-foreground/60"></span>
@@ -301,7 +301,7 @@ export default function Assessment() {
 
             <div className="text-center mt-8">
               <p className="text-lg text-muted-foreground">
-                Your personalized results in 15 minutes.
+                Your personalized results in less than 5 minutes.
               </p>
             </div>
           </div>

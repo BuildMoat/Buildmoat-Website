@@ -216,11 +216,82 @@ export default function WorkshopWaitlist() {
                 The BuildMoat Workshop is a practical, strategic deep dive into creating a community-based moat that drives loyalty, retention, advocacy and long-term defensibility. This is not theory. It's a blueprint.
               </p>
             </div>
+
+            {/* Format & Waitlist Benefits */}
+            <div className="mt-12 grid md:grid-cols-2 gap-8">
+              <div className="bg-black/[0.02] p-6" data-testid="format-details">
+                <h3 className="font-bold text-black text-lg mb-4">Format</h3>
+                <ul className="space-y-3 text-black/70">
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
+                    Half-day virtual workshop
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
+                    Small cohort: 12 participants maximum
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
+                    Interactive and hands-on — you'll build, not just listen
+                  </li>
+                </ul>
+              </div>
+              <div className="bg-black/[0.02] p-6" data-testid="waitlist-benefits">
+                <h3 className="font-bold text-black text-lg mb-4">Waitlist members get:</h3>
+                <ul className="space-y-3 text-black/70">
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
+                    48-hour early access before public registration
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
+                    Early-bird pricing
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
+                    Priority if spots fill fast
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* The Methodology Section */}
+        <section className="px-4 py-20 md:py-24 bg-black/[0.02]">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-black mb-8 text-center" data-testid="text-methodology-title">
+              The Methodology
+            </h2>
+            <p className="text-lg text-black/70 text-center mb-10">
+              The workshop is built on the MOAT Framework — four pillars that create community-based competitive advantage:
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+              <div className="bg-black text-white p-6 text-center" data-testid="pillar-mission">
+                <p className="text-lg font-bold">Mission</p>
+                <p className="text-white/70 text-sm">Alignment</p>
+              </div>
+              <div className="bg-black text-white p-6 text-center" data-testid="pillar-organic">
+                <p className="text-lg font-bold">Organic</p>
+                <p className="text-white/70 text-sm">Leadership</p>
+              </div>
+              <div className="bg-black text-white p-6 text-center" data-testid="pillar-authentic">
+                <p className="text-lg font-bold">Authentic</p>
+                <p className="text-white/70 text-sm">Engagement</p>
+              </div>
+              <div className="bg-black text-white p-6 text-center" data-testid="pillar-tribal">
+                <p className="text-lg font-bold">Tribal</p>
+                <p className="text-white/70 text-sm">Identity</p>
+              </div>
+            </div>
+            <p className="text-lg text-black/70 text-center">
+              You'll diagnose where you stand, design your architecture, and leave with a plan.
+            </p>
           </div>
         </section>
 
         {/* This Workshop is for You Section */}
-        <section className="px-4 py-20 md:py-24 bg-black/[0.02]">
+        <section className="px-4 py-20 md:py-24">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-black mb-12 text-center" data-testid="text-audience-title">
               This Workshop is for You
@@ -242,7 +313,7 @@ export default function WorkshopWaitlist() {
         </section>
 
         {/* What You'll Learn Section */}
-        <section className="px-4 py-20 md:py-24">
+        <section className="px-4 py-20 md:py-24 bg-black/[0.02]">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-black mb-12 text-center" data-testid="text-learn-title">
               What You'll Learn
@@ -259,6 +330,25 @@ export default function WorkshopWaitlist() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Assessment CTA */}
+            <div className="mt-16 pt-12 border-t border-black/10 text-center" data-testid="assessment-cta">
+              <h3 className="text-2xl font-bold text-black mb-4">
+                Not sure where you stand?
+              </h3>
+              <p className="text-lg text-black/70 mb-6 max-w-xl mx-auto">
+                Take the free AI Commoditisation Risk Assessment before the workshop. Your score will shape your workshop experience.
+              </p>
+              <a href="https://buildmoat.co.uk/assessment">
+                <Button 
+                  className="h-14 px-8 bg-black text-white rounded-none font-semibold text-lg hover:bg-black/90"
+                  data-testid="link-assessment"
+                >
+                  Take the Assessment
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </a>
             </div>
           </div>
         </section>
