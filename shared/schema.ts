@@ -136,3 +136,18 @@ export const insertProductAssessmentAnswerSchema = createInsertSchema(productAss
 
 export type InsertProductAssessmentAnswer = z.infer<typeof insertProductAssessmentAnswerSchema>;
 export type ProductAssessmentAnswer = typeof productAssessmentAnswers.$inferSelect;
+
+export const waitlistEmails = pgTable("waitlist_emails", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: text("email").notNull(),
+  source: text("source").notNull().default("workshop-jan-2026"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertWaitlistEmailSchema = createInsertSchema(waitlistEmails).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertWaitlistEmail = z.infer<typeof insertWaitlistEmailSchema>;
+export type WaitlistEmail = typeof waitlistEmails.$inferSelect;
