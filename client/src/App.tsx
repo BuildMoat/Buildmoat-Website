@@ -25,6 +25,7 @@ import ForgotPassword from "@/pages/ForgotPassword";
 import ResetPassword from "@/pages/ResetPassword";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
+import WorkshopWaitlist from "@/pages/WorkshopWaitlist";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
@@ -64,6 +65,7 @@ function Router() {
       <Route path="/reset-password" component={ResetPassword} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
+      <Route path="/workshop" component={WorkshopWaitlist} />
       <Route component={NotFound} />
     </Switch>
   );
