@@ -129,7 +129,7 @@ export default function WorkshopWaitlist() {
             </p>
             
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight" data-testid="text-title">
-              Defensibility Workshop
+              BuildMoat Defensibility Workshop
             </h1>
             
             <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed" data-testid="text-subheadline">
