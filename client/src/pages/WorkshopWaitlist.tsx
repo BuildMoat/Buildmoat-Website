@@ -5,13 +5,14 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import { Link } from "wouter";
+import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 
 export default function WorkshopWaitlist() {
   const [email, setEmail] = useState("");
+  const [heroEmail, setHeroEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [footerSubmitted, setFooterSubmitted] = useState(false);
   const { toast } = useToast();
 
   const waitlistMutation = useMutation({
@@ -21,6 +22,24 @@ export default function WorkshopWaitlist() {
     },
     onSuccess: () => {
       setSubmitted(true);
+      setHeroEmail("");
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to join waitlist. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const footerWaitlistMutation = useMutation({
+    mutationFn: async (data: { email: string; source: string }) => {
+      const response = await apiRequest("POST", "/api/waitlist", data);
+      return response.json();
+    },
+    onSuccess: () => {
+      setFooterSubmitted(true);
       setEmail("");
     },
     onError: (error: any) => {
@@ -32,10 +51,16 @@ export default function WorkshopWaitlist() {
     },
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleHeroSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!heroEmail) return;
+    waitlistMutation.mutate({ email: heroEmail, source: "workshop-jan-2026" });
+  };
+
+  const handleFooterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    waitlistMutation.mutate({ email, source: "workshop-jan-2026" });
+    footerWaitlistMutation.mutate({ email, source: "workshop-jan-2026" });
   };
 
   const audienceItems = [
@@ -78,11 +103,26 @@ export default function WorkshopWaitlist() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      <Navigation />
+      {/* Minimal Header with Logo */}
+      <header className="py-6 px-6 lg:px-12">
+        <Link href="/" data-testid="link-home">
+          <div className="flex items-center gap-3 cursor-pointer">
+            <img 
+              src={logoImage} 
+              alt="Build Moat" 
+              className="h-8 w-auto"
+              data-testid="image-logo"
+            />
+            <span className="text-2xl font-bold tracking-tight">
+              Build Moat
+            </span>
+          </div>
+        </Link>
+      </header>
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="px-4 py-24 md:py-32 bg-black text-white">
+        <section className="px-4 py-20 md:py-28 bg-black text-white">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-sm uppercase tracking-[0.2em] text-white/60 mb-6" data-testid="text-label">
               JANUARY 2026
@@ -129,19 +169,19 @@ export default function WorkshopWaitlist() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" data-testid="form-waitlist">
+              <form onSubmit={handleHeroSubmit} className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" data-testid="form-waitlist">
                 <Input
                   type="email"
                   placeholder="Enter your email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  value={heroEmail}
+                  onChange={(e) => setHeroEmail(e.target.value)}
                   required
                   className="flex-1 h-14 px-6 rounded-none border-2 border-white bg-transparent text-white placeholder:text-white/50 text-lg focus:ring-0 focus:ring-offset-0 focus-visible:ring-0"
                   data-testid="input-email"
                 />
                 <Button
                   type="submit"
-                  disabled={waitlistMutation.isPending || !email}
+                  disabled={waitlistMutation.isPending || !heroEmail}
                   className="h-14 px-8 bg-white text-black rounded-none font-semibold text-lg hover:bg-white/90"
                   data-testid="button-submit"
                 >
@@ -185,9 +225,6 @@ export default function WorkshopWaitlist() {
             <h2 className="text-3xl md:text-4xl font-bold text-black mb-12 text-center" data-testid="text-audience-title">
               This Workshop is for You
             </h2>
-            <p className="text-lg text-black/70 text-center mb-10">
-              This workshop is for you if you are:
-            </p>
             <div className="space-y-8">
               {audienceItems.map((item, index) => (
                 <div key={index} className="flex gap-5" data-testid={`audience-item-${index}`}>
@@ -227,7 +264,54 @@ export default function WorkshopWaitlist() {
         </section>
       </main>
 
-      <Footer />
+      {/* CTA Footer */}
+      <footer className="bg-black text-white py-16 px-4">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-footer-cta-title">
+            Join the Waitlist
+          </h2>
+          <p className="text-lg text-white/80 mb-8">
+            Get early access to dates, pricing, bonuses and priority registration before the workshop is announced publicly.
+          </p>
+
+          {footerSubmitted || submitted ? (
+            <div className="flex flex-col items-center gap-4" data-testid="footer-success-message">
+              <CheckCircle2 className="h-12 w-12 text-white" />
+              <h3 className="text-xl font-bold">You're on the list</h3>
+              <p className="text-white/80">
+                Check your email for confirmation. We'll notify you when the workshop opens.
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleFooterSubmit} className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" data-testid="form-footer-waitlist">
+              <Input
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="flex-1 h-14 px-6 rounded-none border-2 border-white bg-transparent text-white placeholder:text-white/50 text-lg focus:ring-0 focus:ring-offset-0 focus-visible:ring-0"
+                data-testid="input-footer-email"
+              />
+              <Button
+                type="submit"
+                disabled={footerWaitlistMutation.isPending || !email}
+                className="h-14 px-8 bg-white text-black rounded-none font-semibold text-lg hover:bg-white/90"
+                data-testid="button-footer-submit"
+              >
+                {footerWaitlistMutation.isPending ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <>
+                    Join Waitlist
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </>
+                )}
+              </Button>
+            </form>
+          )}
+        </div>
+      </footer>
     </div>
   );
 }
