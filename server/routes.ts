@@ -3,7 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
 import { getUncachableSendGridClient } from "./sendgrid";
-import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema } from "@shared/schema";
+import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema } from "@shared/schema";
+import { appendToWaitlistSheet } from "./googleSheets";
 import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
 import { randomUUID } from "crypto";
@@ -20,6 +21,11 @@ const contactSchema = z.object({
   subject: z.string().min(1, "Subject is required"),
   message: z.string().min(10, "Message must be at least 10 characters"),
   honeypot: z.string().optional()
+});
+
+const waitlistSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  source: z.string().optional().default("workshop-jan-2026")
 });
 
 function escapeHtml(text: string): string {
@@ -1255,6 +1261,135 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
       console.error("Failed to fetch product leads:", error);
       return res.status(500).json({ 
         error: "Failed to fetch product leads data" 
+      });
+    }
+  });
+
+  // Workshop waitlist signup endpoint
+  app.post("/api/waitlist", async (req, res) => {
+    try {
+      const result = waitlistSchema.safeParse(req.body);
+      
+      if (!result.success) {
+        return res.status(400).json({ 
+          error: result.error.errors[0]?.message || "Invalid email" 
+        });
+      }
+
+      const { email, source } = result.data;
+
+      // Save to database
+      const waitlistEntry = await storage.createWaitlistEmail({ email, source });
+      console.log(`Waitlist signup saved to database: ${email} (source: ${source})`);
+
+      // Add to Google Sheets (non-blocking)
+      appendToWaitlistSheet(email, source).catch(err => {
+        console.error("Google Sheets append failed:", err);
+      });
+
+      // Send confirmation email via SendGrid
+      try {
+        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
+
+        // Confirmation email to user
+        const confirmationEmail = {
+          to: email,
+          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          subject: "You're on the Waitlist",
+          text: `Hi,
+
+Thanks for joining the Community Moat-Building Workshop waitlist.
+
+You'll be the first to know when we open the doors.
+
+In the meantime:
+- Subscribe to the MOAT Newsletter at buildmoat.beehiiv.com.
+- Visit buildmoat.co.uk to learn more about our framework.
+
+See you soon.
+
+Emeka
+Founder, Build Moat`,
+          html: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <h1 style="color: #000; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 25px;">
+    You're on the Waitlist
+  </h1>
+  
+  <p style="font-size: 16px; line-height: 1.6;">Hi,</p>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    Thanks for joining the Community Moat-Building Workshop waitlist.
+  </p>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    You'll be the first to know when we open the doors.
+  </p>
+  
+  <h3 style="color: #000; margin-top: 30px;">In the meantime:</h3>
+  <ul style="font-size: 15px; line-height: 1.8;">
+    <li>Subscribe to <a href="https://buildmoat.beehiiv.com" style="color: #000; font-weight: bold;">the MOAT Newsletter</a></li>
+    <li>Visit <a href="https://buildmoat.co.uk" style="color: #000; font-weight: bold;">buildmoat.co.uk</a> to learn more about our framework</li>
+  </ul>
+  
+  <p style="font-size: 16px; line-height: 1.6; margin-top: 30px;">
+    See you soon.
+  </p>
+
+  <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+  
+  <p style="color: #666; font-size: 14px;">
+    <strong>Emeka</strong><br>
+    Founder, Build Moat<br>
+    <a href="https://buildmoat.co.uk" style="color: #000;">buildmoat.co.uk</a>
+  </p>
+</div>
+          `.trim()
+        };
+
+        // Notification email to admin
+        const adminNotificationEmail = {
+          to: "hello@buildmoat.co.uk",
+          from: fromEmail,
+          subject: `[Workshop Waitlist] New signup: ${email}`,
+          text: `New workshop waitlist signup:\n\nEmail: ${email}\nSource: ${source}\nTimestamp: ${new Date().toISOString()}`,
+          html: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Workshop Waitlist Signup</h2>
+  <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+  <p><strong>Source:</strong> ${escapeHtml(source)}</p>
+  <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
+</div>
+          `.trim()
+        };
+
+        await sgMail.send([confirmationEmail, adminNotificationEmail]);
+        console.log(`Workshop waitlist emails sent: confirmation to ${email}, notification to admin`);
+      } catch (emailError) {
+        console.error("Failed to send waitlist emails:", emailError);
+      }
+
+      return res.json({ 
+        success: true,
+        message: "You're on the waitlist! Check your email for confirmation."
+      });
+    } catch (error) {
+      console.error("Waitlist signup error:", error);
+      return res.status(500).json({ 
+        error: "Failed to join waitlist. Please try again." 
+      });
+    }
+  });
+
+  // Admin endpoint to view waitlist emails (protected)
+  app.get("/api/admin/waitlist", requireAuth, async (req, res) => {
+    try {
+      const waitlistEmails = await storage.getWaitlistEmails();
+      return res.json(waitlistEmails);
+    } catch (error) {
+      console.error("Failed to fetch waitlist emails:", error);
+      return res.status(500).json({ 
+        error: "Failed to fetch waitlist data" 
       });
     }
   });
