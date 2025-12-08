@@ -4,6 +4,11 @@
 
 Build Moat is a strategic consulting website focused on helping established businesses (£1M-£50M revenue) create AI-proof competitive advantages through strategic community design. The platform introduces the MOAT Framework™, a trademarked methodology for transforming customers into loyal, defensible communities. It is a full-stack TypeScript application with a React frontend and Express backend, designed to showcase community strategy services and facilitate client engagement through consultation bookings. The project's ambition is to provide services that enable businesses to build unique, community-driven competitive moats that are resilient to AI commoditization.
 
+## Recent Changes (December 2025)
+
+- **Workshop Waitlist Page**: New /workshop page for Community Moat-Building Workshop (January 2026) with email waitlist signup, Google Sheets integration, and SendGrid confirmation emails
+- **Google Sheets Integration**: Waitlist signups automatically appended to connected Google Sheet using Replit connector
+
 ## Recent Changes (November 2025)
 
 - **Google Analytics Integration**: Implemented GA4 tracking with measurement ID G-E0N28WEC59, including automatic SPA page view tracking on route changes
@@ -30,7 +35,7 @@ The backend is built with Express.js and TypeScript, utilizing ESM modules. It e
 
 ### Data Storage
 
-PostgreSQL is used as the primary database, accessed via the Neon serverless driver and Drizzle ORM. The schema includes tables for `users`, `leads`, `assessments`, `assessment_answers`, `product_leads`, `product_assessments`, and `product_assessment_answers`, all utilizing UUID primary keys. Drizzle handles schema migrations.
+PostgreSQL is used as the primary database, accessed via the Neon serverless driver and Drizzle ORM. The schema includes tables for `users`, `leads`, `assessments`, `assessment_answers`, `product_leads`, `product_assessments`, `product_assessment_answers`, and `waitlist_emails`, all utilizing UUID primary keys. Drizzle handles schema migrations.
 
 ### Authentication and Authorization
 
@@ -40,6 +45,7 @@ The system includes a full authentication system with bcrypt hashing, Express se
 
 -   **MOAT Assessment**: A 20-question interactive quiz evaluating business defensibility against AI, featuring lead capture and automated score-based email delivery with personalized recommendations.
 -   **Product Assessment**: A 20-question assessment for product managers to evaluate AI commoditization risk, including lead capture and score-based email delivery.
+-   **Workshop Waitlist**: Email-only waitlist signup at /workshop for Community Moat-Building Workshop (January 2026) with database storage, Google Sheets integration, and SendGrid confirmation emails.
 
 ## External Dependencies
 
@@ -72,4 +78,5 @@ The system includes a full authentication system with bcrypt hashing, Express se
 ### Third-Party Services
 
 -   **Beehiiv**: Newsletter subscription management.
--   **SendGrid**: Email delivery for contact forms, assessment results, and password resets, integrated via Replit Connector.
+-   **SendGrid**: Email delivery for contact forms, assessment results, password resets, and workshop waitlist confirmations, integrated via Replit Connector.
+-   **Google Sheets**: Waitlist signup data storage via Replit Connector, automatically syncs emails to connected spreadsheet.

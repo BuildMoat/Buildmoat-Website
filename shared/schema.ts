@@ -147,6 +147,8 @@ export const waitlistEmails = pgTable("waitlist_emails", {
 export const insertWaitlistEmailSchema = createInsertSchema(waitlistEmails).omit({
   id: true,
   createdAt: true,
+}).extend({
+  source: z.string().optional().default("workshop-jan-2026"),
 });
 
 export type InsertWaitlistEmail = z.infer<typeof insertWaitlistEmailSchema>;
