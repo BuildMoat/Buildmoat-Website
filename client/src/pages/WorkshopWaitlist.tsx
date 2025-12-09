@@ -65,39 +65,39 @@ export default function WorkshopWaitlist() {
 
   const audienceItems = [
     {
-      title: "A business facing external pressure from AI-driven competition",
-      description: "You need a way to retain customers even when competitors match your product."
+      title: "A business losing customers faster than you can replace them",
+      description: "You want a retention engine that works even when competitors undercut your product or pricing."
     },
     {
-      title: "An enterprise leading AI transformation",
-      description: "You need internal communities that drive adoption, shared learning and behavioural change."
+      title: "A company where onboarding feels strong but loyalty is weak",
+      description: "You need a structured way to keep customers engaged, connected and progressing after the initial purchase."
     },
     {
-      title: "A founder looking for a reliable defensibility strategy",
-      description: "You can't afford churn. You need a moat built on relationships, not features."
+      title: "A founder who cannot afford ongoing churn",
+      description: "You want a moat that protects your business long term and stops revenue slipping out the back door."
     }
   ];
 
   const learningItems = [
     {
-      title: "How to design a community that customers don't want to leave",
-      description: "Build a behavioural engine, not another engagement channel."
+      title: "How to design a community customers do not want to leave",
+      description: "You build loyalty that survives price drops, new competitors and feature parity."
     },
     {
-      title: "How to embed community into your product, service and customer journey",
-      description: "Make community a value driver, not an afterthought."
+      title: "How to embed community into your customer journey",
+      description: "You turn weak touchpoints into retention anchors that keep customers committed."
     },
     {
-      title: "How to use identity, status and progression to create real stickiness",
-      description: "Move beyond gimmicks. Build belonging."
+      title: "How to use identity, progression and status to create stickiness",
+      description: "Customers stay when leaving feels like losing something valuable."
     },
     {
-      title: "How to turn internal teams into an AI transformation community",
-      description: "Reduce resistance. Increase adoption. Build internal champions."
+      title: "How to build a retention network around your best customers",
+      description: "They become advocates, supporters and stabilisers for your entire customer base."
     },
     {
-      title: "How to make your business anti-commoditisation",
-      description: "Develop a moat no competitor can clone."
+      title: "How to make your business anti commoditisation",
+      description: "A strong community keeps customers even when your competitors match everything else."
     }
   ];
 
@@ -129,11 +129,11 @@ export default function WorkshopWaitlist() {
             </p>
             
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight" data-testid="text-title">
-              BuildMoat Defensibility Workshop
+              Fix Your Churn Before It Kills Your Growth
             </h1>
             
             <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed" data-testid="text-subheadline">
-              Build a community-powered competitive advantage that competitors can't copy.
+              Learn how to build a community-powered retention engine that competitors cannot clone.
             </p>
 
             {submitted ? (
@@ -207,13 +207,16 @@ export default function WorkshopWaitlist() {
             </h2>
             <div className="text-lg text-black/70 leading-relaxed space-y-6" data-testid="text-details-content">
               <p>
-                The market is shifting fast. AI is commoditising products at scale. New competitors appear overnight. Features can be cloned, pricing can be undercut, and even your "collectibles" or loyalty perks can be replicated.
+                AI is accelerating commoditisation. New competitors appear overnight. Products look the same. Pricing collapses. Features get copied. Your customers have more alternatives than ever before.
               </p>
               <p className="font-semibold text-black text-xl">
-                What can't be copied is the community you build around your business.
+                If your retention engine is weak, you will bleed revenue every month.
               </p>
               <p>
-                The BuildMoat Workshop is a practical, strategic deep dive into creating a community-based moat that drives loyalty, retention, advocacy and long-term defensibility. This is not theory. It's a blueprint.
+                The only thing your competitors cannot clone is the community that keeps your customers loyal.
+              </p>
+              <p>
+                The Retention Moat Workshop is a practical, strategic deep dive into building a community-driven retention engine. This is not theory. You will leave with a blueprint that reduces churn and increases lifetime value.
               </p>
             </div>
 
@@ -228,28 +231,28 @@ export default function WorkshopWaitlist() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
-                    Small cohort: 12 participants maximum
+                    Small cohort, maximum 12 businesses
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
-                    Interactive and hands-on — you'll build, not just listen
+                    Interactive and practical. You build your retention system inside the session.
                   </li>
                 </ul>
               </div>
               <div className="bg-black/[0.02] p-6" data-testid="waitlist-benefits">
-                <h3 className="font-bold text-black text-lg mb-4">Waitlist members get:</h3>
+                <h3 className="font-bold text-black text-lg mb-4">Waitlist Members Get</h3>
                 <ul className="space-y-3 text-black/70">
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
-                    48-hour early access before public registration
+                    48 hour early access before general registration
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
-                    Early-bird pricing
+                    Early bird pricing
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 flex-shrink-0"></span>
-                    Priority if spots fill fast
+                    Priority selection if the cohort fills quickly
                   </li>
                 </ul>
               </div>
@@ -264,28 +267,28 @@ export default function WorkshopWaitlist() {
               The Methodology
             </h2>
             <p className="text-lg text-black/70 text-center mb-10">
-              The workshop is built on the MOAT Framework — four pillars that create community-based competitive advantage:
+              The workshop uses the MOAT Framework, applied specifically to retention. You will use four pillars to build a defensible customer base that stays and advocates:
             </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-              <div className="bg-black text-white p-6 text-center" data-testid="pillar-mission">
-                <p className="text-lg font-bold">Mission</p>
-                <p className="text-white/70 text-sm">Alignment</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+              <div className="bg-black text-white p-6" data-testid="pillar-mission">
+                <p className="text-lg font-bold mb-2">Mission Alignment</p>
+                <p className="text-white/70 text-sm">Your customers need to feel connected to something larger than the transaction.</p>
               </div>
-              <div className="bg-black text-white p-6 text-center" data-testid="pillar-organic">
-                <p className="text-lg font-bold">Organic</p>
-                <p className="text-white/70 text-sm">Leadership</p>
+              <div className="bg-black text-white p-6" data-testid="pillar-organic">
+                <p className="text-lg font-bold mb-2">Organic Leadership</p>
+                <p className="text-white/70 text-sm">Your most loyal customers become the voices that shape the community and reduce churn.</p>
               </div>
-              <div className="bg-black text-white p-6 text-center" data-testid="pillar-authentic">
-                <p className="text-lg font-bold">Authentic</p>
-                <p className="text-white/70 text-sm">Engagement</p>
+              <div className="bg-black text-white p-6" data-testid="pillar-authentic">
+                <p className="text-lg font-bold mb-2">Authentic Engagement</p>
+                <p className="text-white/70 text-sm">You stop pushing content. You create interactions that strengthen commitment and reduce drop-off.</p>
               </div>
-              <div className="bg-black text-white p-6 text-center" data-testid="pillar-tribal">
-                <p className="text-lg font-bold">Tribal</p>
-                <p className="text-white/70 text-sm">Identity</p>
+              <div className="bg-black text-white p-6" data-testid="pillar-tribal">
+                <p className="text-lg font-bold mb-2">Tribal Identity</p>
+                <p className="text-white/70 text-sm">Your customers develop belonging and status inside the ecosystem, which makes leaving expensive for them emotionally and socially.</p>
               </div>
             </div>
             <p className="text-lg text-black/70 text-center">
-              You'll diagnose where you stand, design your architecture, and leave with a plan.
+              You will diagnose your leaks, design the retention architecture, and leave with a plan you can deploy in 90 days.
             </p>
           </div>
         </section>
@@ -294,7 +297,7 @@ export default function WorkshopWaitlist() {
         <section className="px-4 py-20 md:py-24">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-black mb-12 text-center" data-testid="text-audience-title">
-              This Workshop is for You
+              This Workshop Is for You If You Are
             </h2>
             <div className="space-y-8">
               {audienceItems.map((item, index) => (
