@@ -6,7 +6,8 @@ Build Moat is a strategic consulting website focused on helping established busi
 
 ## Recent Changes (December 2025)
 
-- **Workshop Waitlist Page**: New /workshop page for Community Moat-Building Workshop (January 2026) with email waitlist signup, Google Sheets integration, and SendGrid confirmation emails
+- **30-Day Pilot Waitlist Page**: New /30-day-pilot page for AI Adoption Pilot (January 2026) with email waitlist signup, professional minimal design, pilot-specific email content with CC to hello@buildmoat.co.uk
+- **Workshop Waitlist Page**: /workshop page for Retention Moat Workshop (January 2026) with email waitlist signup, MOAT Framework methodology section, audience targeting, and learning outcomes
 - **Google Sheets Integration**: Waitlist signups automatically appended to connected Google Sheet using Replit connector
 
 ## Recent Changes (November 2025)
@@ -45,7 +46,8 @@ The system includes a full authentication system with bcrypt hashing, Express se
 
 -   **MOAT Assessment**: A 20-question interactive quiz evaluating business defensibility against AI, featuring lead capture and automated score-based email delivery with personalized recommendations.
 -   **Product Assessment**: A 20-question assessment for product managers to evaluate AI commoditization risk, including lead capture and score-based email delivery.
--   **Workshop Waitlist**: Email-only waitlist signup at /workshop for Community Moat-Building Workshop (January 2026) with database storage, Google Sheets integration, and SendGrid confirmation emails.
+-   **Workshop Waitlist**: Email-only waitlist signup at /workshop for Retention Moat Workshop (January 2026) with database storage, Google Sheets integration, and SendGrid confirmation emails.
+-   **30-Day Pilot Waitlist**: Email-only waitlist signup at /30-day-pilot for AI Adoption Pilot (January 2026) with pilot-specific email content, CC to hello@buildmoat.co.uk, and Google Sheets integration.
 
 ## External Dependencies
 
