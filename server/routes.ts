@@ -1290,9 +1290,74 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
       // Send confirmation email via SendGrid
       try {
         const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
+        
+        const isPilot = source.includes("30-day-pilot");
+        
+        // Pilot-specific email content
+        const pilotConfirmationEmail = {
+          to: email,
+          cc: "hello@buildmoat.co.uk",
+          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          subject: "You're on the 30-Day Pilot Waitlist",
+          text: `Hi,
 
-        // Confirmation email to user
-        const confirmationEmail = {
+Thanks for your interest in the 30-Day AI Adoption Pilot.
+
+We're running a small number of pilots in January to help organisations make AI adoption visible, social, and measurable — without new tools or employee monitoring.
+
+I'll be in touch shortly with more details.
+
+In the meantime:
+- Subscribe to the MOAT Newsletter at buildmoat.beehiiv.com
+- Visit buildmoat.co.uk to learn more about our approach
+
+Speak soon.
+
+Emeka
+Founder, Build Moat`,
+          html: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <h1 style="color: #000; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 25px;">
+    You're on the Pilot Waitlist
+  </h1>
+  
+  <p style="font-size: 16px; line-height: 1.6;">Hi,</p>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    Thanks for your interest in the <strong>30-Day AI Adoption Pilot</strong>.
+  </p>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    We're running a small number of pilots in January to help organisations make AI adoption <strong>visible</strong>, <strong>social</strong>, and <strong>measurable</strong> — without new tools or employee monitoring.
+  </p>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    I'll be in touch shortly with more details.
+  </p>
+  
+  <h3 style="color: #000; margin-top: 30px;">In the meantime:</h3>
+  <ul style="font-size: 15px; line-height: 1.8;">
+    <li>Subscribe to <a href="https://buildmoat.beehiiv.com" style="color: #000; font-weight: bold;">the MOAT Newsletter</a></li>
+    <li>Visit <a href="https://buildmoat.co.uk" style="color: #000; font-weight: bold;">buildmoat.co.uk</a> to learn more about our approach</li>
+  </ul>
+  
+  <p style="font-size: 16px; line-height: 1.6; margin-top: 30px;">
+    Speak soon.
+  </p>
+
+  <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+  
+  <p style="color: #666; font-size: 14px;">
+    <strong>Emeka</strong><br>
+    Founder, Build Moat<br>
+    <a href="https://buildmoat.co.uk" style="color: #000;">buildmoat.co.uk</a>
+  </p>
+</div>
+          `.trim()
+        };
+
+        // Workshop-specific email content
+        const workshopConfirmationEmail = {
           to: email,
           from: { email: fromEmail, name: "Emeka @ BuildMoat" },
           subject: "You're on the Waitlist",
@@ -1351,11 +1416,11 @@ Founder, Build Moat`,
         const adminNotificationEmail = {
           to: "hello@buildmoat.co.uk",
           from: fromEmail,
-          subject: `[Workshop Waitlist] New signup: ${email}`,
-          text: `New workshop waitlist signup:\n\nEmail: ${email}\nSource: ${source}\nTimestamp: ${new Date().toISOString()}`,
+          subject: isPilot ? `[30-Day Pilot] New signup: ${email}` : `[Workshop Waitlist] New signup: ${email}`,
+          text: `New ${isPilot ? "30-Day Pilot" : "workshop"} waitlist signup:\n\nEmail: ${email}\nSource: ${source}\nTimestamp: ${new Date().toISOString()}`,
           html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Workshop Waitlist Signup</h2>
+  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New ${isPilot ? "30-Day Pilot" : "Workshop"} Waitlist Signup</h2>
   <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
   <p><strong>Source:</strong> ${escapeHtml(source)}</p>
   <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
@@ -1363,8 +1428,16 @@ Founder, Build Moat`,
           `.trim()
         };
 
-        await sgMail.send([confirmationEmail, adminNotificationEmail]);
-        console.log(`Workshop waitlist emails sent: confirmation to ${email}, notification to admin`);
+        const confirmationEmail = isPilot ? pilotConfirmationEmail : workshopConfirmationEmail;
+        
+        // For pilot, the CC is already included in the confirmation email
+        // For workshop, send separate admin notification
+        if (isPilot) {
+          await sgMail.send([confirmationEmail, adminNotificationEmail]);
+        } else {
+          await sgMail.send([confirmationEmail, adminNotificationEmail]);
+        }
+        console.log(`${isPilot ? "Pilot" : "Workshop"} waitlist emails sent: confirmation to ${email}, notification to admin`);
       } catch (emailError) {
         console.error("Failed to send waitlist emails:", emailError);
       }

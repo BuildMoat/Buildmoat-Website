@@ -26,6 +26,7 @@ import ResetPassword from "@/pages/ResetPassword";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import WorkshopWaitlist from "@/pages/WorkshopWaitlist";
+import PilotWaitlist from "@/pages/PilotWaitlist";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
@@ -66,6 +67,7 @@ function Router() {
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
       <Route path="/workshop" component={WorkshopWaitlist} />
+      <Route path="/30-day-pilot" component={PilotWaitlist} />
       <Route component={NotFound} />
     </Switch>
   );
