@@ -140,6 +140,8 @@ export type ProductAssessmentAnswer = typeof productAssessmentAnswers.$inferSele
 export const waitlistEmails = pgTable("waitlist_emails", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: text("email").notNull(),
+  name: text("name"),
+  role: text("role"),
   source: text("source").notNull().default("workshop-jan-2026"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
@@ -149,6 +151,8 @@ export const insertWaitlistEmailSchema = createInsertSchema(waitlistEmails).omit
   createdAt: true,
 }).extend({
   source: z.string().optional().default("workshop-jan-2026"),
+  name: z.string().optional(),
+  role: z.string().optional(),
 });
 
 export type InsertWaitlistEmail = z.infer<typeof insertWaitlistEmailSchema>;
