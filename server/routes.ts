@@ -25,6 +25,8 @@ const contactSchema = z.object({
 
 const waitlistSchema = z.object({
   email: z.string().email("Invalid email address"),
+  name: z.string().optional(),
+  role: z.string().optional(),
   source: z.string().optional().default("workshop-jan-2026")
 });
 
@@ -1276,11 +1278,11 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         });
       }
 
-      const { email, source } = result.data;
+      const { email, name, role, source } = result.data;
 
       // Save to database
-      const waitlistEntry = await storage.createWaitlistEmail({ email, source });
-      console.log(`Waitlist signup saved to database: ${email} (source: ${source})`);
+      const waitlistEntry = await storage.createWaitlistEmail({ email, name, role, source });
+      console.log(`Waitlist signup saved to database: ${email} (source: ${source}, name: ${name || 'N/A'}, role: ${role || 'N/A'})`);
 
       // Add to Google Sheets (non-blocking)
       appendToWaitlistSheet(email, source).catch(err => {
@@ -1356,57 +1358,68 @@ Founder, Build Moat`,
           `.trim()
         };
 
-        // Workshop-specific email content
+        // Workshop-specific email content - AI Adoption Workshop
+        const greeting = name ? `Hi ${escapeHtml(name)},` : "Hi,";
         const workshopConfirmationEmail = {
           to: email,
           from: { email: fromEmail, name: "Emeka @ BuildMoat" },
-          subject: "You're on the Waitlist",
-          text: `Hi,
+          subject: "You're on the BuildMoat Workshop Waitlist",
+          text: `${name ? `Hi ${name},` : "Hi,"}
 
-Thanks for joining the Community Moat-Building Workshop waitlist.
+Thanks for joining the BuildMoat Workshop waitlist.
 
-You'll be the first to know when we open the doors.
+Most organisations see only 15% AI adoption. The BuildMoat Workshop will show you why—and how to fix it using the MOAT Framework.
+
+You'll be among the first to access the January 2026 cohort. Limited to 15 participants to ensure depth and peer connection.
 
 In the meantime:
-- Subscribe to the MOAT Newsletter at buildmoat.beehiiv.com.
-- Visit buildmoat.co.uk to learn more about our framework.
+- Subscribe to the MOAT Newsletter at buildmoat.beehiiv.com
+- Visit buildmoat.co.uk to learn more about our framework
 
 See you soon.
 
 Emeka
 Founder, Build Moat`,
           html: `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-  <h1 style="color: #000; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 25px;">
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #0A1628; color: #E2E8F0;">
+  <div style="border-bottom: 2px solid #C9A227; padding-bottom: 15px; margin-bottom: 25px;">
+    <span style="font-size: 24px; color: #F8F6F1;">Build<span style="color: #C9A227;">Moat</span></span>
+  </div>
+  
+  <h1 style="color: #F8F6F1; font-size: 28px; margin-bottom: 20px;">
     You're on the Waitlist
   </h1>
   
-  <p style="font-size: 16px; line-height: 1.6;">Hi,</p>
+  <p style="font-size: 16px; line-height: 1.6; color: #E2E8F0;">${greeting}</p>
   
-  <p style="font-size: 16px; line-height: 1.6;">
-    Thanks for joining the Community Moat-Building Workshop waitlist.
+  <p style="font-size: 16px; line-height: 1.6; color: #E2E8F0;">
+    Thanks for joining the <strong style="color: #C9A227;">BuildMoat Workshop</strong> waitlist.
   </p>
   
-  <p style="font-size: 16px; line-height: 1.6;">
-    You'll be the first to know when we open the doors.
+  <p style="font-size: 16px; line-height: 1.6; color: #9CA3AF;">
+    Most organisations see only 15% AI adoption. The BuildMoat Workshop will show you why—and how to fix it using the <strong style="color: #C9A227;">MOAT Framework</strong>.
   </p>
   
-  <h3 style="color: #000; margin-top: 30px;">In the meantime:</h3>
-  <ul style="font-size: 15px; line-height: 1.8;">
-    <li>Subscribe to <a href="https://buildmoat.beehiiv.com" style="color: #000; font-weight: bold;">the MOAT Newsletter</a></li>
-    <li>Visit <a href="https://buildmoat.co.uk" style="color: #000; font-weight: bold;">buildmoat.co.uk</a> to learn more about our framework</li>
+  <p style="font-size: 16px; line-height: 1.6; color: #E2E8F0;">
+    You'll be among the first to access the January 2026 cohort. Limited to 15 participants to ensure depth and peer connection.
+  </p>
+  
+  <h3 style="color: #C9A227; margin-top: 30px;">In the meantime:</h3>
+  <ul style="font-size: 15px; line-height: 1.8; color: #E2E8F0;">
+    <li>Subscribe to <a href="https://buildmoat.beehiiv.com" style="color: #C9A227; font-weight: bold;">the MOAT Newsletter</a></li>
+    <li>Visit <a href="https://buildmoat.co.uk" style="color: #C9A227; font-weight: bold;">buildmoat.co.uk</a> to learn more about our framework</li>
   </ul>
   
-  <p style="font-size: 16px; line-height: 1.6; margin-top: 30px;">
+  <p style="font-size: 16px; line-height: 1.6; margin-top: 30px; color: #E2E8F0;">
     See you soon.
   </p>
 
-  <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+  <hr style="margin: 40px 0; border: none; border-top: 1px solid #1A2F4A;">
   
-  <p style="color: #666; font-size: 14px;">
-    <strong>Emeka</strong><br>
+  <p style="color: #9CA3AF; font-size: 14px;">
+    <strong style="color: #F8F6F1;">Emeka</strong><br>
     Founder, Build Moat<br>
-    <a href="https://buildmoat.co.uk" style="color: #000;">buildmoat.co.uk</a>
+    <a href="https://buildmoat.co.uk" style="color: #C9A227;">buildmoat.co.uk</a>
   </p>
 </div>
           `.trim()
@@ -1416,12 +1429,14 @@ Founder, Build Moat`,
         const adminNotificationEmail = {
           to: "hello@buildmoat.co.uk",
           from: fromEmail,
-          subject: isPilot ? `[30-Day Pilot] New signup: ${email}` : `[Workshop Waitlist] New signup: ${email}`,
-          text: `New ${isPilot ? "30-Day Pilot" : "workshop"} waitlist signup:\n\nEmail: ${email}\nSource: ${source}\nTimestamp: ${new Date().toISOString()}`,
+          subject: isPilot ? `[30-Day Pilot] New signup: ${email}` : `[Workshop Waitlist] New signup: ${name ? `${name} - ` : ''}${email}`,
+          text: `New ${isPilot ? "30-Day Pilot" : "workshop"} waitlist signup:\n\nEmail: ${email}${name ? `\nName: ${name}` : ''}${role ? `\nRole: ${role}` : ''}\nSource: ${source}\nTimestamp: ${new Date().toISOString()}`,
           html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
   <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New ${isPilot ? "30-Day Pilot" : "Workshop"} Waitlist Signup</h2>
+  ${name ? `<p><strong>Name:</strong> ${escapeHtml(name)}</p>` : ''}
   <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+  ${role ? `<p><strong>Role:</strong> ${escapeHtml(role)}</p>` : ''}
   <p><strong>Source:</strong> ${escapeHtml(source)}</p>
   <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
 </div>
