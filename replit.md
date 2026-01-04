@@ -4,10 +4,17 @@
 
 Build Moat is a strategic consulting website focused on helping established businesses (£1M-£50M revenue) create AI-proof competitive advantages through strategic community design. The platform introduces the MOAT Framework™, a trademarked methodology for transforming customers into loyal, defensible communities. It is a full-stack TypeScript application with a React frontend and Express backend, designed to showcase community strategy services and facilitate client engagement through consultation bookings. The project's ambition is to provide services that enable businesses to build unique, community-driven competitive moats that are resilient to AI commoditization.
 
+## Recent Changes (January 2026)
+
+- **Workshop Page Redesign**: Complete redesign of /workshop page with luxury dark navy (#0A1628) and gold (#C9A227) theme using DM Serif Display and Instrument Sans fonts
+- **Workshop AI Adoption Focus**: Repositioned workshop to address AI adoption challenges (15% adoption gap) in financial services, using MOAT Framework
+- **Workshop Form Expansion**: Waitlist form now captures name (optional), email (required), and role (optional) with personalized confirmation emails
+- **Workshop Email Updates**: Confirmation emails styled with dark navy/gold theme, include personalized greetings using name field
+- **Workshop Content**: 8 sections - Hero, Problem (4 cards), Solution, MOAT Framework (4 pillars), Who (5 personas), Outcomes (6 items), CTA, Footer
+
 ## Recent Changes (December 2025)
 
 - **30-Day Pilot Waitlist Page**: New /30-day-pilot page for AI Adoption Pilot (January 2026) with email waitlist signup, professional minimal design, pilot-specific email content with CC to hello@buildmoat.co.uk
-- **Workshop Waitlist Page**: /workshop page for Retention Moat Workshop (January 2026) with email waitlist signup, MOAT Framework methodology section, audience targeting, and learning outcomes
 - **Google Sheets Integration**: Waitlist signups automatically appended to connected Google Sheet using Replit connector
 
 ## Recent Changes (November 2025)
@@ -46,7 +53,7 @@ The system includes a full authentication system with bcrypt hashing, Express se
 
 -   **MOAT Assessment**: A 20-question interactive quiz evaluating business defensibility against AI, featuring lead capture and automated score-based email delivery with personalized recommendations.
 -   **Product Assessment**: A 20-question assessment for product managers to evaluate AI commoditization risk, including lead capture and score-based email delivery.
--   **Workshop Waitlist**: Email-only waitlist signup at /workshop for Retention Moat Workshop (January 2026) with database storage, Google Sheets integration, and SendGrid confirmation emails.
+-   **Workshop Waitlist**: Waitlist signup at /workshop for BuildMoat Workshop (January 2026) with name, email, and role fields. Features luxury dark navy/gold theme, personalized confirmation emails, database storage, and Google Sheets integration.
 -   **30-Day Pilot Waitlist**: Email-only waitlist signup at /30-day-pilot for AI Adoption Pilot (January 2026) with pilot-specific email content, CC to hello@buildmoat.co.uk, and Google Sheets integration.
 
 ## External Dependencies
