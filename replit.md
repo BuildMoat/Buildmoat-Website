@@ -14,7 +14,7 @@ Build Moat is a strategic consulting website focused on helping established busi
 
 ## Recent Changes (December 2025)
 
-- **30-Day Pilot Waitlist Page**: New /30-day-pilot page for AI Adoption Pilot (January 2026) with email waitlist signup, professional minimal design, pilot-specific email content with CC to hello@buildmoat.co.uk
+- **30-Day Pilot Redesign**: Complete overhaul of /30-day-pilot page with 8 comprehensive sections: Hero, Reality, Three Pillars (Visible/Social/Measurable), What's Different comparison, 4-week timeline, 6 deliverables, Audience fit criteria, CTA with name/email/company fields
 - **Google Sheets Integration**: Waitlist signups automatically appended to connected Google Sheet using Replit connector
 
 ## Recent Changes (November 2025)
@@ -54,7 +54,7 @@ The system includes a full authentication system with bcrypt hashing, Express se
 -   **MOAT Assessment**: A 20-question interactive quiz evaluating business defensibility against AI, featuring lead capture and automated score-based email delivery with personalized recommendations.
 -   **Product Assessment**: A 20-question assessment for product managers to evaluate AI commoditization risk, including lead capture and score-based email delivery.
 -   **Workshop Waitlist**: Waitlist signup at /workshop for BuildMoat Workshop (January 2026) with name, email, and role fields. Uses default black/white theme for brand consistency, personalized confirmation emails, database storage, and Google Sheets integration.
--   **30-Day Pilot Waitlist**: Email-only waitlist signup at /30-day-pilot for AI Adoption Pilot (January 2026) with pilot-specific email content, CC to hello@buildmoat.co.uk, and Google Sheets integration.
+-   **30-Day Pilot Waitlist**: Comprehensive waitlist signup at /30-day-pilot for 30-Day AI Adoption Pilot (January 2026) with name, email, and company fields. Features 8 sections including 4-week timeline, comparison table, deliverables, and audience fit criteria. Default black/white theme for brand consistency.
 
 ## External Dependencies
 

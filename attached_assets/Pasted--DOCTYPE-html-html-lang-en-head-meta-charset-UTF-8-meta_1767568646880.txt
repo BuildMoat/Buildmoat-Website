@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30-Day AI Adoption Pilot | BuildMoat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep-navy: #0A1628;
+      --rich-navy: #132238;
+      --accent-gold: #C9A227;
+      --accent-gold-light: #E8C547;
+      --warm-white: #F8F6F1;
+      --soft-gray: #9CA3AF;
+      --text-light: #E2E8F0;
+      --success-green: #10B981;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background: var(--deep-navy);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: linear-gradient(to bottom, var(--deep-navy) 0%, transparent 100%);
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--warm-white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent-gold);
+    }
+
+    .header-cta {
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .header-cta:hover {
+      background: var(--accent-gold);
+      color: var(--deep-navy);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, var(--rich-navy) 0%, var(--deep-navy) 70%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(201, 162, 39, 0.1);
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 2rem;
+    }
+
+    .badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--warm-white);
+      max-width: 800px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--soft-gray);
+      max-width: 550px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      padding: 1.25rem 3rem;
+      background: var(--accent-gold);
+      color: var(--deep-navy);
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent-gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(201, 162, 39, 0.3);
+    }
+
+    .hero-note {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--soft-gray);
+    }
+
+    /* Reality Section */
+    .reality {
+      padding: 6rem 4rem;
+      background: var(--deep-navy);
+    }
+
+    .reality-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 1.5rem;
+    }
+
+    .reality h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--warm-white);
+      margin-bottom: 2rem;
+      line-height: 1.3;
+    }
+
+    .reality p {
+      font-size: 1.1rem;
+      color: var(--soft-gray);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .reality-list {
+      text-align: left;
+      max-width: 500px;
+      margin: 2rem auto 0;
+    }
+
+    .reality-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 2px solid rgba(201, 162, 39, 0.3);
+    }
+
+    .reality-item span {
+      color: var(--accent-gold);
+      font-size: 1.25rem;
+    }
+
+    .reality-item p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    /* Three Pillars */
+    .pillars {
+      padding: 6rem 4rem;
+      background: linear-gradient(180deg, var(--deep-navy) 0%, var(--rich-navy) 100%);
+    }
+
+    .pillars-content {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .pillars h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--warm-white);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .pillar-card {
+      background: rgba(10, 22, 40, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2.5rem;
+      text-align: center;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--accent-gold);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 162, 39, 0.2);
+    }
+
+    .pillar-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pillar-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.95rem;
+      color: var(--soft-gray);
+      line-height: 1.7;
+    }
+
+    /* What's Different */
+    .different {
+      padding: 6rem 4rem;
+      background: var(--rich-navy);
+    }
+
+    .different-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .different h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--warm-white);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .comparison-header {
+      padding: 1.25rem;
+      text-align: center;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.85rem;
+    }
+
+    .comparison-header.old {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--soft-gray);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .comparison-header.new {
+      background: rgba(201, 162, 39, 0.1);
+      color: var(--accent-gold);
+      border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+    }
+
+    .comparison-row {
+      display: contents;
+    }
+
+    .comparison-cell {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.95rem;
+    }
+
+    .comparison-cell.old {
+      color: var(--soft-gray);
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .comparison-cell.new {
+      color: var(--text-light);
+      background: rgba(201, 162, 39, 0.03);
+    }
+
+    /* How It Works */
+    .process {
+      padding: 6rem 4rem;
+      background: var(--deep-navy);
+    }
+
+    .process-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .process h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--warm-white);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .process-intro {
+      text-align: center;
+      color: var(--soft-gray);
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-gold) 0%, rgba(201, 162, 39, 0.2) 100%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -32px;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      border: 3px solid var(--deep-navy);
+    }
+
+    .timeline-week {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--warm-white);
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-item p {
+      font-size: 0.95rem;
+      color: var(--soft-gray);
+      line-height: 1.7;
+    }
+
+    .timeline-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .timeline-tag {
+      padding: 0.35rem 0.75rem;
+      background: rgba(201, 162, 39, 0.1);
+      border: 1px solid rgba(201, 162, 39, 0.2);
+      font-size: 0.8rem;
+      color: var(--accent-gold-light);
+    }
+
+    /* What You Get */
+    .outcomes {
+      padding: 6rem 4rem;
+      background: linear-gradient(180deg, var(--deep-navy) 0%, var(--rich-navy) 100%);
+    }
+
+    .outcomes-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .outcomes h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--warm-white);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .outcome-card {
+      display: flex;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 3px solid var(--accent-gold);
+    }
+
+    .outcome-icon {
+      color: var(--accent-gold);
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .outcome-card h3 {
+      font-size: 1rem;
+      color: var(--warm-white);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .outcome-card p {
+      font-size: 0.9rem;
+      color: var(--soft-gray);
+      line-height: 1.6;
+    }
+
+    /* Who It's For */
+    .audience {
+      padding: 6rem 4rem;
+      background: var(--rich-navy);
+    }
+
+    .audience-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .audience h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--warm-white);
+      margin-bottom: 2rem;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .audience-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: rgba(16, 185, 129, 0.05);
+      border-left: 2px solid var(--success-green);
+    }
+
+    .audience-item.negative {
+      background: rgba(239, 68, 68, 0.05);
+      border-left-color: #EF4444;
+    }
+
+    .audience-item span {
+      font-size: 1.25rem;
+    }
+
+    .audience-item p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 6rem 4rem;
+      background: var(--deep-navy);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201, 162, 39, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-content {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      color: var(--warm-white);
+      margin-bottom: 1.5rem;
+      line-height: 1.25;
+    }
+
+    .cta-section h2 em {
+      color: var(--accent-gold);
+      font-style: italic;
+    }
+
+    .cta-description {
+      font-size: 1.1rem;
+      color: var(--soft-gray);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .cta-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 400px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .cta-form input {
+      padding: 1.15rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--warm-white);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .cta-form input::placeholder {
+      color: var(--soft-gray);
+    }
+
+    .cta-form input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      background: rgba(201, 162, 39, 0.05);
+    }
+
+    .cta-form button {
+      padding: 1.15rem 2rem;
+      background: var(--accent-gold);
+      color: var(--deep-navy);
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cta-form button:hover {
+      background: var(--accent-gold-light);
+      transform: translateY(-2px);
+    }
+
+    .cta-note {
+      font-size: 0.85rem;
+      color: var(--soft-gray);
+    }
+
+    .cta-details {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cta-detail {
+      text-align: center;
+    }
+
+    .cta-detail-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--accent-gold);
+    }
+
+    .cta-detail-label {
+      font-size: 0.8rem;
+      color: var(--soft-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 4rem;
+      background: var(--deep-navy);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--warm-white);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-logo span {
+      color: var(--accent-gold);
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: var(--soft-gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem 1.5rem;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison-header.old,
+      .comparison-cell.old {
+        display: none;
+      }
+
+      .outcomes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .audience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-details {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="https://buildmoat.co.uk" class="logo">Build<span>Moat</span></a>
+    <a href="#waitlist" class="header-cta">Join Waitlist</a>
+  </header>
+
+  <section class="hero">
+    <div class="badge">January 2026 Pilots</div>
+    <h1>Make AI adoption <em>visible, social, and measurable.</em></h1>
+    <p class="hero-subtitle">Your AI tools are deployed. Adoption is still fragile. In 30 days, we'll change that. No new tools. No employee monitoring.</p>
+    <a href="#waitlist" class="hero-cta">Join the Waitlist</a>
+    <p class="hero-note">Limited to 5 pilot organisations this quarter</p>
+  </section>
+
+  <section class="reality">
+    <div class="reality-content">
+      <span class="section-label">The Reality</span>
+      <h2>If AI is already live but adoption still feels fragile, that's normal.</h2>
+      <p>Most teams are experimenting in isolation. Leadership sees dashboards, but nobody sees progress. People learn alone, fail alone, and quietly give up alone.</p>
+      <p>The problem isn't your tools. It's that adoption is invisible, isolated, and unmeasured in ways that matter.</p>
+      
+      <div class="reality-list">
+        <div class="reality-item">
+          <span>→</span>
+          <p>Champions exist but aren't recognised or connected</p>
+        </div>
+        <div class="reality-item">
+          <span>→</span>
+          <p>Wins happen but nobody outside the team knows</p>
+        </div>
+        <div class="reality-item">
+          <span>→</span>
+          <p>Failures happen but nobody learns from them</p>
+        </div>
+        <div class="reality-item">
+          <span>→</span>
+          <p>Usage metrics exist but don't show behaviour change</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars">
+    <div class="pillars-content">
+      <span class="section-label">The Approach</span>
+      <h2>Three shifts in 30 days.</h2>
+      
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">◎</div>
+          <h3>Visible</h3>
+          <p>Everyone sees progress, not just leadership. Wins are shared. Momentum becomes tangible. Teams know they're part of something moving.</p>
+        </div>
+        
+        <div class="pillar-card">
+          <div class="pillar-icon">◈</div>
+          <h3>Social</h3>
+          <p>Teams learn together, not in isolation. Peer champions emerge. Knowledge spreads through trust. Failure becomes safe to share.</p>
+        </div>
+        
+        <div class="pillar-card">
+          <div class="pillar-icon">◇</div>
+          <h3>Measurable</h3>
+          <p>Clear metrics that show real movement. Not just logins. Behaviour change. Use cases documented. A baseline you can build on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="different">
+    <div class="different-content">
+      <span class="section-label">What's Different</span>
+      <h2>This isn't training. It's a system.</h2>
+      
+      <div class="comparison-grid">
+        <div class="comparison-header old">Traditional Approach</div>
+        <div class="comparison-header new">30-Day Pilot</div>
+        
+        <div class="comparison-cell old">Training sessions</div>
+        <div class="comparison-cell new">Peer learning loops</div>
+        
+        <div class="comparison-cell old">Usage dashboards</div>
+        <div class="comparison-cell new">Wins boards (celebration, not surveillance)</div>
+        
+        <div class="comparison-cell old">IT-led rollout</div>
+        <div class="comparison-cell new">Champion-led adoption</div>
+        
+        <div class="comparison-cell old">Measure logins</div>
+        <div class="comparison-cell new">Measure behaviour change</div>
+        
+        <div class="comparison-cell old">One-off event</div>
+        <div class="comparison-cell new">30-day system</div>
+        
+        <div class="comparison-cell old">Top-down mandate</div>
+        <div class="comparison-cell new">Bottom-up momentum</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="process-content">
+      <span class="section-label">How It Works</span>
+      <h2>Four weeks. Clear structure. Real movement.</h2>
+      <p class="process-intro">Each week builds on the last. You'll have facilitated sessions plus async support throughout.</p>
+      
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Week 0: Setup</div>
+          <h3>Before we begin</h3>
+          <p>Baseline diagnostic. Identify 3-5 pilot teams. Select 2-3 champions per team. Define what "adoption" looks like for your tools.</p>
+          <div class="timeline-details">
+            <span class="timeline-tag">Diagnostic</span>
+            <span class="timeline-tag">Team selection</span>
+            <span class="timeline-tag">Champion identification</span>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-week">Week 1: Visibility</div>
+          <h3>Make progress visible</h3>
+          <p>Launch a simple wins board. Daily prompts surface what's working. First team showcase. Champions trained to spot and amplify wins.</p>
+          <div class="timeline-details">
+            <span class="timeline-tag">Wins board</span>
+            <span class="timeline-tag">First showcase</span>
+            <span class="timeline-tag">Champion training</span>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-week">Week 2: Social Learning</div>
+          <h3>Connect the dots</h3>
+          <p>Peer pairing matches experienced users with curious ones. First failure forum normalises learning from mistakes. Cross-team sharing begins.</p>
+          <div class="timeline-details">
+            <span class="timeline-tag">Peer pairing</span>
+            <span class="timeline-tag">Failure forum</span>
+            <span class="timeline-tag">Cross-team sharing</span>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-week">Week 3: Momentum</div>
+          <h3>Build on what's working</h3>
+          <p>Team challenges create friendly competition. "Teach one thing" sessions turn users into teachers. Organic leaders emerge.</p>
+          <div class="timeline-details">
+            <span class="timeline-tag">Team challenges</span>
+            <span class="timeline-tag">Teach sessions</span>
+            <span class="timeline-tag">Leader identification</span>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-week">Week 4: Handoff</div>
+          <h3>Measure and scale</h3>
+          <p>Final diagnostic compared to baseline. Document what worked. Champion network formalised. Playbook for scaling to other teams.</p>
+          <div class="timeline-details">
+            <span class="timeline-tag">Final diagnostic</span>
+            <span class="timeline-tag">Playbook</span>
+            <span class="timeline-tag">Scale planning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="outcomes">
+    <div class="outcomes-content">
+      <span class="section-label">What You Get</span>
+      <h2>Deliverables and outcomes.</h2>
+      
+      <div class="outcomes-grid">
+        <div class="outcome-card">
+          <div class="outcome-icon">◆</div>
+          <div>
+            <h3>Before/After Diagnostic</h3>
+            <p>Clear measurement across four dimensions so you can see what moved and by how much.</p>
+          </div>
+        </div>
+        
+        <div class="outcome-card">
+          <div class="outcome-icon">◆</div>
+          <div>
+            <h3>Champion Toolkit</h3>
+            <p>Templates, prompts, and rituals your internal champions can use long after the pilot ends.</p>
+          </div>
+        </div>
+        
+        <div class="outcome-card">
+          <div class="outcome-icon">◆</div>
+          <div>
+            <h3>Documented Use Cases</h3>
+            <p>Real examples from your teams, in your context. Not generic training materials.</p>
+          </div>
+        </div>
+        
+        <div class="outcome-card">
+          <div class="outcome-icon">◆</div>
+          <div>
+            <h3>Scaling Playbook</h3>
+            <p>What worked, what didn't, and how to roll it out to other teams.</p>
+          </div>
+        </div>
+        
+        <div class="outcome-card">
+          <div class="outcome-icon">◆</div>
+          <div>
+            <h3>Weekly Facilitation</h3>
+            <p>Four BuildMoat-led sessions (60-90 mins each) to drive the process.</p>
+          </div>
+        </div>
+        
+        <div class="outcome-card">
+          <div class="outcome-icon">◆</div>
+          <div>
+            <h3>Async Support</h3>
+            <p>Slack or Teams channel access throughout for questions and troubleshooting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience">
+    <div class="audience-content">
+      <span class="section-label">Is This For You?</span>
+      <h2>The pilot works best when...</h2>
+      
+      <div class="audience-grid">
+        <div class="audience-item">
+          <span>✓</span>
+          <p>AI tools are already deployed</p>
+        </div>
+        <div class="audience-item">
+          <span>✓</span>
+          <p>Adoption is below expectations</p>
+        </div>
+        <div class="audience-item">
+          <span>✓</span>
+          <p>You can identify 3-5 pilot teams</p>
+        </div>
+        <div class="audience-item">
+          <span>✓</span>
+          <p>Leadership supports peer-driven approach</p>
+        </div>
+        <div class="audience-item negative">
+          <span>✗</span>
+          <p>You haven't deployed AI tools yet</p>
+        </div>
+        <div class="audience-item negative">
+          <span>✗</span>
+          <p>You want to monitor employee usage</p>
+        </div>
+        <div class="audience-item negative">
+          <span>✗</span>
+          <p>You need a quick fix, not a system</p>
+        </div>
+        <div class="audience-item negative">
+          <span>✗</span>
+          <p>Leadership won't champion the change</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="waitlist">
+    <div class="cta-content">
+      <span class="section-label">January 2026</span>
+      <h2>Ready to make AI adoption <em>stick?</em></h2>
+      <p class="cta-description">We're running a small number of 30-day pilots this quarter. Join the waitlist to be first in line.</p>
+      
+      <form class="cta-form" onsubmit="handleSubmit(event)">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Work email" required>
+        <input type="text" name="company" placeholder="Organisation">
+        <button type="submit">Join Waitlist</button>
+      </form>
+      <p class="cta-note">We'll be in touch within 48 hours to discuss fit.</p>
+      
+      <div class="cta-details">
+        <div class="cta-detail">
+          <div class="cta-detail-value">30</div>
+          <div class="cta-detail-label">Days</div>
+        </div>
+        <div class="cta-detail">
+          <div class="cta-detail-value">4</div>
+          <div class="cta-detail-label">Sessions</div>
+        </div>
+        <div class="cta-detail">
+          <div class="cta-detail-value">5</div>
+          <div class="cta-detail-label">Pilots This Quarter</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Build<span>Moat</span></div>
+    <p class="footer-tagline">Community-powered competitive advantage in the AI era.</p>
+    <p class="footer-copy">© 2026 BuildMoat. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value;
+      const email = form.email.value;
+      const company = form.company.value;
+      
+      alert(`Thanks ${name}! We'll be in touch at ${email} within 48 hours to discuss whether the pilot is a good fit for ${company || 'your organisation'}.`);
+      form.reset();
+    }
+  </script>
+
+</body>
+</html>
