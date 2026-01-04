@@ -79,17 +79,17 @@ export default function WorkshopWaitlist() {
   };
 
   const problemCards = [
-    { stat: "15%", title: "The Consumption Gap", description: "Enterprise AI tools see devastatingly low adoption rates. Expensive investments sit unused while teams default to familiar workflows." },
+    { stat: "15%", title: "The Consumption Gap", description: "Enterprise AI investments often sit underused because teams default to familiar workflows, even when the tools are available." },
     { stat: "↓", title: "Middle Manager Freeze", description: "The human layer between exec mandate and frontline execution is the real bottleneck. Fear, unclear incentives, and change fatigue create passive resistance." },
     { stat: "⚠", title: "Shadow AI Risk", description: "While official tools gather dust, employees adopt consumer AI outside governance frameworks—creating compliance exposure and security vulnerabilities." },
     { stat: "∞", title: "Pilot Purgatory", description: "Innovation teams successfully demo AI in the lab, but can't transition from lab to line. Pilots multiply, production deployments don't." },
   ];
 
   const moatCards = [
-    { letter: "M", title: "Mission Alignment", tagline: "\"People don't join products. They join missions.\"", description: "Connect AI adoption to individual purpose and organisational meaning. When the 'why' is clear, behaviour follows." },
-    { letter: "O", title: "Organic Leadership", tagline: "\"Leaders emerge from contribution, not hierarchy.\"", description: "Cultivate peer champions who drive adoption from inside. AI fluency spreads through trust, not mandates." },
-    { letter: "A", title: "Authentic Engagement", tagline: "\"Engagement is participation in shared work.\"", description: "Move beyond content consumption to co-creation. Teams learn AI through shared practice and safe experimentation." },
-    { letter: "T", title: "Tribal Identity", tagline: "\"When identity forms, defensibility locks in.\"", description: "Build belonging through shared language, rituals, and recognition. AI becomes 'how we work', not 'a tool'." },
+    { letter: "M", title: "Mission Alignment", tagline: "\"People don't adopt tools. They adopt purpose.\"", description: "Align AI to meaningful outcomes for teams, not abstract transformation goals. When the \"why\" is clear, usage follows." },
+    { letter: "O", title: "Organic Leadership", tagline: "\"Champions spread adoption faster than mandates.\"", description: "Develop credible peer champions who teach, model, and troubleshoot in the flow of work. Trust moves faster than policy." },
+    { letter: "A", title: "Authentic Engagement", tagline: "\"Adoption happens through shared practice.\"", description: "Create spaces for people to share prompts, workflows, failures, and wins. Engagement becomes participation, not consumption." },
+    { letter: "T", title: "Tribal Identity", tagline: "\"Identity is when adoption becomes culture.\"", description: "Build shared language, rituals, recognition, and status around responsible usage. AI stops being \"a tool\" and becomes \"our way of working\"." },
   ];
 
   const personas = [
@@ -209,7 +209,7 @@ export default function WorkshopWaitlist() {
             style={{ color: '#9CA3AF' }}
             data-testid="text-hero-subtitle"
           >
-            Most organisations see only 15% AI adoption. The BuildMoat Workshop shows you why—and how to fix it.
+            Most organisations invest in AI, then watch adoption stall. The BuildMoat Workshop shows you how to build internal communities, champions, and rituals that make AI usage stick and scale safely.
           </p>
 
           <div className="flex flex-col items-center gap-4">
@@ -282,23 +282,23 @@ export default function WorkshopWaitlist() {
               The Solution
             </span>
             <h2 className="font-serif-display text-3xl md:text-4xl lg:text-5xl text-[#F8F6F1] max-w-3xl mb-6 leading-tight">
-              Technology alone won't save you. Community will.
+              Technology won't create adoption. Internal community will.
             </h2>
             <p className="text-lg mb-16 max-w-2xl" style={{ color: '#9CA3AF' }}>
-              In an AI-commoditised world, features replicate in weeks. The only durable competitive advantage left is community.
+              AI adoption is a behaviour change problem. The winners build peer-led learning systems inside the organisation: trusted champions, shared practice, and clear governance.
             </p>
 
             <div 
               className="flex flex-wrap items-center justify-center gap-6 p-8 md:p-12 mb-16"
               style={{ background: 'rgba(201, 162, 39, 0.05)', border: '1px solid rgba(201, 162, 39, 0.15)' }}
             >
-              <span className="font-serif-display text-xl md:text-2xl text-[#F8F6F1]">AI Transformation</span>
+              <span className="font-serif-display text-xl md:text-2xl text-[#F8F6F1]">AI Adoption at Scale</span>
               <span className="text-2xl hidden md:block" style={{ color: '#9CA3AF' }}>=</span>
               <span className="font-serif-display text-xl md:text-2xl text-[#F8F6F1]">Technology</span>
               <span className="text-2xl hidden md:block" style={{ color: '#9CA3AF' }}>+</span>
               <span className="font-serif-display text-xl md:text-2xl text-[#F8F6F1]">Operating Model</span>
               <span className="text-2xl hidden md:block" style={{ color: '#9CA3AF' }}>+</span>
-              <span className="font-serif-display text-xl md:text-2xl italic" style={{ color: '#C9A227' }}>Community</span>
+              <span className="font-serif-display text-xl md:text-2xl italic" style={{ color: '#C9A227' }}>Internal Community Infrastructure</span>
             </div>
           </div>
         </section>
