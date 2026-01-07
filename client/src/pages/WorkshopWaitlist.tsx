@@ -59,10 +59,10 @@ export default function WorkshopWaitlist() {
   ];
 
   const moatCards = [
-    { letter: "M", title: "Mission Alignment", tagline: "\"People don't adopt tools. They adopt purpose.\"", description: "Align AI to meaningful outcomes for teams, not abstract transformation goals. When the \"why\" is clear, usage follows." },
-    { letter: "O", title: "Organic Leadership", tagline: "\"Champions spread adoption faster than mandates.\"", description: "Develop credible peer champions who teach, model, and troubleshoot in the flow of work. Trust moves faster than policy." },
-    { letter: "A", title: "Authentic Engagement", tagline: "\"Adoption happens through shared practice.\"", description: "Create spaces for people to share prompts, workflows, failures, and wins. Engagement becomes participation, not consumption." },
-    { letter: "T", title: "Tribal Identity", tagline: "\"Identity is when adoption becomes culture.\"", description: "Build shared language, rituals, recognition, and status around responsible usage. AI stops being \"a tool\" and becomes \"our way of working\"." },
+    { letter: "M", title: "Mission Alignment", tagline: "\"People don't adopt tools. They adopt purpose.\"", description: "Align AI to measurable outcomes for teams, not abstract transformation goals. When the \"why\" connects to workflow ROI, usage follows — and you can measure it." },
+    { letter: "O", title: "Organic Leadership", tagline: "\"Champions spread adoption faster than mandates — and create natural oversight.\"", description: "Develop credible peer champions who teach, model, and troubleshoot in the flow of work. Champions aren't just adoption accelerators; they're your first line of governance." },
+    { letter: "A", title: "Authentic Engagement", tagline: "\"Adoption happens through shared practice. Shared practice creates visibility.\"", description: "Create spaces for people to share prompts, workflows, failures, and wins. Every interaction generates adoption intelligence — what's working, what's stuck, where shadow AI is emerging." },
+    { letter: "T", title: "Tribal Identity", tagline: "\"When AI becomes 'how we work,' governance becomes culture.\"", description: "Build shared language, rituals, recognition, and accountability around responsible usage. Compliance stops being enforcement and becomes identity." },
   ];
 
   const personas = [
@@ -169,30 +169,34 @@ export default function WorkshopWaitlist() {
           </div>
         </section>
 
-        {/* Solution Section */}
+        {/* The Shift Section */}
         <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
           <div className="max-w-6xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
-              The Solution
+              The Shift
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-6 leading-tight">
-              Technology won't create adoption. Internal community will.
+              2026 changed the rules. Adoption is now a governance problem.
             </h2>
             <p className="text-lg text-gray-600 mb-12 max-w-2xl">
-              AI adoption is a behaviour change problem. The winners build peer-led learning systems inside the organisation: trusted champions, shared practice, and clear governance.
+              Enterprises can no longer scale AI agents without tracing every action, managing permissions, and ensuring auditability. The missing layer isn't technology — it's the human infrastructure that makes AI usage visible, governed, and defensible.
             </p>
 
-            <div className="bg-gray-50 border border-gray-200 p-8 md:p-12">
+            <div className="bg-gray-50 border border-gray-200 p-8 md:p-12 mb-8">
               <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6 text-center">
-                <span className="text-xl md:text-2xl font-bold text-black">AI Adoption at Scale</span>
+                <span className="text-xl md:text-2xl font-bold text-black">AI at Scale</span>
                 <span className="text-2xl text-gray-400">=</span>
                 <span className="text-xl md:text-2xl font-bold text-black">Technology</span>
                 <span className="text-2xl text-gray-400">+</span>
                 <span className="text-xl md:text-2xl font-bold text-black">Operating Model</span>
                 <span className="text-2xl text-gray-400">+</span>
-                <span className="text-xl md:text-2xl font-bold text-gray-500 italic">Internal Community Infrastructure</span>
+                <span className="text-xl md:text-2xl font-bold text-gray-500 italic">Human-Layer Governance</span>
               </div>
             </div>
+
+            <p className="text-base text-gray-600 max-w-3xl mx-auto text-center">
+              Community-driven adoption isn't soft. It's how you create the audit trails, champion networks, and behavioural telemetry that compliance and operations require.
+            </p>
           </div>
         </section>
 
@@ -206,7 +210,7 @@ export default function WorkshopWaitlist() {
               The MOAT Framework
             </h2>
             <p className="text-lg text-white/70 mb-12 max-w-2xl">
-              Four pillars of community-driven competitive advantage that compounds over time.
+              Four pillars that turn scattered AI usage into governed, scalable adoption.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
