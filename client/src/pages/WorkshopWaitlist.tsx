@@ -66,20 +66,18 @@ export default function WorkshopWaitlist() {
   ];
 
   const personas = [
-    { icon: "AI", title: "Heads of AI", description: "Struggling with 'shelfware shame' and proving ROI to the board" },
-    { icon: "Δ", title: "Directors of Change", description: "Fighting culture inertia and change fatigue across the organisation" },
-    { icon: "⚙", title: "VP Operations", description: "Concerned about error liability, black box risks, and operational safety" },
-    { icon: "◇", title: "Heads of Innovation", description: "Stuck in pilot purgatory, unable to scale from lab to line" },
-    { icon: "⊘", title: "Risk Leads", description: "Navigating PII exposure fears and EU AI Act compliance ambiguity" },
+    { icon: "AI", title: "Heads of AI", description: "Facing board pressure to show ROI on AI investments by Q2. Need adoption velocity metrics, not just deployment metrics." },
+    { icon: "Δ", title: "Directors of Change", description: "Fighting culture inertia with shrinking \"experimentation\" budgets. Need to prove adoption impact before the next budget review." },
+    { icon: "⚙", title: "VP Operations", description: "Concerned about error liability, black box risks, and scaling AI agents without losing operational control. Need human-layer oversight that doesn't slow deployment." },
+    { icon: "◇", title: "Heads of Innovation", description: "Stuck in pilot purgatory while the organisation consolidates to fewer vendors. Need to prove your pilots deserve production investment." },
+    { icon: "⊘", title: "Risk Leads", description: "Navigating EU AI Act compliance, PII exposure, and shadow AI proliferation. Need adoption infrastructure that creates auditability, not just engagement." },
   ];
 
   const outcomes = [
-    { num: "01", title: "Adoption Bottleneck Map", description: "Pinpoint exactly where adoption breaks: incentives, trust, workflow friction, governance, or capability." },
-    { num: "02", title: "MOAT Applied to Your Organisation", description: "Hands-on exercises to translate the framework into your context, with peer learning built in." },
-    { num: "03", title: "Internal Community Infrastructure Blueprint", description: "Design your champions model, learning loops, rituals, and operating cadence that makes usage spread." },
-    { num: "04", title: "90-Day Adoption Plan", description: "Prioritised next steps with milestones you can take back to your team immediately." },
-    { num: "05", title: "Peer Network Access", description: "A trusted cohort of leaders dealing with the same adoption and governance challenges." },
-    { num: "06", title: "Governance and Responsible Usage Toolkit", description: "Practical templates to reduce shadow AI risk and support responsible, compliant adoption." },
+    { num: "01", title: "Adoption Bottleneck Diagnostic", description: "Pinpoint exactly where adoption breaks: incentives, trust, workflow friction, governance gaps, or capability. Leave with a scored assessment you can present to leadership." },
+    { num: "02", title: "MOAT Framework Applied to Your Context", description: "Hands-on exercises to translate each pillar into your organisation's specific workflows — compliance automation, finance AI, or operational agents." },
+    { num: "03", title: "Human-Layer Governance Blueprint", description: "Design your champions model, escalation pathways, and community signals that create the audit trails and oversight your Risk and Compliance teams require." },
+    { num: "04", title: "90-Day Adoption Plan with ROI Milestones", description: "Prioritised implementation steps with specific metrics: adoption velocity, time-to-competency, shadow AI reduction, workflow completion rates. Built for CFO scrutiny." },
   ];
 
   return (
@@ -237,7 +235,7 @@ export default function WorkshopWaitlist() {
               Who This Is For
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-12 leading-tight">
-              Financial services leaders who are tired of AI theatre.
+              Financial services leaders with AI budgets on the line.
             </h2>
 
             <div className="flex flex-col gap-4">
@@ -267,7 +265,7 @@ export default function WorkshopWaitlist() {
               What You'll Walk Away With
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-12 leading-tight">
-              Clarity, frameworks, and a 90-day plan.
+              Measurable adoption infrastructure you can implement in 90 days.
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
