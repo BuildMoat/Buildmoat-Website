@@ -6,7 +6,28 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CheckCircle2, Loader2, Check, X } from "lucide-react";
 import { Link } from "wouter";
+import { SiLinkedin } from "react-icons/si";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
+import founderImage from '@assets/Emeka.profile_1764187932394.png';
+
+function SectionCTA({ variant = "default", scrollToWaitlist }: { variant?: "default" | "outline"; scrollToWaitlist: () => void }) {
+  return (
+    <div className="flex flex-col items-center gap-3 mt-12">
+      <Button 
+        onClick={scrollToWaitlist}
+        variant={variant}
+        size="lg"
+        className="px-8"
+        data-testid="button-section-cta"
+      >
+        Join the Waitlist
+      </Button>
+      <span className={variant === "outline" ? "text-sm text-white/60" : "text-sm text-gray-500"}>
+        Limited to 5 pilot organisations this quarter
+      </span>
+    </div>
+  );
+}
 
 export default function PilotWaitlist() {
   const [name, setName] = useState("");
@@ -229,6 +250,8 @@ export default function PilotWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA scrollToWaitlist={scrollToWaitlist} />
           </div>
         </section>
 
@@ -247,6 +270,8 @@ export default function PilotWaitlist() {
             <p className="text-xl text-black font-semibold">
               This pilot builds that infrastructure in 30 days.
             </p>
+
+            <SectionCTA scrollToWaitlist={scrollToWaitlist} />
           </div>
         </section>
 
@@ -273,6 +298,8 @@ export default function PilotWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA scrollToWaitlist={scrollToWaitlist} />
           </div>
         </section>
 
@@ -302,6 +329,8 @@ export default function PilotWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA variant="outline" scrollToWaitlist={scrollToWaitlist} />
           </div>
         </section>
 
@@ -333,6 +362,8 @@ export default function PilotWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA scrollToWaitlist={scrollToWaitlist} />
           </div>
         </section>
 
@@ -361,6 +392,8 @@ export default function PilotWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA scrollToWaitlist={scrollToWaitlist} />
           </div>
         </section>
 
@@ -397,6 +430,53 @@ export default function PilotWaitlist() {
             <p className="text-lg text-gray-700 text-center font-medium">
               You're not proving a tool works. You're proving your organisation can adopt AI at scale, safely, with measurable outcomes.
             </p>
+
+            <SectionCTA scrollToWaitlist={scrollToWaitlist} />
+          </div>
+        </section>
+
+        {/* Facilitator Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-black text-white">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-widest text-white/60 mb-4 text-center">
+              Your Facilitator
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 leading-tight">
+              Built by someone who's lived the adoption gap.
+            </h2>
+
+            <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+              <div className="flex-shrink-0">
+                <img 
+                  src={founderImage} 
+                  alt="Emeka Ogbonnaya" 
+                  className="w-40 h-40 md:w-48 md:h-48 object-cover grayscale"
+                  data-testid="image-founder"
+                />
+              </div>
+              <div className="text-center md:text-left">
+                <h3 className="text-2xl font-bold mb-2">Emeka Ogbonnaya</h3>
+                <p className="text-white/60 mb-4">Founder of BuildMoat · Creator of the MOAT Framework</p>
+                <p className="text-white/80 leading-relaxed mb-4">
+                  15+ years leading technology transformation across Accenture, Mastercard, BMO Capital Markets, MUFG, and the Bank of England. I've watched adoption fail inside organisations with unlimited budgets — and succeed inside teams with nothing but shared purpose.
+                </p>
+                <p className="text-white/80 leading-relaxed mb-6">
+                  I built two local communities that outlasted every formal initiative around them. That experience crystallised a conviction: sustainable advantage comes from human infrastructure, not just technology investment.
+                </p>
+                <a 
+                  href="https://www.linkedin.com/in/emeka-ogbonnaya/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-white hover:text-white/80 transition-colors"
+                  data-testid="link-founder-linkedin"
+                >
+                  <SiLinkedin className="w-5 h-5" />
+                  <span>Connect on LinkedIn</span>
+                </a>
+              </div>
+            </div>
+
+            <SectionCTA variant="outline" scrollToWaitlist={scrollToWaitlist} />
           </div>
         </section>
 
@@ -435,6 +515,8 @@ export default function PilotWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA scrollToWaitlist={scrollToWaitlist} />
           </div>
         </section>
 
@@ -507,9 +589,14 @@ export default function PilotWaitlist() {
             )}
             
             {!submitted && (
-              <p className="text-sm text-white/50 italic">
-                "If it cannot survive a basic unit economics review, it will be cut, regardless of hype." — The CFO mandate defining 2026 AI investment.
-              </p>
+              <>
+                <p className="text-sm text-white/60 mb-4">
+                  30-day pilot · Pricing released to waitlist first
+                </p>
+                <p className="text-sm text-white/50 italic">
+                  "If it cannot survive a basic unit economics review, it will be cut, regardless of hype." — The CFO mandate defining 2026 AI investment.
+                </p>
+              </>
             )}
           </div>
         </section>
