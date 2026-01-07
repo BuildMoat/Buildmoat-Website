@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Link } from "wouter";
+import { SiLinkedin } from "react-icons/si";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
+import founderImage from '@assets/Emeka.profile_1764187932394.png';
 
 export default function WorkshopWaitlist() {
   const [name, setName] = useState("");
@@ -50,6 +52,20 @@ export default function WorkshopWaitlist() {
   const scrollToWaitlist = () => {
     waitlistRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  const SectionCTA = ({ variant = "default" }: { variant?: "default" | "outline" }) => (
+    <div className="flex justify-center mt-12">
+      <Button 
+        onClick={scrollToWaitlist}
+        variant={variant}
+        size="lg"
+        className="px-8"
+        data-testid="button-section-cta"
+      >
+        Join the Waitlist
+      </Button>
+    </div>
+  );
 
   const problemCards = [
     { stat: "15%", title: "The Consumption Gap", description: "Enterprise AI sits underused because teams default to familiar workflows. Meanwhile, CFOs are applying unit economics reviews to every AI investment. If adoption metrics don't move by Q2, your initiative gets cut." },
@@ -123,17 +139,28 @@ export default function WorkshopWaitlist() {
               JANUARY 2026 — LIMITED SEATS
             </p>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight tracking-tight" data-testid="text-hero-title">
-              Your AI investment has a 6-month runway to prove ROI.
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight" data-testid="text-hero-title">
+              If your AI adoption metrics don't move by Q2, your budget and credibility are at risk.
             </h1>
             
-            <p className="text-2xl md:text-3xl font-bold text-gray-400 mb-6" data-testid="text-hero-tagline">
-              Most won't make it.
-            </p>
-            
-            <p className="text-lg md:text-xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed" data-testid="text-hero-subtitle">
+            <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl mx-auto leading-relaxed" data-testid="text-hero-subtitle">
               68% of CEOs are increasing AI budgets in 2026. But CFOs are cutting every initiative that can't show measurable outcomes by Q2. The BuildMoat Workshop gives you the adoption infrastructure that turns AI shelfware into auditable, governed, scalable usage.
             </p>
+
+            <div className="flex flex-wrap justify-center gap-6 mb-12 text-sm text-white/60">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 bg-white/40 rounded-full"></span>
+                3-hour workshop
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 bg-white/40 rounded-full"></span>
+                15 financial services leaders
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 bg-white/40 rounded-full"></span>
+                Pricing released to waitlist first
+              </span>
+            </div>
 
             <div className="flex flex-col items-center gap-4">
               <Button 
@@ -172,6 +199,8 @@ export default function WorkshopWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA />
           </div>
         </section>
 
@@ -203,6 +232,8 @@ export default function WorkshopWaitlist() {
             <p className="text-base text-gray-600 max-w-3xl mx-auto text-center">
               Community-driven adoption isn't soft. It's how you create the audit trails, champion networks, and behavioural telemetry that compliance and operations require.
             </p>
+
+            <SectionCTA />
           </div>
         </section>
 
@@ -233,6 +264,60 @@ export default function WorkshopWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA variant="outline" />
+          </div>
+        </section>
+
+        {/* Founder Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4 text-center">
+              Your Facilitator
+            </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-12 leading-tight text-center">
+              Built by someone who's seen competitive advantage erode.
+            </h2>
+
+            <div className="flex flex-col md:flex-row gap-8 items-start">
+              <div className="flex-shrink-0 mx-auto md:mx-0">
+                <img 
+                  src={founderImage} 
+                  alt="Emeka Ogbonnaya" 
+                  className="w-48 h-48 object-cover grayscale"
+                  data-testid="image-founder"
+                />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-2xl font-bold text-black mb-2">Emeka Ogbonnaya</h3>
+                <p className="text-gray-500 mb-4">Founder of BuildMoat · Creator of the MOAT Framework</p>
+                
+                <div className="space-y-4 text-gray-600 leading-relaxed">
+                  <p>
+                    With over 15 years of experience across product, payments, and strategy at Accenture, Mastercard, BMO Capital Markets, MUFG, and the Bank of England, Emeka has seen first-hand how competitive advantage erodes. Features become commodities. AI accelerates the decline.
+                  </p>
+                  <p>
+                    Alongside his corporate career, Emeka has built and led two local communities in England. This shaped a core conviction: sustainable advantage is not engineered top-down, it is built through trust, authenticity, and consistent human connection.
+                  </p>
+                  <p>
+                    Today, his work focuses on helping enterprises protect and extend their AI investments by designing the human layer of transformation. He positions community not as an engagement tactic, but as operating infrastructure for scaling AI adoption and building durable competitive moats.
+                  </p>
+                </div>
+
+                <a 
+                  href="https://www.linkedin.com/in/emeka-ogbonnaya/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 mt-6 text-black hover:text-gray-600 transition-colors font-medium"
+                  data-testid="link-founder-linkedin"
+                >
+                  <SiLinkedin className="w-5 h-5" />
+                  Connect on LinkedIn
+                </a>
+              </div>
+            </div>
+
+            <SectionCTA />
           </div>
         </section>
 
@@ -263,6 +348,8 @@ export default function WorkshopWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA />
           </div>
         </section>
 
@@ -291,6 +378,8 @@ export default function WorkshopWaitlist() {
                 </div>
               ))}
             </div>
+
+            <SectionCTA />
           </div>
         </section>
 
@@ -327,6 +416,8 @@ export default function WorkshopWaitlist() {
             <p className="text-lg text-gray-700 text-center font-medium">
               You're not adding another tool. You're building the infrastructure that makes your current tools pay off.
             </p>
+
+            <SectionCTA />
           </div>
         </section>
 
@@ -343,8 +434,11 @@ export default function WorkshopWaitlist() {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
               Stop funding tools. Start funding <em className="not-italic text-gray-400">adoption infrastructure.</em>
             </h2>
-            <p className="text-lg text-white/70 mb-10">
+            <p className="text-lg text-white/70 mb-4">
               Join the waitlist for the first BuildMoat Workshop cohort. Limited to 15 financial services leaders to ensure implementation depth and peer accountability.
+            </p>
+            <p className="text-base text-white/50 mb-10">
+              3-hour workshop · Pricing released to waitlist first
             </p>
 
             {submitted ? (
