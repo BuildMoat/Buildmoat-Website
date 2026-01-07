@@ -78,6 +78,14 @@ export default function WorkshopWaitlist() {
     { num: "02", title: "MOAT Framework Applied to Your Context", description: "Hands-on exercises to translate each pillar into your organisation's specific workflows — compliance automation, finance AI, or operational agents." },
     { num: "03", title: "Human-Layer Governance Blueprint", description: "Design your champions model, escalation pathways, and community signals that create the audit trails and oversight your Risk and Compliance teams require." },
     { num: "04", title: "90-Day Adoption Plan with ROI Milestones", description: "Prioritised implementation steps with specific metrics: adoption velocity, time-to-competency, shadow AI reduction, workflow completion rates. Built for CFO scrutiny." },
+    { num: "05", title: "Peer Network of Leaders in Financial Services", description: "A working cohort dealing with the same adoption, governance, and budget pressures. Cross-organisation learning that continues after the workshop." },
+    { num: "06", title: "Responsible AI Usage Toolkit", description: "Practical templates for policy, permissions, and monitoring that reduce compliance exposure and make adoption defensible to regulators." },
+  ];
+
+  const cfoQuestions = [
+    { question: "Does this show ROI by Q2/Q3?", answer: "90-day plan with measurable adoption milestones" },
+    { question: "Does this reduce risk or create new headaches?", answer: "Human-layer governance that enables scale" },
+    { question: "Does this fit our \"fewer vendors\" strategy?", answer: "Adoption layer for your existing AI investments" },
   ];
 
   return (
@@ -286,6 +294,42 @@ export default function WorkshopWaitlist() {
           </div>
         </section>
 
+        {/* The Outcome Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
+              The Outcome
+            </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-6 leading-tight">
+              From shelfware to governed scale in one quarter.
+            </h2>
+            <p className="text-lg text-gray-600 mb-12">
+              The enterprises getting AI funded in 2026 are answering three questions:
+            </p>
+
+            <div className="border border-gray-200 overflow-hidden mb-12">
+              <div className="grid grid-cols-2">
+                <div className="bg-gray-100 p-4 font-semibold text-sm uppercase tracking-wider text-gray-600 border-b border-gray-200">
+                  Question CFOs Are Asking
+                </div>
+                <div className="bg-black p-4 font-semibold text-sm uppercase tracking-wider text-white border-b border-gray-200">
+                  What BuildMoat Delivers
+                </div>
+              </div>
+              {cfoQuestions.map((row, i) => (
+                <div key={i} className="grid grid-cols-2" data-testid={`cfo-row-${i}`}>
+                  <div className="p-4 text-gray-700 border-b border-gray-100 bg-white">{row.question}</div>
+                  <div className="p-4 text-white border-b border-gray-800 bg-gray-900">{row.answer}</div>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-lg text-gray-700 text-center font-medium">
+              You're not adding another tool. You're building the infrastructure that makes your current tools pay off.
+            </p>
+          </div>
+        </section>
+
         {/* CTA Section */}
         <section 
           ref={waitlistRef}
@@ -297,10 +341,10 @@ export default function WorkshopWaitlist() {
               January 2026
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-              Stop shipping tools. Start building <em className="not-italic text-gray-400">tribes.</em>
+              Stop funding tools. Start funding <em className="not-italic text-gray-400">adoption infrastructure.</em>
             </h2>
             <p className="text-lg text-white/70 mb-10">
-              Join the waitlist for the first BuildMoat Workshop cohort. Limited to 15 participants to ensure depth, peer learning, and practical implementation.
+              Join the waitlist for the first BuildMoat Workshop cohort. Limited to 15 financial services leaders to ensure implementation depth and peer accountability.
             </p>
 
             {submitted ? (
@@ -355,8 +399,8 @@ export default function WorkshopWaitlist() {
             )}
             
             {!submitted && (
-              <p className="text-sm text-white/50">
-                £997 investment · No payment required to join waitlist
+              <p className="text-sm text-white/50 italic">
+                "Tools without trained users = shelfware." — The consensus from every 2026 enterprise AI forecast.
               </p>
             )}
           </div>
