@@ -52,10 +52,10 @@ export default function WorkshopWaitlist() {
   };
 
   const problemCards = [
-    { stat: "15%", title: "The Consumption Gap", description: "Enterprise AI investments often sit underused because teams default to familiar workflows, even when the tools are available." },
-    { stat: "↓", title: "Middle Manager Freeze", description: "The human layer between exec mandate and frontline execution is the real bottleneck. Fear, unclear incentives, and change fatigue create passive resistance." },
-    { stat: "⚠", title: "Shadow AI Risk", description: "While official tools gather dust, employees adopt consumer AI outside governance frameworks—creating compliance exposure and security vulnerabilities." },
-    { stat: "∞", title: "Pilot Purgatory", description: "Innovation teams successfully demo AI in the lab, but can't transition from lab to line. Pilots multiply, production deployments don't." },
+    { stat: "15%", title: "The Consumption Gap", description: "Enterprise AI sits underused because teams default to familiar workflows. Meanwhile, CFOs are applying unit economics reviews to every AI investment. If adoption metrics don't move by Q2, your initiative gets cut." },
+    { stat: "↓", title: "Middle Manager Freeze", description: "The human layer between exec mandate and frontline execution is where AI dies. Fear, unclear incentives, and change fatigue create passive resistance that no technology upgrade can fix." },
+    { stat: "⚠", title: "Shadow AI Risk", description: "While official tools gather dust, employees adopt consumer AI outside your governance frameworks. You're exposed on compliance, security, and auditability — and regulators are watching." },
+    { stat: "∞", title: "Pilot Purgatory", description: "Innovation teams demo AI successfully in the lab. But 2026 is the year pilots either scale into production or get killed. \"Experimentation budgets\" are being cut across the industry." },
   ];
 
   const moatCards = [
@@ -117,12 +117,16 @@ export default function WorkshopWaitlist() {
               JANUARY 2026 — LIMITED SEATS
             </p>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight" data-testid="text-hero-title">
-              Your AI tools are gathering <em className="not-italic text-gray-400">digital dust.</em>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight tracking-tight" data-testid="text-hero-title">
+              Your AI investment has a 6-month runway to prove ROI.
             </h1>
             
+            <p className="text-2xl md:text-3xl font-bold text-gray-400 mb-6" data-testid="text-hero-tagline">
+              Most won't make it.
+            </p>
+            
             <p className="text-lg md:text-xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed" data-testid="text-hero-subtitle">
-              Most organisations invest in AI, then watch adoption stall. The BuildMoat Workshop shows you how to build internal communities, champions, and rituals that make AI usage stick and scale safely.
+              68% of CEOs are increasing AI budgets in 2026. But CFOs are cutting every initiative that can't show measurable outcomes by Q2. The BuildMoat Workshop gives you the adoption infrastructure that turns AI shelfware into auditable, governed, scalable usage.
             </p>
 
             <div className="flex flex-col items-center gap-4">
@@ -146,7 +150,7 @@ export default function WorkshopWaitlist() {
               The Problem
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-12 leading-tight">
-              You invested in AI. Your people didn't.
+              You funded the technology. Nobody funded the adoption layer.
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
