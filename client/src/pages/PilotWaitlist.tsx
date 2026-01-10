@@ -9,7 +9,7 @@ import { Link } from "wouter";
 import { SiLinkedin } from "react-icons/si";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 import founderImage from '@assets/Emeka.profile_1764187932394.png';
-import heroBgImage from '@assets/BuildMoat-YT-Banner_SQR_1768089049713.png';
+import heroBgImage from '@assets/pexels-giuseppe-didio-64079575-8168570_1768089385084.jpg';
 
 function SectionCTA({ variant = "default", scrollToWaitlist }: { variant?: "default" | "outline"; scrollToWaitlist: () => void }) {
   return (
