@@ -9,6 +9,7 @@ import { Link } from "wouter";
 import { SiLinkedin } from "react-icons/si";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 import founderImage from '@assets/Emeka.profile_1764187932394.png';
+import heroBgImage from '@assets/BuildMoat-YT-Banner_SQR_1768089049713.png';
 
 export default function WorkshopWaitlist() {
   const [name, setName] = useState("");
@@ -133,8 +134,16 @@ export default function WorkshopWaitlist() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="px-4 py-20 md:py-28 bg-black text-white">
-          <div className="max-w-3xl mx-auto text-center">
+        <section 
+          className="px-4 py-20 md:py-28 text-white relative"
+          style={{
+            backgroundImage: `url(${heroBgImage})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        >
+          <div className="absolute inset-0 bg-black/60" />
+          <div className="max-w-3xl mx-auto text-center relative z-10">
             <p className="text-sm uppercase tracking-[0.2em] text-white/60 mb-6" data-testid="text-badge">
               JANUARY 2026 — LIMITED SEATS
             </p>
