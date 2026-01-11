@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import heroImage from '@assets/stock_images/ai_artificial_intell_c7ed1240.jpg';
+import heroImage from '@assets/BuildMoat-YT-Banner_1768089589303.png';
 
 export default function Hero() {
   return (
