@@ -1,19 +1,26 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
-import heroImage from '@assets/pexels-cottonbro-3202239_1768697629858.jpg';
+import heroImage from '@assets/pexels-vlada-karpovich-8367809_1768728348637.jpg';
 
 export default function Hero() {
   return (
-    <section className="min-h-screen flex flex-col lg:flex-row">
-      <div className="flex-1 flex flex-col justify-center px-8 md:px-16 lg:px-20 py-20 lg:py-0 bg-background">
-        <div className="max-w-xl">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight mb-8" data-testid="text-hero-headline">
+    <section className="relative min-h-screen flex items-center">
+      <div 
+        className="absolute inset-0 bg-cover bg-center grayscale"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
+      </div>
+      
+      <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 py-32">
+        <div className="max-w-3xl">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-8" data-testid="text-hero-headline">
             You Spent Millions on AI.
             <br />
-            <span className="text-muted-foreground">15% of Your People Use It Daily.</span>
+            <span className="text-white/70">15% of Your People Use It Daily.</span>
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12" data-testid="text-hero-description">
+          <p className="text-xl md:text-2xl text-white/80 leading-relaxed mb-12 max-w-2xl" data-testid="text-hero-description">
             We build the human infrastructure that closes the gap.
           </p>
 
@@ -21,7 +28,7 @@ export default function Hero() {
             <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
               <Button 
                 size="lg"
-                className="bg-foreground text-background font-medium px-8 py-6 text-base group"
+                className="bg-white text-black font-medium px-8 py-6 text-base group hover:bg-white/90"
                 data-testid="button-hero-book"
               >
                 Book Assessment
@@ -32,22 +39,13 @@ export default function Hero() {
               <Button 
                 size="lg"
                 variant="outline" 
-                className="font-medium px-8 py-6 text-base"
+                className="font-medium px-8 py-6 text-base border-white/50 text-white hover:bg-white/10"
                 data-testid="button-hero-framework"
               >
                 Learn Our Approach
               </Button>
             </Link>
           </div>
-        </div>
-      </div>
-      
-      <div className="flex-1 relative min-h-[50vh] lg:min-h-screen">
-        <div 
-          className="absolute inset-0 bg-cover bg-center grayscale"
-          style={{ backgroundImage: `url(${heroImage})` }}
-        >
-          <div className="absolute inset-0 bg-black/20"></div>
         </div>
       </div>
     </section>
