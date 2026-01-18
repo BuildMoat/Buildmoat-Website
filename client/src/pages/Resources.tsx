@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare } from "lucide-react";
-import heroImage from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
+import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 const resources = [
   {
