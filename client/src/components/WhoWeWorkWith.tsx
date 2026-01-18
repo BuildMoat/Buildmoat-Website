@@ -15,39 +15,54 @@ export default function WhoWeWorkWith() {
   ];
 
   return (
-    <section className="py-20 px-6 lg:px-12 bg-background">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-sm font-semibold tracking-[0.2em] text-muted-foreground mb-4" data-testid="text-whoweworkwith-label">
-          WHO WE WORK WITH
-        </p>
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6" data-testid="text-whoweworkwith-headline">
-          Built for Enterprise AI Leaders
-        </h2>
-        <p className="text-xl md:text-2xl mb-12" data-testid="text-whoweworkwith-intro">
-          We work with organizations in Financial Services, Technology, and Consulting.
-        </p>
-        
-        <div className="mb-12">
-          <p className="text-xl font-semibold mb-6" data-testid="text-whoweworkwith-fit">
-            You're a fit if:
-          </p>
-          <div className="space-y-4">
-            {fitCriteria.map((item, index) => (
-              <div key={index} className="flex items-start gap-3" data-testid={`whoweworkwith-criteria-${index}`}>
-                <div className="w-2 h-2 bg-foreground rounded-full mt-2 flex-shrink-0"></div>
-                <p className="text-lg md:text-xl">{item}</p>
-              </div>
-            ))}
+    <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
+          <div>
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6" data-testid="text-whoweworkwith-label">
+              WHO WE WORK WITH
+            </p>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8" data-testid="text-whoweworkwith-headline">
+              Built for Enterprise AI Leaders
+            </h2>
+            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed" data-testid="text-whoweworkwith-intro">
+              We work with organizations in Financial Services, Technology, and Consulting.
+            </p>
+          </div>
+          
+          <div className="lg:pt-8">
+            <p className="text-lg font-semibold mb-8" data-testid="text-whoweworkwith-fit">
+              You're a fit if:
+            </p>
+            <div className="space-y-6">
+              {fitCriteria.map((item, index) => (
+                <div 
+                  key={index} 
+                  className="flex items-start gap-4 pb-6 border-b border-foreground/10 last:border-0 last:pb-0" 
+                  data-testid={`whoweworkwith-criteria-${index}`}
+                >
+                  <span className="text-sm font-medium text-muted-foreground w-6 flex-shrink-0">0{index + 1}</span>
+                  <p className="text-lg">{item}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
         
-        <div className="pt-8 border-t border-foreground/10">
-          <p className="text-lg font-semibold mb-4" data-testid="text-whoweworkwith-roles-label">
-            Typical roles we work with:
+        <div className="mt-20 pt-12 border-t border-foreground/10">
+          <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6" data-testid="text-whoweworkwith-roles-label">
+            TYPICAL ROLES WE WORK WITH
           </p>
-          <p className="text-lg md:text-xl text-muted-foreground" data-testid="text-whoweworkwith-roles">
-            {roles.join(" • ")}
-          </p>
+          <div className="flex flex-wrap gap-4" data-testid="text-whoweworkwith-roles">
+            {roles.map((role, index) => (
+              <span 
+                key={index}
+                className="px-6 py-3 border border-foreground/20 text-sm font-medium"
+              >
+                {role}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
