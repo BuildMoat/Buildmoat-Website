@@ -18,8 +18,8 @@ export default function Services() {
         "90-day roadmap outline"
       ],
       outcome: "Clear picture of what's blocking adoption and how to fix it.",
-      cta: "Book Assessment",
-      ctaLink: "https://calendly.com/emekaogb/ai-adoption-assessment",
+      cta: "Learn More",
+      ctaLink: "https://cogbonna.typeform.com/to/S0ZhLMsE",
       icon: Zap
     },
     {
@@ -34,8 +34,8 @@ export default function Services() {
         "Champion identification framework"
       ],
       bestFor: "Organizations piloting or deploying AI agents without governance structures.",
-      cta: "Book Workshop",
-      ctaLink: "https://calendly.com/emekaogb/agent-readiness-workshop",
+      cta: "Learn More",
+      ctaLink: "https://cogbonna.typeform.com/to/S0ZhLMsE",
       icon: Users
     },
     {
@@ -52,8 +52,8 @@ export default function Services() {
       ],
       outcome: "Proof that community-driven adoption works in your context.",
       bestFor: "Teams wanting quick validation before larger investment.",
-      cta: "Book Pilot",
-      ctaLink: "https://calendly.com/emekaogb/30-day-pilot",
+      cta: "Learn More",
+      ctaLink: "https://cogbonna.typeform.com/to/S0ZhLMsE",
       icon: Clock
     },
     {
@@ -71,8 +71,8 @@ export default function Services() {
       outcome: "Sustainable infrastructure for continuous AI adoption, not one-time projects.",
       timeline: "90-120 days",
       bestFor: "Enterprises ready to build permanent adoption capability.",
-      cta: "Book Discovery Call",
-      ctaLink: "https://calendly.com/emekaogb/30min",
+      cta: "Learn More",
+      ctaLink: "https://cogbonna.typeform.com/to/S0ZhLMsE",
       icon: Building2
     },
     {
@@ -91,8 +91,8 @@ export default function Services() {
       outcome: "15% → 75%+ daily usage. Community infrastructure that compounds into competitive advantage.",
       timeline: "6-12 months",
       bestFor: "Organizations ready for full AI transformation with defensibility built in.",
-      cta: "Book Discovery Call",
-      ctaLink: "https://calendly.com/emekaogb/30min",
+      cta: "Learn More",
+      ctaLink: "https://cogbonna.typeform.com/to/S0ZhLMsE",
       icon: Rocket
     }
   ];
@@ -252,7 +252,7 @@ export default function Services() {
             30 minutes. No pitch. Just diagnosis.
           </p>
           
-          <a href="https://calendly.com/emekaogb/ai-adoption-assessment" target="_blank" rel="noopener noreferrer">
+          <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
             <Button 
               size="lg"
               className="bg-foreground text-background font-medium px-10 py-6 text-lg group"
