@@ -1,23 +1,44 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
 export default function FinalCTA() {
   return (
-    <section className="py-32 px-6 lg:px-12 bg-foreground text-background">
-      <div className="max-w-6xl mx-auto text-center">
-        <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8">
-          Ready to build what<br />AI can't copy?
+    <section className="py-24 px-6 lg:px-12 bg-foreground text-background">
+      <div className="max-w-4xl mx-auto text-center">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6" data-testid="text-finalcta-headline">
+          Ready to Build Human Infrastructure?
         </h2>
-        <p className="text-lg md:text-xl mb-12 text-background/80 max-w-2xl mx-auto">
-          Book an AI Defensibility Diagnostic to uncover where your business is exposed and what will protect it.
+        <p className="text-lg md:text-xl mb-10 text-background/80 max-w-2xl mx-auto" data-testid="text-finalcta-description">
+          Most enterprises waste months debating AI strategy while adoption stays at 15%.
+          <br />
+          We can diagnose your gaps in 30 minutes.
         </p>
+        
         <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
-          <button 
-            className="bg-background text-foreground px-10 py-5 text-base font-semibold hover-elevate rounded-full"
-            data-testid="button-final-cta"
+          <Button 
+            size="lg"
+            className="bg-background text-foreground font-semibold rounded-full px-8 py-6 text-lg mb-8"
+            data-testid="button-book-assessment"
           >
-            Book Your Diagnostic
-          </button>
+            Book Your Assessment →
+          </Button>
         </a>
+        
+        <div className="pt-6">
+          <p className="text-background/60 mb-4" data-testid="text-finalcta-notready">
+            Not ready yet?
+          </p>
+          <Link href="/framework">
+            <Button 
+              variant="outline" 
+              size="lg"
+              className="border-background/40 text-background bg-transparent font-semibold rounded-full"
+              data-testid="button-download-framework-cta"
+            >
+              Download The MOAT Framework →
+            </Button>
+          </Link>
+        </div>
       </div>
     </section>
   );
