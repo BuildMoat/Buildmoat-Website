@@ -10,21 +10,21 @@ export default function Hero() {
         className="absolute inset-0 bg-cover bg-center grayscale"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
+        <div className="absolute inset-0 bg-black/60"></div>
       </div>
       
       <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 py-32">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-8" data-testid="text-hero-headline">
             You Spent Millions on AI.
             <br />
             <span className="text-white/70">15% of Your People Use It Daily.</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/80 leading-relaxed mb-12 max-w-2xl" data-testid="text-hero-description">
+          <p className="text-xl md:text-2xl text-white/80 leading-relaxed mb-12 max-w-2xl mx-auto" data-testid="text-hero-description">
             We build the human infrastructure that closes the gap.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
               <Button 
                 size="lg"
