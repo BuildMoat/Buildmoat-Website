@@ -13,14 +13,12 @@ export default function Hero() {
       </div>
       
       <div className="relative z-10 px-6 lg:px-12 max-w-6xl mx-auto text-center">
-        <p className="text-sm md:text-base font-semibold tracking-[0.3em] mb-6 text-white/80" data-testid="text-hero-welcome">
-          WELCOME TO BUILDMOAT
-        </p>
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 text-white tracking-tight" data-testid="text-hero-headline">
-          We Show You How To Build Community-Based Moat
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white tracking-tight" data-testid="text-hero-headline">
+          You Spent Millions on AI.<br />
+          15% of Your People Use It Daily.
         </h1>
         <p className="text-xl md:text-2xl leading-relaxed mb-12 max-w-3xl mx-auto text-white/90" data-testid="text-hero-description">
-          AI-Era Defensibility is Human-Powered: Strategic Defensibility Through Community.
+          We build the human infrastructure that closes the gap.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

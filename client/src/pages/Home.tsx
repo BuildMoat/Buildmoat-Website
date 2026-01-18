@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import StrategicThreatNew from "@/components/StrategicThreatNew";
+import ProblemSection from "@/components/ProblemSection";
 import DefensiveAdvantageNew from "@/components/DefensiveAdvantageNew";
 import OurApproachNew from "@/components/OurApproachNew";
 import WhoWeWorkWith from "@/components/WhoWeWorkWith";
@@ -12,7 +12,7 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <Navigation />
       <Hero />
-      <StrategicThreatNew />
+      <ProblemSection />
       <DefensiveAdvantageNew />
       <OurApproachNew />
       <WhoWeWorkWith />
