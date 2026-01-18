@@ -1,8 +1,9 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, Book, ClipboardCheck } from "lucide-react";
+import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare } from "lucide-react";
+import heroImage from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
 
 const resources = [
   {
@@ -39,55 +40,129 @@ const resources = [
   }
 ];
 
+const pages = [
+  {
+    title: "Home",
+    description: "Learn how we build human infrastructure that closes the AI adoption gap.",
+    link: "/",
+    icon: Users
+  },
+  {
+    title: "About Us",
+    description: "Meet our team and learn about our mission, values, and approach.",
+    link: "/about",
+    icon: Users
+  },
+  {
+    title: "Services",
+    description: "Explore our AI adoption services from assessments to full transformation programs.",
+    link: "/services",
+    icon: Briefcase
+  },
+  {
+    title: "The MOAT Framework",
+    description: "The methodology that turns 15% AI usage into 75% through human infrastructure.",
+    link: "/moat-framework",
+    icon: Book
+  },
+  {
+    title: "30-Day Pilot",
+    description: "Join the waitlist for our 30-Day AI Adoption Pilot program.",
+    link: "/30-day-pilot",
+    icon: ClipboardCheck
+  },
+  {
+    title: "Workshop",
+    description: "Sign up for our BuildMoat Workshop on AI adoption.",
+    link: "/workshop",
+    icon: Users
+  },
+  {
+    title: "FAQ",
+    description: "Answers to frequently asked questions about BuildMoat and the MOAT Framework.",
+    link: "/faq",
+    icon: HelpCircle
+  },
+  {
+    title: "Contact",
+    description: "Get in touch with our team to discuss your AI adoption challenges.",
+    link: "/contact",
+    icon: MessageSquare
+  }
+];
+
 export default function Resources() {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <main className="pt-32 pb-20 px-6 lg:px-12">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" data-testid="text-resources-headline">
-              Resources
+      
+      {/* Hero Section */}
+      <section className="relative min-h-[60vh] flex items-end">
+        <div 
+          className="absolute inset-0 bg-cover bg-center grayscale"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"></div>
+        </div>
+        <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 pb-16 md:pb-24">
+          <div className="max-w-4xl">
+            <p className="text-sm font-medium tracking-[0.2em] text-white/60 mb-6">
+              RESOURCES
+            </p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-6" data-testid="text-resources-headline">
+              Tools & Insights
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto">
-              Tools and insights to help you build defensibility into your business.
+            <p className="text-xl md:text-2xl text-white/80 leading-relaxed max-w-2xl">
+              Everything you need to understand AI adoption and build human infrastructure.
             </p>
           </div>
+        </div>
+      </section>
 
-          <div className="grid md:grid-cols-2 gap-6">
+      {/* Resources Section */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+              ASSESSMENTS & TOOLS
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
+              Interactive Resources
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
             {resources.map((resource, index) => {
               const IconComponent = resource.icon;
               
               const cardContent = (
-                <Card 
-                  className={`hover-elevate h-full ${!resource.available ? 'opacity-60' : ''}`}
+                <div 
+                  className={`bg-muted/30 p-8 hover-elevate h-full ${!resource.available ? 'opacity-60' : ''}`}
                   data-testid={`card-resource-${index}`}
                 >
-                  <CardContent className="p-8">
-                    <div className="flex items-start gap-4">
-                      <div className="bg-foreground text-background p-3 rounded-sm flex-shrink-0">
-                        <IconComponent className="w-6 h-6" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <h3 className="text-xl font-bold">{resource.title}</h3>
-                          {!resource.available && (
-                            <span className="text-xs bg-muted px-2 py-1 rounded-sm">Coming Soon</span>
-                          )}
-                        </div>
-                        <p className="text-muted-foreground mb-4">
-                          {resource.description}
-                        </p>
-                        {resource.available && (
-                          <div className="flex items-center gap-1 font-medium group">
-                            <span>{resource.isExternal ? 'Subscribe' : 'Get Started'}</span>
-                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                          </div>
+                  <div className="flex items-start gap-4">
+                    <div className="bg-foreground text-background p-3 flex-shrink-0">
+                      <IconComponent className="w-6 h-6" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <h3 className="text-xl font-bold">{resource.title}</h3>
+                        {!resource.available && (
+                          <span className="text-xs bg-muted px-2 py-1">Coming Soon</span>
                         )}
                       </div>
+                      <p className="text-muted-foreground mb-4">
+                        {resource.description}
+                      </p>
+                      {resource.available && (
+                        <div className="flex items-center gap-1 font-medium group">
+                          <span>{resource.isExternal ? 'Subscribe' : 'Get Started'}</span>
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        </div>
+                      )}
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               );
 
               if (!resource.available) {
@@ -117,7 +192,67 @@ export default function Resources() {
             })}
           </div>
         </div>
-      </main>
+      </section>
+
+      {/* Site Pages Section */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+              EXPLORE
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
+              Site Pages
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {pages.map((page, index) => {
+              const IconComponent = page.icon;
+              
+              return (
+                <Link key={index} href={page.link} data-testid={`link-page-${index}`}>
+                  <div className="bg-background p-6 hover-elevate h-full">
+                    <IconComponent className="w-6 h-6 mb-4 text-muted-foreground" />
+                    <h3 className="text-lg font-bold mb-2">{page.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      {page.description}
+                    </p>
+                    <div className="flex items-center gap-1 text-sm font-medium group">
+                      <span>Visit</span>
+                      <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-8">
+            Ready to close the adoption gap?
+          </h2>
+          <p className="text-xl text-background/80 leading-relaxed mb-12 max-w-2xl mx-auto">
+            Book a 30-minute assessment to diagnose your AI adoption gaps and get personalized recommendations.
+          </p>
+          
+          <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
+            <Button 
+              size="lg"
+              className="bg-background text-foreground font-medium px-8 py-6 text-base group hover:bg-background/90"
+              data-testid="button-resources-book"
+            >
+              Book Your Assessment
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </a>
+        </div>
+      </section>
+      
       <Footer />
     </div>
   );
