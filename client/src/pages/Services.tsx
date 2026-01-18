@@ -1,321 +1,269 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Link } from "wouter";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Clock, Users, Zap, Building2, Rocket } from "lucide-react";
+import heroImage from '@assets/pexels-cottonbro-3202239_1768697629858.jpg';
 
 export default function Services() {
   const services = [
     {
-      category: "Strengthen Your Community",
-      title: "AI Defensibility Diagnostic",
-      description: "A 60-minute session to identify where your business is exposed to AI commoditisation and what defensibility layers you need to build. Leave with a personalised Moat Roadmap.",
-      benefits: [
-        "Strategic strength assessment of your current community",
-        "Hidden advocates and weak points identification",
-        "Gaps between activity and business outcomes analysis",
-        "Mission Alignment, Organic Leadership, Authentic Engagement and Tribal Identity review",
-        "Executive-grade community metrics: Advocate identification rate, Community defence score, Organic referral percentage",
-        "Personalised Moat Roadmap for defensibility building"
+      number: "01",
+      title: "AI Adoption Assessment",
+      duration: "30 minutes. Free.",
+      tagline: "Diagnose where your AI adoption is breaking down.",
+      deliverables: [
+        "Current adoption gaps identified",
+        "Root cause analysis (technology vs. human infrastructure)",
+        "Recommended service approach",
+        "90-day roadmap outline"
       ],
-      outcome: "Your existing community becomes a catalyst for organic growth, a retention engine, a source of identity-based loyalty, and a defensible moat AI cannot copy.",
-      cta1: "Learn More",
-      cta1Link: "/community-audit",
-      cta2: "Book Your AI Defensibility Diagnostic",
-      cta2Link: "https://calendly.com/emekaogb/ai-defensibility-diagnostic"
+      outcome: "Clear picture of what's blocking adoption and how to fix it.",
+      cta: "Book Assessment",
+      ctaLink: "https://calendly.com/emekaogb/ai-adoption-assessment",
+      icon: Zap
     },
     {
-      category: "Where You Start",
-      title: "Defensibility Strategy Workshop",
-      description: "A 4-hour strategic deep-dive to determine which moats are right for your business and create a 90-day activation roadmap. Includes board-ready strategic narrative.",
-      benefits: [
-        "Clear go/no-go decision on defensibility as strategy",
-        "An identity-based moat positioning statement",
-        "90-Day Activation Roadmap",
-        "Board-ready strategic narrative"
+      number: "02",
+      title: "Agent Readiness Workshop",
+      duration: "Half-day strategic session.",
+      tagline: "Prepare for autonomous AI before chaos hits.",
+      deliverables: [
+        "Agent operating model (ownership, escalation, scope)",
+        "Decision matrix (what agents do vs. what humans decide)",
+        "Community of practice launch plan",
+        "Champion identification framework"
       ],
-      forWhom: "Businesses exploring defensibility strategy for the first time or struggling to justify the investment.",
-      cta1: "Learn More",
-      cta1Link: "/services/blueprint-session",
-      cta2: "Book Your Defensibility Strategy Workshop",
-      cta2Link: "https://calendly.com/emekaogb/defensibility-strategy-workshop"
+      bestFor: "Organizations piloting or deploying AI agents without governance structures.",
+      cta: "Book Workshop",
+      ctaLink: "https://calendly.com/emekaogb/agent-readiness-workshop",
+      icon: Users
     },
     {
-      category: "Build the Foundation",
-      title: "Defensibility Foundation Programme",
-      description: "From zero to functioning moat in 90 days. We guide you through designing, launching, and activating your first community-enabled defensive asset: an identity-led network that generates growth without paid acquisition.",
-      benefits: [
-        "Defensibility positioning and purpose design",
-        "Founding member identification and outreach strategy",
-        "Platform selection and setup",
-        "Rituals, programming, and activation architecture",
-        "First 90 days of launch execution"
+      number: "03",
+      title: "30-Day Behavioral Pilot",
+      duration: "Fast validation. Real results.",
+      tagline: "Test one workflow. Measure adoption. Scale what works.",
+      deliverables: [
+        "Champion identification (5-10 early adopters)",
+        "Workflow-specific playbook creation",
+        "Weekly peer learning sessions",
+        "Usage tracking and success metrics",
+        "Scale-up roadmap"
       ],
-      outcome: "A functioning community that generates its own energy, growth, and loyalty: your first layer of defensibility against AI commoditisation.",
-      forWhom: "Established businesses ready to build community-enabled defensibility from the ground up.",
-      cta1: "Learn More",
-      cta1Link: "/services/foundation-build",
-      cta2: "Book discovery call",
-      cta2Link: "https://calendly.com/emekaogb/30min"
+      outcome: "Proof that community-driven adoption works in your context.",
+      bestFor: "Teams wanting quick validation before larger investment.",
+      cta: "Book Pilot",
+      ctaLink: "https://calendly.com/emekaogb/30-day-pilot",
+      icon: Clock
     },
     {
-      category: "Transform Your Business",
-      title: "Defensibility Transformation Programme",
-      description: "Rebuild your business around what AI can't copy. We redesign your competitive architecture with defensibility at the core: transforming how you create value, retain customers, and protect against commoditisation.",
-      benefits: [
-        "Business model redesign and competitive moat analysis",
-        "Identity architecture and cultural operating system development",
-        "Founding member recruitment and community launch execution",
-        "Team training and MOAT methodology knowledge transfer",
-        "Integration across sales, product, and customer success",
-        "Measurement framework and executive defensibility reporting"
+      number: "04",
+      title: "AI Adoption Office Setup",
+      duration: "90 days. Full infrastructure.",
+      tagline: "Build the internal function that owns behavior change at scale.",
+      deliverables: [
+        "Office charter (mandate, metrics, governance)",
+        "Champion network across departments",
+        "Peer learning infrastructure",
+        "Team-specific enablement playbooks",
+        "Measurement framework"
       ],
-      outcome: "A business with genuine defensibility: pricing power, organic growth, and competitive positioning that cannot be replicated, automated, or commoditised.",
-      timeline: "9-12 months",
-      forWhom: "£1M-£50M businesses ready for comprehensive defensibility transformation.",
-      cta1: "Learn More",
-      cta1Link: "/services/transformation-program",
-      cta2: "Book discovery call",
-      cta2Link: "https://calendly.com/emekaogb/30min"
+      outcome: "Sustainable infrastructure for continuous AI adoption, not one-time projects.",
+      timeline: "90-120 days",
+      bestFor: "Enterprises ready to build permanent adoption capability.",
+      cta: "Book Discovery Call",
+      ctaLink: "https://calendly.com/emekaogb/30min",
+      icon: Building2
     },
     {
-      category: "Product Teams",
-      title: "Product Defensibility Programme",
-      description: "Transform product teams from shipping features to building moats. A 12-week embedded programme that equips product teams to build defensibility into everything they ship. Integrated seamlessly into your existing Agile practices.",
-      benefits: [
-        "Strategic Clarity: Audit revealing which capabilities AI will commoditise versus what builds lasting moats",
-        "Team Capability: Product Managers certified in The MOAT Framework™ with an enhanced Agile playbook for defensibility",
-        "Measurable Impact: 15-25 defensibility features shipped with live dashboard tracking",
-        "Competitive Advantage: Network effects that scale with growth and tribal identity creating switching costs competitors cannot overcome"
+      number: "05",
+      title: "Transformation Program",
+      duration: "6-12 months. Enterprise-wide.",
+      tagline: "Comprehensive human infrastructure for AI at scale.",
+      deliverables: [
+        "Adoption office setup",
+        "Multiple behavioral pilots across functions",
+        "Champion networks (50-200+ advocates)",
+        "Participatory governance design",
+        "Cross-platform workflow integration",
+        "Executive reporting and defensibility metrics"
       ],
-      forWhom: "Product-led SaaS organisations (£5M+ ARR) with 3-15 product teams facing commoditisation or price pressure.",
-      cta1: "Learn More",
-      cta1Link: "/services/product-transformation",
-      cta2: "Book discovery call",
-      cta2Link: "https://calendly.com/emekaogb/30min"
-    },
-    {
-      category: "Strengthen and Scale",
-      title: "Strategic Advisory",
-      description: "Ongoing partnership for building and strengthening your moat. Continuous strategic guidance to ensure your defensibility assets evolve into true competitive moats: not vanity metrics or engagement theatre.",
-      benefits: [
-        "Monthly strategic steering sessions",
-        "Defensibility scoring and executive reporting",
-        "Identity architecture and belonging development",
-        "Team coaching on MOAT methodology",
-        "On-call guidance for strategic decisions",
-        "Assessment of additional moat opportunities (distribution, data, ecosystem)"
-      ],
-      forWhom: "Businesses with defensibility foundations that need strategic partnership to compound their advantage over time.",
-      cta1: "Learn More",
-      cta1Link: "/services/strategic-advisory",
-      cta2: "Book discovery call",
-      cta2Link: "https://calendly.com/emekaogb/30min"
+      outcome: "15% → 75%+ daily usage. Community infrastructure that compounds into competitive advantage.",
+      timeline: "6-12 months",
+      bestFor: "Organizations ready for full AI transformation with defensibility built in.",
+      cta: "Book Discovery Call",
+      ctaLink: "https://calendly.com/emekaogb/30min",
+      icon: Rocket
     }
   ];
 
   const pathFinder = [
-    { situation: "You already have a community to strengthen", startHere: "AI Defensibility Diagnostic" },
-    { situation: "You're exploring defensibility strategy for the first time", startHere: "Defensibility Strategy Workshop" },
-    { situation: "You're ready to build from scratch", startHere: "Defensibility Foundation Programme" },
-    { situation: "You need complete business model transformation", startHere: "Defensibility Transformation Programme" },
-    { situation: "You need ongoing strategic guidance", startHere: "Strategic Advisory" }
+    { situation: "Exploring options, need clarity", startHere: "AI Adoption Assessment" },
+    { situation: "Piloting agents, need governance", startHere: "Agent Readiness Workshop" },
+    { situation: "Want quick proof of concept", startHere: "30-Day Behavioral Pilot" },
+    { situation: "Ready to build permanent capability", startHere: "AI Adoption Office Setup" },
+    { situation: "Need enterprise-wide transformation", startHere: "Transformation Program" }
   ];
-
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <main className="pt-32 pb-20 px-6 lg:px-12">
-        <div className="max-w-6xl mx-auto">
-          {/* Hero Section */}
-          <div className="mb-16 max-w-4xl">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4" data-testid="text-services-headline">
-              Stop building audiences. Start building moats.
+      {/* Hero Section - Spacemade Style */}
+      <section className="relative min-h-[80vh] flex items-end">
+        <div 
+          className="absolute inset-0 bg-cover bg-center grayscale"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"></div>
+        </div>
+        <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 pb-16 md:pb-24">
+          <div className="max-w-4xl">
+            <p className="text-sm font-medium tracking-[0.2em] text-white/60 mb-6">
+              OUR SERVICES
+            </p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-6" data-testid="text-services-headline">
+              Human Infrastructure for AI Adoption
             </h1>
-            <p className="text-xl md:text-2xl font-medium mb-4">
-              We architect community systems that create identity, belonging, and defensibility.
+            <p className="text-xl md:text-2xl text-white/80 leading-relaxed max-w-2xl">
+              Five ways to close the gap between deployment and daily usage.
             </p>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8">
-              Diagnostics, workshops, and transformation programmes for businesses building lasting competitive advantage.
-            </p>
-            <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="text-lg px-8 py-6" data-testid="button-hero-book-diagnostic">
-                Book Your AI Defensibility Diagnostics
-              </Button>
-            </a>
-
-            {/* Defensibility Layer Section */}
-            <Card className="mb-12 bg-muted/30 hover-elevate">
-              <CardContent className="p-8">
-                <h2 className="text-2xl md:text-3xl font-bold mb-8">We identify and build the moats AI cannot replicate:</h2>
-                
-                <div className="grid md:grid-cols-2 gap-4 mb-8">
-                  <div className="flex items-start gap-3">
-                    <Check className="w-5 h-5 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-bold">Community-Enabled Defensibility</p>
-                      <p className="text-muted-foreground">Identity, belonging, and human connection competitors can't copy</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Check className="w-5 h-5 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-bold">Distribution Moats</p>
-                      <p className="text-muted-foreground">Owned audiences and attention AI can't access</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Check className="w-5 h-5 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-bold">Ecosystem Control</p>
-                      <p className="text-muted-foreground">Platforms and dependencies that create lock-in</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Check className="w-5 h-5 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-bold">Workflow Embedding</p>
-                      <p className="text-muted-foreground">Operational integration that makes switching painful</p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
           </div>
+        </div>
+      </section>
 
-          {/* Services Grid */}
-          <div className="space-y-12 mb-20">
+      {/* Services Section */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="space-y-0">
             {services.map((service, index) => (
-              <Card key={index} className="hover-elevate" data-testid={`service-card-${index}`}>
-                <CardContent className="p-8 md:p-10">
-                  <div className="mb-6">
-                    <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-                      {service.category}
-                    </p>
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4">{service.title}</h2>
-                    <p className="text-lg mb-6">{service.description}</p>
+              <div 
+                key={index} 
+                className="py-16 md:py-20 border-b border-foreground/10 first:pt-0"
+                data-testid={`service-card-${index}`}
+              >
+                <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
+                  {/* Number & Icon */}
+                  <div className="lg:col-span-2">
+                    <div className="flex items-center gap-4 lg:flex-col lg:items-start">
+                      <span className="text-5xl md:text-6xl font-bold text-foreground/10">
+                        {service.number}
+                      </span>
+                      <service.icon className="w-8 h-8 text-foreground/40 lg:mt-4" />
+                    </div>
                   </div>
-
-                  <div className="mb-6">
-                    <h3 className="text-lg font-semibold mb-4">
-                      {service.outcome ? 'Includes:' : 'You Gain:'}
-                    </h3>
-                    <div className="space-y-3">
-                      {service.benefits.map((benefit, idx) => (
+                  
+                  {/* Content */}
+                  <div className="lg:col-span-6 space-y-6">
+                    <div>
+                      <h2 className="text-3xl md:text-4xl font-bold mb-2">{service.title}</h2>
+                      <p className="text-lg font-medium text-muted-foreground">{service.duration}</p>
+                    </div>
+                    
+                    <p className="text-xl leading-relaxed">{service.tagline}</p>
+                    
+                    <div className="space-y-3 pt-4">
+                      <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground">YOU GET:</p>
+                      {service.deliverables.map((item, idx) => (
                         <div key={idx} className="flex items-start gap-3">
-                          <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-foreground" />
-                          <p className="text-base">{benefit}</p>
+                          <Check className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                          <p className="text-base text-muted-foreground">{item}</p>
                         </div>
                       ))}
                     </div>
                   </div>
-
-                  {service.outcome && (
-                    <div className="mb-6 pt-6 border-t border-foreground/10">
-                      <p className="text-base font-semibold mb-2">Outcome:</p>
-                      <p className="text-base">{service.outcome}</p>
-                    </div>
-                  )}
-
-                  {service.timeline && (
-                    <div className="mb-6 pt-6 border-t border-foreground/10">
-                      <p className="text-sm font-semibold text-muted-foreground uppercase mb-1">Timeline</p>
-                      <p className="text-lg font-bold">{service.timeline}</p>
-                    </div>
-                  )}
-
-                  {service.forWhom && (
-                    <div className="mb-6 pt-6 border-t border-foreground/10">
-                      <p className="text-base font-semibold mb-2">Best For:</p>
-                      <p className="text-base">{service.forWhom}</p>
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap gap-4 pt-6">
-                    {service.cta2Link?.startsWith('http') ? (
-                      <a href={service.cta2Link} target="_blank" rel="noopener noreferrer">
-                        <Button 
-                          variant="default" 
-                          className="rounded-full px-6 py-3"
-                          data-testid={`button-${service.cta2.toLowerCase().replace(/\s+/g, '-')}`}
-                        >
-                          {service.cta2}
-                        </Button>
-                      </a>
-                    ) : (
-                      <Link href={service.cta2Link || "/contact"}>
-                        <Button 
-                          variant="default" 
-                          className="rounded-full px-6 py-3"
-                          data-testid={`button-${service.cta2.toLowerCase().replace(/\s+/g, '-')}`}
-                        >
-                          {service.cta2}
-                        </Button>
-                      </Link>
+                  
+                  {/* Outcome & CTA */}
+                  <div className="lg:col-span-4 space-y-6">
+                    {service.outcome && (
+                      <div className="p-6 bg-muted/30 space-y-2">
+                        <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground">OUTCOME:</p>
+                        <p className="text-base font-medium leading-relaxed">{service.outcome}</p>
+                      </div>
                     )}
-                    <Link href={service.cta1Link}>
+                    
+                    {service.timeline && (
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-muted-foreground" />
+                        <p className="text-sm text-muted-foreground">Timeline: <span className="font-medium text-foreground">{service.timeline}</span></p>
+                      </div>
+                    )}
+                    
+                    {service.bestFor && (
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground">BEST FOR:</p>
+                        <p className="text-sm text-muted-foreground">{service.bestFor}</p>
+                      </div>
+                    )}
+                    
+                    <a href={service.ctaLink} target="_blank" rel="noopener noreferrer">
                       <Button 
-                        variant="outline" 
-                        className="rounded-full px-6 py-3"
-                        data-testid={`button-${service.cta1.toLowerCase().replace(/\s+/g, '-')}`}
+                        className="w-full bg-foreground text-background font-medium py-6 group"
+                        data-testid={`button-service-${index}`}
                       >
-                        {service.cta1}
+                        {service.cta}
+                        <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                       </Button>
-                    </Link>
+                    </a>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Which Path Is Right for You */}
-          <div className="mb-20">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8">Which Path Is Right for You?</h2>
-            <Card className="hover-elevate">
-              <CardContent className="p-0">
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="border-b border-foreground/10">
-                        <th className="text-left p-6 font-semibold">Your Situation</th>
-                        <th className="text-left p-6 font-semibold">Start Here</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {pathFinder.map((path, index) => (
-                        <tr key={index} className="border-b border-foreground/10 last:border-b-0">
-                          <td className="p-6">{path.situation}</td>
-                          <td className="p-6 font-semibold">{path.startHere}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Final CTA */}
-          <div className="text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Build a moat before you need one.
+      {/* Which Path Section */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-background/60 mb-6">
+              FIND YOUR PATH
+            </p>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+              Which Path Is Right for You?
             </h2>
-            <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
-              <Button 
-                variant="default" 
-                className="rounded-full px-10 py-6 text-lg group"
-                data-testid="button-services-final-cta"
+          </div>
+          
+          <div className="space-y-0">
+            {pathFinder.map((path, index) => (
+              <div 
+                key={index} 
+                className="grid md:grid-cols-2 gap-4 md:gap-8 py-6 border-b border-background/20 last:border-b-0"
               >
-                <span>Book discovery call</span>
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </a>
+                <p className="text-lg text-background/70">{path.situation}</p>
+                <p className="text-xl font-bold">{path.startHere}</p>
+              </div>
+            ))}
           </div>
         </div>
-      </main>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+            START HERE
+          </p>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8">
+            Start with an assessment.
+          </h2>
+          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12 max-w-2xl mx-auto">
+            30 minutes. No pitch. Just diagnosis.
+          </p>
+          
+          <a href="https://calendly.com/emekaogb/ai-adoption-assessment" target="_blank" rel="noopener noreferrer">
+            <Button 
+              size="lg"
+              className="bg-foreground text-background font-medium px-10 py-6 text-lg group"
+              data-testid="button-services-final-cta"
+            >
+              Book Your Assessment
+              <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </a>
+        </div>
+      </section>
       
       <Footer />
     </div>
