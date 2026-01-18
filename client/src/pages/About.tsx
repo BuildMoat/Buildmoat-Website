@@ -208,7 +208,7 @@ export default function About() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
-            <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
+            <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
               <Button 
                 size="lg"
                 className="bg-foreground text-background font-medium px-8 py-6 text-base group"
