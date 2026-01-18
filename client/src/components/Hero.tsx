@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import heroImage from '@assets/pexels-vlada-karpovich-8367809_1768728348637.jpg';
 
@@ -35,7 +34,7 @@ export default function Hero() {
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </a>
-            <Link href="/framework">
+            <a href="https://buildmoat.co.uk/moat-framework" target="_blank" rel="noopener noreferrer">
               <Button 
                 size="lg"
                 variant="outline" 
@@ -44,7 +43,7 @@ export default function Hero() {
               >
                 Learn Our Approach
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </div>
