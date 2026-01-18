@@ -197,8 +197,49 @@ export default function About() {
         </div>
       </section>
 
-      {/* Final CTA */}
+      {/* The Team Section */}
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+              THE TEAM
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-8">
+              BuildMoat brings together a unique combination of expertise:
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="space-y-4">
+              <h3 className="text-2xl font-bold">Ex-Strategy Consultants</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Rigorous analytical frameworks and business transformation experience.
+              </p>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-2xl font-bold">Community Consultants</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Deep expertise in building identity-driven communities that scale.
+              </p>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-2xl font-bold">Product Leaders</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Working together on AI transformation projects across industries.
+              </p>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-2xl font-bold">Governance Leads</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Operating Model Governance for Agentic AI.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8">
             Ready to close the adoption gap?
