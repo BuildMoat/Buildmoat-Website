@@ -2,7 +2,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Clock, Users, Zap, Building2, Rocket } from "lucide-react";
-import heroImage from '@assets/pexels-cottonbro-3202239_1768697629858.jpg';
+import heroImage from '@assets/pexels-tima-miroshnichenko-6914042_1768697629858.jpg';
 
 export default function Services() {
   const services = [
