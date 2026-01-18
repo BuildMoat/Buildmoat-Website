@@ -1,4 +1,3 @@
-import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -259,7 +258,7 @@ export default function About() {
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </a>
-            <Link href="/framework">
+            <a href="https://buildmoat.co.uk/moat-framework" target="_blank" rel="noopener noreferrer">
               <Button 
                 size="lg"
                 variant="outline" 
@@ -268,7 +267,7 @@ export default function About() {
               >
                 Learn Our Approach
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
