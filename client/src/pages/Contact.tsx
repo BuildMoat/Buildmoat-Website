@@ -109,15 +109,9 @@ export default function Contact() {
         </div>
         <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 pb-16 md:pb-24">
           <div className="max-w-4xl">
-            <p className="text-sm font-medium tracking-[0.2em] text-white/60 mb-6">
-              GET IN TOUCH
-            </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-6" data-testid="text-contact-headline">
-              Close Your AI Adoption Gap
+            <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white" data-testid="text-contact-headline">
+              Get in touch
             </h1>
-            <p className="text-xl md:text-2xl text-white/80 leading-relaxed max-w-2xl">
-              Ready to turn 15% daily usage into 75%? Let's diagnose where adoption is breaking down and how to fix it.
-            </p>
           </div>
         </div>
       </section>
