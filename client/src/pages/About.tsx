@@ -169,7 +169,7 @@ export default function About() {
               </h2>
               <div className="space-y-4 text-base text-muted-foreground leading-relaxed">
                 <p>
-                  After more than 15 years leading product, payments, and strategy initiatives at Accenture, Mastercard, BMO Capital Markets, MUFG, and the Bank of England, Emeka reached a hard conclusion. Technology almost never fails. Adoption does.
+                  After more than 15 years leading product, payments, and strategy initiatives at The Bank of England, Mastercard, MUFG and Accenture, Emeka reached a hard conclusion. Technology almost never fails. Adoption does.
                 </p>
                 <p>
                   Across large, regulated institutions, he repeatedly saw the same structural flaw. Enterprises pour billions into AI infrastructure while underinvesting in the human systems that determine whether people actually change how work gets done. In the AI era, that gap is becoming the primary source of risk and competitive weakness.
