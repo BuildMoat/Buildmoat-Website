@@ -149,17 +149,25 @@ export default function About() {
       </section>
 
       {/* Our Founder Section */}
-      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+      <section className="py-16 md:py-24 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-            <div className="order-2 lg:order-1">
-              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+          <div className="grid lg:grid-cols-3 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-1">
+              <img 
+                src={founderImage} 
+                alt="Emeka Ogbonnaya - Founder of BuildMoat" 
+                className="w-full max-w-xs mx-auto lg:mx-0 grayscale"
+                data-testid="image-founder"
+              />
+            </div>
+            <div className="lg:col-span-2">
+              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-4">
                 OUR FOUNDER
               </p>
-              <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold leading-[1.1] tracking-tight mb-6">
                 Emeka Ogbonnaya
               </h2>
-              <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
+              <div className="space-y-4 text-base text-muted-foreground leading-relaxed">
                 <p>
                   After more than 15 years leading product, payments, and strategy initiatives at Accenture, Mastercard, BMO Capital Markets, MUFG, and the Bank of England, Emeka reached a hard conclusion. Technology almost never fails. Adoption does.
                 </p>
@@ -170,13 +178,10 @@ export default function About() {
                   High-performing organizations are no longer constrained by tools. They are constrained by behavior, culture, and coordination. The companies that will win are those that intentionally build a community layer that aligns people, reshapes habits, and sustains real change.
                 </p>
                 <p>
-                  To operationalize this insight, Emeka developed the MOAT Framework. It is the strategic lens he uses to design the human infrastructure required for AI adoption while building defensibility against external competition in a world where technology rapidly commoditizes.
-                </p>
-                <p>
-                  BuildMoat was founded to turn this perspective into a disciplined, repeatable approach to enterprise AI adoption and competitive advantage.
+                  To operationalize this insight, Emeka developed the MOAT Framework. It is the strategic lens he uses to design the human infrastructure required for AI adoption while building defensibility against external competition in a world where technology rapidly commoditizes. BuildMoat was founded to turn this perspective into a disciplined, repeatable approach to enterprise AI adoption and competitive advantage.
                 </p>
               </div>
-              <div className="mt-8">
+              <div className="mt-6">
                 <a 
                   href="https://www.linkedin.com/in/emeka-ogbonnaya/" 
                   target="_blank" 
@@ -186,16 +191,6 @@ export default function About() {
                   Connect on LinkedIn
                   <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
-              </div>
-            </div>
-            <div className="order-1 lg:order-2">
-              <div className="relative">
-                <img 
-                  src={founderImage} 
-                  alt="Emeka Ogbonnaya - Founder of BuildMoat" 
-                  className="w-full max-w-md mx-auto grayscale"
-                  data-testid="image-founder"
-                />
               </div>
             </div>
           </div>
