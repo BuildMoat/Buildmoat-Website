@@ -161,13 +161,19 @@ export default function About() {
               </h2>
               <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
                 <p>
-                  After 15+ years in product, payments, and strategy across Accenture, Mastercard, BMO Capital Markets, MUFG, and the Bank of England, Emeka saw the same pattern everywhere: AI investments fail not because of technology, but because of missing human infrastructure.
+                  After more than 15 years leading product, payments, and strategy initiatives at Accenture, Mastercard, BMO Capital Markets, MUFG, and the Bank of England, Emeka reached a hard conclusion. Technology almost never fails. Adoption does.
                 </p>
                 <p>
-                  High-performing companies with superior technology are being held back by the gap between deployment and adoption. The organizations that succeed are not the ones with better features—they're the ones who build the community layer that drives real behavior change.
+                  Across large, regulated institutions, he repeatedly saw the same structural flaw. Enterprises pour billions into AI infrastructure while underinvesting in the human systems that determine whether people actually change how work gets done. In the AI era, that gap is becoming the primary source of risk and competitive weakness.
                 </p>
                 <p>
-                  BuildMoat was created to turn this insight into a proven methodology.
+                  High-performing organizations are no longer constrained by tools. They are constrained by behavior, culture, and coordination. The companies that will win are those that intentionally build a community layer that aligns people, reshapes habits, and sustains real change.
+                </p>
+                <p>
+                  To operationalize this insight, Emeka developed the MOAT Framework. It is the strategic lens he uses to design the human infrastructure required for AI adoption while building defensibility against external competition in a world where technology rapidly commoditizes.
+                </p>
+                <p>
+                  BuildMoat was founded to turn this perspective into a disciplined, repeatable approach to enterprise AI adoption and competitive advantage.
                 </p>
               </div>
               <div className="mt-8">
