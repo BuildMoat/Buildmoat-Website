@@ -13,64 +13,80 @@ import {
 export default function FAQ() {
   const faqItems = [
     {
-      question: "What is AI defensibility?",
-      answer: "AI defensibility is the competitive advantage that remains when AI makes capabilities easy to copy. It is the set of assets competitors cannot replicate even with the same tools."
+      question: "What problem does BuildMoat solve?",
+      answer: "Organizations spend millions on AI tools but only 15-20% of people use them daily. The problem isn't technology. It's missing human infrastructure. BuildMoat builds the community layer that drives behavior change at scale: champion networks, peer learning systems, and adoption infrastructure."
     },
     {
-      question: "Why does AI commoditisation matter?",
-      answer: "AI speeds up imitation. Features and efficiencies spread quickly, pushing businesses into price competition unless they have defensible advantages."
+      question: "What is human infrastructure for AI?",
+      answer: "It's the organizational systems that make AI adoption actually work: Champion networks (peers who demonstrate value), Communities of practice (spaces for sharing and learning), Peer learning rituals (ongoing, not one-time), Operating models (who owns what, escalation rules), and Tribal identity (cultural norms around AI use). Technology gets deployed. Behavior gets adopted through human infrastructure."
     },
     {
-      question: "Is AI itself a competitive advantage?",
-      answer: "Only briefly. AI is becoming infrastructure. The winners are those who build moats while adopting AI, not those who rely on AI alone."
+      question: "Why do most AI adoption programs fail?",
+      answer: "They focus on technology, training, and policies. They skip the community layer. Typical approach: Deploy tools → Run training → Set policies → Hope for adoption. What actually works: Identify champions → Build peer learning → Create identity → Adoption spreads organically. Mandates create compliance (stops when pressure stops). Community creates culture (continues because \"it's how we work\")."
     },
     {
-      question: "What types of moats survive AI parity?",
-      answer: "Community-enabled loyalty, owned distribution, proprietary data, workflow embedding, ecosystem control and trust-based brand strength."
+      question: "What is The MOAT Framework?",
+      answer: "Our proven methodology for community-driven AI adoption. M — Mission Alignment (connect AI to purpose). O — Organic Leadership (empower champions, not mandates). A — Authentic Engagement (peer learning that compounds). T — Tribal Identity (build \"how we work\" culture). Every BuildMoat service applies this framework to specific AI adoption challenges."
     },
     {
       question: "What does BuildMoat actually do?",
-      answer: "We identify where your business is vulnerable to AI commoditisation and help you build moats that protect revenue, retention and long-term advantage."
+      answer: "We build the human infrastructure that turns AI investments into daily habits. We don't: Deploy technology, Run training workshops, or Write policies. We do: Identify and empower champions, Build peer learning systems, Create communities of practice, Design adoption infrastructure, and Measure behavior change. Result: 15% → 75%+ daily usage in 90-180 days."
     },
     {
-      question: "How is BuildMoat different from community agencies?",
-      answer: "They optimise engagement. We build defensibility. Community is not marketing for us. It is strategic infrastructure tied to CAC, retention and LTV."
+      question: "How is BuildMoat different from change management firms?",
+      answer: "Change management firms run programs. We build infrastructure. They do: Project-based engagements, Training workshops, Communication plans, Stakeholder management. We do: Permanent adoption capability, Champion networks, Peer learning systems, Community infrastructure. Their work ends when the project ends. Our work creates systems that compound."
     },
     {
       question: "Who is BuildMoat for?",
-      answer: "Founders, executives and product leaders who see AI parity coming and want a defensible position before the market compresses."
-    },
-    {
-      question: "What is the MOAT Framework?",
-      answer: "A defensibility methodology built around four pillars: Mission Alignment, Organic Leadership, Authentic Engagement and Tribal Identity."
-    },
-    {
-      question: "Does the MOAT Framework only apply to community building?",
-      answer: "No. Community is one moat. We also evaluate distribution, data, workflow embedding and ecosystem control. We recommend what fits your situation."
-    },
-    {
-      question: "How long does it take to build a moat?",
-      answer: "Expect early progress in 3 to 6 months and strong defensibility within 9 to 12 months. Moats strengthen over time."
+      answer: "Enterprise AI leaders across Financial Services, Technology, and Consulting. You're a fit if: You've invested in AI but see low daily usage, You're piloting agents without clear governance, Frontline teams are resistant or using shadow AI, You need infrastructure, not more tools. Typical roles: Head of AI, Change Directors, VP Operations, Head of Innovation, Risk Leads."
     },
     {
       question: "What services do you offer?",
-      answer: "Three levels: AI Defensibility Diagnostic, Defensibility Strategy Workshop, and Full Transformation Programme."
+      answer: "Five specialized services, all powered by The MOAT Framework: Agent Readiness — Governance for autonomous AI (90 days), AI Adoption Offices — Permanent adoption capability (90-120 days), Workflow Design — From model debates to daily usage (60-90 days), Behavioral Pilots — Frontline-led adoption (30-60 days), Participatory Governance — Community-created rules (90 days). Plus transformation programs (6-12 months) combining multiple services."
     },
     {
       question: "How do I choose the right service?",
-      answer: "Diagnostic if you need clarity. Workshop if you need a plan. Transformation if you want full support and speed."
+      answer: "Start with a free 30-minute assessment. We'll diagnose where adoption is breaking down and recommend the right approach. Quick guide: Need quick validation? → Behavioral Pilot. Piloting agents? → Agent Readiness. Need permanent capability? → Adoption Office. Teams debate tools? → Workflow Design. Shadow AI issues? → Participatory Governance. Enterprise-wide? → Transformation Program."
     },
     {
-      question: "Can we implement the framework ourselves?",
-      answer: "Yes. Diagnostic and Workshop deliverables are designed for internal execution. Full transformation is ideal for teams that want hands-on support."
-    },
-    {
-      question: "Do you work internationally?",
-      answer: "Yes. All services can be delivered virtually worldwide."
+      question: "How long does it take to see results?",
+      answer: "30 days: Early adoption signals (champion activity, peer sharing). 90 days: Measurable behavior change (usage rates climbing). 180 days: Sustained adoption (75%+ daily usage, self-reinforcing). 12+ months: Infrastructure compounds (competitive advantage). Timelines vary by service and starting point, but the pattern is consistent."
     },
     {
       question: "What results can I expect?",
-      answer: "Typical outcomes within 9 to 12 months include a 30 to 50 percent drop in CAC, a 40 to 60 percent reduction in churn and a two to three times increase in LTV."
+      answer: "Typical outcomes (90-180 days): 15-20% daily usage → 75%+ daily usage, Zero champions → 50-200 active advocates, Siloed adoption → Cross-functional learning, Training dependency → Peer-driven spread, Compliance mindset → Cultural identity. Longer-term (12+ months): Self-sustaining adoption infrastructure, Lower training costs and higher usage rates, Community becomes competitive advantage, Capability that compounds over time."
+    },
+    {
+      question: "Can we implement The MOAT Framework ourselves?",
+      answer: "Yes, if you have: Internal change/community expertise, Executive commitment and resources, Time to learn and iterate, Willingness to measure and adjust. We offer: Self-directed (Download framework, implement yourself), Guided (Workshops + ongoing advisory), Full-service (We build it with you). Most organizations choose guided or full-service for speed and proven methodology."
+    },
+    {
+      question: "Do you only work on AI adoption?",
+      answer: "MOAT applies to two areas. Primary: Internal AI adoption (most common) — Build human infrastructure that drives daily AI usage at scale. Secondary: External community defensibility (strategic) — Build customer/partner communities that create competitive advantages. The framework works for both. Same methodology, different application."
+    },
+    {
+      question: "Does this work in regulated industries?",
+      answer: "Yes. Especially well. Regulated industries (financial services, healthcare, manufacturing) face unique challenges: Frontline professional skepticism, Risk paralysis, Compliance complexity, Union concerns. Our Behavioral Pilots service is designed specifically for these contexts—co-designed with frontline experts, not imposed by IT. Case study: Deloitte UK went from 25% to 75% adoption in audit practice using community infrastructure."
+    },
+    {
+      question: "Do you work internationally?",
+      answer: "Yes. We work with organizations across UK, Europe, North America, and APAC. Services delivered remotely or on-site as needed. The MOAT Framework translates across geographies—human infrastructure principles are universal."
+    },
+    {
+      question: "How do you measure success?",
+      answer: "We track behavior change, not vanity metrics. Adoption metrics: Daily active users (%), Time saved per user/week, Peer stories shared monthly, Organic referral rate. Infrastructure metrics: Champion emergence rate, Community participation, Cross-team collaboration, Identity language adoption. Business impact: Usage trajectory (15% → 75%+), Productivity gains, Reduced training dependency, Capability retention."
+    },
+    {
+      question: "What does a typical engagement look like?",
+      answer: "Discovery (Week 1-2): Diagnose where adoption is breaking down, identify root causes, recommend service approach. Foundation (Weeks 3-6): Identify champions, design peer learning infrastructure, launch communities of practice. Activation (Weeks 7-12): Scale champion networks, measure behavior change, adjust based on data. Sustainment (Month 4+): Transfer ownership to internal teams, ongoing advisory as needed. Exact structure depends on service chosen."
+    },
+    {
+      question: "How much does it cost?",
+      answer: "Assessment: Free (30 minutes). Focused services: £35K-£120K (30-120 days) — Single service addressing specific gap. Transformation programs: £150K-£300K+ (6-12 months) — Multiple services integrated, enterprise-wide. Exact pricing depends on scope, organization size, and complexity. Book an assessment to discuss your specific situation."
+    },
+    {
+      question: "What's the first step?",
+      answer: "Book a free 30-minute assessment. We'll: Diagnose where your adoption is breaking down, Identify which gap is costing you most, Recommend the right service approach, and Outline a 90-day roadmap. No pitch. Just honest diagnosis."
     }
   ];
 
@@ -83,10 +99,10 @@ export default function FAQ() {
           {/* Header */}
           <div className="mb-16 text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-faq-headline">
-              FAQ
+              Frequently Asked Questions
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground">
-              Direct, honest answers about AI defensibility and how BuildMoat can help.
+              Direct, honest answers about AI adoption and how BuildMoat can help.
             </p>
           </div>
 
@@ -111,27 +127,28 @@ export default function FAQ() {
 
           {/* CTA Section */}
           <div className="mt-16 text-center">
-            <p className="text-xl font-bold mb-6">Still have questions?</p>
+            <p className="text-xl font-bold mb-4">Still have questions?</p>
+            <p className="text-muted-foreground mb-6">Email: hello@buildmoat.co.uk</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/assessment">
+              <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" target="_blank" rel="noopener noreferrer">
                 <Button 
                   variant="default" 
                   className="px-8"
-                  data-testid="button-faq-assessment"
+                  data-testid="button-book-assessment"
                 >
-                  Take the AI Defensibility Assessment
+                  Book Free Assessment
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
-              </Link>
-              <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" target="_blank" rel="noopener noreferrer">
+              </a>
+              <Link href="/contact">
                 <Button 
                   variant="outline" 
                   className="px-8"
-                  data-testid="button-book-call"
+                  data-testid="button-contact"
                 >
-                  Book Diagnostic Call
+                  Contact Us
                 </Button>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
