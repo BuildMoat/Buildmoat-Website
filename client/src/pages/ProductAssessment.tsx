@@ -377,7 +377,7 @@ export default function ProductAssessment() {
                         htmlFor="consentToEmail"
                         className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
                       >
-                        I agree to receive my assessment results and occasional emails from Build Moat
+                        I agree to receive my assessment results and occasional emails from BuildMoat
                       </label>
                       {form.formState.errors.consentToEmail && (
                         <p className="text-sm text-destructive">{form.formState.errors.consentToEmail.message}</p>

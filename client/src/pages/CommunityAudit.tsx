@@ -23,7 +23,7 @@ export default function CommunityAudit() {
     const originalTwitterDescription = twitterDescription?.getAttribute("content") || "";
 
     // Set new values
-    document.title = "AI Defensibility Diagnostic - 60-Minute Strategic Diagnostic | Build Moat";
+    document.title = "AI Defensibility Diagnostic - 60-Minute Strategic Diagnostic | BuildMoat";
     
     if (metaDescription) {
       metaDescription.setAttribute(

@@ -113,12 +113,12 @@ export default function WorkshopWaitlist() {
           <div className="flex items-center gap-3 cursor-pointer">
             <img 
               src={logoImage} 
-              alt="Build Moat" 
+              alt="BuildMoat" 
               className="h-8 w-auto"
               data-testid="image-logo"
             />
             <span className="text-2xl font-bold tracking-tight">
-              Build Moat
+              BuildMoat
             </span>
           </div>
         </Link>
@@ -516,10 +516,10 @@ export default function WorkshopWaitlist() {
           <div className="flex items-center justify-center gap-3 mb-4">
             <img 
               src={logoImage} 
-              alt="Build Moat" 
+              alt="BuildMoat" 
               className="h-6 w-auto"
             />
-            <span className="text-xl font-bold">Build Moat</span>
+            <span className="text-xl font-bold">BuildMoat</span>
           </div>
           <p className="text-gray-600 mb-6">
             Building community-powered competitive advantage in the AI era.

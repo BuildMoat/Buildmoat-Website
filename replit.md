@@ -1,16 +1,21 @@
-# Build Moat - Community-Based Competitive Advantage Platform
+# BuildMoat - Human Infrastructure for AI Adoption
 
 ## Overview
 
-Build Moat is a strategic consulting website focused on helping established businesses (£1M-£50M revenue) create AI-proof competitive advantages through strategic community design. The platform introduces the MOAT Framework™, a trademarked methodology for transforming customers into loyal, defensible communities. It is a full-stack TypeScript application with a React frontend and Express backend, designed to showcase community strategy services and facilitate client engagement through consultation bookings. The project's ambition is to provide services that enable businesses to build unique, community-driven competitive moats that are resilient to AI commoditization.
+BuildMoat is a strategic consulting website focused on helping enterprise AI leaders close the AI adoption gap through human infrastructure and community-driven behavior change. The platform introduces the MOAT Framework, a methodology for building the human systems that turn AI investments into daily habits. It is a full-stack TypeScript application with a React frontend and Express backend, designed to showcase AI adoption services and facilitate client engagement through consultation bookings.
 
 ## Recent Changes (January 2026)
 
+- **Branding Update**: Changed "Build Moat" to "BuildMoat" site-wide (navigation, footer, legal pages, meta tags)
+- **Footer Updates**: New slogan "Human infrastructure for AI adoption", updated newsletter subtitle, removed "Strategic defensibility through community"
+- **FAQ Page Rewrite**: Complete rewrite with 19 new questions covering AI adoption, human infrastructure, MOAT Framework, services, pricing
+- **AI Adoption Office Guide**: New reference guide at /guides/ai-adoption-office covering the enterprise AI adoption operating model
+- **Resources Page**: Added Guides section with AI Adoption Office reference material
+- **Image Preloading**: Hero images now preload on app initialization for faster page loads
+- **Contact Page**: Simplified hero to just "Get in touch"
+- **About Page**: Updated founder description with expanded content about Emeka's background and MOAT Framework development
 - **Workshop Page Theme Update**: Reverted to default black/white theme for brand consistency across the site
 - **Workshop AI Adoption Focus**: Repositioned workshop to address AI adoption challenges (15% adoption gap) in financial services, using MOAT Framework
-- **Workshop Form Expansion**: Waitlist form now captures name (optional), email (required), and role (optional) with personalized confirmation emails
-- **Workshop Content**: 8 sections - Hero, Problem (4 cards), Solution, MOAT Framework (4 pillars), Who (5 personas), Outcomes (6 items), CTA, Footer
-- **Workshop Outcomes Updated**: 6 new deliverables - Adoption Bottleneck Map, MOAT Applied, Infrastructure Blueprint, 90-Day Plan, Peer Network, Governance Toolkit
 
 ## Recent Changes (December 2025)
 

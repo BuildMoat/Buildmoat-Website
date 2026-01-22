@@ -22,7 +22,7 @@ export default function Navigation() {
                 data-testid="image-logo"
               />
               <span className="text-2xl font-bold tracking-tight">
-                Build Moat
+                BuildMoat
               </span>
             </div>
           </Link>

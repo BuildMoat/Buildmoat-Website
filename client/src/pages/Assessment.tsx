@@ -179,7 +179,7 @@ export default function Assessment() {
               <div className="flex justify-center mb-8">
                 <img 
                   src={logoUrl} 
-                  alt="Build Moat Logo" 
+                  alt="BuildMoat Logo" 
                   className="h-16 md:h-20 w-auto"
                   data-testid="img-logo"
                 />

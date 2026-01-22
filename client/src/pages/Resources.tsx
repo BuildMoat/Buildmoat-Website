@@ -2,7 +2,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare } from "lucide-react";
+import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare, Building2 } from "lucide-react";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 const resources = [
@@ -24,7 +24,7 @@ const resources = [
   },
   {
     title: "The BuildMoat Newsletter",
-    description: "Weekly strategies for building defensibility into your business before AI makes it irrelevant.",
+    description: "The AI adoption newsletter for enterprise leaders.",
     link: "https://buildmoat.beehiiv.com",
     isExternal: true,
     icon: Mail,
@@ -37,6 +37,15 @@ const resources = [
     isExternal: false,
     icon: Book,
     available: false
+  }
+];
+
+const guides = [
+  {
+    title: "The AI Adoption Office",
+    description: "A reference model for enterprise AI adoption. Learn how to build the permanent function that turns deployed AI into sustained behavior change.",
+    link: "/guides/ai-adoption-office",
+    icon: Building2
   }
 ];
 
@@ -194,8 +203,50 @@ export default function Resources() {
         </div>
       </section>
 
-      {/* Site Pages Section */}
+      {/* Guides Section */}
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+              GUIDES
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
+              Reference Materials
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {guides.map((guide, index) => {
+              const IconComponent = guide.icon;
+              
+              return (
+                <Link key={index} href={guide.link} data-testid={`link-guide-${index}`}>
+                  <div className="bg-background p-8 hover-elevate h-full">
+                    <div className="flex items-start gap-4">
+                      <div className="bg-foreground text-background p-3 flex-shrink-0">
+                        <IconComponent className="w-6 h-6" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-xl font-bold mb-2">{guide.title}</h3>
+                        <p className="text-muted-foreground mb-4">
+                          {guide.description}
+                        </p>
+                        <div className="flex items-center gap-1 font-medium group">
+                          <span>Read Guide</span>
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Site Pages Section */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
             <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">

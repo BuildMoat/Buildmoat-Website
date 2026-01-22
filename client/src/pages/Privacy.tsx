@@ -8,7 +8,7 @@ export default function Privacy() {
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-introduction">Introduction</h2>
             <p>
-              Build Moat ("we," "our," or "us") is committed to protecting your privacy. 
+              BuildMoat ("we," "our," or "us") is committed to protecting your privacy. 
               This Privacy Policy explains how we collect, use, and safeguard your information 
               when you visit our website and use our services.
             </p>
@@ -18,7 +18,7 @@ export default function Privacy() {
             <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-data-controller">Data Controller</h2>
             <p className="mb-4">The data controller responsible for your personal information is:</p>
             <div className="pl-6 space-y-1">
-              <p><strong>Build Moat</strong></p>
+              <p><strong>BuildMoat</strong></p>
               <p>Hertfordshire, United Kingdom</p>
               <p>
                 Email: <a 

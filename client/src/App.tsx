@@ -27,10 +27,18 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import WorkshopWaitlist from "@/pages/WorkshopWaitlist";
 import PilotWaitlist from "@/pages/PilotWaitlist";
+import AIAdoptionOffice from "@/pages/AIAdoptionOffice";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
+import { preloadImages } from "./lib/imagePreload";
+
+import heroHome from '@assets/pexels-cottonbro-3202239_1768697629858.jpg';
+import heroAbout from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
+import heroServices from '@assets/pexels-tima-miroshnichenko-6914042_1768697629858.jpg';
+import heroContact from '@assets/pexels-vlada-karpovich-8367814_1768697629859.jpg';
+import heroResources from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 function Router() {
   const [location] = useLocation();
@@ -68,6 +76,7 @@ function Router() {
       <Route path="/terms" component={Terms} />
       <Route path="/workshop" component={WorkshopWaitlist} />
       <Route path="/30-day-pilot" component={PilotWaitlist} />
+      <Route path="/guides/ai-adoption-office" component={AIAdoptionOffice} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -81,6 +90,11 @@ function App() {
     } else {
       initGA();
     }
+  }, []);
+
+  // Preload hero images for faster page loads
+  useEffect(() => {
+    preloadImages([heroHome, heroAbout, heroServices, heroContact, heroResources]);
   }, []);
 
   return (

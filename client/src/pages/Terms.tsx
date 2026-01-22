@@ -8,7 +8,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-agreement">Agreement to Terms</h2>
             <p>
-              By accessing and using the Build Moat website and services, you agree to be bound 
+              By accessing and using the BuildMoat website and services, you agree to be bound 
               by these Terms and Conditions. If you do not agree with any part of these terms, 
               you may not use our services.
             </p>
@@ -17,7 +17,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-services-description">Services Description</h2>
             <p>
-              Build Moat provides strategic consultancy services focused on helping founder-led 
+              BuildMoat provides strategic consultancy services focused on helping founder-led 
               businesses build defensible competitive advantages through community design. Our 
               services include The MOAT Framework<sup>™</sup> methodology, assessments, and consulting.
             </p>
@@ -67,7 +67,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-confidentiality">Confidentiality and Non-Disclosure</h2>
             <p className="mb-4">
-              Build Moat recognizes that consulting engagements may involve sharing confidential 
+              BuildMoat recognizes that consulting engagements may involve sharing confidential 
               business information. We commit to:
             </p>
             <ul className="list-disc pl-6 space-y-2">
@@ -98,11 +98,11 @@ export default function Terms() {
             <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-intellectual-property">Intellectual Property</h2>
             <p className="mb-4">
               All content on this website, including text, graphics, logos, and software, is the 
-              property of Build Moat or its content suppliers and is protected by intellectual 
+              property of BuildMoat or its content suppliers and is protected by intellectual 
               property laws.
             </p>
             <p className="mb-4">
-              The MOAT Framework<sup>™</sup> and related methodologies are proprietary to Build Moat. 
+              The MOAT Framework<sup>™</sup> and related methodologies are proprietary to BuildMoat. 
               Client deliverables and ownership of work product will be specified in individual 
               service agreements.
             </p>
@@ -136,7 +136,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-indemnification">Indemnification</h2>
             <p>
-              You agree to indemnify and hold harmless Build Moat from any claims, damages, losses, 
+              You agree to indemnify and hold harmless BuildMoat from any claims, damages, losses, 
               or expenses (including reasonable legal fees) arising from your use of our services, 
               your violation of these terms, or your violation of any rights of another party.
             </p>
@@ -145,7 +145,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-limitation-liability">Limitation of Liability</h2>
             <p className="mb-4">
-              To the fullest extent permitted by law, Build Moat shall not be liable for any 
+              To the fullest extent permitted by law, BuildMoat shall not be liable for any 
               indirect, incidental, special, consequential, or punitive damages arising from 
               your use of our services or inability to use our services.
             </p>

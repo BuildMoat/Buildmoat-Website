@@ -5,13 +5,13 @@ import teamImage1 from '@assets/stock_images/professional_team_po_3bd078a8.jpg';
 export default function TestimonialsSection() {
   const testimonials = [
     {
-      quote: "Working with Build Moat was a game changer for our business launch. They didn't just design a strategy, they built an ecosystem that feels effortless and authentic. Our community retention rate is now 95%+, and our members are generating business with each other. The team truly gets what modern businesses need!",
+      quote: "Working with BuildMoat was a game changer for our business launch. They didn't just design a strategy, they built an ecosystem that feels effortless and authentic. Our community retention rate is now 95%+, and our members are generating business with each other. The team truly gets what modern businesses need!",
       author: "Sarah Mitchell",
       role: "Founder of BroxTown",
       image: teamImage1,
     },
     {
-      quote: "Build Moat went above and beyond to design a community framework that felt both strategically powerful and emotionally true to our mission. They understood the audience, the market dynamics, and the defensive position right away. The final result turned our customer base into advocates that competitors cannot replicate.",
+      quote: "BuildMoat went above and beyond to design a community framework that felt both strategically powerful and emotionally true to our mission. They understood the audience, the market dynamics, and the defensive position right away. The final result turned our customer base into advocates that competitors cannot replicate.",
       author: "David Chen",
       role: "CEO of HertsTown",
       image: teamImage1,

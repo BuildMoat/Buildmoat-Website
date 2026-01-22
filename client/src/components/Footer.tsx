@@ -71,7 +71,7 @@ export default function Footer() {
             Join The BuildMoat Newsletter
           </h3>
           <p className="text-white/70 mb-6">
-            Weekly strategies for building defensibility into your business before AI makes it irrelevant.
+            The AI adoption newsletter for enterprise leaders.
           </p>
           <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
             <Input
@@ -106,10 +106,10 @@ export default function Footer() {
                 className="h-8 w-auto"
                 data-testid="image-footer-logo"
               />
-              <p className="text-3xl font-bold">Build Moat</p>
+              <p className="text-3xl font-bold">BuildMoat</p>
             </div>
             <p className="text-xl font-semibold mb-6">
-              Build the Moat AI Can't Copy
+              Human infrastructure for AI adoption
             </p>
             <div className="flex items-center gap-4 mt-6">
               <a 
@@ -189,7 +189,7 @@ export default function Footer() {
         <div className="pt-8 border-t border-foreground/10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
             <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Build Moat. All rights reserved.
+              © {new Date().getFullYear()} BuildMoat. All rights reserved.
             </p>
             <div className="flex items-center gap-4">
               <Link href="/privacy" data-testid="link-footer-privacy">
@@ -203,10 +203,7 @@ export default function Footer() {
                 </span>
               </Link>
             </div>
-            <p className="text-sm text-muted-foreground">
-              Strategic defensibility through community.
-            </p>
-          </div>
+                      </div>
         </div>
       </div>
     </footer>
