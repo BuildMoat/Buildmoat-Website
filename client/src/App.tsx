@@ -28,6 +28,7 @@ import Terms from "@/pages/Terms";
 import WorkshopWaitlist from "@/pages/WorkshopWaitlist";
 import PilotWaitlist from "@/pages/PilotWaitlist";
 import AIAdoptionOffice from "@/pages/AIAdoptionOffice";
+import AgentProductionization from "@/pages/AgentProductionization";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
@@ -77,6 +78,7 @@ function Router() {
       <Route path="/workshop" component={WorkshopWaitlist} />
       <Route path="/30-day-pilot" component={PilotWaitlist} />
       <Route path="/guides/ai-adoption-office" component={AIAdoptionOffice} />
+      <Route path="/guides/agent-productionization" component={AgentProductionization} />
       <Route component={NotFound} />
     </Switch>
   );

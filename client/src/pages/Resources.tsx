@@ -46,6 +46,12 @@ const guides = [
     description: "A reference model for enterprise AI adoption. Learn how to build the permanent function that turns deployed AI into sustained behavior change.",
     link: "/guides/ai-adoption-office",
     icon: Building2
+  },
+  {
+    title: "Agent Productionization in the Enterprise",
+    description: "A board-level perspective on scaling AI agents safely, credibly, and at pace. Why agent productionization is a leadership challenge, not a software problem.",
+    link: "/guides/agent-productionization",
+    icon: ClipboardCheck
   }
 ];
 
