@@ -148,14 +148,14 @@ export default function WorkshopWaitlist() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" target="_blank" rel="noopener noreferrer">
+              <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
                 <Button 
                   size="lg"
                   variant="outline"
                   className="px-8 py-6 text-base font-semibold border-white text-white hover:bg-white hover:text-black"
-                  data-testid="button-strategy-call"
+                  data-testid="button-discovery-call"
                 >
-                  Book a strategy call
+                  Book a Discovery Call
                 </Button>
               </a>
               <Button 
