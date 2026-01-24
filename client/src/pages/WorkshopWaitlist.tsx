@@ -322,7 +322,7 @@ export default function WorkshopWaitlist() {
               Who This Is For
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-12 leading-tight">
-              Financial services leaders with AI budgets on the line.
+              AI Transformation Leaders who want to drive AI usage.
             </h2>
 
             <div className="flex flex-col gap-4">
