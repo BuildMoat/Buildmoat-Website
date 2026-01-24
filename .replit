@@ -39,7 +39,7 @@ args = "npm run dev"
 waitForPort = 5000
 
 [agent]
-integrations = ["sendgrid:1.0.0"]
+integrations = ["sendgrid:1.0.0", "google-sheet:1.0.0"]
 
 [userenv]
 
