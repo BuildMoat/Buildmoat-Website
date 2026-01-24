@@ -9,7 +9,6 @@ import { Link } from "wouter";
 import { SiLinkedin } from "react-icons/si";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 import founderImage from '@assets/Emeka.profile_1764187932394.png';
-import heroBgImage from '@assets/pexels-giuseppe-didio-64079575-8168570_1768089385084.jpg';
 
 export default function WorkshopWaitlist() {
   const [name, setName] = useState("");
@@ -134,53 +133,39 @@ export default function WorkshopWaitlist() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section 
-          className="px-4 py-20 md:py-28 text-white relative"
-          style={{
-            backgroundImage: `url(${heroBgImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        >
-          <div className="absolute inset-0 bg-black/60" />
-          <div className="max-w-3xl mx-auto text-center relative z-10">
+        <section className="px-4 py-20 md:py-28 text-white bg-black">
+          <div className="max-w-3xl mx-auto text-center">
             <p className="text-sm uppercase tracking-[0.2em] text-white/60 mb-6" data-testid="text-badge">
-              JANUARY 2026 — LIMITED SEATS
+              Only 8 spots available
             </p>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight" data-testid="text-hero-title">
-              If your AI adoption metrics don't move by Q2, your budget and credibility are at risk.
+              AI Adoption Workshop for Enterprise Leaders
             </h1>
             
-            <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl mx-auto leading-relaxed" data-testid="text-hero-subtitle">
-              68% of CEOs are increasing AI budgets in 2026. But CFOs are cutting every initiative that can't show measurable outcomes by Q2. The BuildMoat Workshop gives you the adoption infrastructure that turns AI shelfware into auditable, governed, scalable usage.
+            <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed" data-testid="text-hero-subtitle">
+              A half-day intensive workshop for Heads of AI, Change Directors, and Transformation Leaders building human infrastructure for AI at scale.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-6 mb-12 text-sm text-white/60">
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-white/40 rounded-full"></span>
-                3-hour workshop
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-white/40 rounded-full"></span>
-                15 financial services leaders
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-white/40 rounded-full"></span>
-                Pricing released to waitlist first
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" target="_blank" rel="noopener noreferrer">
+                <Button 
+                  size="lg"
+                  variant="outline"
+                  className="px-8 py-6 text-base font-semibold border-white text-white hover:bg-white hover:text-black"
+                  data-testid="button-strategy-call"
+                >
+                  Book a strategy call
+                </Button>
+              </a>
               <Button 
                 onClick={scrollToWaitlist}
                 size="lg"
-                className="px-8 py-6 text-base font-semibold"
+                className="px-8 py-6 text-base font-semibold bg-white text-black hover:bg-gray-200"
                 data-testid="button-hero-cta"
               >
-                Join the Waitlist
+                Join AI Adoption Workshop Waitlist
               </Button>
-              <span className="text-sm text-white/60">Be first to access the January cohort</span>
             </div>
           </div>
         </section>
