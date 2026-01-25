@@ -15,12 +15,12 @@ export default function Hero() {
       <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 py-32">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-8" data-testid="text-hero-headline">
-            You Spent Millions on AI.
+            The Tech is Ready.
             <br />
-            <span className="text-3xl md:text-4xl lg:text-5xl xl:text-5xl text-white/70">15% of Your People Use It Daily.</span>
+            <span className="text-white/70">The Humans Are Not.</span>
           </h1>
           <p className="text-xl md:text-2xl text-white/80 leading-relaxed mb-12 max-w-2xl mx-auto" data-testid="text-hero-description">
-            We build the human infrastructure that closes the gap.
+            We build the human and community infrastructure required to make AI adoption stick.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
