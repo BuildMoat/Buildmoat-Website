@@ -51,6 +51,13 @@ export default function AIAdoptionSprint() {
     waitlistRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const adoptionStalls = [
+    "Teams don't see how AI improves their real, day-to-day work",
+    "Managers don't model AI use themselves",
+    "Trust, clarity, and psychological safety are missing",
+    "Workflows stay the same while tools change",
+  ];
+
   const personas = [
     "Change and transformation managers",
     "HR and people leaders",
@@ -61,16 +68,22 @@ export default function AIAdoptionSprint() {
 
   const outcomes = [
     "Diagnose why AI adoption stalls in real organisations",
-    "Identify champions, operators, and blockers",
+    "Identify champions, operators, and blockers, not just nominees",
     "Redesign one real workflow to be AI-native",
     "Design a credible 30-day AI adoption pilot",
-    "Explain AI adoption challenges clearly to senior leaders",
+    "Explain AI adoption challenges clearly to senior leaders, without hype or fear-mongering",
+  ];
+
+  const youLeaveWith = [
+    "Confidence in your judgement",
+    "Language leaders respond to",
+    "A practical framework you can reuse immediately",
   ];
 
   const sessions = [
-    { num: "1", title: "Why AI Adoption Fails", description: "AI Consumption Gap, Middle Manager Freeze, Pilot Purgatory, and the patterns seen in almost every organisation." },
+    { num: "1", title: "Why AI Adoption Fails", description: "The AI Consumption Gap, Middle Manager Freeze, Pilot Purgatory, and the patterns seen in almost every organisation." },
     { num: "2", title: "Champions & Workflow Design", description: "How to identify real champions, apply the Champion / Operator / Mentor model, and redesign one live workflow." },
-    { num: "3", title: "Governance & Measurement", description: "Risk tiers, error-tolerant governance, and how to measure adoption, not vanity ROI." },
+    { num: "3", title: "Governance & Measurement", description: "Risk tiers, error-tolerant governance, and measuring adoption rather than vanity ROI." },
     { num: "4", title: "Exec Communication & Pilot Design", description: "How to talk to leaders without hype and present a defensible 30-day pilot." },
   ];
 
@@ -85,6 +98,12 @@ export default function AIAdoptionSprint() {
     "Not a technical AI course",
     "Not a prompt-engineering workshop",
     "Not a certification programme",
+  ];
+
+  const fundingOptions = [
+    "L&D or capability budgets",
+    "Transformation or change programme spend",
+    "Manager-approved discretionary budgets",
   ];
 
   return (
@@ -126,8 +145,12 @@ export default function AIAdoptionSprint() {
               AI Adoption Sprint
             </h1>
             
-            <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed" data-testid="text-hero-subtitle">
+            <p className="text-lg md:text-xl text-white/80 mb-4 max-w-2xl mx-auto leading-relaxed" data-testid="text-hero-subtitle">
               A 10-day practitioner sprint for experienced professionals
+            </p>
+
+            <p className="text-2xl md:text-3xl font-semibold text-white mb-10">
+              AI tools aren't the problem. Adoption is.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -160,32 +183,81 @@ export default function AIAdoptionSprint() {
               What This Is
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-8 leading-tight">
-              Real organisational behaviour, not tools.
+              Real organisational behaviour. Real work. No hype.
             </h2>
-            <p className="text-lg text-gray-700 leading-relaxed max-w-3xl">
-              The AI Adoption Sprint is a short, intensive programme designed for experienced professionals who want to operate credibly in AI transformation and adoption, without learning to code or becoming "the AI person".
+            <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl">
+              <p>
+                The AI Adoption Sprint is a short, intensive programme for experienced professionals who want to operate credibly in AI adoption and transformation, without learning to code or becoming "the AI person".
+              </p>
+              <p className="font-medium text-black">
+                This is not about tools.<br />
+                It's about changing how work actually gets done.
+              </p>
+              <p>
+                If you care about behaviour change, trust, and execution, you're in the right place.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Why This Sprint Exists Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
+              Why This Sprint Exists
             </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-8 leading-tight">
+              Most organisations invest in AI tools, but fail to scale adoption.
+            </h2>
+            <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl mb-10">
+              <p>
+                Independent research from organisations such as McKinsey and BCG consistently shows the same pattern: the blocker is rarely technology maturity. It's people, behaviour, and management practices.
+              </p>
+              <p className="font-medium text-black">Adoption stalls when:</p>
+            </div>
+
+            <div className="space-y-3 mb-10">
+              {adoptionStalls.map((item, i) => (
+                <div 
+                  key={i}
+                  className="flex items-start gap-4 p-4 bg-gray-50 border border-gray-200"
+                  data-testid={`stall-item-${i}`}
+                >
+                  <div className="w-2 h-2 mt-2 bg-black flex-shrink-0"></div>
+                  <p className="text-gray-700">{item}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="p-8 bg-gray-50 border border-gray-200">
+              <p className="text-lg text-gray-700 leading-relaxed">
+                In other words, <span className="font-semibold text-black">AI fails when it's treated as a technology rollout, not a behaviour change problem.</span>
+              </p>
+              <p className="text-lg text-gray-700 mt-4">
+                This sprint is designed to address exactly that gap. No new platforms. No tool switching. Just the organisational work most programmes skip.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Who It's For Section */}
-        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
           <div className="max-w-6xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
               Who It's For
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-6 leading-tight">
-              For people who understand how organisations work.
+              For people who already know how organisations really work.
             </h2>
             <p className="text-lg text-gray-600 mb-12 max-w-2xl">
-              If you already understand how organisations work and want to apply that experience to AI adoption, this is for you.
+              This sprint is designed for experienced professionals who want to apply their existing credibility to AI adoption:
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
               {personas.map((persona, i) => (
                 <div 
                   key={i}
-                  className="p-6 border border-gray-200 bg-gray-50"
+                  className="p-6 border border-gray-200 bg-white"
                   data-testid={`persona-card-${i}`}
                 >
                   <p className="text-lg font-medium text-black">{persona}</p>
@@ -193,14 +265,22 @@ export default function AIAdoptionSprint() {
               ))}
             </div>
 
-            <p className="mt-8 text-gray-500 italic">
-              This is not for beginners, prompt hobbyists, or people looking for a certificate.
-            </p>
+            <div className="p-6 bg-white border border-gray-200 max-w-2xl">
+              <p className="font-semibold text-black mb-2">This is not for:</p>
+              <ul className="text-gray-600 space-y-1">
+                <li>• Beginners to work or organisations</li>
+                <li>• Prompt hobbyists</li>
+                <li>• People looking for certificates or shortcuts</li>
+              </ul>
+              <p className="mt-4 text-gray-500 italic">
+                If you haven't operated in complexity before, this will feel uncomfortable. That's intentional.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* What You'll Be Able To Do Section */}
-        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
           <div className="max-w-6xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
               After 10 Days
@@ -209,11 +289,11 @@ export default function AIAdoptionSprint() {
               What you'll be able to do
             </h2>
 
-            <div className="space-y-4">
+            <div className="space-y-4 mb-10">
               {outcomes.map((outcome, i) => (
                 <div 
                   key={i}
-                  className="flex items-start gap-4 p-6 bg-white border border-gray-200"
+                  className="flex items-start gap-4 p-6 bg-gray-50 border border-gray-200"
                   data-testid={`outcome-card-${i}`}
                 >
                   <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-black text-white font-bold text-sm">
@@ -224,11 +304,19 @@ export default function AIAdoptionSprint() {
               ))}
             </div>
 
-            <p className="mt-8 text-lg text-gray-700 font-medium">
-              You leave with confidence, language, and a practical framework you can reuse.
-            </p>
+            <div className="p-8 bg-gray-50 border border-gray-200 mb-12">
+              <p className="text-lg font-semibold text-black mb-4">You leave with:</p>
+              <ul className="space-y-2">
+                {youLeaveWith.map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-gray-700">
+                    <CheckCircle2 className="w-5 h-5 text-black" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            <div className="flex justify-center mt-12">
+            <div className="flex justify-center">
               <Button 
                 onClick={scrollToWaitlist}
                 size="lg"
@@ -242,20 +330,20 @@ export default function AIAdoptionSprint() {
         </section>
 
         {/* Format Section */}
-        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
           <div className="max-w-6xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
               Format
             </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-12 leading-tight">
-              Practitioner-led, discussion-heavy
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-6 leading-tight">
+              Practitioner-led. Discussion-heavy. Built for busy professionals.
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
               {formatDetails.map((item, i) => (
                 <div 
                   key={i}
-                  className="p-6 border border-gray-200 bg-gray-50 text-center"
+                  className="p-6 border border-gray-200 bg-white text-center"
                   data-testid={`format-card-${i}`}
                 >
                   <item.icon className="w-8 h-8 mx-auto mb-4 text-black" />
@@ -264,27 +352,30 @@ export default function AIAdoptionSprint() {
               ))}
             </div>
 
-            <p className="text-center text-lg text-gray-600">
+            <p className="text-center text-lg text-gray-600 mb-2">
               Total live time: ~6 hours
+            </p>
+            <p className="text-center text-gray-500">
+              This fits around work. It's designed to change how you think, not overload your calendar.
             </p>
           </div>
         </section>
 
         {/* Live Session Topics Section */}
-        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
           <div className="max-w-6xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
               Live Sessions
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-12 leading-tight">
-              Four sessions. Real frameworks.
+              Four sessions. No filler. All signal.
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {sessions.map((session, i) => (
                 <div 
                   key={i}
-                  className="p-8 bg-white border border-gray-200"
+                  className="p-8 bg-gray-50 border border-gray-200"
                   data-testid={`session-card-${i}`}
                 >
                   <div className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-2">
@@ -310,7 +401,7 @@ export default function AIAdoptionSprint() {
         </section>
 
         {/* What This Is Not Section */}
-        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
           <div className="max-w-4xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
               What This Is Not
@@ -323,10 +414,10 @@ export default function AIAdoptionSprint() {
               {notList.map((item, i) => (
                 <div 
                   key={i}
-                  className="flex items-center gap-4 p-4 bg-gray-50 border border-gray-200"
+                  className="flex items-center gap-4 p-4 bg-white border border-gray-200"
                   data-testid={`not-item-${i}`}
                 >
-                  <div className="w-6 h-6 flex items-center justify-center text-gray-400 font-bold">
+                  <div className="w-6 h-6 flex items-center justify-center text-gray-400 font-bold text-xl">
                     ✕
                   </div>
                   <p className="text-lg text-gray-700">{item}</p>
@@ -334,24 +425,33 @@ export default function AIAdoptionSprint() {
               ))}
             </div>
 
-            <p className="text-lg text-black font-medium">
-              This is about operating credibility, not credentials.
+            <p className="text-lg text-gray-700">
+              If you're looking for badges, this isn't it.<br />
+              <span className="font-semibold text-black">If you want to be taken seriously in AI adoption conversations, it is.</span>
             </p>
           </div>
         </section>
 
         {/* Investment Section */}
-        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
               Investment
             </p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-4">
-              £750–£1,000
-            </h2>
+            <div className="mb-4">
+              <span className="text-2xl text-gray-400 line-through mr-4">£1,000</span>
+              <span className="text-5xl md:text-6xl lg:text-7xl font-bold text-black">£750</span>
+            </div>
             <p className="text-xl text-gray-600 mb-2">per participant</p>
-            <p className="text-gray-500 mb-8">
-              Limited places • Paid, selective cohort
+            <p className="inline-block bg-black text-white px-4 py-2 text-sm font-semibold mb-6">
+              First 5 registrations get reduced pricing
+            </p>
+            <div className="space-y-2 text-gray-600 mb-8">
+              <p>Limited places • Paid, selective cohort</p>
+              <p>No recordings sold later • Once full, it closes</p>
+            </div>
+            <p className="text-sm text-gray-500 italic mb-8">
+              This sprint is intentionally small to protect quality and depth.
             </p>
             <Button 
               onClick={scrollToWaitlist}
@@ -364,6 +464,44 @@ export default function AIAdoptionSprint() {
           </div>
         </section>
 
+        {/* Funding & Approval Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
+              Funding & Approval
+            </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-8 leading-tight">
+              Designed to be easily funded through existing budgets.
+            </h2>
+
+            <p className="text-lg text-gray-700 mb-8">
+              This sprint is designed to be easily funded through existing professional development or transformation budgets.
+            </p>
+
+            <p className="text-lg font-semibold text-black mb-4">Most participants use:</p>
+            <div className="space-y-3 mb-8">
+              {fundingOptions.map((option, i) => (
+                <div 
+                  key={i}
+                  className="flex items-center gap-4 p-4 bg-white border border-gray-200"
+                  data-testid={`funding-option-${i}`}
+                >
+                  <CheckCircle2 className="w-5 h-5 text-black flex-shrink-0" />
+                  <p className="text-gray-700">{option}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-lg text-gray-700 mb-6">
+              At £750–£1,000, it typically sits within standard development allowances and requires no time away from work.
+            </p>
+
+            <p className="text-gray-600 italic">
+              A short manager or L&D justification and a simple invoice can be provided if needed.
+            </p>
+          </div>
+        </section>
+
         {/* Registration Section */}
         <section 
           ref={waitlistRef}
@@ -373,8 +511,11 @@ export default function AIAdoptionSprint() {
             <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-register-title">
               Register Your Interest
             </h2>
-            <p className="text-white/70 mb-8" data-testid="text-register-subtitle">
+            <p className="text-white/70 mb-4" data-testid="text-register-subtitle">
               Places are limited. Register now to be notified when the next cohort opens.
+            </p>
+            <p className="text-sm text-white/50 mb-8">
+              This sprint runs every 8 weeks. If this cohort fills, the next opportunity is in two months.
             </p>
             
             {submitted ? (
@@ -425,6 +566,15 @@ export default function AIAdoptionSprint() {
                 </Button>
               </form>
             )}
+          </div>
+        </section>
+
+        {/* Final Positioning */}
+        <section className="py-16 px-6 lg:px-12 bg-white border-t border-gray-100">
+          <div className="max-w-4xl mx-auto text-center">
+            <p className="text-lg text-gray-600 leading-relaxed">
+              Most AI investments fail to scale not because of technology, but because organisations underestimate the behaviour change required. <span className="font-semibold text-black">This sprint is designed to fix that.</span>
+            </p>
           </div>
         </section>
       </main>
