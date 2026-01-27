@@ -47,7 +47,12 @@ async function getUncachableGoogleSheetClient() {
   return google.sheets({ version: 'v4', auth: oauth2Client });
 }
 
-export async function appendToWaitlistSheet(email: string, source: string): Promise<void> {
+export async function appendToWaitlistSheet(
+  email: string, 
+  source: string, 
+  name?: string, 
+  company?: string
+): Promise<void> {
   try {
     const sheets = await getUncachableGoogleSheetClient();
     const spreadsheetId = process.env.GOOGLE_SHEET_ID;
@@ -61,10 +66,10 @@ export async function appendToWaitlistSheet(email: string, source: string): Prom
     
     await sheets.spreadsheets.values.append({
       spreadsheetId,
-      range: 'Sheet1!A:C',
+      range: 'Sheet1!A:E',
       valueInputOption: 'USER_ENTERED',
       requestBody: {
-        values: [[email, source, timestamp]]
+        values: [[email, name || '', company || '', source, timestamp]]
       }
     });
 

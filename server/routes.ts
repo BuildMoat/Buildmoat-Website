@@ -1284,8 +1284,8 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
       const waitlistEntry = await storage.createWaitlistEmail({ email, name, role, source });
       console.log(`Waitlist signup saved to database: ${email} (source: ${source}, name: ${name || 'N/A'}, role: ${role || 'N/A'})`);
 
-      // Add to Google Sheets (non-blocking)
-      appendToWaitlistSheet(email, source).catch(err => {
+      // Add to Google Sheets (non-blocking) - include name and company/role
+      appendToWaitlistSheet(email, source, name, role).catch(err => {
         console.error("Google Sheets append failed:", err);
       });
 
@@ -1294,6 +1294,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
         
         const isPilot = source.includes("30-day-pilot");
+        const isSprint = source.includes("ai-adoption-sprint");
         
         // Pilot-specific email content
         const pilotConfirmationEmail = {
@@ -1425,34 +1426,97 @@ Founder, Build Moat`,
           `.trim()
         };
 
+        // Sprint-specific confirmation email - AI Adoption Sprint
+        const sprintGreeting = name ? `Hi ${escapeHtml(name)},` : "Hi,";
+        const sprintConfirmationEmail = {
+          to: email,
+          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          subject: "You're registered for the AI Adoption Sprint",
+          text: `${name ? `Hi ${name},` : "Hi,"}
+
+Thanks for registering your interest in the AI Adoption Sprint.
+
+This is a 10-day practitioner sprint for experienced professionals who want to operate credibly in AI adoption and transformation.
+
+Places are limited to 8-12 participants per cohort. I'll be in touch shortly with next steps and cohort dates.
+
+In the meantime:
+- Subscribe to the MOAT Newsletter at buildmoat.beehiiv.com
+- Visit buildmoat.co.uk to learn more about our approach
+
+Speak soon.
+
+Emeka
+Founder, BuildMoat`,
+          html: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <h1 style="color: #000; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 25px;">
+    You're Registered
+  </h1>
+  
+  <p style="font-size: 16px; line-height: 1.6;">${sprintGreeting}</p>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    Thanks for registering your interest in the <strong>AI Adoption Sprint</strong>.
+  </p>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    This is a 10-day practitioner sprint for experienced professionals who want to operate credibly in AI adoption and transformation.
+  </p>
+  
+  <p style="font-size: 16px; line-height: 1.6;">
+    Places are limited to 8-12 participants per cohort. I'll be in touch shortly with next steps and cohort dates.
+  </p>
+  
+  <h3 style="color: #000; margin-top: 30px;">In the meantime:</h3>
+  <ul style="font-size: 15px; line-height: 1.8;">
+    <li>Subscribe to <a href="https://buildmoat.beehiiv.com" style="color: #000; font-weight: bold;">the MOAT Newsletter</a></li>
+    <li>Visit <a href="https://buildmoat.co.uk" style="color: #000; font-weight: bold;">buildmoat.co.uk</a> to learn more about our approach</li>
+  </ul>
+  
+  <p style="font-size: 16px; line-height: 1.6; margin-top: 30px;">
+    Speak soon.
+  </p>
+
+  <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+  
+  <p style="color: #666; font-size: 14px;">
+    <strong>Emeka</strong><br>
+    Founder, BuildMoat<br>
+    <a href="https://buildmoat.co.uk" style="color: #000;">buildmoat.co.uk</a>
+  </p>
+</div>
+          `.trim()
+        };
+
+        // Determine email type label for notification
+        const emailTypeLabel = isSprint ? "AI Adoption Sprint" : (isPilot ? "30-Day Pilot" : "Workshop");
+        const emailSubjectPrefix = isSprint ? "[AI Sprint]" : (isPilot ? "[30-Day Pilot]" : "[Workshop Waitlist]");
+
         // Notification email to admin
         const adminNotificationEmail = {
           to: "hello@buildmoat.co.uk",
           from: fromEmail,
-          subject: isPilot ? `[30-Day Pilot] New signup: ${email}` : `[Workshop Waitlist] New signup: ${name ? `${name} - ` : ''}${email}`,
-          text: `New ${isPilot ? "30-Day Pilot" : "workshop"} waitlist signup:\n\nEmail: ${email}${name ? `\nName: ${name}` : ''}${role ? `\nRole: ${role}` : ''}\nSource: ${source}\nTimestamp: ${new Date().toISOString()}`,
+          subject: `${emailSubjectPrefix} New signup: ${name ? `${name} - ` : ''}${email}`,
+          text: `New ${emailTypeLabel} signup:\n\nEmail: ${email}${name ? `\nName: ${name}` : ''}${role ? `\nCompany: ${role}` : ''}\nSource: ${source}\nTimestamp: ${new Date().toISOString()}`,
           html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New ${isPilot ? "30-Day Pilot" : "Workshop"} Waitlist Signup</h2>
+  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New ${emailTypeLabel} Registration</h2>
   ${name ? `<p><strong>Name:</strong> ${escapeHtml(name)}</p>` : ''}
   <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
-  ${role ? `<p><strong>Role:</strong> ${escapeHtml(role)}</p>` : ''}
+  ${role ? `<p><strong>Company:</strong> ${escapeHtml(role)}</p>` : ''}
   <p><strong>Source:</strong> ${escapeHtml(source)}</p>
   <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
 </div>
           `.trim()
         };
 
-        const confirmationEmail = isPilot ? pilotConfirmationEmail : workshopConfirmationEmail;
+        // Select the right confirmation email based on source
+        const confirmationEmail = isSprint ? sprintConfirmationEmail : (isPilot ? pilotConfirmationEmail : workshopConfirmationEmail);
         
-        // For pilot, the CC is already included in the confirmation email
-        // For workshop, send separate admin notification
-        if (isPilot) {
-          await sgMail.send([confirmationEmail, adminNotificationEmail]);
-        } else {
-          await sgMail.send([confirmationEmail, adminNotificationEmail]);
-        }
-        console.log(`${isPilot ? "Pilot" : "Workshop"} waitlist emails sent: confirmation to ${email}, notification to admin`);
+        // Send both confirmation and admin notification
+        await sgMail.send([confirmationEmail, adminNotificationEmail]);
+        console.log(`${emailTypeLabel} emails sent: confirmation to ${email}, notification to admin`);
       } catch (emailError) {
         console.error("Failed to send waitlist emails:", emailError);
       }
