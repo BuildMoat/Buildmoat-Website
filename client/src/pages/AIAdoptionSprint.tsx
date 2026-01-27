@@ -4,7 +4,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, Users, Clock, MessageSquare, Zap } from "lucide-react";
 import { Link } from "wouter";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 
@@ -51,19 +51,41 @@ export default function AIAdoptionSprint() {
     waitlistRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const SectionCTA = ({ variant = "default" }: { variant?: "default" | "outline" }) => (
-    <div className="flex justify-center mt-12">
-      <Button 
-        onClick={scrollToWaitlist}
-        variant={variant}
-        size="lg"
-        className="px-8"
-        data-testid="button-section-cta"
-      >
-        Register Now
-      </Button>
-    </div>
-  );
+  const personas = [
+    "Change and transformation managers",
+    "HR and people leaders",
+    "Programme and delivery managers",
+    "Operations leaders",
+    "Internal or ex-consultants",
+  ];
+
+  const outcomes = [
+    "Diagnose why AI adoption stalls in real organisations",
+    "Identify champions, operators, and blockers",
+    "Redesign one real workflow to be AI-native",
+    "Design a credible 30-day AI adoption pilot",
+    "Explain AI adoption challenges clearly to senior leaders",
+  ];
+
+  const sessions = [
+    { num: "1", title: "Why AI Adoption Fails", description: "AI Consumption Gap, Middle Manager Freeze, Pilot Purgatory, and the patterns seen in almost every organisation." },
+    { num: "2", title: "Champions & Workflow Design", description: "How to identify real champions, apply the Champion / Operator / Mentor model, and redesign one live workflow." },
+    { num: "3", title: "Governance & Measurement", description: "Risk tiers, error-tolerant governance, and how to measure adoption, not vanity ROI." },
+    { num: "4", title: "Exec Communication & Pilot Design", description: "How to talk to leaders without hype and present a defensible 30-day pilot." },
+  ];
+
+  const formatDetails = [
+    { icon: Clock, text: "10 days total" },
+    { icon: MessageSquare, text: "4 live sessions (90 mins each)" },
+    { icon: Zap, text: "Structured async work between sessions" },
+    { icon: Users, text: "Small, selective cohort (8–12 people)" },
+  ];
+
+  const notList = [
+    "Not a technical AI course",
+    "Not a prompt-engineering workshop",
+    "Not a certification programme",
+  ];
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
@@ -88,7 +110,7 @@ export default function AIAdoptionSprint() {
           className="hidden sm:flex"
           data-testid="button-header-cta"
         >
-          Register
+          Register Interest
         </Button>
       </header>
 
@@ -97,7 +119,7 @@ export default function AIAdoptionSprint() {
         <section className="px-4 py-20 md:py-28 text-white bg-black">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-sm uppercase tracking-[0.2em] text-white/60 mb-6" data-testid="text-badge">
-              [BADGE TEXT - e.g., "Limited Spots" or "Starting Soon"]
+              Limited Places Available
             </p>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight" data-testid="text-hero-title">
@@ -105,7 +127,7 @@ export default function AIAdoptionSprint() {
             </h1>
             
             <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed" data-testid="text-hero-subtitle">
-              [Hero subheadline - describe what the sprint is and who it's for]
+              A 10-day practitioner sprint for experienced professionals
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -125,90 +147,220 @@ export default function AIAdoptionSprint() {
                 className="px-8 py-6 text-base font-semibold bg-white text-black hover:bg-gray-200"
                 data-testid="button-hero-cta"
               >
-                Register for Sprint
+                Register Interest
               </Button>
             </div>
           </div>
         </section>
 
-        {/* Problem/Context Section */}
+        {/* What This Is Section */}
         <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-4xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
-              [Section Label]
+              What This Is
             </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-12 leading-tight">
-              [Problem or context headline]
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-8 leading-tight">
+              Real organisational behaviour, not tools.
             </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3].map((i) => (
-                <div 
-                  key={i}
-                  className="bg-white p-8 border border-gray-200 hover:border-gray-400 transition-colors"
-                  data-testid={`feature-card-${i}`}
-                >
-                  <div className="text-4xl font-bold text-black mb-2">0{i}</div>
-                  <h3 className="text-lg font-semibold text-black mb-3">[Feature/Benefit Title]</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">[Description of this feature or benefit]</p>
-                </div>
-              ))}
-            </div>
-
-            <SectionCTA />
-          </div>
-        </section>
-
-        {/* What You Get Section */}
-        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
-          <div className="max-w-6xl mx-auto">
-            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
-              What You Get
+            <p className="text-lg text-gray-700 leading-relaxed max-w-3xl">
+              The AI Adoption Sprint is a short, intensive programme designed for experienced professionals who want to operate credibly in AI transformation and adoption, without learning to code or becoming "the AI person".
             </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-12 leading-tight">
-              [Deliverables headline]
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[1, 2, 3, 4].map((i) => (
-                <div 
-                  key={i}
-                  className="p-8 border border-gray-200 hover:border-gray-400 transition-colors"
-                  data-testid={`deliverable-card-${i}`}
-                >
-                  <div className="text-2xl font-bold text-black mb-2">0{i}</div>
-                  <h3 className="text-xl font-semibold text-black mb-3">[Deliverable Title]</h3>
-                  <p className="text-gray-600 leading-relaxed">[Description of what they receive]</p>
-                </div>
-              ))}
-            </div>
-
-            <SectionCTA />
           </div>
         </section>
 
         {/* Who It's For Section */}
-        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
           <div className="max-w-6xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
               Who It's For
             </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-12 leading-tight">
-              [Target audience headline]
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-6 leading-tight">
+              For people who understand how organisations work.
             </h2>
+            <p className="text-lg text-gray-600 mb-12 max-w-2xl">
+              If you already understand how organisations work and want to apply that experience to AI adoption, this is for you.
+            </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3].map((i) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {personas.map((persona, i) => (
                 <div 
                   key={i}
-                  className="bg-white p-8 border border-gray-200"
+                  className="p-6 border border-gray-200 bg-gray-50"
                   data-testid={`persona-card-${i}`}
                 >
-                  <h3 className="text-lg font-semibold text-black mb-3">[Role/Persona Title]</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">[Description of this persona and their challenges]</p>
+                  <p className="text-lg font-medium text-black">{persona}</p>
                 </div>
               ))}
             </div>
+
+            <p className="mt-8 text-gray-500 italic">
+              This is not for beginners, prompt hobbyists, or people looking for a certificate.
+            </p>
+          </div>
+        </section>
+
+        {/* What You'll Be Able To Do Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
+          <div className="max-w-6xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
+              After 10 Days
+            </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-12 leading-tight">
+              What you'll be able to do
+            </h2>
+
+            <div className="space-y-4">
+              {outcomes.map((outcome, i) => (
+                <div 
+                  key={i}
+                  className="flex items-start gap-4 p-6 bg-white border border-gray-200"
+                  data-testid={`outcome-card-${i}`}
+                >
+                  <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-black text-white font-bold text-sm">
+                    {i + 1}
+                  </div>
+                  <p className="text-lg text-black">{outcome}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-8 text-lg text-gray-700 font-medium">
+              You leave with confidence, language, and a practical framework you can reuse.
+            </p>
+
+            <div className="flex justify-center mt-12">
+              <Button 
+                onClick={scrollToWaitlist}
+                size="lg"
+                className="px-8"
+                data-testid="button-section-cta-1"
+              >
+                Register Interest
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Format Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
+              Format
+            </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-12 leading-tight">
+              Practitioner-led, discussion-heavy
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+              {formatDetails.map((item, i) => (
+                <div 
+                  key={i}
+                  className="p-6 border border-gray-200 bg-gray-50 text-center"
+                  data-testid={`format-card-${i}`}
+                >
+                  <item.icon className="w-8 h-8 mx-auto mb-4 text-black" />
+                  <p className="text-black font-medium">{item.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-center text-lg text-gray-600">
+              Total live time: ~6 hours
+            </p>
+          </div>
+        </section>
+
+        {/* Live Session Topics Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
+          <div className="max-w-6xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
+              Live Sessions
+            </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-12 leading-tight">
+              Four sessions. Real frameworks.
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {sessions.map((session, i) => (
+                <div 
+                  key={i}
+                  className="p-8 bg-white border border-gray-200"
+                  data-testid={`session-card-${i}`}
+                >
+                  <div className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-2">
+                    Session {session.num}
+                  </div>
+                  <h3 className="text-xl font-bold text-black mb-3">{session.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{session.description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-center mt-12">
+              <Button 
+                onClick={scrollToWaitlist}
+                size="lg"
+                className="px-8"
+                data-testid="button-section-cta-2"
+              >
+                Register Interest
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* What This Is Not Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-white">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
+              What This Is Not
+            </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black max-w-3xl mb-8 leading-tight">
+              Operating credibility, not credentials.
+            </h2>
+
+            <div className="space-y-4 mb-8">
+              {notList.map((item, i) => (
+                <div 
+                  key={i}
+                  className="flex items-center gap-4 p-4 bg-gray-50 border border-gray-200"
+                  data-testid={`not-item-${i}`}
+                >
+                  <div className="w-6 h-6 flex items-center justify-center text-gray-400 font-bold">
+                    ✕
+                  </div>
+                  <p className="text-lg text-gray-700">{item}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-lg text-black font-medium">
+              This is about operating credibility, not credentials.
+            </p>
+          </div>
+        </section>
+
+        {/* Investment Section */}
+        <section className="py-20 md:py-28 px-6 lg:px-12 bg-gray-50">
+          <div className="max-w-4xl mx-auto text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-4">
+              Investment
+            </p>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-4">
+              £750–£1,000
+            </h2>
+            <p className="text-xl text-gray-600 mb-2">per participant</p>
+            <p className="text-gray-500 mb-8">
+              Limited places • Paid, selective cohort
+            </p>
+            <Button 
+              onClick={scrollToWaitlist}
+              size="lg"
+              className="px-8 py-6 text-base"
+              data-testid="button-investment-cta"
+            >
+              Register Interest
+            </Button>
           </div>
         </section>
 
@@ -219,10 +371,10 @@ export default function AIAdoptionSprint() {
         >
           <div className="max-w-xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-register-title">
-              Register for AI Adoption Sprint
+              Register Your Interest
             </h2>
             <p className="text-white/70 mb-8" data-testid="text-register-subtitle">
-              [Call to action description]
+              Places are limited. Register now to be notified when the next cohort opens.
             </p>
             
             {submitted ? (
@@ -268,7 +420,7 @@ export default function AIAdoptionSprint() {
                   {waitlistMutation.isPending ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (
-                    "Register Now"
+                    "Register Interest"
                   )}
                 </Button>
               </form>
