@@ -9,48 +9,55 @@ type SendGridModule = typeof sgMailBase & {
 const sgMail = sgMailBase as unknown as SendGridModule;
 
 async function getCredentials() {
-  // Validate required environment variables
+  // Prioritize environment variables for API key
+  const envApiKey = process.env.BUILDMOAT_API_KEY || process.env.SENDGRID_API_KEY;
+  const fromEmail = process.env.SENDGRID_FROM_EMAIL || 'hello@buildmoat.co.uk';
+
+  if (envApiKey) {
+    console.log('Using SendGrid API key from environment variables');
+    return { apiKey: envApiKey, email: fromEmail };
+  }
+
+  // Fallback to Replit connector if no env var
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
   
-  if (!hostname) {
-    throw new Error('REPLIT_CONNECTORS_HOSTNAME environment variable is not set. SendGrid connector may not be properly configured.');
-  }
+  if (hostname) {
+    const xReplitToken = process.env.REPL_IDENTITY 
+      ? 'repl ' + process.env.REPL_IDENTITY 
+      : process.env.WEB_REPL_RENEWAL 
+      ? 'depl ' + process.env.WEB_REPL_RENEWAL 
+      : null;
 
-  const xReplitToken = process.env.REPL_IDENTITY 
-    ? 'repl ' + process.env.REPL_IDENTITY 
-    : process.env.WEB_REPL_RENEWAL 
-    ? 'depl ' + process.env.WEB_REPL_RENEWAL 
-    : null;
+    if (xReplitToken) {
+      try {
+        const response = await fetch(
+          'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=sendgrid',
+          {
+            headers: {
+              'Accept': 'application/json',
+              'X_REPLIT_TOKEN': xReplitToken
+            }
+          }
+        );
 
-  if (!xReplitToken) {
-    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
-  }
+        if (response.ok) {
+          const data = await response.json();
+          const connectionSettings = data.items?.[0];
 
-  const response = await fetch(
-    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=sendgrid',
-    {
-      headers: {
-        'Accept': 'application/json',
-        'X_REPLIT_TOKEN': xReplitToken
+          if (connectionSettings?.settings?.api_key && connectionSettings?.settings?.from_email) {
+            return {
+              apiKey: connectionSettings.settings.api_key, 
+              email: connectionSettings.settings.from_email
+            };
+          }
+        }
+      } catch (err) {
+        console.log('Replit connector failed');
       }
     }
-  );
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch SendGrid credentials: ${response.status} ${response.statusText}`);
   }
 
-  const data = await response.json();
-  const connectionSettings = data.items?.[0];
-
-  if (!connectionSettings || !connectionSettings.settings?.api_key || !connectionSettings.settings?.from_email) {
-    throw new Error('SendGrid connection not properly configured. Please set up the SendGrid connector in Replit.');
-  }
-
-  return {
-    apiKey: connectionSettings.settings.api_key, 
-    email: connectionSettings.settings.from_email
-  };
+  throw new Error('SendGrid API key not found. Set BUILDMOAT_API_KEY or SENDGRID_API_KEY.');
 }
 
 // WARNING: Never cache the result of this function.
