@@ -36,7 +36,7 @@ import { initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
 import { preloadImages } from "./lib/imagePreload";
 
-import heroHome from '@assets/pexels-cottonbro-3202239_1768697629858.jpg';
+import heroHome from '@assets/Office-employee-2_1769692785487.jpg';
 import heroAbout from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
 import heroServices from '@assets/pexels-tima-miroshnichenko-6914042_1768697629858.jpg';
 import heroContact from '@assets/pexels-vlada-karpovich-8367814_1768697629859.jpg';
