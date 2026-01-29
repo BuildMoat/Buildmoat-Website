@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import heroImage from '@assets/pexels-vlada-karpovich-8367809_1768728348637.jpg';
+import heroImage from '@assets/Office-employee-2_1769692785487.jpg';
 
 export default function Hero() {
   return (
