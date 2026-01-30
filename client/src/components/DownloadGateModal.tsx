@@ -154,7 +154,7 @@ export default function DownloadGateModal({
               <Button
                 type="submit"
                 className="w-full"
-                disabled={downloadMutation.isPending}
+                disabled={downloadMutation.isPending || !resourceId}
                 data-testid="button-submit-download"
               >
                 {downloadMutation.isPending ? (

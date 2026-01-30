@@ -1335,6 +1335,15 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         };
         
         const pdfPath = path.resolve(process.cwd(), pdfPaths[resourceId]);
+        
+        // Check if PDF file exists
+        if (!fs.existsSync(pdfPath)) {
+          console.error(`PDF file not found: ${pdfPath}`);
+          return res.status(500).json({ 
+            error: "Resource file not available. Please contact support." 
+          });
+        }
+        
         const pdfBuffer = fs.readFileSync(pdfPath);
         const pdfBase64 = pdfBuffer.toString("base64");
 
@@ -1414,7 +1423,9 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
 
       } catch (emailError) {
         console.error("Failed to send resource email:", emailError);
-        // Still return success since data was saved
+        return res.status(500).json({ 
+          error: "Failed to send the resource. Please try again or contact support." 
+        });
       }
 
       return res.json({ 
