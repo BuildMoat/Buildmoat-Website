@@ -30,6 +30,26 @@ const waitlistSchema = z.object({
   source: z.string().optional().default("workshop-jan-2026")
 });
 
+const downloadResourceSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  name: z.string().min(2, "Name is required"),
+  company: z.string().min(1, "Company is required"),
+  resourceId: z.string().min(1, "Resource ID is required")
+});
+
+const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; filename: string }> = {
+  "ai-anxiety-guide": {
+    title: "Navigating AI Anxiety",
+    subtitle: "A Practical Guide for Employees",
+    filename: "BuildMoat_Employee_AI_Anxiety_Guide.pdf"
+  },
+  "ai-transformation-gap": {
+    title: "The AI Transformation Gap",
+    subtitle: "Why 2026 Is the Year of Execution, Not Experiments",
+    filename: "BuildMoat_AI_Transformation_Gap_2026.pdf"
+  }
+};
+
 function escapeHtml(text: string): string {
   const map: Record<string, string> = {
     '&': '&amp;',
@@ -1263,6 +1283,149 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
       console.error("Failed to fetch product leads:", error);
       return res.status(500).json({ 
         error: "Failed to fetch product leads data" 
+      });
+    }
+  });
+
+  // Gated resource download endpoint
+  app.post("/api/download-resource", async (req, res) => {
+    try {
+      const result = downloadResourceSchema.safeParse(req.body);
+      
+      if (!result.success) {
+        return res.status(400).json({ 
+          error: result.error.errors[0]?.message || "Invalid request" 
+        });
+      }
+
+      const { email, name, company, resourceId } = result.data;
+
+      // Validate resource exists
+      const resource = DOWNLOADABLE_RESOURCES[resourceId];
+      if (!resource) {
+        return res.status(400).json({ error: "Invalid resource" });
+      }
+
+      // Save to database (using waitlist table with resource-specific source)
+      const waitlistEntry = await storage.createWaitlistEmail({ 
+        email, 
+        name, 
+        role: company, 
+        source: `download-${resourceId}` 
+      });
+      console.log(`Resource download request saved: ${email} for ${resourceId} (company: ${company})`);
+
+      // Add to Google Sheets (non-blocking)
+      appendToWaitlistSheet(email, `download-${resourceId}`, name, company).catch(err => {
+        console.error("Google Sheets append failed:", err);
+      });
+
+      // Send email with resource via SendGrid
+      try {
+        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
+
+        // Read the PDF file and convert to base64
+        const fs = await import("fs");
+        const path = await import("path");
+        
+        // Determine the PDF path based on resourceId
+        const pdfPaths: Record<string, string> = {
+          "ai-anxiety-guide": "attached_assets/BuildMoat_Employee_AI_Anxiety_Guide_1769795418536.pdf",
+          "ai-transformation-gap": "attached_assets/BuildMoat_AI_Transformation_Gap_2026_(1)_1769795602735.pdf"
+        };
+        
+        const pdfPath = path.resolve(process.cwd(), pdfPaths[resourceId]);
+        const pdfBuffer = fs.readFileSync(pdfPath);
+        const pdfBase64 = pdfBuffer.toString("base64");
+
+        // Email to user with PDF attachment
+        const userEmail = {
+          to: email,
+          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          subject: `Your Resource: ${resource.title}`,
+          text: `Hi ${name},\n\nThank you for your interest in "${resource.title}: ${resource.subtitle}".\n\nYour PDF is attached to this email.\n\nIf you have questions about AI adoption or want to learn more about how BuildMoat helps enterprise teams close the AI adoption gap, visit buildmoat.co.uk or reply to this email.\n\nBest,\nEmeka\nBuildMoat`,
+          html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <div style="border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px;">
+    <h1 style="font-size: 24px; font-weight: bold; margin: 0;">BuildMoat</h1>
+  </div>
+  
+  <p style="font-size: 16px;">Hi ${escapeHtml(name)},</p>
+  
+  <p style="font-size: 16px;">Thank you for your interest in <strong>"${escapeHtml(resource.title)}: ${escapeHtml(resource.subtitle)}"</strong>.</p>
+  
+  <p style="font-size: 16px;">Your PDF is attached to this email.</p>
+  
+  <div style="background-color: #f5f5f5; padding: 20px; margin: 30px 0;">
+    <p style="margin: 0; font-size: 14px;"><strong>Want to close the AI adoption gap at ${escapeHtml(company)}?</strong></p>
+    <p style="margin: 10px 0 0 0; font-size: 14px;">Book a free 30-minute assessment to diagnose your AI adoption challenges and get personalized recommendations.</p>
+    <a href="https://calendly.com/emekaogb/30min" style="display: inline-block; background-color: #000; color: #fff; padding: 12px 24px; text-decoration: none; margin-top: 15px; font-weight: 500;">Book Your Assessment</a>
+  </div>
+  
+  <p style="font-size: 16px;">Best,<br>Emeka<br>BuildMoat</p>
+  
+  <div style="border-top: 1px solid #e5e5e5; padding-top: 20px; margin-top: 30px;">
+    <p style="font-size: 12px; color: #666;">BuildMoat | Human infrastructure for AI adoption<br>
+    <a href="https://buildmoat.co.uk" style="color: #666;">buildmoat.co.uk</a> | <a href="mailto:hello@buildmoat.co.uk" style="color: #666;">hello@buildmoat.co.uk</a></p>
+  </div>
+</body>
+</html>`,
+          attachments: [
+            {
+              content: pdfBase64,
+              filename: resource.filename,
+              type: "application/pdf",
+              disposition: "attachment"
+            }
+          ]
+        };
+
+        // Admin notification email
+        const adminEmail = {
+          to: "hello@buildmoat.co.uk",
+          from: fromEmail,
+          subject: `[Resource Download] ${name} - ${resource.title}`,
+          text: `New resource download request:\n\nResource: ${resource.title}\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nTimestamp: ${new Date().toISOString()}`,
+          html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; padding: 20px;">
+  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Resource Download</h2>
+  <p><strong>Resource:</strong> ${escapeHtml(resource.title)}</p>
+  <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+  <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+  <p><strong>Company:</strong> ${escapeHtml(company)}</p>
+  <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
+</body>
+</html>`
+        };
+
+        await sgMail.send([userEmail, adminEmail]);
+        console.log(`Resource email sent: ${resource.title} to ${email}, notification to admin`);
+
+      } catch (emailError) {
+        console.error("Failed to send resource email:", emailError);
+        // Still return success since data was saved
+      }
+
+      return res.json({ 
+        success: true, 
+        message: "Resource sent to your email!" 
+      });
+
+    } catch (error) {
+      console.error("Download resource error:", error);
+      return res.status(500).json({ 
+        error: "Failed to process request. Please try again." 
       });
     }
   });
