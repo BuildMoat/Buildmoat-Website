@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Consumption Gap Calculator | BuildMoat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0A0E1A;
+            --bg-secondary: #111827;
+            --bg-card: #1A2235;
+            --accent-primary: #00D9FF;
+            --accent-secondary: #FF6B35;
+            --accent-warning: #FFB627;
+            --text-primary: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --border: #2D3748;
+            --shadow: rgba(0, 217, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 53, 0.03) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-primary);
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calculator-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px;
+            margin-bottom: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .form-group {
+            margin-bottom: 32px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .label-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        input[type="number"],
+        input[type="email"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: 'Manrope', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus,
+        input[type="email"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--shadow);
+        }
+
+        .input-addon {
+            position: relative;
+        }
+
+        .input-addon input {
+            padding-left: 40px;
+        }
+
+        .input-addon::before {
+            content: attr(data-prefix);
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .slider-container {
+            margin-top: 16px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--bg-secondary);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .slider-value {
+            display: inline-block;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #0099CC 100%);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Manrope', sans-serif;
+            margin-top: 16px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px var(--shadow);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 4px;
+        }
+
+        .metric-value.warning {
+            color: var(--accent-warning);
+        }
+
+        .metric-value.danger {
+            color: var(--accent-secondary);
+        }
+
+        .metric-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .intervention-panel {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+            border: 2px solid var(--accent-primary);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 32px;
+        }
+
+        .intervention-tier {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .intervention-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .intervention-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .intervention-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .action-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-icon {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+        }
+
+        .email-capture {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .email-capture h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .email-capture p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .email-form input {
+            flex: 1;
+        }
+
+        .email-form button {
+            padding: 14px 32px;
+            background: var(--accent-secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .email-form button:hover {
+            background: #FF8555;
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(0, 153, 204, 0.1) 100%);
+            border: 1px solid var(--accent-primary);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            color: var(--accent-primary);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .calculator-card {
+                padding: 32px 24px;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-tooltip {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 16px;
+            margin-left: 6px;
+            cursor: help;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">BUILDMOAT</div>
+            <h1>AI Consumption Gap Calculator</h1>
+            <p class="subtitle">Measure the delta between your AI spend and actual usage. Discover your shelfware cost and get actionable intervention recommendations.</p>
+        </div>
+
+        <div class="calculator-card">
+            <form id="calculatorForm">
+                <div class="form-group">
+                    <label>
+                        Company Name
+                        <span class="label-description">This will personalize your report</span>
+                    </label>
+                    <input type="text" id="companyName" placeholder="e.g., Acme Corp" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Total Annual AI Tool Spend
+                        <span class="label-description">Include all AI subscriptions, licenses, and platform costs</span>
+                    </label>
+                    <div class="input-addon" data-prefix="$">
+                        <input type="number" id="aiSpend" placeholder="500000" min="0" step="10000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Number of Employees with AI Tool Access
+                        <span class="label-description">Total seats purchased across all AI tools</span>
+                    </label>
+                    <input type="number" id="employeeCount" placeholder="250" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Estimated Active Usage Rate
+                        <span class="slider-value" id="usageRateDisplay">15%</span>
+                        <span class="label-description">What percentage of employees actively use AI tools weekly?</span>
+                    </label>
+                    <div class="slider-container">
+                        <input type="range" id="usageRate" min="5" max="95" value="15" step="5">
+                        <div class="slider-labels">
+                            <span>5% - Minimal</span>
+                            <span>50% - Moderate</span>
+                            <span>95% - Excellent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Number of Different AI Tools Deployed
+                        <span class="label-description">Total distinct AI platforms/tools in use</span>
+                    </label>
+                    <input type="number" id="toolCount" placeholder="8" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Primary Industry
+                        <span class="label-description">This helps us provide relevant benchmarks</span>
+                    </label>
+                    <select id="industry" required>
+                        <option value="">Select your industry</option>
+                        <option value="financial-services">Financial Services</option>
+                        <option value="technology">Technology</option>
+                        <option value="consulting">Consulting</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="retail">Retail</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="calculate-btn">Calculate Your AI Consumption Gap</button>
+            </form>
+        </div>
+
+        <div id="results" class="results">
+            <div class="results-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Shelfware Cost</div>
+                    <div class="metric-value danger" id="shelfwareCost">$0</div>
+                    <div class="metric-description">Annual spend on unused AI capacity</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Adoption Rate</div>
+                    <div class="metric-value warning" id="adoptionRate">0%</div>
+                    <div class="metric-description">Active users vs. total seats</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Tool Fragmentation</div>
+                    <div class="metric-value" id="fragmentation">Low</div>
+                    <div class="metric-description">Cross-platform complexity index</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Cost per Active User</div>
+                    <div class="metric-value" id="costPerUser">$0</div>
+                    <div class="metric-description">Real cost of actual AI adoption</div>
+                </div>
+            </div>
+
+            <div class="intervention-panel" id="interventionPanel">
+                <div class="intervention-tier" id="interventionTier">TIER 1: DIAGNOSTIC</div>
+                <h2 class="intervention-title" id="interventionTitle">Blueprint Session Recommended</h2>
+                <p class="intervention-description" id="interventionDescription"></p>
+                <div class="intervention-actions" id="interventionActions"></div>
+            </div>
+
+            <div class="email-capture">
+                <h3>Get Your Personalized Report</h3>
+                <p>Receive a detailed PDF analysis with industry benchmarks, persona-specific recommendations, and a roadmap to close your AI consumption gap.</p>
+                <form class="email-form" id="emailForm">
+                    <input type="email" id="userEmail" placeholder="your.email@company.com" required>
+                    <button type="submit">Send Report</button>
+                </form>
+                <div class="success-message" id="successMessage">
+                    ✓ Report sent! Check your inbox for your personalized AI adoption analysis.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update usage rate display
+        const usageRateSlider = document.getElementById('usageRate');
+        const usageRateDisplay = document.getElementById('usageRateDisplay');
+        
+        usageRateSlider.addEventListener('input', (e) => {
+            usageRateDisplay.textContent = e.target.value + '%';
+        });
+
+        // Calculate results
+        document.getElementById('calculatorForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const aiSpend = parseFloat(document.getElementById('aiSpend').value);
+            const employeeCount = parseInt(document.getElementById('employeeCount').value);
+            const usageRate = parseFloat(document.getElementById('usageRate').value);
+            const toolCount = parseInt(document.getElementById('toolCount').value);
+            
+            // Calculate metrics
+            const activeUsers = Math.round(employeeCount * (usageRate / 100));
+            const shelfwareCost = Math.round(aiSpend * (1 - usageRate / 100));
+            const costPerActiveUser = activeUsers > 0 ? Math.round(aiSpend / activeUsers) : 0;
+            
+            // Determine fragmentation level
+            let fragmentationLevel = 'Low';
+            let fragmentationColor = '#00D9FF';
+            if (toolCount >= 10) {
+                fragmentationLevel = 'Critical';
+                fragmentationColor = '#FF6B35';
+            } else if (toolCount >= 6) {
+                fragmentationLevel = 'High';
+                fragmentationColor = '#FFB627';
+            } else if (toolCount >= 3) {
+                fragmentationLevel = 'Moderate';
+                fragmentationColor = '#FFB627';
+            }
+            
+            // Update metric cards
+            document.getElementById('shelfwareCost').textContent = '$' + shelfwareCost.toLocaleString();
+            document.getElementById('adoptionRate').textContent = usageRate + '%';
+            document.getElementById('fragmentation').textContent = fragmentationLevel;
+            document.getElementById('fragmentation').style.color = fragmentationColor;
+            document.getElementById('costPerUser').textContent = '$' + costPerActiveUser.toLocaleString();
+            
+            // Determine intervention tier
+            let tier, title, description, actions;
+            
+            if (usageRate < 20 || shelfwareCost > aiSpend * 0.7) {
+                tier = 'TIER 3: TRANSFORMATION';
+                title = 'Full AI Transformation Program Required';
+                description = 'Your organization shows critical adoption barriers requiring comprehensive intervention. You need the full MOAT Framework implementation: Mission Alignment to connect AI to business outcomes, Organic Leadership to activate champions across functions, Authentic Engagement to build peer-to-peer learning, and Tribal Identity to create lasting community around AI adoption.';
+                actions = [
+                    '12-week transformation program (£80,000)',
+                    'Cross-platform workflow consolidation',
+                    'Vertical behavioral pilot implementation',
+                    'Participatory governance framework',
+                    'Agent governance protocols'
+                ];
+            } else if (usageRate < 40 || toolCount >= 8) {
+                tier = 'TIER 2: ACCELERATION';
+                title = 'AI Adoption Office Setup Needed';
+                description = 'You have moderate usage but significant optimization opportunities. An AI Adoption Office will centralize governance, reduce tool fragmentation, and create the community infrastructure needed to scale adoption. Focus on consolidating workflows and implementing systematic adoption practices.';
+                actions = [
+                    '8-week acceleration program (£45,000)',
+                    'Adoption office infrastructure setup',
+                    'Tool consolidation strategy',
+                    'Community governance protocols',
+                    'Middle manager activation program'
+                ];
+            } else {
+                tier = 'TIER 1: OPTIMIZATION';
+                title = 'Blueprint Session for Optimization';
+                description = 'Your adoption rate shows promise, but there are still gaps to address. A diagnostic Blueprint Session will identify specific friction points, reveal shadow AI usage patterns, and create a targeted action plan to move from 40% to 70%+ adoption through community-driven interventions.';
+                actions = [
+                    'Half-day Blueprint Session (£4,000)',
+                    'Adoption gap diagnostics',
+                    'Persona-specific friction mapping',
+                    'Quick-win community pilot design',
+                    '30-day action roadmap'
+                ];
+            }
+            
+            document.getElementById('interventionTier').textContent = tier;
+            document.getElementById('interventionTitle').textContent = title;
+            document.getElementById('interventionDescription').textContent = description;
+            
+            const actionsContainer = document.getElementById('interventionActions');
+            actionsContainer.innerHTML = '';
+            actions.forEach(action => {
+                const actionEl = document.createElement('div');
+                actionEl.className = 'action-item';
+                actionEl.innerHTML = `<div class="action-icon"></div><span>${action}</span>`;
+                actionsContainer.appendChild(actionEl);
+            });
+            
+            // Show results
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Email capture
+        document.getElementById('emailForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('userEmail').value;
+            const companyName = document.getElementById('companyName').value;
+            
+            // In production, this would send to your backend/CRM
+            console.log('Email captured:', { email, companyName });
+            
+            // Show success message
+            document.getElementById('successMessage').classList.add('show');
+            document.getElementById('emailForm').reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.remove('show');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

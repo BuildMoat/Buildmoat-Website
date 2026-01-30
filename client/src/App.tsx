@@ -30,6 +30,7 @@ import PilotWaitlist from "@/pages/PilotWaitlist";
 import AIAdoptionOffice from "@/pages/AIAdoptionOffice";
 import AgentProductionization from "@/pages/AgentProductionization";
 import AIAdoptionSprint from "@/pages/AIAdoptionSprint";
+import AIConsumptionCalculator from "@/pages/AIConsumptionCalculator";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
@@ -81,6 +82,7 @@ function Router() {
       <Route path="/ai-adoption-sprint" component={AIAdoptionSprint} />
       <Route path="/guides/ai-adoption-office" component={AIAdoptionOffice} />
       <Route path="/guides/agent-productionization" component={AgentProductionization} />
+      <Route path="/ai-consumption-calculator" component={AIConsumptionCalculator} />
       <Route component={NotFound} />
     </Switch>
   );

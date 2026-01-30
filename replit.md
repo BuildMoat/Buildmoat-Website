@@ -6,6 +6,8 @@ BuildMoat is a strategic consulting website focused on helping enterprise AI lea
 
 ## Recent Changes (January 2026)
 
+- **AI Consumption Gap Calculator**: Interactive calculator at /ai-consumption-calculator for enterprise users to measure the gap between AI spend and actual usage. Features 6 inputs (company name, AI spend, employee count, usage rate slider, tool count, industry), calculates shelfware cost, adoption rate, tool fragmentation, and cost per active user. Provides tiered intervention recommendations (Tier 1: Optimization, Tier 2: Acceleration, Tier 3: Transformation). Includes email report capture with SendGrid delivery and Google Sheets integration.
+- **Gated Downloads**: Free downloadable resources (AI Anxiety Guide, AI Transformation Gap ebook) now gated with name/email/company form. PDFs sent via email with attachments, leads saved to database and Google Sheets.
 - **Branding Update**: Changed "Build Moat" to "BuildMoat" site-wide (navigation, footer, legal pages, meta tags)
 - **Footer Updates**: New slogan "Human infrastructure for AI adoption", updated newsletter subtitle, removed "Strategic defensibility through community"
 - **FAQ Page Rewrite**: Complete rewrite with 19 new questions covering AI adoption, human infrastructure, MOAT Framework, services, pricing
@@ -60,6 +62,8 @@ The system includes a full authentication system with bcrypt hashing, Express se
 -   **Product Assessment**: A 20-question assessment for product managers to evaluate AI commoditization risk, including lead capture and score-based email delivery.
 -   **Workshop Waitlist**: Waitlist signup at /workshop for BuildMoat Workshop (January 2026) with name, email, and role fields. Uses default black/white theme for brand consistency, personalized confirmation emails, database storage, and Google Sheets integration.
 -   **30-Day Pilot Waitlist**: Comprehensive waitlist signup at /30-day-pilot for 30-Day AI Adoption Pilot (January 2026) with name, email, and company fields. Features 8 sections including 4-week timeline, comparison table, deliverables, and audience fit criteria. Default black/white theme for brand consistency.
+-   **AI Consumption Gap Calculator**: Interactive calculator at /ai-consumption-calculator for measuring AI spend vs. usage gap. Calculates shelfware cost, adoption rate, tool fragmentation, and cost per active user. Provides tiered intervention recommendations with email report delivery.
+-   **Gated Downloads**: Free downloadable PDFs (AI Anxiety Guide, AI Transformation Gap) gated with lead capture form. Resources sent via email with PDF attachments.
 
 ## External Dependencies
 

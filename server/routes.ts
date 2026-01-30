@@ -37,6 +37,30 @@ const downloadResourceSchema = z.object({
   resourceId: z.string().min(1, "Resource ID is required")
 });
 
+const calculatorReportSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  formData: z.object({
+    companyName: z.string().min(2, "Company name is required"),
+    aiSpend: z.number().min(0, "AI spend must be positive"),
+    employeeCount: z.number().min(1, "Employee count is required"),
+    usageRate: z.number().min(5).max(95),
+    toolCount: z.number().min(1, "Tool count is required"),
+    industry: z.string().min(1, "Industry is required")
+  }),
+  results: z.object({
+    shelfwareCost: z.number(),
+    adoptionRate: z.number(),
+    costPerActiveUser: z.number(),
+    fragmentation: z.string(),
+    fragmentationColor: z.string(),
+    tier: z.number(),
+    tierLabel: z.string(),
+    tierTitle: z.string(),
+    tierDescription: z.string(),
+    tierActions: z.array(z.string())
+  })
+});
+
 const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; filename: string }> = {
   "ai-anxiety-guide": {
     title: "Navigating AI Anxiety",
@@ -1435,6 +1459,182 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
 
     } catch (error) {
       console.error("Download resource error:", error);
+      return res.status(500).json({ 
+        error: "Failed to process request. Please try again." 
+      });
+    }
+  });
+
+  // AI Consumption Gap Calculator report endpoint
+  app.post("/api/calculator-report", async (req, res) => {
+    try {
+      const validationResult = calculatorReportSchema.safeParse(req.body);
+      
+      if (!validationResult.success) {
+        return res.status(400).json({ 
+          error: validationResult.error.errors[0]?.message || "Invalid request" 
+        });
+      }
+
+      const { email, formData, results } = validationResult.data;
+
+      // Save to database using waitlist table with calculator-specific source
+      await storage.createWaitlistEmail({
+        email,
+        name: formData.companyName,
+        role: `${formData.industry} | ${formData.employeeCount} employees`,
+        source: "calculator-report"
+      });
+      console.log(`Calculator report request saved: ${email} for ${formData.companyName}`);
+
+      // Add to Google Sheets
+      try {
+        await appendToWaitlistSheet(email, formData.companyName, `${formData.industry} | ${formData.employeeCount} employees`);
+        console.log(`Added ${email} to Google Sheet (calculator)`);
+      } catch (sheetError) {
+        console.error("Failed to add to Google Sheet:", sheetError);
+      }
+
+      // Send email with calculator report via SendGrid
+      try {
+        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
+
+        const formatCurrency = (amount: number) => {
+          return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            maximumFractionDigits: 0
+          }).format(amount);
+        };
+
+        // Email to user with report
+        const userEmail = {
+          to: email,
+          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          subject: `Your AI Consumption Gap Analysis - ${formData.companyName}`,
+          text: `Hi,\n\nThank you for using the AI Consumption Gap Calculator.\n\nYour Results for ${formData.companyName}:\n- Shelfware Cost: ${formatCurrency(results.shelfwareCost)}\n- Adoption Rate: ${results.adoptionRate}%\n- Tool Fragmentation: ${results.fragmentation}\n- Cost per Active User: ${formatCurrency(results.costPerActiveUser)}\n\nRecommendation: ${results.tierTitle}\n\n${results.tierDescription}\n\nNext Steps:\n${results.tierActions.map((a: string) => `- ${a}`).join('\n')}\n\nBook a free 30-minute assessment to discuss your results: https://calendly.com/emekaogb/30min\n\nBest,\nEmeka\nBuildMoat`,
+          html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <div style="border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px;">
+    <h1 style="font-size: 24px; font-weight: bold; margin: 0;">BuildMoat</h1>
+  </div>
+  
+  <h2 style="font-size: 28px; margin-bottom: 10px;">AI Consumption Gap Analysis</h2>
+  <p style="font-size: 16px; color: #666; margin-bottom: 30px;">${escapeHtml(formData.companyName)}</p>
+  
+  <div style="background-color: #f5f5f5; padding: 24px; margin-bottom: 30px;">
+    <h3 style="font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 20px;">Your Results</h3>
+    
+    <div style="display: grid; gap: 16px;">
+      <div style="background: white; padding: 16px; border-left: 4px solid #dc2626;">
+        <p style="font-size: 12px; color: #666; margin: 0 0 4px 0; text-transform: uppercase;">Shelfware Cost</p>
+        <p style="font-size: 28px; font-weight: bold; color: #dc2626; margin: 0;">${formatCurrency(results.shelfwareCost)}</p>
+      </div>
+      
+      <div style="background: white; padding: 16px; border-left: 4px solid #ea580c;">
+        <p style="font-size: 12px; color: #666; margin: 0 0 4px 0; text-transform: uppercase;">Adoption Rate</p>
+        <p style="font-size: 28px; font-weight: bold; color: #ea580c; margin: 0;">${results.adoptionRate}%</p>
+      </div>
+      
+      <div style="background: white; padding: 16px; border-left: 4px solid #000;">
+        <p style="font-size: 12px; color: #666; margin: 0 0 4px 0; text-transform: uppercase;">Tool Fragmentation</p>
+        <p style="font-size: 28px; font-weight: bold; margin: 0;">${escapeHtml(results.fragmentation)}</p>
+      </div>
+      
+      <div style="background: white; padding: 16px; border-left: 4px solid #000;">
+        <p style="font-size: 12px; color: #666; margin: 0 0 4px 0; text-transform: uppercase;">Cost per Active User</p>
+        <p style="font-size: 28px; font-weight: bold; margin: 0;">${formatCurrency(results.costPerActiveUser)}</p>
+      </div>
+    </div>
+  </div>
+  
+  <div style="border: 2px solid #000; padding: 24px; margin-bottom: 30px;">
+    <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #666; margin-bottom: 8px;">${escapeHtml(results.tierLabel)}</p>
+    <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 16px;">${escapeHtml(results.tierTitle)}</h3>
+    <p style="color: #666; margin-bottom: 20px;">${escapeHtml(results.tierDescription)}</p>
+    
+    <p style="font-weight: 600; margin-bottom: 12px;">Recommended Actions:</p>
+    <ul style="margin: 0; padding-left: 20px;">
+      ${results.tierActions.map((action: string) => `<li style="margin-bottom: 8px;">${escapeHtml(action)}</li>`).join('')}
+    </ul>
+  </div>
+  
+  <div style="background-color: #000; color: #fff; padding: 24px; text-align: center; margin-bottom: 30px;">
+    <h3 style="margin: 0 0 12px 0;">Ready to close your adoption gap?</h3>
+    <p style="margin: 0 0 20px 0; color: #ccc;">Book a free 30-minute assessment to discuss your results.</p>
+    <a href="https://calendly.com/emekaogb/30min" style="display: inline-block; background-color: #fff; color: #000; padding: 12px 24px; text-decoration: none; font-weight: 600;">Book Your Assessment</a>
+  </div>
+  
+  <p style="font-size: 16px;">Best,<br>Emeka<br>BuildMoat</p>
+  
+  <div style="border-top: 1px solid #e5e5e5; padding-top: 20px; margin-top: 30px;">
+    <p style="font-size: 12px; color: #666;">BuildMoat | Human infrastructure for AI adoption<br>
+    <a href="https://buildmoat.co.uk" style="color: #666;">buildmoat.co.uk</a> | <a href="mailto:hello@buildmoat.co.uk" style="color: #666;">hello@buildmoat.co.uk</a></p>
+  </div>
+</body>
+</html>
+          `
+        };
+
+        // Admin notification email
+        const adminEmail = {
+          to: "hello@buildmoat.co.uk",
+          from: { email: fromEmail, name: "BuildMoat System" },
+          subject: `Calculator Report Request: ${formData.companyName}`,
+          text: `New calculator report request:\n\nCompany: ${formData.companyName}\nEmail: ${email}\nIndustry: ${formData.industry}\nAI Spend: ${formatCurrency(formData.aiSpend)}\nEmployees: ${formData.employeeCount}\nUsage Rate: ${formData.usageRate}%\nTools: ${formData.toolCount}\n\nResults:\n- Shelfware Cost: ${formatCurrency(results.shelfwareCost)}\n- Adoption Rate: ${results.adoptionRate}%\n- Fragmentation: ${results.fragmentation}\n- Cost per User: ${formatCurrency(results.costPerActiveUser)}\n- Tier: ${results.tierLabel}`,
+          html: `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; padding: 20px;">
+  <h2 style="margin-bottom: 20px;">New Calculator Report Request</h2>
+  
+  <table style="border-collapse: collapse; width: 100%; max-width: 500px;">
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Company</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(formData.companyName)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Email</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(email)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Industry</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(formData.industry)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>AI Spend</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formatCurrency(formData.aiSpend)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Employees</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formData.employeeCount}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Usage Rate</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formData.usageRate}%</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Tools</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formData.toolCount}</td></tr>
+  </table>
+  
+  <h3 style="margin-top: 30px;">Results</h3>
+  <table style="border-collapse: collapse; width: 100%; max-width: 500px;">
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Shelfware Cost</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee; color: #dc2626;">${formatCurrency(results.shelfwareCost)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Adoption Rate</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${results.adoptionRate}%</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Fragmentation</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(results.fragmentation)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Cost per User</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formatCurrency(results.costPerActiveUser)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Tier</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(results.tierLabel)}</td></tr>
+  </table>
+</body>
+</html>
+          `
+        };
+
+        await sgMail.send([userEmail, adminEmail]);
+        console.log(`Calculator report sent to ${email}, notification to admin`);
+
+      } catch (emailError) {
+        console.error("Failed to send calculator report email:", emailError);
+        return res.status(500).json({ 
+          error: "Failed to send report. Please try again or contact support." 
+        });
+      }
+
+      return res.json({ 
+        success: true, 
+        message: "Report sent to your email!" 
+      });
+
+    } catch (error) {
+      console.error("Calculator report error:", error);
       return res.status(500).json({ 
         error: "Failed to process request. Please try again." 
       });

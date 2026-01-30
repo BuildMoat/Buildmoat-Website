@@ -9,6 +9,14 @@ import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 const resources = [
   {
+    title: "AI Consumption Gap Calculator",
+    description: "Measure the gap between your AI spend and actual usage. Get personalized intervention recommendations.",
+    link: "/ai-consumption-calculator",
+    isExternal: false,
+    icon: TrendingUp,
+    available: true
+  },
+  {
     title: "AI Defensibility Assessment",
     description: "Measure your business exposure to AI commoditisation and discover how to build a moat in the AI era.",
     link: "/assessment",
