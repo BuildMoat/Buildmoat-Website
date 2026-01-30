@@ -2,7 +2,9 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare, Building2 } from "lucide-react";
+import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare, Building2, Download, Heart, TrendingUp } from "lucide-react";
+import aiAnxietyGuide from '@assets/BuildMoat_Employee_AI_Anxiety_Guide_1769795418536.pdf';
+import aiTransformationGap from '@assets/BuildMoat_AI_Transformation_Gap_2026_(1)_1769795602735.pdf';
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 const resources = [
@@ -52,6 +54,23 @@ const guides = [
     description: "A board-level perspective on scaling AI agents safely, credibly, and at pace. Why agent productionization is a leadership challenge, not a software problem.",
     link: "/guides/agent-productionization",
     icon: ClipboardCheck
+  }
+];
+
+const downloadables = [
+  {
+    title: "Navigating AI Anxiety",
+    subtitle: "A Practical Guide for Employees",
+    description: "If you're feeling anxious about how AI might change your work, your role, or your career, this guide will help you understand what you're experiencing, where to get support, and how to navigate this transition.",
+    file: aiAnxietyGuide,
+    icon: Heart
+  },
+  {
+    title: "The AI Transformation Gap",
+    subtitle: "Why 2026 Is the Year of Execution, Not Experiments",
+    description: "Research shows 72% of organizations have adopted AI, but only 6% report significant impact. This ebook explains why this transformation gap exists and how to close it with the AI Adoption Office.",
+    file: aiTransformationGap,
+    icon: TrendingUp
   }
 ];
 
@@ -251,8 +270,59 @@ export default function Resources() {
         </div>
       </section>
 
-      {/* Site Pages Section */}
+      {/* Downloadable Resources Section */}
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+              DOWNLOADS
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
+              Free Resources
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {downloadables.map((item, index) => {
+              const IconComponent = item.icon;
+              
+              return (
+                <a 
+                  key={index} 
+                  href={item.file} 
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                  data-testid={`link-download-${index}`}
+                >
+                  <div className="bg-muted/30 p-8 hover-elevate h-full">
+                    <div className="flex items-start gap-4">
+                      <div className="bg-foreground text-background p-3 flex-shrink-0">
+                        <IconComponent className="w-6 h-6" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-xl font-bold mb-1">{item.title}</h3>
+                        <p className="text-sm text-muted-foreground mb-3">{item.subtitle}</p>
+                        <p className="text-muted-foreground mb-4">
+                          {item.description}
+                        </p>
+                        <div className="flex items-center gap-2 font-medium group">
+                          <Download className="w-4 h-4" />
+                          <span>Download PDF</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Site Pages Section */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
             <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
