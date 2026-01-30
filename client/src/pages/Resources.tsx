@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield } from "lucide-react";
+import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
@@ -117,57 +117,6 @@ const personaGuides = [
     subtitle: "From Prohibition to Participatory Governance",
     description: "PII panic, EU AI Act ambiguity, shadow AI underground, accountability vacuum, risk theater—and how community solves each one.",
     icon: Shield
-  }
-];
-
-const pages = [
-  {
-    title: "Home",
-    description: "Learn how we build human infrastructure that closes the AI adoption gap.",
-    link: "/",
-    icon: Users
-  },
-  {
-    title: "About Us",
-    description: "Meet our team and learn about our mission, values, and approach.",
-    link: "/about",
-    icon: Users
-  },
-  {
-    title: "Services",
-    description: "Explore our AI adoption services from assessments to full transformation programs.",
-    link: "/services",
-    icon: Briefcase
-  },
-  {
-    title: "The MOAT Framework",
-    description: "The methodology that turns 15% AI usage into 75% through human infrastructure.",
-    link: "/moat-framework",
-    icon: Book
-  },
-  {
-    title: "30-Day Pilot",
-    description: "Join the waitlist for our 30-Day AI Adoption Pilot program.",
-    link: "/30-day-pilot",
-    icon: ClipboardCheck
-  },
-  {
-    title: "Workshop",
-    description: "Sign up for our BuildMoat Workshop on AI adoption.",
-    link: "/workshop",
-    icon: Users
-  },
-  {
-    title: "FAQ",
-    description: "Answers to frequently asked questions about BuildMoat and the MOAT Framework.",
-    link: "/faq",
-    icon: HelpCircle
-  },
-  {
-    title: "Contact",
-    description: "Get in touch with our team to discuss your AI adoption challenges.",
-    link: "/contact",
-    icon: MessageSquare
   }
 ];
 
@@ -424,42 +373,6 @@ export default function Resources() {
                     </div>
                   </div>
                 </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Site Pages Section */}
-      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-16">
-            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
-              EXPLORE
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
-              Site Pages
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pages.map((page, index) => {
-              const IconComponent = page.icon;
-              
-              return (
-                <Link key={index} href={page.link} data-testid={`link-page-${index}`}>
-                  <div className="bg-background p-6 hover-elevate h-full">
-                    <IconComponent className="w-6 h-6 mb-4 text-muted-foreground" />
-                    <h3 className="text-lg font-bold mb-2">{page.title}</h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      {page.description}
-                    </p>
-                    <div className="flex items-center gap-1 text-sm font-medium group">
-                      <span>Visit</span>
-                      <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
-                    </div>
-                  </div>
-                </Link>
               );
             })}
           </div>
