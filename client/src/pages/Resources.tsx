@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare, Building2, Download, Heart, TrendingUp } from "lucide-react";
+import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
@@ -79,6 +79,44 @@ const downloadables = [
     subtitle: "Why 2026 Is the Year of Execution, Not Experiments",
     description: "Research shows 72% of organizations have adopted AI, but only 6% report significant impact. This ebook explains why this transformation gap exists and how to close it with the AI Adoption Office.",
     icon: TrendingUp
+  }
+];
+
+const personaGuides = [
+  {
+    id: "persona-head-of-ai",
+    title: "Head of AI",
+    subtitle: "From Shelfware Shame to Strategic Success",
+    description: "Shelfware shame, pilot purgatory, tool fragmentation, executive skepticism, middle manager freeze—and how community solves each one.",
+    icon: UserCog
+  },
+  {
+    id: "persona-change-director",
+    title: "Change Director",
+    subtitle: "Breaking Through Culture Inertia",
+    description: "Culture inertia, engagement theater, competing priorities, measurement ambiguity, invisible adoption—and how community solves each one.",
+    icon: RefreshCcw
+  },
+  {
+    id: "persona-vp-operations",
+    title: "VP Operations",
+    subtitle: "From Error Liability to Controlled Acceleration",
+    description: "Error liability, black box anxiety, process integration chaos, shadow AI proliferation, scaling inconsistency—and how community solves each one.",
+    icon: Settings
+  },
+  {
+    id: "persona-head-of-innovation",
+    title: "Head of Innovation",
+    subtitle: "Escaping Pilot Purgatory",
+    description: "Pilot purgatory, business unit skepticism, scale handoff failures, resource competition, metrics misalignment—and how community solves each one.",
+    icon: Lightbulb
+  },
+  {
+    id: "persona-risk-compliance",
+    title: "Risk & Compliance Lead",
+    subtitle: "From Prohibition to Participatory Governance",
+    description: "PII panic, EU AI Act ambiguity, shadow AI underground, accountability vacuum, risk theater—and how community solves each one.",
+    icon: Shield
   }
 ];
 
@@ -341,8 +379,59 @@ export default function Resources() {
         </div>
       </section>
 
-      {/* Site Pages Section */}
+      {/* Persona Pain Point Libraries Section */}
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+              PERSONA GUIDES
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-4">
+              Pain Point Libraries
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl">
+              One-pagers for each key persona, capturing the 5 blockers they face and how community-driven AI adoption solves each one.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {personaGuides.map((item, index) => {
+              const IconComponent = item.icon;
+              
+              return (
+                <button 
+                  key={index} 
+                  onClick={() => handleDownloadClick(item.id, item.title)}
+                  className="block text-left w-full"
+                  data-testid={`button-persona-${index}`}
+                >
+                  <div className="bg-background p-6 hover-elevate h-full">
+                    <div className="flex items-start gap-4">
+                      <div className="bg-foreground text-background p-3 flex-shrink-0">
+                        <IconComponent className="w-5 h-5" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-lg font-bold mb-1">{item.title}</h3>
+                        <p className="text-sm text-muted-foreground mb-2">{item.subtitle}</p>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          {item.description}
+                        </p>
+                        <div className="flex items-center gap-2 text-sm font-medium group">
+                          <Download className="w-4 h-4" />
+                          <span>Get Free PDF</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Site Pages Section */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
             <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">

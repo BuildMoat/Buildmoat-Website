@@ -7,7 +7,8 @@ BuildMoat is a strategic consulting website focused on helping enterprise AI lea
 ## Recent Changes (January 2026)
 
 - **AI Consumption Gap Calculator**: Interactive calculator at /ai-consumption-calculator for enterprise users to measure the gap between AI spend and actual usage. Features 6 inputs (company name, AI spend, employee count, usage rate slider, tool count, industry), calculates shelfware cost, adoption rate, tool fragmentation, and cost per active user. Provides tiered intervention recommendations (Tier 1: Optimization, Tier 2: Acceleration, Tier 3: Transformation). Includes email report capture with SendGrid delivery and Google Sheets integration.
-- **Gated Downloads**: Free downloadable resources (AI Anxiety Guide, AI Transformation Gap ebook) now gated with name/email/company form. PDFs sent via email with attachments, leads saved to database and Google Sheets.
+- **Gated Downloads**: Free downloadable resources (AI Anxiety Guide, AI Transformation Gap ebook, 5 Persona Pain Point Libraries) now gated with name/email/company form. PDFs sent via email with attachments, leads saved to database and Google Sheets.
+- **Persona Pain Point Libraries**: 5 one-pager guides for key personas (Head of AI, Change Director, VP Operations, Head of Innovation, Risk & Compliance Lead) capturing the 5 blockers they face and how community solves each one.
 - **Branding Update**: Changed "Build Moat" to "BuildMoat" site-wide (navigation, footer, legal pages, meta tags)
 - **Footer Updates**: New slogan "Human infrastructure for AI adoption", updated newsletter subtitle, removed "Strategic defensibility through community"
 - **FAQ Page Rewrite**: Complete rewrite with 19 new questions covering AI adoption, human infrastructure, MOAT Framework, services, pricing

@@ -71,6 +71,31 @@ const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; 
     title: "The AI Transformation Gap",
     subtitle: "Why 2026 Is the Year of Execution, Not Experiments",
     filename: "BuildMoat_AI_Transformation_Gap_2026.pdf"
+  },
+  "persona-head-of-ai": {
+    title: "Head of AI Pain Points",
+    subtitle: "From Shelfware Shame to Strategic Success",
+    filename: "BuildMoat_Persona_Head_of_AI.pdf"
+  },
+  "persona-change-director": {
+    title: "Change Director Pain Points",
+    subtitle: "Breaking Through Culture Inertia",
+    filename: "BuildMoat_Persona_Change_Director.pdf"
+  },
+  "persona-vp-operations": {
+    title: "VP Operations Pain Points",
+    subtitle: "From Error Liability to Controlled Acceleration",
+    filename: "BuildMoat_Persona_VP_Operations.pdf"
+  },
+  "persona-head-of-innovation": {
+    title: "Head of Innovation Pain Points",
+    subtitle: "Escaping Pilot Purgatory",
+    filename: "BuildMoat_Persona_Head_of_Innovation.pdf"
+  },
+  "persona-risk-compliance": {
+    title: "Risk & Compliance Lead Pain Points",
+    subtitle: "From Prohibition to Participatory Governance",
+    filename: "BuildMoat_Persona_Risk_Compliance_Lead.pdf"
   }
 };
 
