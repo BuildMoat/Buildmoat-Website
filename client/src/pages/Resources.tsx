@@ -1,10 +1,10 @@
+import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Users, Briefcase, HelpCircle, MessageSquare, Building2, Download, Heart, TrendingUp } from "lucide-react";
-import aiAnxietyGuide from '@assets/BuildMoat_Employee_AI_Anxiety_Guide_1769795418536.pdf';
-import aiTransformationGap from '@assets/BuildMoat_AI_Transformation_Gap_2026_(1)_1769795602735.pdf';
+import DownloadGateModal from "@/components/DownloadGateModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 const resources = [
@@ -59,17 +59,17 @@ const guides = [
 
 const downloadables = [
   {
+    id: "ai-anxiety-guide",
     title: "Navigating AI Anxiety",
     subtitle: "A Practical Guide for Employees",
     description: "If you're feeling anxious about how AI might change your work, your role, or your career, this guide will help you understand what you're experiencing, where to get support, and how to navigate this transition.",
-    file: aiAnxietyGuide,
     icon: Heart
   },
   {
+    id: "ai-transformation-gap",
     title: "The AI Transformation Gap",
     subtitle: "Why 2026 Is the Year of Execution, Not Experiments",
     description: "Research shows 72% of organizations have adopted AI, but only 6% report significant impact. This ebook explains why this transformation gap exists and how to close it with the AI Adoption Office.",
-    file: aiTransformationGap,
     icon: TrendingUp
   }
 ];
@@ -126,9 +126,24 @@ const pages = [
 ];
 
 export default function Resources() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedResource, setSelectedResource] = useState<{ id: string; title: string } | null>(null);
+
+  const handleDownloadClick = (resourceId: string, resourceTitle: string) => {
+    setSelectedResource({ id: resourceId, title: resourceTitle });
+    setModalOpen(true);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      
+      <DownloadGateModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        resourceTitle={selectedResource?.title || ""}
+        resourceId={selectedResource?.id || ""}
+      />
       
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-end">
@@ -287,14 +302,11 @@ export default function Resources() {
               const IconComponent = item.icon;
               
               return (
-                <a 
+                <button 
                   key={index} 
-                  href={item.file} 
-                  download
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block"
-                  data-testid={`link-download-${index}`}
+                  onClick={() => handleDownloadClick(item.id, item.title)}
+                  className="block text-left w-full"
+                  data-testid={`button-download-${index}`}
                 >
                   <div className="bg-muted/30 p-8 hover-elevate h-full">
                     <div className="flex items-start gap-4">
@@ -309,12 +321,12 @@ export default function Resources() {
                         </p>
                         <div className="flex items-center gap-2 font-medium group">
                           <Download className="w-4 h-4" />
-                          <span>Download PDF</span>
+                          <span>Get Free PDF</span>
                         </div>
                       </div>
                     </div>
                   </div>
-                </a>
+                </button>
               );
             })}
           </div>
