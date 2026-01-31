@@ -96,6 +96,11 @@ const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; 
     title: "Risk & Compliance Lead Pain Points",
     subtitle: "From Prohibition to Participatory Governance",
     filename: "BuildMoat_Persona_Risk_Compliance_Lead.pdf"
+  },
+  "agent-governance-checklist": {
+    title: "AI Agent Governance Checklist",
+    subtitle: "20-Point Audit for AI Agent Deployment Readiness",
+    filename: "agent-governance-checklist.pdf"
   }
 };
 
@@ -1380,7 +1385,13 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         // Determine the PDF path based on resourceId
         const pdfPaths: Record<string, string> = {
           "ai-anxiety-guide": "attached_assets/BuildMoat_Employee_AI_Anxiety_Guide_1769795418536.pdf",
-          "ai-transformation-gap": "attached_assets/BuildMoat_AI_Transformation_Gap_2026_(1)_1769795602735.pdf"
+          "ai-transformation-gap": "attached_assets/BuildMoat_AI_Transformation_Gap_2026_(1)_1769795602735.pdf",
+          "persona-head-of-ai": "attached_assets/BuildMoat_Persona_Head_of_AI.pdf",
+          "persona-change-director": "attached_assets/BuildMoat_Persona_Change_Director.pdf",
+          "persona-vp-operations": "attached_assets/BuildMoat_Persona_VP_Operations.pdf",
+          "persona-head-of-innovation": "attached_assets/BuildMoat_Persona_Head_of_Innovation.pdf",
+          "persona-risk-compliance": "attached_assets/BuildMoat_Persona_Risk_Compliance_Lead.pdf",
+          "agent-governance-checklist": "attached_assets/agent-governance-checklist.pdf"
         };
         
         const pdfPath = path.resolve(process.cwd(), pdfPaths[resourceId]);

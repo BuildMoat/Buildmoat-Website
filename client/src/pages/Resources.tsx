@@ -79,6 +79,13 @@ const downloadables = [
     subtitle: "Why 2026 Is the Year of Execution, Not Experiments",
     description: "Research shows 72% of organizations have adopted AI, but only 6% report significant impact. This ebook explains why this transformation gap exists and how to close it with the AI Adoption Office.",
     icon: TrendingUp
+  },
+  {
+    id: "agent-governance-checklist",
+    title: "AI Agent Governance Checklist",
+    subtitle: "20-Point Audit for AI Agent Deployment Readiness",
+    description: "A comprehensive 20-point checklist covering data privacy, EU AI Act compliance, error accountability, operational governance, and community governance for safe AI agent deployment.",
+    icon: ClipboardCheck
   }
 ];
 
