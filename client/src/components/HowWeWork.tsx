@@ -1,6 +1,3 @@
-import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
 
 export default function HowWeWork() {
   const framework = [
@@ -59,22 +56,10 @@ export default function HowWeWork() {
           ))}
         </div>
         
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 pt-12 border-t border-foreground/10">
+        <div className="pt-12 border-t border-foreground/10">
           <p className="text-2xl md:text-3xl font-bold" data-testid="text-howwework-result">
             Result: 15% → 75% daily usage in 90-180 days.
           </p>
-          
-          <Link href="/framework">
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="font-medium group"
-              data-testid="button-download-framework"
-            >
-              Download Framework
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </Link>
         </div>
       </div>
     </section>
