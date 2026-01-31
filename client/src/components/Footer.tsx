@@ -157,16 +157,16 @@ export default function Footer() {
           <div>
             <p className="text-sm uppercase tracking-widest mb-6 font-medium">Resources</p>
             <div className="space-y-3">
-              <Link href="/assessment" data-testid="link-footer-assessment">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">AI Defensibility Assessment</p>
+              <Link href="/ai-consumption-calculator" data-testid="link-footer-calculator">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">AI Consumption Calculator</p>
               </Link>
               <br />
-              <Link href="/product-assessment" data-testid="link-footer-product-assessment">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">AI Product Readiness Assessment</p>
+              <Link href="/guides/ai-adoption-office" data-testid="link-footer-adoption-office">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">AI Adoption Office</p>
               </Link>
               <br />
               <a href="https://buildmoat.beehiiv.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-newsletter">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">The BuildMoat Newsletter</p>
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">BuildMoat Newsletter</p>
               </a>
             </div>
           </div>
