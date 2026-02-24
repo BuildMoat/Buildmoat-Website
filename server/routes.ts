@@ -1718,7 +1718,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         const apiKey = process.env.BEEHIIV_API_KEY;
         const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
         if (apiKey && publicationId) {
-          await fetch(`https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`, {
+          const beehiivRes = await fetch(`https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -1738,7 +1738,14 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
               ],
             }),
           });
-          console.log(`Beehiiv subscription added for ${data.email}`);
+          const beehiivData = await beehiivRes.json();
+          if (beehiivRes.ok) {
+            console.log(`Beehiiv subscription added for ${data.email}:`, JSON.stringify(beehiivData));
+          } else {
+            console.error(`Beehiiv API error (${beehiivRes.status}) for ${data.email}:`, JSON.stringify(beehiivData));
+          }
+        } else {
+          console.warn("Beehiiv API key or publication ID not configured");
         }
       } catch (beehiivError) {
         console.error("Beehiiv subscription failed:", beehiivError);
