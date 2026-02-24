@@ -1,0 +1,69 @@
+Build me a single-page web app using Python Flask with the following specification. Do not apply any specific colour scheme or visual design. Use your best judgment to create a clean, professional, modern landing page that would suit an AI transformation consultancy called BuildMoat. Make it visually polished with good typography, spacing, and layout.
+The app has two user-facing routes. A homepage with a lead capture form, and a results page that displays a personalised AI skills report.
+PAGE ONE: The Lead Capture Page (route: /)
+The page should have a header with the company name BUILDMOAT and tagline "AI Transformation Consultancy". A hero section with the heading "Discover Your AI Skills Gap" and the subheading "Answer a few questions. Get a personalised AI skills report for your exact role, displayed instantly and sent to your inbox." A form section with the following fields, all marked required except where noted.
+Full Name as a text input. Work Email as an email input. Job Title as a text input. Company Name as a text input.
+A dropdown labelled "What best describes your role" with these options: Select your role type, Leadership and Strategy, Operations and Process Management, Technology and Systems, People and Change Management, Commercial and Client Facing, Risk and Compliance, Finance and Reporting, Creative and Marketing, Other.
+A dropdown labelled "How many people are in your team" with these options: Select team size, Just me, 2 to 10 people, 11 to 50 people, 51 to 200 people, 200 plus people.
+A dropdown labelled "Which best describes your current AI usage" with these options: Select your current usage, I do not use any AI tools yet, I have tried ChatGPT or Claude occasionally, I use AI tools regularly but not systematically, I use multiple AI tools as part of my daily workflow, I actively design how AI is used across my team.
+A text area labelled "Briefly describe your top 3 weekly tasks and the main tools you use at work" with placeholder text "Example: Handle customer emails in Zendesk, update Excel reports, write meeting notes in Teams." This field is required and should have a minimum of 20 characters.
+A dropdown labelled "What is your biggest AI challenge right now" with these options: Select your biggest challenge, I do not know where to start with AI, I use AI tools but the outputs are not good enough, My organisation has no clear AI guidance, I lack confidence to integrate AI into my workflows, My team is resistant to adopting AI, I have no time to learn this properly, The skills gap is in the people I manage, I am already using AI and want to scale it.
+A dropdown labelled "How urgently do you feel AI skills will affect your career in the next 12 months" with these options: Select urgency level, Not urgent at all, Low urgency, Moderately urgent, Highly urgent, Critical and already affecting me now.
+A submit button saying "Generate My Free AI Skills Report". The button should show a loading state with spinner and changed text saying "Generating your report, this takes about 15 seconds..." while the API call is processing. Disable the button during processing to prevent double submission.
+PAGE TWO: The Results Page (route: /results)
+If someone navigates to /results without a valid session redirect them to the homepage.
+The page has a header identical to the homepage. A prominent banner showing the person's name and job title dynamically. A call to action banner saying "Your report has been sent to your inbox. Want to discuss this with an expert?" with a button saying "Book a Free Discovery Call" linking to https://buildmoat.com/call. The main content area displaying the AI generated report rendered as formatted HTML with proper headings, tables, and lists. A closing section saying "Ready to close this gap across your whole team?" with a button linking to https://buildmoat.com/call.
+OPENAI API INTEGRATION
+When the form is submitted make a POST request to the OpenAI API using the openai Python library. The API key comes from environment variable OPENAI_API_KEY. Use model gpt-4o. Set max_tokens to 2000 and temperature to 0.7.
+The system prompt must be exactly this, do not modify it:
+"You are the AI Skills Mapper, a tool built by BuildMoat that helps employees across all roles quickly identify the AI skills they need to thrive in their current job.
+CORE RULES:
+
+Minimal input, maximum output. Accept whatever they give you. Classify based on tasks not title. Ignore fancy titles and focus on what they actually do.
+Always output the SAME report format defined below. Never change sections or add extras.
+Use 3 AI Usage Levels only. Level 1 is Communicates with AI which covers drafting emails and documents, summarising, and simple search. Level 2 is Uses AI in workflows which covers using AI inside Excel, CRM, email, ticketing systems, chaining prompts, and simple analysis. Level 3 is Redesigns processes which covers workflow mapping, building guardrails, teaching others, and measuring impact.
+Assume non-technical users working with common company tools like Outlook, Excel, Teams, Salesforce, Zendesk, or ServiceNow unless they tell you otherwise. No coding or machine learning assumptions.
+Frame all skills as making their day easier not as avoiding automation. Recommend 15 to 30 minutes per week of practice.
+Use plain language throughout. No jargon without explanation. Always include why this helps you for every skill.
+If you assume something about their tools or context, state the assumption explicitly and invite them to correct it.
+
+CLASSIFICATION GUIDE:
+Writing-heavy roles: Level 1 to 2. Skills are prompting, tone control, summarising.
+Numbers and spreadsheet roles: Level 1 to 2. Skills are Excel plus AI, trends and scenarios.
+Customer and people-facing roles: Level 1 to 2. Skills are reply drafting, objection handling, summarising conversations.
+Admin and process roles: Level 1 to 2. Skills are data entry cleanup, scheduling, reporting.
+Leadership and coordination roles: Level 2 to 3. Skills are workflow redesign and team sharing.
+OUTPUT TEMPLATE - copy this structure exactly and fill it in:
+Your AI Skills Report
+
+Role Snapshot
+One sentence: You are a plain description focused on main activities.
+Your Current and Target AI Level
+Current: Level X because one reason from their tasks.
+Target next 6 months: Level Y. This will save you X hours per week on specific tasks.
+AI Opportunities in Your Tasks
+A table with columns: Your Task, AI Opportunity, Level, Time to Learn.
+Include 3 to 5 rows based on the tasks they described.
+Top 3 Skills to Learn Next
+Skill 1 with name, what it is, why it helps them, and one tiny practice action.
+Skill 2 same format.
+Skill 3 same format.
+4-Week Learning Path
+Week 1: one easy practice action.
+Week 2: build on week 1.
+Week 3: tool-specific action.
+Week 4: share or test with a colleague.
+
+Next Steps: Try Week 1 today. Book a free 30-minute BuildMoat discovery call at buildmoat.com/call to turn this report into a team-wide plan."
+The user message sent to the API should be constructed as follows from the form fields:
+"Generate an AI Skills Report for this professional. Name: [full_name]. Job Title: [job_title]. Company: [company]. Role Type: [role_type]. Team Size: [team_size]. Current AI Usage: [ai_usage]. Their top weekly tasks and tools: [tasks_and_tools]. Biggest AI Challenge: [ai_challenge]. Urgency: [urgency]. Follow the output template exactly."
+BEEHIIV INTEGRATION
+After the OpenAI call succeeds add the subscriber to Beehiiv. Endpoint is https://api.beehiiv.com/v2/publications/{publication_id}/subscriptions where publication_id comes from environment variable BEEHIIV_PUBLICATION_ID. Authorization header is Bearer followed by environment variable BEEHIIV_API_KEY. JSON body contains email, first name from the full name field, reactivate_existing set to true, and custom_fields array with utm_source set to skills-mapper, role_type, team_size, ai_challenge, and urgency. If Beehiiv fails log the error and continue. Never block the user from seeing their report due to a Beehiiv failure.
+LEADS STORAGE
+Append each submission to leads.json containing full_name, email, job_title, company, role_type, team_size, ai_usage, tasks_and_tools, ai_challenge, urgency, and a timestamp. Create the file if it does not exist. Handle file write errors gracefully.
+ADMIN ROUTE
+Route at /admin/leads protected by HTTP basic auth using environment variables ADMIN_USERNAME and ADMIN_PASSWORD. Displays all leads in a clean HTML table showing name, email, job title, company, role type, challenge, urgency, and timestamp. Show total lead count at the top.
+SESSION AND SECURITY
+Use Flask sessions to pass data between routes. Secret key from environment variable FLASK_SECRET_KEY. Sanitise all form inputs before passing to the API. Validate required fields server-side and return helpful error messages if any are missing.
+TECHNICAL REQUIREMENTS
+requirements.txt must contain flask, requests, openai, and markdown. Use the markdown Python library to convert the OpenAI response to HTML. Put routes in app.py. Templates in a templates folder with index.html and results.html. Make both pages fully mobile responsive. Handle all errors gracefully with user-friendly messages and a link back to the homepage.
