@@ -1707,7 +1707,8 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         reportHtml: null,
         emailStatus: "pending",
       });
-      console.log(`Skills mapper lead saved: ${data.email}`);
+      const leadId = lead?.id;
+      console.log(`Skills mapper lead saved: ${data.email} (id: ${leadId})`);
 
       appendToWaitlistSheet(data.email, "ai-skills-mapper", data.fullName, `${data.jobTitle} @ ${data.company}`).catch(err => {
         console.error("Google Sheets append failed:", err);
@@ -1824,10 +1825,12 @@ Style the HTML with:
 </div>`;
       }
 
-      try {
-        await storage.updateSkillsMapperLeadReport(lead.id, reportHtml, "generated");
-      } catch (updateErr) {
-        console.error("Failed to update lead report:", updateErr);
+      if (leadId) {
+        try {
+          await storage.updateSkillsMapperLeadReport(leadId, reportHtml, "generated");
+        } catch (updateErr) {
+          console.error("Failed to update lead report:", updateErr);
+        }
       }
 
       let emailSent = false;
@@ -1904,17 +1907,21 @@ Style the HTML with:
         ]);
         emailSent = true;
         console.log(`Skills mapper emails sent to ${data.email} and admin`);
-        try {
-          await storage.updateSkillsMapperLeadReport(lead.id, reportHtml, "sent");
-        } catch (updateErr) {
-          console.error("Failed to update email status:", updateErr);
+        if (leadId) {
+          try {
+            await storage.updateSkillsMapperLeadReport(leadId, reportHtml, "sent");
+          } catch (updateErr) {
+            console.error("Failed to update email status:", updateErr);
+          }
         }
       } catch (emailError) {
         console.error("Failed to send skills mapper email:", emailError);
-        try {
-          await storage.updateSkillsMapperLeadReport(lead.id, reportHtml, "email_failed");
-        } catch (updateErr) {
-          console.error("Failed to update email status:", updateErr);
+        if (leadId) {
+          try {
+            await storage.updateSkillsMapperLeadReport(leadId, reportHtml, "email_failed");
+          } catch (updateErr) {
+            console.error("Failed to update email status:", updateErr);
+          }
         }
       }
 

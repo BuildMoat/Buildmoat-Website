@@ -247,7 +247,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createSkillsMapperLead(insertLead: InsertSkillsMapperLead): Promise<SkillsMapperLead> {
-    const result = await db.insert(skillsMapperLeads).values(insertLead).returning();
+    const id = randomUUID();
+    await db.insert(skillsMapperLeads).values({ ...insertLead, id });
+    const result = await db.select().from(skillsMapperLeads).where(eq(skillsMapperLeads.id, id));
     return result[0];
   }
 
