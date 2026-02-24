@@ -15,6 +15,8 @@ import {
   type InsertProductAssessmentAnswer,
   type WaitlistEmail,
   type InsertWaitlistEmail,
+  type SkillsMapperLead,
+  type InsertSkillsMapperLead,
   leads,
   assessments,
   assessmentAnswers,
@@ -22,7 +24,8 @@ import {
   productAssessments,
   productAssessmentAnswers,
   users,
-  waitlistEmails
+  waitlistEmails,
+  skillsMapperLeads
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from "./db";
@@ -93,6 +96,10 @@ export interface IStorage {
   
   createWaitlistEmail(email: InsertWaitlistEmail): Promise<WaitlistEmail>;
   getWaitlistEmails(): Promise<WaitlistEmail[]>;
+  
+  createSkillsMapperLead(lead: InsertSkillsMapperLead): Promise<SkillsMapperLead>;
+  updateSkillsMapperLeadReport(id: string, reportHtml: string, emailStatus: string): Promise<void>;
+  getSkillsMapperLeads(): Promise<SkillsMapperLead[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -236,6 +243,22 @@ export class DatabaseStorage implements IStorage {
 
   async getWaitlistEmails(): Promise<WaitlistEmail[]> {
     const result = await db.select().from(waitlistEmails).orderBy(waitlistEmails.createdAt);
+    return result;
+  }
+
+  async createSkillsMapperLead(insertLead: InsertSkillsMapperLead): Promise<SkillsMapperLead> {
+    const result = await db.insert(skillsMapperLeads).values(insertLead).returning();
+    return result[0];
+  }
+
+  async updateSkillsMapperLeadReport(id: string, reportHtml: string, emailStatus: string): Promise<void> {
+    await db.update(skillsMapperLeads)
+      .set({ reportHtml, emailStatus })
+      .where(eq(skillsMapperLeads.id, id));
+  }
+
+  async getSkillsMapperLeads(): Promise<SkillsMapperLead[]> {
+    const result = await db.select().from(skillsMapperLeads).orderBy(skillsMapperLeads.createdAt);
     return result;
   }
 }
@@ -472,6 +495,24 @@ export class MemStorage implements IStorage {
 
   async getWaitlistEmails(): Promise<WaitlistEmail[]> {
     return Array.from(this.waitlistEmailsMap.values()).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  }
+
+  async createSkillsMapperLead(insertLead: InsertSkillsMapperLead): Promise<SkillsMapperLead> {
+    const id = randomUUID();
+    const lead: SkillsMapperLead = {
+      ...insertLead,
+      id,
+      reportHtml: insertLead.reportHtml ?? null,
+      emailStatus: insertLead.emailStatus || "pending",
+      createdAt: new Date()
+    };
+    return lead;
+  }
+
+  async updateSkillsMapperLeadReport(_id: string, _reportHtml: string, _emailStatus: string): Promise<void> {}
+
+  async getSkillsMapperLeads(): Promise<SkillsMapperLead[]> {
+    return [];
   }
 }
 

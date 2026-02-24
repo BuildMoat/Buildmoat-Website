@@ -4,6 +4,10 @@
 
 BuildMoat is a strategic consulting website focused on helping enterprise AI leaders close the AI adoption gap through human infrastructure and community-driven behavior change. The platform introduces the MOAT Framework, a methodology for building the human systems that turn AI investments into daily habits. It is a full-stack TypeScript application with a React frontend and Express backend, designed to showcase AI adoption services and facilitate client engagement through consultation bookings.
 
+## Recent Changes (February 2026)
+
+- **AI Skills Mapper**: Interactive lead magnet page at /ai-skills-mapper. Users fill a 10-field form (name, email, job title, company, role type, team size, AI usage, tasks & tools, AI challenge, urgency). OpenAI (gpt-4o-mini via Replit AI Integrations) generates a personalized HTML report with AI readiness score, skills gap analysis, role-specific opportunities, 30-day action plan, and team adoption strategy. Report displayed on page and emailed via SendGrid. Leads saved to database (skills_mapper_leads table), added to Google Sheets, and subscribed to Beehiiv newsletter with custom fields. Discovery call link: calendly.com/emekaogb/ai-skills-mapper.
+
 ## Recent Changes (January 2026)
 
 - **AI Consumption Gap Calculator**: Interactive calculator at /ai-consumption-calculator for enterprise users to measure the gap between AI spend and actual usage. Features 6 inputs (company name, AI spend, employee count, usage rate slider, tool count, industry), calculates shelfware cost, adoption rate, tool fragmentation, and cost per active user. Provides tiered intervention recommendations (Tier 1: Optimization, Tier 2: Acceleration, Tier 3: Transformation). Includes email report capture with SendGrid delivery and Google Sheets integration.

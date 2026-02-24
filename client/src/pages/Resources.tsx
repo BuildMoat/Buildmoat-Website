@@ -3,11 +3,19 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield } from "lucide-react";
+import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 const resources = [
+  {
+    title: "AI Skills Mapper",
+    description: "Get a personalized AI Skills Development Report in 60 seconds. AI-powered assessment of your readiness, skills gaps, and a 30-day action plan.",
+    link: "/ai-skills-mapper",
+    isExternal: false,
+    icon: Brain,
+    available: true
+  },
   {
     title: "AI Consumption Gap Calculator",
     description: "Measure the gap between your AI spend and actual usage. Get personalized intervention recommendations.",

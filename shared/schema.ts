@@ -157,3 +157,28 @@ export const insertWaitlistEmailSchema = createInsertSchema(waitlistEmails).omit
 
 export type InsertWaitlistEmail = z.infer<typeof insertWaitlistEmailSchema>;
 export type WaitlistEmail = typeof waitlistEmails.$inferSelect;
+
+export const skillsMapperLeads = pgTable("skills_mapper_leads", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  jobTitle: text("job_title").notNull(),
+  company: text("company").notNull(),
+  roleType: text("role_type").notNull(),
+  teamSize: text("team_size").notNull(),
+  aiUsage: text("ai_usage").notNull(),
+  tasksAndTools: text("tasks_and_tools").notNull(),
+  aiChallenge: text("ai_challenge").notNull(),
+  urgency: text("urgency").notNull(),
+  reportHtml: text("report_html"),
+  emailStatus: text("email_status").notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertSkillsMapperLeadSchema = createInsertSchema(skillsMapperLeads).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertSkillsMapperLead = z.infer<typeof insertSkillsMapperLeadSchema>;
+export type SkillsMapperLead = typeof skillsMapperLeads.$inferSelect;

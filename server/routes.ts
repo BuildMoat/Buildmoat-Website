@@ -9,6 +9,8 @@ import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
 import { randomUUID } from "crypto";
 import "./types";
+import OpenAI from "openai";
+import sanitizeHtml from "sanitize-html";
 
 const subscribeSchema = z.object({
   email: z.string().email("Invalid email address")
@@ -1674,6 +1676,260 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
       return res.status(500).json({ 
         error: "Failed to process request. Please try again." 
       });
+    }
+  });
+
+  // AI Skills Mapper endpoint
+  app.post("/api/skills-mapper", async (req, res) => {
+    try {
+      const skillsMapperSchema = z.object({
+        fullName: z.string().min(1, "Full name is required"),
+        email: z.string().email("Invalid email"),
+        jobTitle: z.string().min(1, "Job title is required"),
+        company: z.string().min(1, "Company is required"),
+        roleType: z.string().min(1, "Role type is required"),
+        teamSize: z.string().min(1, "Team size is required"),
+        aiUsage: z.string().min(1, "AI usage level is required"),
+        tasksAndTools: z.string().min(1, "Tasks and tools are required"),
+        aiChallenge: z.string().min(1, "AI challenge is required"),
+        urgency: z.string().min(1, "Urgency is required"),
+      });
+
+      const validation = skillsMapperSchema.safeParse(req.body);
+      if (!validation.success) {
+        return res.status(400).json({ error: validation.error.errors[0]?.message || "Invalid request" });
+      }
+
+      const data = validation.data;
+
+      const lead = await storage.createSkillsMapperLead({
+        ...data,
+        reportHtml: null,
+        emailStatus: "pending",
+      });
+      console.log(`Skills mapper lead saved: ${data.email}`);
+
+      appendToWaitlistSheet(data.email, "ai-skills-mapper", data.fullName, `${data.jobTitle} @ ${data.company}`).catch(err => {
+        console.error("Google Sheets append failed:", err);
+      });
+
+      try {
+        const apiKey = process.env.BEEHIIV_API_KEY;
+        const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
+        if (apiKey && publicationId) {
+          await fetch(`https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${apiKey}`,
+            },
+            body: JSON.stringify({
+              email: data.email,
+              reactivate_existing: true,
+              send_welcome_email: false,
+              custom_fields: [
+                { name: "job_title", value: data.jobTitle },
+                { name: "role_type", value: data.roleType },
+                { name: "team_size", value: data.teamSize },
+                { name: "ai_usage", value: data.aiUsage },
+                { name: "ai_challenge", value: data.aiChallenge },
+                { name: "urgency", value: data.urgency },
+              ],
+            }),
+          });
+          console.log(`Beehiiv subscription added for ${data.email}`);
+        }
+      } catch (beehiivError) {
+        console.error("Beehiiv subscription failed:", beehiivError);
+      }
+
+      let reportHtml = "";
+      try {
+        const openai = new OpenAI({
+          apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+          baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+        });
+
+        const prompt = `You are an AI adoption strategist at BuildMoat, specializing in helping enterprise teams close the AI skills gap.
+
+Generate a personalized AI Skills Development Report for:
+
+Name: ${data.fullName}
+Job Title: ${data.jobTitle}
+Company: ${data.company}
+Role Type: ${data.roleType}
+Team Size: ${data.teamSize}
+Current AI Usage: ${data.aiUsage}
+Key Tasks & Tools: ${data.tasksAndTools}
+Biggest AI Challenge: ${data.aiChallenge}
+Urgency: ${data.urgency}
+
+Create a comprehensive, actionable HTML report with these sections. Use clean HTML with inline styles. Do NOT include <html>, <head>, or <body> tags - just the content divs.
+
+1. AI Readiness Score (estimate 1-100 based on their inputs, with a visual bar)
+2. Current State Assessment (2-3 paragraphs analyzing their AI maturity based on usage level, team size, and challenges)
+3. Role-Specific AI Opportunities (5 specific AI use cases tailored to their job title and tasks/tools, each with a brief description of the tool or technique and expected impact)
+4. Skills Gap Analysis (identify 4-5 key skills they need to develop, with priority level: Critical/High/Medium)
+5. 30-Day Quick Start Plan (week-by-week breakdown of specific actions they can take)
+6. Recommended Resources (3-4 specific learning resources, tools, or frameworks relevant to their role)
+7. Team Adoption Strategy (if team size > 1, include advice on rolling AI adoption across their team)
+
+Style the HTML with:
+- Black and white color scheme (brand colors)
+- Clean, professional typography
+- Use <h2> for section headers with border-bottom: 2px solid #000
+- Use tables with clean borders for structured data
+- Add padding and spacing for readability
+- Make it look like a premium consulting deliverable`;
+
+        const completion = await openai.chat.completions.create({
+          model: "gpt-4o-mini",
+          messages: [
+            { role: "system", content: "You are an expert AI adoption consultant. Generate professional, actionable HTML reports. Output ONLY HTML content, no markdown code fences." },
+            { role: "user", content: prompt }
+          ],
+          max_tokens: 4000,
+          temperature: 0.7,
+        });
+
+        let rawHtml = completion.choices[0]?.message?.content || "";
+        rawHtml = rawHtml.replace(/```html\n?/g, "").replace(/```\n?/g, "").trim();
+        reportHtml = sanitizeHtml(rawHtml, {
+          allowedTags: sanitizeHtml.defaults.allowedTags.concat(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'img', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'div', 'span', 'br', 'hr', 'strong', 'em', 'ul', 'ol', 'li', 'p', 'a', 'b', 'i']),
+          allowedAttributes: {
+            ...sanitizeHtml.defaults.allowedAttributes,
+            '*': ['style', 'class'],
+            'a': ['href', 'target', 'rel', 'style'],
+            'img': ['src', 'alt', 'style'],
+            'td': ['colspan', 'rowspan', 'style'],
+            'th': ['colspan', 'rowspan', 'style'],
+          },
+          allowedSchemes: ['http', 'https', 'mailto'],
+        });
+        console.log(`OpenAI report generated and sanitized for ${data.email}`);
+      } catch (aiError) {
+        console.error("OpenAI report generation failed:", aiError);
+        reportHtml = `
+<div style="padding: 30px;">
+  <h2 style="border-bottom: 2px solid #000; padding-bottom: 10px;">AI Skills Assessment Summary</h2>
+  <p>Thank you for completing the AI Skills Mapper, ${escapeHtml(data.fullName)}.</p>
+  <p>Based on your profile as <strong>${escapeHtml(data.jobTitle)}</strong> at <strong>${escapeHtml(data.company)}</strong>, with ${escapeHtml(data.aiUsage)} AI usage across a team of ${escapeHtml(data.teamSize)}, we've identified key opportunities for your AI adoption journey.</p>
+  <h3>Your Next Steps</h3>
+  <ul>
+    <li>Book a discovery call to discuss your personalized strategy</li>
+    <li>Explore the MOAT Framework at buildmoat.co.uk</li>
+    <li>Subscribe to The MOAT Newsletter for weekly AI adoption insights</li>
+  </ul>
+  <p><a href="https://calendly.com/emekaogb/ai-skills-mapper" style="display: inline-block; background: #000; color: #fff; padding: 12px 24px; text-decoration: none; font-weight: 600;">Book Your Discovery Call</a></p>
+</div>`;
+      }
+
+      try {
+        await storage.updateSkillsMapperLeadReport(lead.id, reportHtml, "generated");
+      } catch (updateErr) {
+        console.error("Failed to update lead report:", updateErr);
+      }
+
+      let emailSent = false;
+      try {
+        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
+
+        const emailHtml = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 700px; margin: 0 auto; padding: 20px;">
+  <div style="border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px;">
+    <h1 style="font-size: 24px; font-weight: bold; margin: 0;">BuildMoat</h1>
+  </div>
+  
+  <p style="font-size: 16px;">Hi ${escapeHtml(data.fullName)},</p>
+  
+  <p style="font-size: 16px;">Thank you for using the AI Skills Mapper. Here is your personalized AI Skills Development Report.</p>
+  
+  <div style="border: 1px solid #e5e5e5; padding: 30px; margin: 30px 0;">
+    ${reportHtml}
+  </div>
+  
+  <div style="background-color: #000; color: #fff; padding: 24px; text-align: center; margin: 30px 0;">
+    <h3 style="margin: 0 0 12px 0;">Want to accelerate your AI adoption?</h3>
+    <p style="margin: 0 0 20px 0; color: #ccc;">Book a free discovery call to discuss your personalized report.</p>
+    <a href="https://calendly.com/emekaogb/ai-skills-mapper" style="display: inline-block; background-color: #fff; color: #000; padding: 12px 24px; text-decoration: none; font-weight: 600;">Book Your Discovery Call</a>
+  </div>
+  
+  <p style="font-size: 16px;">Best,<br>Emeka<br>BuildMoat</p>
+  
+  <div style="border-top: 1px solid #e5e5e5; padding-top: 20px; margin-top: 30px;">
+    <p style="font-size: 12px; color: #666;">BuildMoat | Human infrastructure for AI adoption<br>
+    <a href="https://buildmoat.co.uk" style="color: #666;">buildmoat.co.uk</a> | <a href="mailto:hello@buildmoat.co.uk" style="color: #666;">hello@buildmoat.co.uk</a></p>
+  </div>
+</body>
+</html>`;
+
+        const adminHtml = `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+  <h2 style="border-bottom: 2px solid #000; padding-bottom: 10px;">New AI Skills Mapper Lead</h2>
+  <table style="border-collapse: collapse; width: 100%;">
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Name</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.fullName)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Email</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.email)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Job Title</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.jobTitle)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Company</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.company)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Role Type</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.roleType)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Team Size</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.teamSize)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>AI Usage</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.aiUsage)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Tasks & Tools</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.tasksAndTools)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Challenge</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.aiChallenge)}</td></tr>
+    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Urgency</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.urgency)}</td></tr>
+  </table>
+</div>`;
+
+        await sgMail.send([
+          {
+            to: data.email,
+            from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+            subject: `Your AI Skills Report - ${data.fullName}`,
+            text: `Hi ${data.fullName},\n\nThank you for using the AI Skills Mapper. Your personalized report is attached.\n\nBook a discovery call: https://calendly.com/emekaogb/ai-skills-mapper\n\nBest,\nEmeka\nBuildMoat`,
+            html: emailHtml,
+          },
+          {
+            to: "hello@buildmoat.co.uk",
+            from: { email: fromEmail, name: "BuildMoat System" },
+            subject: `[AI Skills Mapper] New lead: ${data.fullName} - ${data.company}`,
+            text: `New AI Skills Mapper lead:\nName: ${data.fullName}\nEmail: ${data.email}\nTitle: ${data.jobTitle}\nCompany: ${data.company}\nRole: ${data.roleType}\nTeam: ${data.teamSize}\nAI Usage: ${data.aiUsage}\nChallenge: ${data.aiChallenge}\nUrgency: ${data.urgency}`,
+            html: adminHtml,
+          }
+        ]);
+        emailSent = true;
+        console.log(`Skills mapper emails sent to ${data.email} and admin`);
+        try {
+          await storage.updateSkillsMapperLeadReport(lead.id, reportHtml, "sent");
+        } catch (updateErr) {
+          console.error("Failed to update email status:", updateErr);
+        }
+      } catch (emailError) {
+        console.error("Failed to send skills mapper email:", emailError);
+        try {
+          await storage.updateSkillsMapperLeadReport(lead.id, reportHtml, "email_failed");
+        } catch (updateErr) {
+          console.error("Failed to update email status:", updateErr);
+        }
+      }
+
+      return res.json({
+        success: true,
+        reportHtml,
+        emailSent,
+        message: emailSent 
+          ? "Your AI Skills Report has been generated and sent to your email!" 
+          : "Your AI Skills Report has been generated! (Email delivery may be delayed)",
+      });
+
+    } catch (error) {
+      console.error("Skills mapper error:", error);
+      return res.status(500).json({ error: "Failed to generate report. Please try again." });
     }
   });
 
