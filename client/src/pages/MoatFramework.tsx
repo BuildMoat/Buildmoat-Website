@@ -25,8 +25,8 @@ export default function MoatFramework() {
       title: "Mindset & Anxiety Reduction",
       subtitle: "Turning fear into voluntary experimentation",
       icon: Brain,
-      problem: "Employees feel AI is either a threat to their job, 'one more thing,' or something only 'tech people' understand. Anxiety and resistance kill experimentation before it starts — 46% of employees cite AI-related fears as their #1 barrier in 2026 surveys.",
-      fix: "We reframe AI as an augmentation of human judgment, creativity, and impact — not a replacement. Through targeted mindset workshops, psychological safety rituals, and success-story sharing (including failures), we reduce fear and build excitement.",
+      problem: "Employees feel AI is either a threat to their job, 'one more thing,' or something only 'tech people' understand. Anxiety and resistance kill experimentation before it starts - 46% of employees cite AI-related fears as their #1 barrier in 2026 surveys.",
+      fix: "We reframe AI as an augmentation of human judgment, creativity, and impact - not a replacement. Through targeted mindset workshops, psychological safety rituals, and success-story sharing (including failures), we reduce fear and build excitement.",
       howWeDeliver: [
         "60-minute 'AI Anxiety Reset' sessions",
         "Personalised Skills Mapper reports that surface individual confidence gaps",
@@ -39,12 +39,12 @@ export default function MoatFramework() {
       title: "Operations & Workflow Integration",
       subtitle: "AI invisible, inevitable, and embedded in real work",
       icon: Settings,
-      problem: "AI tools sit outside real work. People must leave their normal flow to use them — adoption collapses. When AI requires context-switching, it becomes optional, then forgotten.",
-      fix: "We embed AI directly into existing tools, processes, and daily rituals so it feels invisible and inevitable — not a separate task.",
+      problem: "AI tools sit outside real work. People must leave their normal flow to use them - adoption collapses. When AI requires context-switching, it becomes optional, then forgotten.",
+      fix: "We embed AI directly into existing tools, processes, and daily rituals so it feels invisible and inevitable - not a separate task.",
       howWeDeliver: [
         "Role-specific workflow audits and redesigns",
         "'AI-in-the-flow' playbooks (e.g., Copilot inside Outlook/Teams/CRM)",
-        "Integration with current systems — no new logins where possible",
+        "Integration with current systems - no new logins where possible",
       ],
       result: "AI moves from 'extra task' to 'how we actually work.' Daily active usage typically doubles in 45–60 days."
     },
@@ -67,8 +67,8 @@ export default function MoatFramework() {
       title: "Transformation & Lasting Moat",
       subtitle: "Permanent competitive advantage that compounds",
       icon: Shield,
-      problem: "Even when usage rises, it remains fragile — tied to one leader, one tool, or one budget cycle. Without infrastructure, adoption regresses when external pressure drops.",
-      fix: "We turn AI adoption into a permanent competitive advantage — a human moat competitors cannot copy, regardless of which tools they deploy.",
+      problem: "Even when usage rises, it remains fragile - tied to one leader, one tool, or one budget cycle. Without infrastructure, adoption regresses when external pressure drops.",
+      fix: "We turn AI adoption into a permanent competitive advantage - a human moat competitors cannot copy, regardless of which tools they deploy.",
       howWeDeliver: [
         "Cultural codification (shared language, rituals, success metrics)",
         "Governance that enables speed, not bureaucracy",
@@ -100,7 +100,7 @@ export default function MoatFramework() {
     {
       company: "Microsoft (AI Councils)",
       challenge: "Siloed AI adoption across functions.",
-      application: "Formed employee-led AI councils — not governance committees, but communities of practice.",
+      application: "Formed employee-led AI councils - not governance committees, but communities of practice.",
       result: "AI adoption driven across teams through shared ownership.",
       insight: "Governance didn't slow things down. Community accelerated it."
     }
@@ -126,7 +126,7 @@ export default function MoatFramework() {
 
   const measureDimensions = [
     {
-      pillar: "M — Mindset & Anxiety Reduction",
+      pillar: "M: Mindset & Anxiety Reduction",
       period: "Days 1 to 30",
       outcomes: [
         "Anxiety drops, voluntary experimentation rises 3–4x",
@@ -135,7 +135,7 @@ export default function MoatFramework() {
       ]
     },
     {
-      pillar: "O — Operations & Workflow Integration",
+      pillar: "O: Operations & Workflow Integration",
       period: "Days 30 to 60",
       outcomes: [
         "AI embeds into daily tasks without context-switching",
@@ -144,7 +144,7 @@ export default function MoatFramework() {
       ]
     },
     {
-      pillar: "A — Adoption Habits & Peer-Led Scaling",
+      pillar: "A: Adoption Habits & Peer-Led Scaling",
       period: "Days 60 to 120",
       outcomes: [
         "5–15% of organisation activates as peer champions",
@@ -153,7 +153,7 @@ export default function MoatFramework() {
       ]
     },
     {
-      pillar: "T — Transformation & Lasting Moat",
+      pillar: "T: Transformation & Lasting Moat",
       period: "Days 90 to 180+",
       outcomes: [
         "70%+ sustained usage maintained without external support",
@@ -191,7 +191,7 @@ export default function MoatFramework() {
               The MOAT Framework v2.0
             </h1>
             <p className="text-xl md:text-2xl text-white/75 leading-relaxed max-w-3xl mx-auto mb-12">
-              From 15% to 70%+ Daily AI Usage — The Human Operating System That Sticks
+              From 15% to 70%+ Daily AI Usage - The Human Operating System That Sticks
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
@@ -209,7 +209,7 @@ export default function MoatFramework() {
         </div>
       </section>
 
-      {/* The Problem + Core Belief — combined */}
+      {/* The Problem + Core Belief - combined */}
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
@@ -226,7 +226,7 @@ export default function MoatFramework() {
                   <li>Set governance policies.</li>
                 </ul>
                 <p className="text-foreground font-medium">Then wonder why only 15–20% of people use them daily.</p>
-                <p>The missing piece is not the technology. It is the human infrastructure — the champion networks, peer learning systems, and shared practices that turn tools into habits.</p>
+                <p>The missing piece is not the technology. It is the human infrastructure - the champion networks, peer learning systems, and shared practices that turn tools into habits.</p>
               </div>
 
               {/* Before / After Usage Chart */}
@@ -283,7 +283,7 @@ export default function MoatFramework() {
                   <p className="text-xl md:text-2xl font-bold leading-snug">
                     AI Transformation = Technology + Operating Model + <span className="underline underline-offset-4">Community</span>
                   </p>
-                  <p className="text-background/70 text-base">Most organisations invest in the first two. The third is what makes it work — and the only one that compounds.</p>
+                  <p className="text-background/70 text-base">Most organisations invest in the first two. The third is what makes it work - and the only one that compounds.</p>
                 </div>
               </div>
             </div>
@@ -299,8 +299,8 @@ export default function MoatFramework() {
             What is MOAT v2.0?
           </h2>
           <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-            <p>At BuildMoat, everything we do — from the AI Skills Mapper to client engagements, workshops, and long-term transformation programmes — is powered by MOAT v2.0, our proprietary human infrastructure framework.</p>
-            <p>We created v2.0 because the original MOAT was an excellent foundation, but 2026 reality demanded a sharper, more actionable structure. The market moved from "let's launch AI" to "why is no one actually using it daily?" After working across SMBs and enterprises and seeing the same pattern — tools deployed, 15% usage, frustration — we refined the framework around four human root causes.</p>
+            <p>At BuildMoat, everything we do - from the AI Skills Mapper to client engagements, workshops, and long-term transformation programmes - is powered by MOAT v2.0, our proprietary human infrastructure framework.</p>
+            <p>We created v2.0 because the original MOAT was an excellent foundation, but 2026 reality demanded a sharper, more actionable structure. The market moved from "let's launch AI" to "why is no one actually using it daily?" After working across SMBs and enterprises and seeing the same pattern - tools deployed, 15% usage, frustration - we refined the framework around four human root causes.</p>
           </div>
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -334,7 +334,7 @@ export default function MoatFramework() {
           <div className="space-y-6 text-lg text-background/80 leading-relaxed">
             <p>In 2026, McKinsey, Deloitte, Gartner, and Stanford HAI all confirm the same truth:</p>
             <p className="text-2xl font-bold text-background">Technology is no longer the bottleneck. Human infrastructure is.</p>
-            <p>Most organisations are stuck in the "pilot trap" — great tools, expensive licences, almost zero habitual use. MOAT v2.0 directly attacks the four root causes in sequence, creating compounding momentum instead of compliance.</p>
+            <p>Most organisations are stuck in the "pilot trap" - great tools, expensive licences, almost zero habitual use. MOAT v2.0 directly attacks the four root causes in sequence, creating compounding momentum instead of compliance.</p>
             <p>Below is the complete framework we use with every client.</p>
           </div>
         </div>
@@ -351,7 +351,7 @@ export default function MoatFramework() {
               How MOAT v2.0 Works
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Each pillar attacks a specific human root cause of AI adoption failure — in sequence, creating compounding momentum.
+              Each pillar attacks a specific human root cause of AI adoption failure - in sequence, creating compounding momentum.
             </p>
           </div>
 
@@ -365,7 +365,7 @@ export default function MoatFramework() {
                     </div>
                     <div>
                       <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-1">PILLAR {index + 1}</p>
-                      <h3 className="text-2xl md:text-3xl font-bold">{pillar.letter} — {pillar.title}</h3>
+                      <h3 className="text-2xl md:text-3xl font-bold">{pillar.letter} - {pillar.title}</h3>
                       <p className="text-base text-muted-foreground mt-1">{pillar.subtitle}</p>
                     </div>
                   </div>
@@ -430,13 +430,13 @@ export default function MoatFramework() {
               </div>
               <div className="mt-10 pt-10 border-t border-foreground/10">
                 <p className="text-xl font-bold">Every rotation strengthens all four pillars.</p>
-                <p className="text-muted-foreground mt-2">This is why our clients move from 15% to 70%+ usage in 90–180 days — and why the gains stick.</p>
+                <p className="text-muted-foreground mt-2">This is why our clients move from 15% to 70%+ usage in 90–180 days - and why the gains stick.</p>
               </div>
             </div>
             <div>
               <img
                 src={flywheelImage}
-                alt="The MOAT Flywheel — how Mindset, Operations, Adoption, and Transformation compound from 15% to 70%+ AI adoption"
+                alt="The MOAT Flywheel - how Mindset, Operations, Adoption, and Transformation compound from 15% to 70%+ AI adoption"
                 className="w-full"
               />
             </div>
@@ -553,7 +553,7 @@ export default function MoatFramework() {
             How MOAT v2.0 Guides Everything at BuildMoat
           </h2>
           <div className="space-y-6 text-lg text-background/80 leading-relaxed mb-14">
-            <p>Every service we offer — from the AI Skills Mapper to 90-day Adoption Sprints and Enterprise Adoption Office setups — is built around one framework.</p>
+            <p>Every service we offer - from the AI Skills Mapper to 90-day Adoption Sprints and Enterprise Adoption Office setups - is built around one framework.</p>
             <p className="text-background font-medium">MOAT v2.0 is not a methodology we apply selectively. It is the operating system behind every discovery call, pilot, workshop, and piece of content we produce.</p>
             <p>This is the framework we bet our entire consultancy on.</p>
           </div>
@@ -680,7 +680,7 @@ export default function MoatFramework() {
             <p>Community drives both.</p>
           </div>
           <p className="text-xl text-background/60 mt-12 max-w-3xl mx-auto leading-relaxed">
-            The MOAT Framework v2.0 builds the human infrastructure that makes AI adoption work — and creates competitive advantage that compounds over time.
+            The MOAT Framework v2.0 builds the human infrastructure that makes AI adoption work - and creates competitive advantage that compounds over time.
           </p>
           <p className="text-xl font-bold text-background mt-8">Build the infrastructure. Drive the behaviour. Build the moat.</p>
         </div>
