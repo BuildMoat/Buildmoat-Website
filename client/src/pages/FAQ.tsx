@@ -26,7 +26,7 @@ export default function FAQ() {
     },
     {
       question: "What is The MOAT Framework?",
-      answer: "Our proven methodology for community-driven AI adoption. M - Mission Alignment (connect AI to purpose). O - Organic Leadership (empower champions, not mandates). A - Authentic Engagement (peer learning that compounds). T - Tribal Identity (build \"how we work\" culture). Every BuildMoat service applies this framework to specific AI adoption challenges."
+      answer: "MOAT v2.0 is our proprietary human infrastructure framework that moves organisations from 15% to 70%+ daily AI usage. M - Mindset & Anxiety Reduction (reduce fear, build voluntary experimentation). O - Operations & Workflow Integration (embed AI into existing tools and daily work). A - Adoption Habits & Peer-Led Scaling (build habits through champions, not mandates). T - Transformation & Lasting Moat (turn adoption into a permanent competitive advantage). Every BuildMoat service applies this framework to specific AI adoption challenges."
     },
     {
       question: "What does BuildMoat actually do?",
