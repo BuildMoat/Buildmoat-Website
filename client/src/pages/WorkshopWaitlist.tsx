@@ -70,14 +70,14 @@ export default function WorkshopWaitlist() {
   const problemCards = [
     { stat: "15%", title: "The Consumption Gap", description: "Enterprise AI sits underused because teams default to familiar workflows. Meanwhile, CFOs are applying unit economics reviews to every AI investment. If adoption metrics don't move by Q2, your initiative gets cut." },
     { stat: "↓", title: "Middle Manager Freeze", description: "The human layer between exec mandate and frontline execution is where AI dies. Fear, unclear incentives, and change fatigue create passive resistance that no technology upgrade can fix." },
-    { stat: "⚠", title: "Shadow AI Risk", description: "While official tools gather dust, employees adopt consumer AI outside your governance frameworks. You're exposed on compliance, security, and auditability — and regulators are watching." },
+    { stat: "⚠", title: "Shadow AI Risk", description: "While official tools gather dust, employees adopt consumer AI outside your governance frameworks. You're exposed on compliance, security, and auditability - and regulators are watching." },
     { stat: "∞", title: "Pilot Purgatory", description: "Innovation teams demo AI successfully in the lab. But 2026 is the year pilots either scale into production or get killed. \"Experimentation budgets\" are being cut across the industry." },
   ];
 
   const moatCards = [
-    { letter: "M", title: "Mission Alignment", tagline: "\"People don't adopt tools. They adopt purpose.\"", description: "Align AI to measurable outcomes for teams, not abstract transformation goals. When the \"why\" connects to workflow ROI, usage follows — and you can measure it." },
-    { letter: "O", title: "Organic Leadership", tagline: "\"Champions spread adoption faster than mandates — and create natural oversight.\"", description: "Develop credible peer champions who teach, model, and troubleshoot in the flow of work. Champions aren't just adoption accelerators; they're your first line of governance." },
-    { letter: "A", title: "Authentic Engagement", tagline: "\"Adoption happens through shared practice. Shared practice creates visibility.\"", description: "Create spaces for people to share prompts, workflows, failures, and wins. Every interaction generates adoption intelligence — what's working, what's stuck, where shadow AI is emerging." },
+    { letter: "M", title: "Mission Alignment", tagline: "\"People don't adopt tools. They adopt purpose.\"", description: "Align AI to measurable outcomes for teams, not abstract transformation goals. When the \"why\" connects to workflow ROI, usage follows - and you can measure it." },
+    { letter: "O", title: "Organic Leadership", tagline: "\"Champions spread adoption faster than mandates - and create natural oversight.\"", description: "Develop credible peer champions who teach, model, and troubleshoot in the flow of work. Champions aren't just adoption accelerators; they're your first line of governance." },
+    { letter: "A", title: "Authentic Engagement", tagline: "\"Adoption happens through shared practice. Shared practice creates visibility.\"", description: "Create spaces for people to share prompts, workflows, failures, and wins. Every interaction generates adoption intelligence - what's working, what's stuck, where shadow AI is emerging." },
     { letter: "T", title: "Tribal Identity", tagline: "\"When AI becomes 'how we work,' governance becomes culture.\"", description: "Build shared language, rituals, recognition, and accountability around responsible usage. Compliance stops being enforcement and becomes identity." },
   ];
 
@@ -91,7 +91,7 @@ export default function WorkshopWaitlist() {
 
   const outcomes = [
     { num: "01", title: "Adoption Bottleneck Diagnostic", description: "Pinpoint exactly where adoption breaks: incentives, trust, workflow friction, governance gaps, or capability. Leave with a scored assessment you can present to leadership." },
-    { num: "02", title: "MOAT Framework Applied to Your Context", description: "Hands-on exercises to translate each pillar into your organisation's specific workflows — compliance automation, finance AI, or operational agents." },
+    { num: "02", title: "MOAT Framework Applied to Your Context", description: "Hands-on exercises to translate each pillar into your organisation's specific workflows - compliance automation, finance AI, or operational agents." },
     { num: "03", title: "Human-Layer Governance Blueprint", description: "Design your champions model, escalation pathways, and community signals that create the audit trails and oversight your Risk and Compliance teams require." },
     { num: "04", title: "90-Day Adoption Plan with ROI Milestones", description: "Prioritised implementation steps with specific metrics: adoption velocity, time-to-competency, shadow AI reduction, workflow completion rates. Built for CFO scrutiny." },
     { num: "05", title: "Peer Network of Leaders in Financial Services", description: "A working cohort dealing with the same adoption, governance, and budget pressures. Cross-organisation learning that continues after the workshop." },
@@ -208,7 +208,7 @@ export default function WorkshopWaitlist() {
               2026 changed the rules. Adoption is now a governance problem.
             </h2>
             <p className="text-lg text-gray-600 mb-12 max-w-2xl">
-              Enterprises can no longer scale AI agents without tracing every action, managing permissions, and ensuring auditability. The missing layer isn't technology — it's the human infrastructure that makes AI usage visible, governed, and defensible.
+              Enterprises can no longer scale AI agents without tracing every action, managing permissions, and ensuring auditability. The missing layer isn't technology - it's the human infrastructure that makes AI usage visible, governed, and defensible.
             </p>
 
             <div className="bg-gray-50 border border-gray-200 p-8 md:p-12 mb-8">
@@ -488,7 +488,7 @@ export default function WorkshopWaitlist() {
             
             {!submitted && (
               <p className="text-sm text-white/50 italic">
-                "Tools without trained users = shelfware." — The consensus from every 2026 enterprise AI forecast.
+                "Tools without trained users = shelfware." - The consensus from every 2026 enterprise AI forecast.
               </p>
             )}
           </div>

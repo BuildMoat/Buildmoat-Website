@@ -106,7 +106,7 @@ export default function AgentProductionization() {
               AI agents introduce a new operating reality. They do not simply automate tasks. They participate in decision-making, interpretation, and coordination. This shifts responsibility, accountability, and professional identity.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              Traditional change levers—training sessions, usage mandates, and policy documents—are insufficient for this class of technology. People must trust agents, understand when to rely on them, know when not to, and feel safe admitting failure when things break.
+              Traditional change levers - training sessions, usage mandates, and policy documents - are insufficient for this class of technology. People must trust agents, understand when to rely on them, know when not to, and feel safe admitting failure when things break.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
               Without deliberate intervention, organisations default to one of two failure modes:

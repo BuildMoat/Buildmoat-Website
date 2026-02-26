@@ -37,7 +37,7 @@ export default function HowWeWork() {
           </div>
           <div className="lg:pt-8">
             <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed" data-testid="text-howwework-intro">
-              Every engagement uses The MOAT Framework—our methodology for community-driven AI transformation.
+              Every engagement uses The MOAT Framework - our methodology for community-driven AI transformation.
             </p>
           </div>
         </div>

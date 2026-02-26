@@ -26,7 +26,7 @@ export default function FAQ() {
     },
     {
       question: "What is The MOAT Framework?",
-      answer: "Our proven methodology for community-driven AI adoption. M — Mission Alignment (connect AI to purpose). O — Organic Leadership (empower champions, not mandates). A — Authentic Engagement (peer learning that compounds). T — Tribal Identity (build \"how we work\" culture). Every BuildMoat service applies this framework to specific AI adoption challenges."
+      answer: "Our proven methodology for community-driven AI adoption. M - Mission Alignment (connect AI to purpose). O - Organic Leadership (empower champions, not mandates). A - Authentic Engagement (peer learning that compounds). T - Tribal Identity (build \"how we work\" culture). Every BuildMoat service applies this framework to specific AI adoption challenges."
     },
     {
       question: "What does BuildMoat actually do?",
@@ -42,7 +42,7 @@ export default function FAQ() {
     },
     {
       question: "What services do you offer?",
-      answer: "Five specialized services, all powered by The MOAT Framework: Agent Readiness — Governance for autonomous AI (90 days), AI Adoption Offices — Permanent adoption capability (90-120 days), Workflow Design — From model debates to daily usage (60-90 days), Behavioral Pilots — Frontline-led adoption (30-60 days), Participatory Governance — Community-created rules (90 days). Plus transformation programs (6-12 months) combining multiple services."
+      answer: "Five specialized services, all powered by The MOAT Framework: Agent Readiness - Governance for autonomous AI (90 days), AI Adoption Offices - Permanent adoption capability (90-120 days), Workflow Design - From model debates to daily usage (60-90 days), Behavioral Pilots - Frontline-led adoption (30-60 days), Participatory Governance - Community-created rules (90 days). Plus transformation programs (6-12 months) combining multiple services."
     },
     {
       question: "How do I choose the right service?",
@@ -62,15 +62,15 @@ export default function FAQ() {
     },
     {
       question: "Do you only work on AI adoption?",
-      answer: "MOAT applies to two areas. Primary: Internal AI adoption (most common) — Build human infrastructure that drives daily AI usage at scale. Secondary: External community defensibility (strategic) — Build customer/partner communities that create competitive advantages. The framework works for both. Same methodology, different application."
+      answer: "MOAT applies to two areas. Primary: Internal AI adoption (most common) - Build human infrastructure that drives daily AI usage at scale. Secondary: External community defensibility (strategic) - Build customer/partner communities that create competitive advantages. The framework works for both. Same methodology, different application."
     },
     {
       question: "Does this work in regulated industries?",
-      answer: "Yes. Especially well. Regulated industries (financial services, healthcare, manufacturing) face unique challenges: Frontline professional skepticism, Risk paralysis, Compliance complexity, Union concerns. Our Behavioral Pilots service is designed specifically for these contexts—co-designed with frontline experts, not imposed by IT. Case study: Deloitte UK went from 25% to 75% adoption in audit practice using community infrastructure."
+      answer: "Yes. Especially well. Regulated industries (financial services, healthcare, manufacturing) face unique challenges: Frontline professional skepticism, Risk paralysis, Compliance complexity, Union concerns. Our Behavioral Pilots service is designed specifically for these contexts - co-designed with frontline experts, not imposed by IT. Case study: Deloitte UK went from 25% to 75% adoption in audit practice using community infrastructure."
     },
     {
       question: "Do you work internationally?",
-      answer: "Yes. We work with organizations across UK, Europe, North America, and APAC. Services delivered remotely or on-site as needed. The MOAT Framework translates across geographies—human infrastructure principles are universal."
+      answer: "Yes. We work with organizations across UK, Europe, North America, and APAC. Services delivered remotely or on-site as needed. The MOAT Framework translates across geographies - human infrastructure principles are universal."
     },
     {
       question: "How do you measure success?",
@@ -82,7 +82,7 @@ export default function FAQ() {
     },
     {
       question: "How much does it cost?",
-      answer: "Assessment: Free (30 minutes). Focused services: £35K-£120K (30-120 days) — Single service addressing specific gap. Transformation programs: £150K-£300K+ (6-12 months) — Multiple services integrated, enterprise-wide. Exact pricing depends on scope, organization size, and complexity. Book an assessment to discuss your specific situation."
+      answer: "Assessment: Free (30 minutes). Focused services: £35K-£120K (30-120 days) - Single service addressing specific gap. Transformation programs: £150K-£300K+ (6-12 months) - Multiple services integrated, enterprise-wide. Exact pricing depends on scope, organization size, and complexity. Book an assessment to discuss your specific situation."
     },
     {
       question: "What's the first step?",

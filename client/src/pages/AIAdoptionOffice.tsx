@@ -340,10 +340,10 @@ export default function AIAdoptionOffice() {
               We formalised this model by observing what leading enterprises were already forced to build, then turning it into a repeatable operating system using the MOAT Framework:
             </p>
             <div className="space-y-3 mb-8">
-              <p className="text-lg"><strong>M</strong> — Mission Alignment</p>
-              <p className="text-lg"><strong>O</strong> — Organic Leadership</p>
-              <p className="text-lg"><strong>A</strong> — Authentic Engagement</p>
-              <p className="text-lg"><strong>T</strong> — Tribal Identity</p>
+              <p className="text-lg"><strong>M</strong> - Mission Alignment</p>
+              <p className="text-lg"><strong>O</strong> - Organic Leadership</p>
+              <p className="text-lg"><strong>A</strong> - Authentic Engagement</p>
+              <p className="text-lg"><strong>T</strong> - Tribal Identity</p>
             </div>
             <p className="text-lg font-medium">
               The AI Adoption Office is the execution layer of that framework.

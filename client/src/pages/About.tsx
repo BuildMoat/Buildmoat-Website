@@ -102,7 +102,7 @@ export default function About() {
                 OUR VISION
               </p>
               <p className="text-2xl md:text-3xl font-bold leading-tight">
-                A world where AI investments actually work—where behavior change at scale is built, not hoped for.
+                A world where AI investments actually work - where behavior change at scale is built, not hoped for.
               </p>
             </div>
           </div>

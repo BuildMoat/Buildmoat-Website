@@ -76,15 +76,15 @@ export default function PilotWaitlist() {
   const realityItems = [
     "Champions exist but aren't identified, connected, or leveraged as your first line of oversight",
     "Wins happen but they're invisible to leadership and can't be replicated across teams",
-    "Failures happen but nobody learns from them — the same mistakes repeat in every department",
+    "Failures happen but nobody learns from them - the same mistakes repeat in every department",
     "Shadow AI spreads because official tools feel harder than consumer alternatives",
     "Usage metrics exist but they measure logins, not behaviour change or workflow impact",
   ];
 
   const pillars = [
-    { icon: "◎", title: "Auditable", description: "Every adoption signal is captured: who's using what, which workflows are sticking, where resistance clusters, how knowledge spreads. You get the behavioural telemetry that compliance and operations require — not surveillance, but visibility." },
+    { icon: "◎", title: "Auditable", description: "Every adoption signal is captured: who's using what, which workflows are sticking, where resistance clusters, how knowledge spreads. You get the behavioural telemetry that compliance and operations require - not surveillance, but visibility." },
     { icon: "◈", title: "Governed", description: "Champions become your first line of oversight. Peer learning creates natural accountability. Shadow AI surfaces because official channels become easier and more trusted. Adoption happens inside your governance frameworks, not around them." },
-    { icon: "◇", title: "Measurable", description: "Clear metrics that show real movement — not logins, but behaviour change. Use cases documented. Workflow completion rates. Time-to-competency. A baseline you can defend in budget reviews and build on for scale." },
+    { icon: "◇", title: "Measurable", description: "Clear metrics that show real movement - not logins, but behaviour change. Use cases documented. Workflow completion rates. Time-to-competency. A baseline you can defend in budget reviews and build on for scale." },
   ];
 
   const comparisons = [
@@ -101,7 +101,7 @@ export default function PilotWaitlist() {
     { 
       week: "Week 0: Baseline", 
       title: "Before we begin", 
-      description: "Adoption diagnostic across four dimensions. Identify 3-5 pilot teams. Select 2-3 champions per team. Define success metrics tied to your specific workflows — compliance automation, finance AI, operational agents, or other priority use cases.", 
+      description: "Adoption diagnostic across four dimensions. Identify 3-5 pilot teams. Select 2-3 champions per team. Define success metrics tied to your specific workflows - compliance automation, finance AI, operational agents, or other priority use cases.", 
       tags: ["Baseline diagnostic", "Team selection", "Champion identification", "Success metrics defined"] 
     },
     { 
@@ -113,7 +113,7 @@ export default function PilotWaitlist() {
     { 
       week: "Week 2: Governance", 
       title: "Build human-layer oversight", 
-      description: "Peer pairing matches experienced users with emerging adopters. First failure forum normalises learning from mistakes inside official channels. Cross-team sharing begins. Champions start functioning as first-line governance — surfacing issues before they become compliance problems.", 
+      description: "Peer pairing matches experienced users with emerging adopters. First failure forum normalises learning from mistakes inside official channels. Cross-team sharing begins. Champions start functioning as first-line governance - surfacing issues before they become compliance problems.", 
       tags: ["Peer pairing active", "Failure forum", "Cross-team sharing", "Governance signals flowing"] 
     },
     { 
@@ -125,14 +125,14 @@ export default function PilotWaitlist() {
     { 
       week: "Week 4: Handoff", 
       title: "Measure, document, scale", 
-      description: "Final diagnostic compared to baseline — hard numbers on adoption velocity, behaviour change, and workflow impact. Document what worked in your context. Champion network formalised with clear roles. Scaling playbook for extending to other teams and workflows.", 
+      description: "Final diagnostic compared to baseline - hard numbers on adoption velocity, behaviour change, and workflow impact. Document what worked in your context. Champion network formalised with clear roles. Scaling playbook for extending to other teams and workflows.", 
       tags: ["Final diagnostic", "ROI documentation", "Champion network live", "Scaling playbook delivered"] 
     },
   ];
 
   const outcomes = [
     { title: "Before/After Adoption Diagnostic", description: "Quantified measurement across four dimensions: adoption velocity, behaviour change, workflow impact, and governance compliance. Numbers you can put in a budget review." },
-    { title: "Champion Network Infrastructure", description: "Identified leaders, defined roles, templates, prompts, and rituals your internal champions use as ongoing first-line governance — not just adoption cheerleaders." },
+    { title: "Champion Network Infrastructure", description: "Identified leaders, defined roles, templates, prompts, and rituals your internal champions use as ongoing first-line governance - not just adoption cheerleaders." },
     { title: "Documented Use Cases with ROI Signals", description: "Real examples from your teams, in your context, with time savings and workflow improvements quantified. Not generic training materials." },
     { title: "Scaling Playbook", description: "What worked, what didn't, which workflows to prioritise next, and how to extend to other teams. Built for your next budget conversation." },
     { title: "Weekly Facilitation", description: "Four BuildMoat-led sessions (60-90 mins each) that drive the process and train your team to run it independently." },
@@ -147,19 +147,19 @@ export default function PilotWaitlist() {
   ];
 
   const audiencePositive = [
-    "AI tools are already deployed — you've made the investment, now you need adoption to follow",
-    "Adoption is below expectations — usage metrics aren't moving, or you don't trust the metrics you have",
-    "You can identify 3-5 pilot teams — enough scale to prove the model, contained enough to move fast",
-    "Leadership needs ROI evidence by Q2 — you're under pressure to show this investment is paying off",
-    "Shadow AI is a concern — you suspect employees are using consumer AI outside governance frameworks",
-    "You want a system, not an event — you need infrastructure that scales, not a one-time training push",
+    "AI tools are already deployed - you've made the investment, now you need adoption to follow",
+    "Adoption is below expectations - usage metrics aren't moving, or you don't trust the metrics you have",
+    "You can identify 3-5 pilot teams - enough scale to prove the model, contained enough to move fast",
+    "Leadership needs ROI evidence by Q2 - you're under pressure to show this investment is paying off",
+    "Shadow AI is a concern - you suspect employees are using consumer AI outside governance frameworks",
+    "You want a system, not an event - you need infrastructure that scales, not a one-time training push",
   ];
 
   const audienceNegative = [
-    "You haven't deployed AI tools yet — this is adoption infrastructure, not implementation",
-    "You want to monitor employee usage — this creates visibility through trust, not surveillance",
-    "You need a quick fix — this builds lasting infrastructure, not a temporary bump",
-    "Leadership won't champion the change — this accelerates willing organisations, it doesn't fix resistant ones",
+    "You haven't deployed AI tools yet - this is adoption infrastructure, not implementation",
+    "You want to monitor employee usage - this creates visibility through trust, not surveillance",
+    "You need a quick fix - this builds lasting infrastructure, not a temporary bump",
+    "Leadership won't champion the change - this accelerates willing organisations, it doesn't fix resistant ones",
   ];
 
   return (
@@ -241,10 +241,10 @@ export default function PilotWaitlist() {
               Adoption is invisible. That's why it's vulnerable.
             </h2>
             <p className="text-lg text-gray-600 text-center mb-4 max-w-2xl mx-auto">
-              Most teams are experimenting in isolation. Leadership sees deployment dashboards, but nobody sees behaviour change. People learn alone, fail alone, and quietly give up alone — while shadow AI proliferates outside your governance frameworks.
+              Most teams are experimenting in isolation. Leadership sees deployment dashboards, but nobody sees behaviour change. People learn alone, fail alone, and quietly give up alone - while shadow AI proliferates outside your governance frameworks.
             </p>
             <p className="text-lg text-gray-600 text-center mb-12 max-w-2xl mx-auto font-medium">
-              The problem isn't your tools. It's that you have no adoption infrastructure — no way to see what's working, who's leading, where resistance sits, or whether usage is compliant.
+              The problem isn't your tools. It's that you have no adoption infrastructure - no way to see what's working, who's leading, where resistance sits, or whether usage is compliant.
             </p>
 
             <div className="max-w-2xl mx-auto space-y-3">
@@ -274,7 +274,7 @@ export default function PilotWaitlist() {
               From fragile adoption to governed scale.
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
-              The enterprises scaling AI in 2026 aren't just tracking usage — they're building human-layer governance: the champion networks, learning loops, and behavioural signals that make adoption visible, auditable, and defensible.
+              The enterprises scaling AI in 2026 aren't just tracking usage - they're building human-layer governance: the champion networks, learning loops, and behavioural signals that make adoption visible, auditable, and defensible.
             </p>
             <p className="text-xl text-black font-semibold">
               This pilot builds that infrastructure in 30 days.
@@ -467,7 +467,7 @@ export default function PilotWaitlist() {
                 <h3 className="text-2xl font-bold mb-2">Emeka Ogbonnaya</h3>
                 <p className="text-white/60 mb-4">Founder of BuildMoat · Creator of the MOAT Framework</p>
                 <p className="text-white/80 leading-relaxed mb-4">
-                  15+ years leading technology transformation across Accenture, Mastercard, BMO Capital Markets, MUFG, and the Bank of England. I've watched adoption fail inside organisations with unlimited budgets — and succeed inside teams with nothing but shared purpose.
+                  15+ years leading technology transformation across Accenture, Mastercard, BMO Capital Markets, MUFG, and the Bank of England. I've watched adoption fail inside organisations with unlimited budgets - and succeed inside teams with nothing but shared purpose.
                 </p>
                 <p className="text-white/80 leading-relaxed mb-6">
                   I built two local communities that outlasted every formal initiative around them. That experience crystallised a conviction: sustainable advantage comes from human infrastructure, not just technology investment.
@@ -603,7 +603,7 @@ export default function PilotWaitlist() {
                   30-day pilot · Pricing released to waitlist first
                 </p>
                 <p className="text-sm text-white/50 italic">
-                  "If it cannot survive a basic unit economics review, it will be cut, regardless of hype." — The CFO mandate defining 2026 AI investment.
+                  "If it cannot survive a basic unit economics review, it will be cut, regardless of hype." - The CFO mandate defining 2026 AI investment.
                 </p>
               </>
             )}

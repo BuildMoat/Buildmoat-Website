@@ -102,35 +102,35 @@ const personaGuides = [
     id: "persona-head-of-ai",
     title: "Head of AI",
     subtitle: "From Shelfware Shame to Strategic Success",
-    description: "Shelfware shame, pilot purgatory, tool fragmentation, executive skepticism, middle manager freeze—and how community solves each one.",
+    description: "Shelfware shame, pilot purgatory, tool fragmentation, executive skepticism, middle manager freeze - and how community solves each one.",
     icon: UserCog
   },
   {
     id: "persona-change-director",
     title: "Change Director",
     subtitle: "Breaking Through Culture Inertia",
-    description: "Culture inertia, engagement theater, competing priorities, measurement ambiguity, invisible adoption—and how community solves each one.",
+    description: "Culture inertia, engagement theater, competing priorities, measurement ambiguity, invisible adoption - and how community solves each one.",
     icon: RefreshCcw
   },
   {
     id: "persona-vp-operations",
     title: "VP Operations",
     subtitle: "From Error Liability to Controlled Acceleration",
-    description: "Error liability, black box anxiety, process integration chaos, shadow AI proliferation, scaling inconsistency—and how community solves each one.",
+    description: "Error liability, black box anxiety, process integration chaos, shadow AI proliferation, scaling inconsistency - and how community solves each one.",
     icon: Settings
   },
   {
     id: "persona-head-of-innovation",
     title: "Head of Innovation",
     subtitle: "Escaping Pilot Purgatory",
-    description: "Pilot purgatory, business unit skepticism, scale handoff failures, resource competition, metrics misalignment—and how community solves each one.",
+    description: "Pilot purgatory, business unit skepticism, scale handoff failures, resource competition, metrics misalignment - and how community solves each one.",
     icon: Lightbulb
   },
   {
     id: "persona-risk-compliance",
     title: "Risk & Compliance Lead",
     subtitle: "From Prohibition to Participatory Governance",
-    description: "PII panic, EU AI Act ambiguity, shadow AI underground, accountability vacuum, risk theater—and how community solves each one.",
+    description: "PII panic, EU AI Act ambiguity, shadow AI underground, accountability vacuum, risk theater - and how community solves each one.",
     icon: Shield
   }
 ];
