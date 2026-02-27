@@ -30,8 +30,8 @@ export default function FinalCTA() {
           <p className="text-background/50 mb-4 text-sm font-medium tracking-wide" data-testid="text-finalcta-notready">
             NOT READY YET?
           </p>
-          <Link href="/framework" className="inline-flex items-center text-background text-lg font-medium group" data-testid="button-download-framework-cta">
-            Download The MOAT Framework
+          <Link href="/moat-framework" className="inline-flex items-center text-background text-lg font-medium group" data-testid="button-download-framework-cta">
+            Read The MOAT Framework v2.0
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
