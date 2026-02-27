@@ -3,23 +3,23 @@ export default function HowWeWork() {
   const framework = [
     {
       letter: "M",
-      title: "Mission Alignment",
-      description: "Connect AI to purpose, not just efficiency"
+      title: "Mindset & Anxiety Reduction",
+      description: "Reduce fear, build voluntary experimentation"
     },
     {
       letter: "O",
-      title: "Organic Leadership",
-      description: "Empower champions, not mandates"
+      title: "Operations & Workflow Integration",
+      description: "Embed AI into existing tools and daily work"
     },
     {
       letter: "A",
-      title: "Authentic Engagement",
-      description: "Share real stories, wins and failures"
+      title: "Adoption Habits & Peer-Led Scaling",
+      description: "Build habits through champions, not mandates"
     },
     {
       letter: "T",
-      title: "Tribal Identity",
-      description: "Build \"how we work\" culture"
+      title: "Transformation & Lasting Moat",
+      description: "Turn adoption into a permanent competitive advantage"
     }
   ];
 

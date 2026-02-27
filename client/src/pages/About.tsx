@@ -57,7 +57,7 @@ export default function About() {
               ABOUT US
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-6" data-testid="text-about-headline">
-              Not Just Another Consultancy
+              About
             </h1>
             <p className="text-xl md:text-2xl text-white/80 leading-relaxed max-w-2xl">
               We build the human infrastructure that makes AI investments work.
