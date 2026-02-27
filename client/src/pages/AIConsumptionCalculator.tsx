@@ -111,7 +111,7 @@ export default function AIConsumptionCalculator() {
       tier = 3;
       tierLabel = "TIER 3: TRANSFORMATION";
       tierTitle = "Full AI Transformation Program Required";
-      tierDescription = "Your organization shows critical adoption barriers requiring comprehensive intervention. You need the full MOAT Framework implementation: Mission Alignment to connect AI to business outcomes, Organic Leadership to activate champions across functions, Authentic Engagement to build peer-to-peer learning, and Tribal Identity to create lasting community around AI adoption.";
+      tierDescription = "Your organization shows critical adoption barriers requiring comprehensive intervention. You need the full MOAT v2.0 Framework implementation: Mindset & Anxiety Reduction to address fear and resistance, Operations & Workflow Integration to embed AI into daily work, Adoption Habits & Peer-Led Scaling to activate champions across functions, and Transformation & Lasting Moat to build sustained competitive advantage.";
       tierActions = [
         "12-week transformation program",
         "Cross-platform workflow consolidation",

@@ -75,10 +75,10 @@ export default function WorkshopWaitlist() {
   ];
 
   const moatCards = [
-    { letter: "M", title: "Mission Alignment", tagline: "\"People don't adopt tools. They adopt purpose.\"", description: "Align AI to measurable outcomes for teams, not abstract transformation goals. When the \"why\" connects to workflow ROI, usage follows - and you can measure it." },
-    { letter: "O", title: "Organic Leadership", tagline: "\"Champions spread adoption faster than mandates - and create natural oversight.\"", description: "Develop credible peer champions who teach, model, and troubleshoot in the flow of work. Champions aren't just adoption accelerators; they're your first line of governance." },
-    { letter: "A", title: "Authentic Engagement", tagline: "\"Adoption happens through shared practice. Shared practice creates visibility.\"", description: "Create spaces for people to share prompts, workflows, failures, and wins. Every interaction generates adoption intelligence - what's working, what's stuck, where shadow AI is emerging." },
-    { letter: "T", title: "Tribal Identity", tagline: "\"When AI becomes 'how we work,' governance becomes culture.\"", description: "Build shared language, rituals, recognition, and accountability around responsible usage. Compliance stops being enforcement and becomes identity." },
+    { letter: "M", title: "Mindset & Anxiety Reduction", tagline: "\"46% of employees cite AI fear as their #1 barrier. We fix that first.\"", description: "Reframe AI as augmentation, not replacement. Through targeted mindset sessions and psychological safety rituals, we reduce fear and unlock voluntary experimentation within 30 days." },
+    { letter: "O", title: "Operations & Workflow Integration", tagline: "\"AI tools outside real work get abandoned. We embed them inside it.\"", description: "We map role-specific workflows and embed AI directly into existing tools and daily rituals - no new logins, no extra steps. Adoption becomes invisible and inevitable." },
+    { letter: "A", title: "Adoption Habits & Peer-Led Scaling", tagline: "\"Champions spread adoption faster than mandates - and sustain it longer.\"", description: "We identify and activate 5-15% of your organisation as peer champions. Weekly rituals, prompt libraries, and recognition systems turn early wins into organisation-wide habits." },
+    { letter: "T", title: "Transformation & Lasting Moat", tagline: "\"When AI becomes 'how we work here,' it becomes a competitive moat.\"", description: "We codify culture, shared language, and governance that enables speed. At 70%+ sustained usage, your human infrastructure becomes an advantage competitors cannot copy." },
   ];
 
   const personas = [

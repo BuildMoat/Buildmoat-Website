@@ -167,27 +167,27 @@ export default function AgentProductionization() {
 
             <div className="space-y-8">
               <div className="p-6 bg-muted/30">
-                <h3 className="text-2xl font-bold mb-2">Mission Alignment</h3>
+                <h3 className="text-2xl font-bold mb-2">Mindset & Anxiety Reduction</h3>
                 <p className="text-muted-foreground">
-                  Agents must be positioned in service of organisational purpose, not simply efficiency. When teams understand how agents enhance their professional contribution, resistance declines and trust increases.
+                  Agents must be positioned to augment professional contribution, not threaten it. Reducing anxiety around agent use builds the psychological safety required for experimentation and reduces the shadow AI risk before it becomes ungovernable.
                 </p>
               </div>
               <div className="p-6 bg-muted/30">
-                <h3 className="text-2xl font-bold mb-2">Organic Leadership</h3>
+                <h3 className="text-2xl font-bold mb-2">Operations & Workflow Integration</h3>
                 <p className="text-muted-foreground">
-                  Adoption spreads through peers, not mandates. Identifying and empowering agent champions creates a credible distribution network for new behaviours.
+                  Agents only deliver value when embedded into real workflows. The goal is to make agent use invisible and inevitable - integrated into existing tools and daily rituals rather than requiring context-switching or additional steps.
                 </p>
               </div>
               <div className="p-6 bg-muted/30">
-                <h3 className="text-2xl font-bold mb-2">Authentic Engagement</h3>
+                <h3 className="text-2xl font-bold mb-2">Adoption Habits & Peer-Led Scaling</h3>
                 <p className="text-muted-foreground">
-                  Organisations must create safe spaces where teams share both successful and failed agent use. This collective learning is essential for maturity and risk reduction.
+                  Adoption spreads through peers, not mandates. Identifying and empowering agent champions creates a credible distribution network for new behaviours - and generates organic governance intelligence from the inside out.
                 </p>
               </div>
               <div className="p-6 bg-muted/30">
-                <h3 className="text-2xl font-bold mb-2">Tribal Identity</h3>
+                <h3 className="text-2xl font-bold mb-2">Transformation & Lasting Moat</h3>
                 <p className="text-muted-foreground">
-                  At scale, adoption becomes cultural. When agent mastery signals competence and professionalism, usage sustains without enforcement.
+                  At scale, adoption becomes cultural. When agent mastery signals competence and professionalism, usage sustains without enforcement - and the organisation builds a competitive advantage in AI capability that compounds over time.
                 </p>
               </div>
             </div>
