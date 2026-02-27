@@ -31,7 +31,7 @@ export default function WhoWeWorkWith() {
               WHO WE WORK WITH
             </p>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8" data-testid="text-whoweworkwith-headline">
-              Built for Enterprise AI Leaders
+              Built for Enterprise and Scaling SMBs
             </h2>
 
             <div className="flex flex-wrap gap-4 mb-8">
@@ -44,7 +44,7 @@ export default function WhoWeWorkWith() {
             </div>
 
             <p className="text-xl text-muted-foreground leading-relaxed" data-testid="text-whoweworkwith-intro">
-              We partner with enterprise leaders who have the mandate and urgency to move beyond 15% AI adoption.
+              We partner with enterprise teams and scaling SMBs who have the mandate and urgency to move beyond 15% AI adoption.
             </p>
           </div>
 
