@@ -269,6 +269,15 @@ export class DatabaseStorage implements IStorage {
     const result = await db.select().from(skillsMapperLeads).orderBy(skillsMapperLeads.createdAt);
     return result;
   }
+
+  async createComplianceWaitlistEntry(entry: InsertComplianceWaitlist): Promise<ComplianceWaitlistEntry> {
+    const result = await db.insert(complianceWaitlist).values(entry).returning();
+    return result[0];
+  }
+
+  async getComplianceWaitlistEntries(): Promise<ComplianceWaitlistEntry[]> {
+    return db.select().from(complianceWaitlist).orderBy(complianceWaitlist.createdAt);
+  }
 }
 
 export class MemStorage implements IStorage {
