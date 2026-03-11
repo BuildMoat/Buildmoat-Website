@@ -1,8 +1,62 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown, CheckCircle2, Shield, Clock, FileCheck, Users, Zap } from "lucide-react";
 import { useEffect } from "react";
+import heroImage from "@assets/Co-Pilot_Hero_Large_1773246720640.jpeg";
+
+const CALENDLY = "https://calendly.com/emekaogb/ai-compliance-co-pilot";
+
+const deliverables = [
+  {
+    icon: Zap,
+    title: "Real-time regulatory visibility",
+    description: "AI continuously tracks FCA, PRA, and EU updates as they happen — nothing slips through."
+  },
+  {
+    icon: Clock,
+    title: "Faster audit preparation",
+    description: "Compress audit prep from weeks to days with pre-built evidence packs and structured audit trails."
+  },
+  {
+    icon: Shield,
+    title: "Defensible governance",
+    description: "Attribution Certificates, Oversight Packs, and human sign-off — built-in SM&CR accountability at every step."
+  },
+  {
+    icon: FileCheck,
+    title: "No upfront licence fees",
+    description: "Pay for outcomes, not software you have to run yourself. We operate the whole workflow."
+  },
+  {
+    icon: Users,
+    title: "Human champions included",
+    description: "Your named review team validates every alert, ensuring nothing is actioned without qualified oversight."
+  },
+  {
+    icon: CheckCircle2,
+    title: "MOAT Framework governance",
+    description: "Powered by our proven framework — embedding AI with governance, habits, and community so it actually gets used."
+  }
+];
+
+const howItWorks = [
+  {
+    number: "01",
+    title: "AI continuously tracks regulatory changes",
+    description: "Our system monitors FCA, PRA, and EU regulatory feeds in real time, surfacing relevant changes before they become risks."
+  },
+  {
+    number: "02",
+    title: "Human champions review and validate",
+    description: "Named compliance professionals review every alert, validate context, and ensure proper accountability under SM&CR."
+  },
+  {
+    number: "03",
+    title: "Structured outputs delivered to your team",
+    description: "You receive structured alerts, evidence packs, and clear audit trails — ready for board reporting and regulator review."
+  }
+];
 
 export default function AIComplianceCopilot() {
   useEffect(() => {
@@ -11,7 +65,7 @@ export default function AIComplianceCopilot() {
     if (metaDescription) {
       metaDescription.setAttribute(
         "content",
-        "AI Compliance Co-Pilot by BuildMoat. Human infrastructure for responsible AI adoption that meets regulatory requirements without blocking progress."
+        "AI Compliance Co-Pilot by BuildMoat. Real-time FCA/PRA monitoring, audit-ready packs, and full governance for regulated SMBs — without hiring more heads."
       );
     }
   }, []);
@@ -20,29 +74,181 @@ export default function AIComplianceCopilot() {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      <section className="relative min-h-[70vh] flex items-center justify-center bg-foreground text-background">
-        <div className="w-full px-8 md:px-16 lg:px-20 py-40 text-center">
-          <div className="max-w-4xl mx-auto">
-            <p className="text-sm font-medium tracking-[0.3em] text-background/40 mb-8 uppercase">
-              New Service
-            </p>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mb-8">
-              AI Compliance Co-Pilot
+      {/* Hero */}
+      <section className="relative min-h-screen flex flex-col">
+        <div
+          className="absolute inset-0 bg-cover bg-center grayscale"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        >
+          <div className="absolute inset-0 bg-black/65"></div>
+        </div>
+
+        <div className="relative z-10 flex-1 flex items-center w-full px-8 md:px-16 lg:px-20 py-32">
+          <div className="max-w-5xl mx-auto text-center w-full">
+            <div className="inline-flex items-center gap-2 px-4 py-2 border border-white/20 text-white/60 text-xs font-medium tracking-[0.2em] uppercase mb-10">
+              Early Access Now Open — Limited Spots
+            </div>
+            <h1
+              className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.05] tracking-tight text-white mb-8"
+              data-testid="text-hero-headline"
+            >
+              Regulatory Compliance
+              <br />
+              <span className="text-white/60">Without the Overload</span>
             </h1>
-            <p className="text-xl md:text-2xl text-background/60 leading-relaxed max-w-2xl mx-auto mb-12">
-              Full details coming soon. In the meantime, book a discovery call to learn how we help organisations meet AI regulatory requirements without blocking adoption.
+            <p
+              className="text-xl md:text-2xl text-white/75 leading-relaxed mb-4 max-w-3xl mx-auto"
+              data-testid="text-hero-description"
+            >
+              Real-time FCA/PRA monitoring, audit-ready packs, and full governance — so your small team stays ahead without hiring more heads.
             </p>
-            <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
-              <Button
-                size="lg"
-                className="bg-background text-foreground font-medium px-10 group"
-                data-testid="button-compliance-book"
-              >
-                Book a Discovery Call
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </a>
+            <p className="text-base text-white/50 mb-12 max-w-2xl mx-auto">
+              Managed hybrid service: AI scans + human champions + built-in SM&CR accountability.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+              <a href={CALENDLY} target="_blank" rel="noopener noreferrer">
+                <Button
+                  size="lg"
+                  className="bg-white text-black font-medium px-8 group"
+                  data-testid="button-hero-book"
+                >
+                  Book a 30-min Discovery Call
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </a>
+            </div>
+
+            <div className="grid grid-cols-3 gap-px bg-white/10 max-w-2xl mx-auto">
+              <div className="bg-black/40 backdrop-blur-sm px-6 py-5 text-center">
+                <p className="text-2xl md:text-3xl font-bold text-white">FCA</p>
+                <p className="text-xs text-white/50 mt-1 tracking-wide">PRA + EU Covered</p>
+              </div>
+              <div className="bg-black/40 backdrop-blur-sm px-6 py-5 text-center">
+                <p className="text-2xl md:text-3xl font-bold text-white">90</p>
+                <p className="text-xs text-white/50 mt-1 tracking-wide">Day Pilot Exit Option</p>
+              </div>
+              <div className="bg-black/40 backdrop-blur-sm px-6 py-5 text-center">
+                <p className="text-2xl md:text-3xl font-bold text-white">0</p>
+                <p className="text-xs text-white/50 mt-1 tracking-wide">Upfront Licence Fees</p>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <div className="relative z-10 flex justify-center pb-8">
+          <ChevronDown className="w-5 h-5 text-white/30 animate-bounce" />
+        </div>
+      </section>
+
+      {/* The Problem */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+                THE PROBLEM
+              </p>
+              <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-8">
+                Rising scrutiny. Stretched teams. No room to react late.
+              </h2>
+            </div>
+            <div>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                SMB regulated firms face rising FCA/PRA scrutiny with stretched teams. Manual monitoring eats time, risks missed updates, and leaves Heads of Compliance exposed under SM&CR.
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Resources are limited. Reacting late is not sustainable. And hiring more heads is not always the answer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The Solution */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+              THE SOLUTION
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-6">
+              A managed hybrid service — not software you run yourself.
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl">
+              BuildMoat operates the entire workflow. Powered by the MOAT Framework — embedding AI with governance, habits, and community support so it actually gets used.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-px bg-foreground/10">
+            {howItWorks.map((step) => (
+              <div key={step.number} className="bg-background p-10">
+                <p className="text-5xl font-bold text-foreground/10 mb-6">{step.number}</p>
+                <h3 className="text-xl font-bold mb-4">{step.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What You Get */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+              WHAT YOU GET
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
+              Everything your compliance team needs. None of the overhead.
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {deliverables.map((item, index) => {
+              const IconComponent = item.icon;
+              return (
+                <div key={index} className="bg-muted/30 p-8">
+                  <div className="bg-foreground text-background p-3 inline-flex mb-6">
+                    <IconComponent className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold mb-3">{item.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm">{item.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Early Access Programme */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-sm font-medium tracking-[0.2em] text-background/40 mb-6 uppercase">
+            Early Access Programme
+          </p>
+          <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-8">
+            For mid-sized regulated firms ready to test AI in compliance with proper controls.
+          </h2>
+          <div className="inline-flex items-center gap-3 bg-background/10 border border-background/20 px-6 py-4 mb-10">
+            <CheckCircle2 className="w-5 h-5 text-background/60 flex-shrink-0" />
+            <p className="text-background/80 text-lg">
+              90-day pilot: measurable results or exit.
+            </p>
+          </div>
+          <p className="text-xl text-background/60 leading-relaxed mb-12 max-w-2xl mx-auto">
+            Discuss your regulatory pain and see if it's a fit. No obligation.
+          </p>
+          <a href={CALENDLY} target="_blank" rel="noopener noreferrer">
+            <Button
+              size="lg"
+              className="bg-background text-foreground font-medium px-10 group"
+              data-testid="button-early-access-book"
+            >
+              Book a Discovery Call
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </a>
         </div>
       </section>
 
