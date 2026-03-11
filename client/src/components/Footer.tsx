@@ -6,10 +6,12 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 import { Linkedin } from "lucide-react";
+import DisclaimerModal from "@/components/DisclaimerModal";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [isSubscribing, setIsSubscribing] = useState(false);
+  const [disclaimerOpen, setDisclaimerOpen] = useState(false);
   const { toast } = useToast();
 
   const handleSubscribe = async (e: React.FormEvent) => {
@@ -64,6 +66,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-foreground/10">
+      {disclaimerOpen && <DisclaimerModal onClose={() => setDisclaimerOpen(false)} />}
       {/* Newsletter Subscription Section - Black Background */}
       <div className="bg-black text-white py-20 px-6 lg:px-12">
         <div className="max-w-2xl mx-auto text-center">
@@ -202,6 +205,13 @@ export default function Footer() {
                   Terms and Conditions
                 </span>
               </Link>
+              <button
+                onClick={() => setDisclaimerOpen(true)}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                data-testid="button-footer-disclaimer"
+              >
+                Disclaimer
+              </button>
             </div>
                       </div>
         </div>

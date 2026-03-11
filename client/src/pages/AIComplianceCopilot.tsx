@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import DisclaimerModal from "@/components/DisclaimerModal";
 import heroImage from "@assets/Co-Pilot_Hero_Large_1773246720640.jpeg";
 
 const CALENDLY = "https://calendly.com/emekaogb/ai-compliance-co-pilot";
@@ -66,6 +67,8 @@ export default function AIComplianceCopilot() {
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [disclaimerAcknowledged, setDisclaimerAcknowledged] = useState(false);
+  const [disclaimerOpen, setDisclaimerOpen] = useState(false);
   const { toast } = useToast();
 
   const waitlistMutation = useMutation({
@@ -98,6 +101,9 @@ export default function AIComplianceCopilot() {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+
+      {/* Disclaimer Modal */}
+      {disclaimerOpen && <DisclaimerModal onClose={() => setDisclaimerOpen(false)} />}
 
       {/* Waitlist Modal */}
       {modalOpen && (
@@ -166,11 +172,31 @@ export default function AIComplianceCopilot() {
                       data-testid="input-email"
                     />
                   </div>
+                  <label className="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      checked={disclaimerAcknowledged}
+                      onChange={(e) => setDisclaimerAcknowledged(e.target.checked)}
+                      className="mt-0.5 flex-shrink-0 accent-foreground"
+                      data-testid="checkbox-disclaimer"
+                    />
+                    <span className="text-sm text-muted-foreground leading-snug">
+                      I have read and understand the{" "}
+                      <button
+                        type="button"
+                        onClick={() => setDisclaimerOpen(true)}
+                        className="underline underline-offset-2 text-foreground hover:text-foreground/70 transition-colors"
+                        data-testid="button-form-disclaimer"
+                      >
+                        disclaimer
+                      </button>
+                    </span>
+                  </label>
                   <Button
                     type="submit"
                     size="lg"
                     className="w-full"
-                    disabled={waitlistMutation.isPending}
+                    disabled={waitlistMutation.isPending || !disclaimerAcknowledged}
                     data-testid="button-waitlist-submit"
                   >
                     {waitlistMutation.isPending ? "Submitting..." : "Join the Waitlist"}
@@ -257,6 +283,17 @@ export default function AIComplianceCopilot() {
                 <p className="text-xs text-white/50 mt-1 tracking-wide">Upfront Licence Fees</p>
               </div>
             </div>
+
+            <p className="text-xs text-white/40 mt-6 max-w-2xl mx-auto text-center leading-relaxed">
+              BuildMoat provides informational tools only. Not legal, regulatory or compliance advice.{" "}
+              <button
+                onClick={() => setDisclaimerOpen(true)}
+                className="underline underline-offset-2 hover:text-white/70 transition-colors"
+                data-testid="button-hero-disclaimer"
+              >
+                See full disclaimer.
+              </button>
+            </p>
           </div>
         </div>
 
@@ -378,12 +415,22 @@ export default function AIComplianceCopilot() {
               size="lg"
               variant="outline"
               className="font-medium px-10 border-background/30 text-background bg-background/5 backdrop-blur-sm"
-              onClick={() => { setModalOpen(true); setSubmitted(false); }}
+              onClick={() => { setModalOpen(true); setSubmitted(false); setDisclaimerAcknowledged(false); }}
               data-testid="button-cta-waitlist"
             >
               Join The Waitlist
             </Button>
           </div>
+          <p className="text-xs text-background/40 mt-8 max-w-xl mx-auto leading-relaxed">
+            By booking a call you acknowledge our services are informational only and not regulatory advice.{" "}
+            <button
+              onClick={() => setDisclaimerOpen(true)}
+              className="underline underline-offset-2 hover:text-background/70 transition-colors"
+              data-testid="button-cta-disclaimer"
+            >
+              Full disclaimer below.
+            </button>
+          </p>
         </div>
       </section>
 
