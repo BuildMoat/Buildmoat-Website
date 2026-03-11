@@ -46,7 +46,7 @@ export default function Navigation() {
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-2 ml-auto mr-4">
+          <div className="hidden xl:flex items-center gap-2 ml-auto mr-4">
             <Link href="/about" data-testid="link-about">
               <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
                 location === "/about" ? "opacity-100" : "opacity-70"
@@ -118,7 +118,7 @@ export default function Navigation() {
           <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
             <Button
               variant="default"
-              className="hidden md:block px-6 py-3 text-sm rounded-full"
+              className="hidden xl:block px-6 py-3 text-sm rounded-full"
               data-testid="button-book-assessment"
             >
               Book Diagnostic
@@ -128,7 +128,7 @@ export default function Navigation() {
           <Link href="/login">
             <Button
               variant="outline"
-              className="hidden md:block px-6 py-3 text-sm rounded-full ml-2"
+              className="hidden xl:block px-6 py-3 text-sm rounded-full ml-2"
               data-testid="button-login"
             >
               Login
@@ -136,7 +136,7 @@ export default function Navigation() {
           </Link>
 
           <button
-            className="md:hidden text-foreground"
+            className="xl:hidden text-foreground"
             data-testid="button-mobile-menu"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
@@ -150,7 +150,7 @@ export default function Navigation() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden border-t border-foreground/10 bg-background/95 backdrop-blur-md" data-testid="mobile-menu">
+          <div className="xl:hidden border-t border-foreground/10 bg-background/95 backdrop-blur-md" data-testid="mobile-menu">
             <div className="px-6 py-4 space-y-3">
               <Link href="/about" onClick={closeMenu}>
                 <div className={`cursor-pointer text-base font-medium py-2 ${
@@ -200,7 +200,7 @@ export default function Navigation() {
                 <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
                   <Button
                     variant="default"
-                    className="w-full px-6 py-3 text-sm rounded-full"
+                    className="w-full px-6 py-3 text-sm"
                     data-testid="button-book-assessment-mobile"
                   >
                     Book Diagnostic
