@@ -1,13 +1,32 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { ChevronDown } from "lucide-react";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
+
+const serviceLinks = [
+  { label: "All Services", href: "/services", desc: "Overview of everything we do" },
+  { label: "AI Compliance Co-Pilot", href: "/services/ai-compliance-copilot", desc: "Regulatory-ready AI adoption" },
+];
 
 export default function Navigation() {
   const [location] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  const handleServicesEnter = () => {
+    if (closeTimeout.current) clearTimeout(closeTimeout.current);
+    setServicesOpen(true);
+  };
+
+  const handleServicesLeave = () => {
+    closeTimeout.current = setTimeout(() => setServicesOpen(false), 120);
+  };
+
+  const isServicesActive = location === "/services" || location.startsWith("/services/");
 
   return (
     <nav className="fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-md border-b border-foreground/10 z-50">
@@ -15,9 +34,9 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-20">
           <Link href="/" data-testid="link-home">
             <div className="flex items-center gap-3 cursor-pointer">
-              <img 
-                src={logoImage} 
-                alt="The Moat" 
+              <img
+                src={logoImage}
+                alt="The Moat"
                 className="h-8 w-auto"
                 data-testid="image-logo"
               />
@@ -42,13 +61,44 @@ export default function Navigation() {
                 MOAT Framework
               </span>
             </Link>
-            <Link href="/services" data-testid="link-services">
-              <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
-                location === "/services" ? "opacity-100" : "opacity-70"
-              }`}>
+
+            {/* Services dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={handleServicesEnter}
+              onMouseLeave={handleServicesLeave}
+            >
+              <button
+                className={`flex items-center gap-1 cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
+                  isServicesActive ? "opacity-100" : "opacity-70"
+                }`}
+                data-testid="button-services-dropdown"
+                onClick={() => setServicesOpen(v => !v)}
+              >
                 Services
-              </span>
-            </Link>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${servicesOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              {servicesOpen && (
+                <div className="absolute top-full left-0 mt-1 w-60 bg-background border border-foreground/10 shadow-lg z-50">
+                  {serviceLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setServicesOpen(false)}
+                    >
+                      <div className={`px-5 py-4 hover-elevate cursor-pointer border-b border-foreground/5 last:border-0 ${
+                        location === item.href ? "bg-muted/50" : ""
+                      }`}>
+                        <p className="text-sm font-semibold">{item.label}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <Link href="/resources" data-testid="link-resources">
               <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
                 location === "/resources" ? "opacity-100" : "opacity-70"
@@ -66,8 +116,8 @@ export default function Navigation() {
           </div>
 
           <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
-            <Button 
-              variant="default" 
+            <Button
+              variant="default"
               className="hidden md:block px-6 py-3 text-sm rounded-full"
               data-testid="button-book-assessment"
             >
@@ -76,8 +126,8 @@ export default function Navigation() {
           </a>
 
           <Link href="/login">
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               className="hidden md:block px-6 py-3 text-sm rounded-full ml-2"
               data-testid="button-login"
             >
@@ -116,13 +166,21 @@ export default function Navigation() {
                   MOAT Framework
                 </div>
               </Link>
-              <Link href="/services" onClick={closeMenu}>
-                <div className={`cursor-pointer text-base font-medium py-2 ${
-                  location === "/services" ? "opacity-100" : "opacity-70"
-                }`} data-testid="link-services-mobile">
-                  Services
-                </div>
-              </Link>
+
+              {/* Mobile Services group */}
+              <div className="space-y-1">
+                <p className="text-xs font-medium tracking-[0.15em] text-muted-foreground pt-1 pb-0.5">SERVICES</p>
+                {serviceLinks.map((item) => (
+                  <Link key={item.href} href={item.href} onClick={closeMenu}>
+                    <div className={`cursor-pointer text-base font-medium py-2 pl-3 border-l border-foreground/10 ${
+                      location === item.href ? "opacity-100" : "opacity-70"
+                    }`} data-testid={`link-service-mobile-${item.label.toLowerCase().replace(/\s+/g, "-")}`}>
+                      {item.label}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
               <Link href="/resources" onClick={closeMenu}>
                 <div className={`cursor-pointer text-base font-medium py-2 ${
                   location === "/resources" ? "opacity-100" : "opacity-70"
@@ -140,8 +198,8 @@ export default function Navigation() {
 
               <div className="pt-4 border-t border-foreground/10 space-y-3">
                 <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
-                  <Button 
-                    variant="default" 
+                  <Button
+                    variant="default"
                     className="w-full px-6 py-3 text-sm rounded-full"
                     data-testid="button-book-assessment-mobile"
                   >
@@ -149,8 +207,8 @@ export default function Navigation() {
                   </Button>
                 </a>
                 <Link href="/login" onClick={closeMenu}>
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     className="w-full px-6 py-3 text-sm rounded-full"
                     data-testid="button-login-mobile"
                   >
