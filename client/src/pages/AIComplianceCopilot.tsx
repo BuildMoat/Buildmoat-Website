@@ -1,8 +1,12 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronDown, CheckCircle2, Shield, Clock, FileCheck, Users, Zap } from "lucide-react";
-import { useEffect } from "react";
+import { Input } from "@/components/ui/input";
+import { ArrowRight, ChevronDown, CheckCircle2, Shield, Clock, FileCheck, Users, Zap, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import heroImage from "@assets/Co-Pilot_Hero_Large_1773246720640.jpeg";
 
 const CALENDLY = "https://calendly.com/emekaogb/ai-compliance-co-pilot";
@@ -59,6 +63,27 @@ const howItWorks = [
 ];
 
 export default function AIComplianceCopilot() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const { toast } = useToast();
+
+  const waitlistMutation = useMutation({
+    mutationFn: () => apiRequest("POST", "/api/compliance-waitlist", form),
+    onSuccess: () => {
+      setSubmitted(true);
+    },
+    onError: () => {
+      toast({ title: "Something went wrong", description: "Please try again.", variant: "destructive" });
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.firstName || !form.lastName || !form.email) return;
+    waitlistMutation.mutate();
+  };
+
   useEffect(() => {
     document.title = "AI Compliance Co-Pilot | BuildMoat";
     const metaDescription = document.querySelector('meta[name="description"]');
@@ -73,6 +98,93 @@ export default function AIComplianceCopilot() {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+
+      {/* Waitlist Modal */}
+      {modalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setModalOpen(false)} />
+          <div className="relative bg-background w-full max-w-md p-8 z-10">
+            <button
+              onClick={() => setModalOpen(false)}
+              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
+              data-testid="button-modal-close"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {submitted ? (
+              <div className="text-center py-6">
+                <CheckCircle2 className="w-12 h-12 mx-auto mb-4 text-foreground" />
+                <h3 className="text-2xl font-bold mb-3">You're on the list</h3>
+                <p className="text-muted-foreground">
+                  We'll be in touch when your spot is confirmed. Good luck.
+                </p>
+              </div>
+            ) : (
+              <>
+                <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground mb-4 uppercase">
+                  Limited Availability
+                </p>
+                <h2 className="text-2xl font-bold leading-tight mb-2">
+                  Join the Waitlist to Win 1 of 5 FREE Accounts for UK Regulatory Compliance Assessment
+                </h2>
+                <p className="text-sm text-muted-foreground mb-8">
+                  Enter your details below and we'll be in touch when a spot opens.
+                </p>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-medium mb-1 block">First Name</label>
+                      <Input
+                        placeholder="Jane"
+                        value={form.firstName}
+                        onChange={(e) => setForm(f => ({ ...f, firstName: e.target.value }))}
+                        required
+                        data-testid="input-first-name"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium mb-1 block">Last Name</label>
+                      <Input
+                        placeholder="Smith"
+                        value={form.lastName}
+                        onChange={(e) => setForm(f => ({ ...f, lastName: e.target.value }))}
+                        required
+                        data-testid="input-last-name"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium mb-1 block">Work Email</label>
+                    <Input
+                      type="email"
+                      placeholder="jane@firm.co.uk"
+                      value={form.email}
+                      onChange={(e) => setForm(f => ({ ...f, email: e.target.value }))}
+                      required
+                      data-testid="input-email"
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full"
+                    disabled={waitlistMutation.isPending}
+                    data-testid="button-waitlist-submit"
+                  >
+                    {waitlistMutation.isPending ? "Submitting..." : "Join the Waitlist"}
+                    {!waitlistMutation.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
+                  </Button>
+                  <p className="text-xs text-muted-foreground text-center">
+                    No spam. We'll only contact you about your waitlist spot.
+                  </p>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Hero */}
       <section className="relative min-h-screen flex flex-col">
@@ -120,6 +232,15 @@ export default function AIComplianceCopilot() {
                   <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </a>
+              <Button
+                size="lg"
+                variant="outline"
+                className="font-medium px-8 border-white/30 text-white bg-white/5 backdrop-blur-sm"
+                onClick={() => { setModalOpen(true); setSubmitted(false); }}
+                data-testid="button-hero-waitlist"
+              >
+                Join The Waitlist
+              </Button>
             </div>
 
             <div className="grid grid-cols-3 gap-px bg-white/10 max-w-2xl mx-auto">
@@ -242,16 +363,27 @@ export default function AIComplianceCopilot() {
           <p className="text-xl text-background/60 leading-relaxed mb-12 max-w-2xl mx-auto">
             Discuss your regulatory pain and see if it's a fit. No obligation.
           </p>
-          <a href={CALENDLY} target="_blank" rel="noopener noreferrer">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer">
+              <Button
+                size="lg"
+                className="bg-background text-foreground font-medium px-10 group"
+                data-testid="button-early-access-book"
+              >
+                Book a Discovery Call
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </a>
             <Button
               size="lg"
-              className="bg-background text-foreground font-medium px-10 group"
-              data-testid="button-early-access-book"
+              variant="outline"
+              className="font-medium px-10 border-background/30 text-background bg-background/5 backdrop-blur-sm"
+              onClick={() => { setModalOpen(true); setSubmitted(false); }}
+              data-testid="button-cta-waitlist"
             >
-              Book a Discovery Call
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              Join The Waitlist
             </Button>
-          </a>
+          </div>
         </div>
       </section>
 

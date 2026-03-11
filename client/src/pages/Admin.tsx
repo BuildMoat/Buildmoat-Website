@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Search, Mail, MailCheck, MailX, TrendingUp, Users, Target, LogOut, LayoutDashboard } from "lucide-react";
+import { Search, Mail, MailCheck, MailX, TrendingUp, Users, Target, LogOut, LayoutDashboard, Inbox } from "lucide-react";
 import { format } from "date-fns";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -188,7 +188,13 @@ export default function Admin() {
               Track and manage assessment leads
             </p>
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-2">
+            <Link href="/admin/inbox">
+              <Button variant="outline" className="rounded-full" data-testid="button-inbox">
+                <Inbox className="w-4 h-4 mr-2" />
+                Unified Inbox
+              </Button>
+            </Link>
             <Link href="/admin/product">
               <Button variant="outline" className="rounded-full" data-testid="button-product-dashboard">
                 <LayoutDashboard className="w-4 h-4 mr-2" />

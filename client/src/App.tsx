@@ -33,6 +33,7 @@ import AIAdoptionSprint from "@/pages/AIAdoptionSprint";
 import AIConsumptionCalculator from "@/pages/AIConsumptionCalculator";
 import AISkillsMapper from "@/pages/AISkillsMapper";
 import AIComplianceCopilot from "@/pages/AIComplianceCopilot";
+import AdminInbox from "@/pages/AdminInbox";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
@@ -87,6 +88,7 @@ function Router() {
       <Route path="/ai-consumption-calculator" component={AIConsumptionCalculator} />
       <Route path="/ai-skills-mapper" component={AISkillsMapper} />
       <Route path="/services/ai-compliance-copilot" component={AIComplianceCopilot} />
+      <Route path="/admin/inbox" component={AdminInbox} />
       <Route component={NotFound} />
     </Switch>
   );

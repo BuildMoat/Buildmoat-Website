@@ -3,7 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
 import { getUncachableSendGridClient } from "./sendgrid";
-import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema } from "@shared/schema";
+import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema } from "@shared/schema";
+import nodemailer from "nodemailer";
 import { appendToWaitlistSheet } from "./googleSheets";
 import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
@@ -2223,6 +2224,74 @@ Founder, BuildMoat`,
       return res.status(500).json({ 
         error: "Failed to fetch waitlist data" 
       });
+    }
+  });
+
+  // AI Compliance Co-Pilot waitlist signup
+  app.post("/api/compliance-waitlist", async (req, res) => {
+    try {
+      const result = insertComplianceWaitlistSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: result.error.errors[0]?.message || "Invalid input" });
+      }
+
+      const entry = await storage.createComplianceWaitlistEntry(result.data);
+
+      // Send notification email via nodemailer (SMTP)
+      try {
+        const transporter = nodemailer.createTransport({
+          host: "smtp.sendgrid.net",
+          port: 587,
+          auth: {
+            user: "apikey",
+            pass: process.env.SENDGRID_API_KEY,
+          },
+        });
+
+        await transporter.sendMail({
+          from: "hello@buildmoat.co.uk",
+          to: "hello@buildmoat.co.uk",
+          subject: "New AI Compliance Co-Pilot Waitlist Signup",
+          text: `New waitlist signup:\n\nName: ${entry.firstName} ${entry.lastName}\nEmail: ${entry.email}\nDate: ${new Date().toLocaleString("en-GB")}`,
+          html: `
+            <h2>New AI Compliance Co-Pilot Waitlist Signup</h2>
+            <p><strong>Name:</strong> ${entry.firstName} ${entry.lastName}</p>
+            <p><strong>Email:</strong> ${entry.email}</p>
+            <p><strong>Date:</strong> ${new Date().toLocaleString("en-GB")}</p>
+            <hr/>
+            <p style="color:#666;font-size:12px;">AI Compliance Co-Pilot — Win 1 of 5 FREE Accounts</p>
+          `,
+        });
+      } catch (emailErr) {
+        console.error("Failed to send compliance waitlist notification email:", emailErr);
+      }
+
+      return res.json({ success: true });
+    } catch (error) {
+      console.error("Compliance waitlist error:", error);
+      return res.status(500).json({ error: "Failed to join waitlist. Please try again." });
+    }
+  });
+
+  // Admin: compliance waitlist entries
+  app.get("/api/admin/compliance-waitlist", requireAuth, async (req, res) => {
+    try {
+      const entries = await storage.getComplianceWaitlistEntries();
+      return res.json(entries);
+    } catch (error) {
+      console.error("Failed to fetch compliance waitlist:", error);
+      return res.status(500).json({ error: "Failed to fetch data" });
+    }
+  });
+
+  // Admin: skills mapper leads
+  app.get("/api/admin/skills-mapper", requireAuth, async (req, res) => {
+    try {
+      const leads = await storage.getSkillsMapperLeads();
+      return res.json(leads);
+    } catch (error) {
+      console.error("Failed to fetch skills mapper leads:", error);
+      return res.status(500).json({ error: "Failed to fetch data" });
     }
   });
 

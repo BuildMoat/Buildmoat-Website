@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, Book, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain } from "lucide-react";
+import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
@@ -48,14 +48,6 @@ const resources = [
     icon: Mail,
     available: true
   },
-  {
-    title: "MOAT Implementation Playbook",
-    description: "Step-by-step guide to building your moat using the MOAT Framework.",
-    link: "#",
-    isExternal: false,
-    icon: Book,
-    available: false
-  }
 ];
 
 const guides = [

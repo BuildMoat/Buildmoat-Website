@@ -4,6 +4,16 @@
 
 BuildMoat is a strategic consulting website focused on helping enterprise AI leaders close the AI adoption gap through human infrastructure and community-driven behavior change. The platform introduces the MOAT Framework, a methodology for building the human systems that turn AI investments into daily habits. It is a full-stack TypeScript application with a React frontend and Express backend, designed to showcase AI adoption services and facilitate client engagement through consultation bookings.
 
+## Recent Changes (March 2026)
+
+- **AI Compliance Co-Pilot Service Page**: Full page at `/services/ai-compliance-copilot` with hero (grayscale bg image, dark overlay, metrics strip), problem/solution/deliverables sections, and two early-access CTAs (Discovery Call + Join The Waitlist). Waitlist popup modal collects First Name, Last Name, Work Email; submits to `/api/compliance-waitlist`; shows success confirmation.
+- **Compliance Waitlist Backend**: `complianceWaitlist` table in schema, `/api/compliance-waitlist` POST endpoint saves to DB and sends admin email notification via nodemailer/SendGrid SMTP to hello@buildmoat.co.uk.
+- **Unified Admin Inbox**: New page at `/admin/inbox` (AdminInbox.tsx) showing all submission types (MOAT leads, Product leads, Waitlists, Skills Mapper, Compliance Waitlist) in a single searchable, tab-filtered table. Accessible from all admin dashboard headers.
+- **Services Nav Dropdown**: Navigation updated with Services dropdown (xl breakpoint) listing All Services and AI Compliance Co-Pilot.
+- **Admin Endpoints**: `/api/admin/compliance-waitlist` and `/api/admin/skills-mapper` added; all admin pages link to Unified Inbox.
+- **Contact Form**: "AI Compliance Co-Pilot" added to the service dropdown.
+- **Resources Page**: MOAT Implementation Playbook removed; Guides section retained.
+
 ## Recent Changes (February 2026)
 
 - **AI Skills Mapper**: Interactive lead magnet page at /ai-skills-mapper. Users fill a 10-field form (name, email, job title, company, role type, team size, AI usage, tasks & tools, AI challenge, urgency). OpenAI (gpt-4o-mini via Replit AI Integrations) generates a personalized HTML report with AI readiness score, skills gap analysis, role-specific opportunities, 30-day action plan, and team adoption strategy. Report displayed on page and emailed via SendGrid. Leads saved to database (skills_mapper_leads table), added to Google Sheets, and subscribed to Beehiiv newsletter with custom fields. Discovery call link: calendly.com/emekaogb/ai-skills-mapper.

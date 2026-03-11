@@ -17,6 +17,8 @@ import {
   type InsertWaitlistEmail,
   type SkillsMapperLead,
   type InsertSkillsMapperLead,
+  type ComplianceWaitlistEntry,
+  type InsertComplianceWaitlist,
   leads,
   assessments,
   assessmentAnswers,
@@ -25,7 +27,8 @@ import {
   productAssessmentAnswers,
   users,
   waitlistEmails,
-  skillsMapperLeads
+  skillsMapperLeads,
+  complianceWaitlist
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from "./db";
@@ -100,6 +103,9 @@ export interface IStorage {
   createSkillsMapperLead(lead: InsertSkillsMapperLead): Promise<SkillsMapperLead>;
   updateSkillsMapperLeadReport(id: string, reportHtml: string, emailStatus: string): Promise<void>;
   getSkillsMapperLeads(): Promise<SkillsMapperLead[]>;
+
+  createComplianceWaitlistEntry(entry: InsertComplianceWaitlist): Promise<ComplianceWaitlistEntry>;
+  getComplianceWaitlistEntries(): Promise<ComplianceWaitlistEntry[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -514,7 +520,16 @@ export class MemStorage implements IStorage {
   async updateSkillsMapperLeadReport(_id: string, _reportHtml: string, _emailStatus: string): Promise<void> {}
 
   async getSkillsMapperLeads(): Promise<SkillsMapperLead[]> {
-    return [];
+    return db.select().from(skillsMapperLeads).orderBy(skillsMapperLeads.createdAt);
+  }
+
+  async createComplianceWaitlistEntry(entry: InsertComplianceWaitlist): Promise<ComplianceWaitlistEntry> {
+    const result = await db.insert(complianceWaitlist).values(entry).returning();
+    return result[0];
+  }
+
+  async getComplianceWaitlistEntries(): Promise<ComplianceWaitlistEntry[]> {
+    return db.select().from(complianceWaitlist).orderBy(complianceWaitlist.createdAt);
   }
 }
 

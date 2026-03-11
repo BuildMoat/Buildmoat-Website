@@ -182,3 +182,19 @@ export const insertSkillsMapperLeadSchema = createInsertSchema(skillsMapperLeads
 
 export type InsertSkillsMapperLead = z.infer<typeof insertSkillsMapperLeadSchema>;
 export type SkillsMapperLead = typeof skillsMapperLeads.$inferSelect;
+
+export const complianceWaitlist = pgTable("compliance_waitlist", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  email: text("email").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertComplianceWaitlistSchema = createInsertSchema(complianceWaitlist).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertComplianceWaitlist = z.infer<typeof insertComplianceWaitlistSchema>;
+export type ComplianceWaitlistEntry = typeof complianceWaitlist.$inferSelect;
