@@ -44,17 +44,17 @@ const howItWorks = [
   {
     number: "01",
     title: "AI continuously tracks regulatory changes",
-    description: "Our system monitors FCA, PRA, and EU regulatory feeds in real time, surfacing relevant changes before they become risks."
+    description: "FCA, PRA, EU updates surfaced in real time, before they become risks."
   },
   {
     number: "02",
     title: "Human champions review and validate",
-    description: "Named compliance professionals review every alert, validate context, and ensure proper accountability under SM&CR."
+    description: "Named professionals ensure context, judgement, and SM&CR accountability."
   },
   {
     number: "03",
     title: "Structured outputs delivered to your team",
-    description: "You receive structured alerts, evidence packs, and clear audit trails ready for board reporting and regulator review."
+    description: "Alerts, evidence packs, clear audit trails, ready for board reporting and reviews."
   }
 ];
 
@@ -86,7 +86,7 @@ export default function AIComplianceCopilot() {
         <div className="relative z-10 flex-1 flex items-center w-full px-8 md:px-16 lg:px-20 py-32">
           <div className="max-w-5xl mx-auto text-center w-full">
             <div className="inline-flex items-center gap-2 px-4 py-2 border border-white/20 text-white/60 text-xs font-medium tracking-[0.2em] uppercase mb-10">
-              Early Access Now Open. Limited Spots.
+              Early Access Open – Limited Spots
             </div>
             <h1
               className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.05] tracking-tight text-white mb-8"
@@ -100,10 +100,13 @@ export default function AIComplianceCopilot() {
               className="text-xl md:text-2xl text-white/75 leading-relaxed mb-4 max-w-3xl mx-auto"
               data-testid="text-hero-description"
             >
-              Real-time FCA/PRA monitoring, audit-ready packs, and full governance, so your small team stays ahead without hiring more heads.
+              Real-time FCA/PRA monitoring, audit-ready packs, and full SM&CR governance, delivered as a managed service.
+            </p>
+            <p className="text-base text-white/60 mb-3 max-w-2xl mx-auto">
+              AI scans + human champions + built-in accountability.
             </p>
             <p className="text-base text-white/50 mb-12 max-w-2xl mx-auto">
-              Managed hybrid service: AI scans + human champions + built-in SM&CR accountability.
+              So your small team stays ahead without hiring more heads.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
@@ -158,7 +161,7 @@ export default function AIComplianceCopilot() {
                 SMB regulated firms face rising FCA/PRA scrutiny with stretched teams. Manual monitoring eats time, risks missed updates, and leaves Heads of Compliance exposed under SM&CR.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Resources are limited. Reacting late is not sustainable. And hiring more heads is not always the answer.
+                Reacting late is no longer sustainable. Hiring isn't always the answer.
               </p>
             </div>
           </div>
@@ -176,7 +179,7 @@ export default function AIComplianceCopilot() {
               A managed hybrid service. Not software you run yourself.
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl">
-              BuildMoat operates the entire workflow. Powered by the MOAT Framework, embedding AI with governance, habits, and community support so it actually gets used.
+              BuildMoat operates the entire workflow. Powered by the MOAT Framework.
             </p>
           </div>
 
