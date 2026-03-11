@@ -284,11 +284,11 @@ export default function AIComplianceCopilot() {
               </div>
             </div>
 
-            <p className="text-xs text-white/40 mt-6 max-w-2xl mx-auto text-center leading-relaxed">
+            <p className="text-sm text-white mt-6 max-w-2xl mx-auto text-center leading-relaxed">
               BuildMoat provides informational tools only. Not legal, regulatory or compliance advice.{" "}
               <button
                 onClick={() => setDisclaimerOpen(true)}
-                className="underline underline-offset-2 hover:text-white/70 transition-colors"
+                className="underline underline-offset-2 hover:text-white/80 transition-colors"
                 data-testid="button-hero-disclaimer"
               >
                 See full disclaimer.
@@ -421,11 +421,11 @@ export default function AIComplianceCopilot() {
               Join The Waitlist
             </Button>
           </div>
-          <p className="text-xs text-background/40 mt-8 max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm text-background mt-8 max-w-xl mx-auto leading-relaxed">
             By booking a call you acknowledge our services are informational only and not regulatory advice.{" "}
             <button
               onClick={() => setDisclaimerOpen(true)}
-              className="underline underline-offset-2 hover:text-background/70 transition-colors"
+              className="underline underline-offset-2 hover:text-background/80 transition-colors"
               data-testid="button-cta-disclaimer"
             >
               Full disclaimer below.
