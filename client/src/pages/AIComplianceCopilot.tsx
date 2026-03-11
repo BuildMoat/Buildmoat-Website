@@ -126,7 +126,7 @@ export default function AIComplianceCopilot() {
                   Limited Availability
                 </p>
                 <h2 className="text-2xl font-bold leading-tight mb-2">
-                  Join the Waitlist to Win 1 of 5 FREE Accounts for UK Regulatory Compliance Assessment
+                  Join the Waitlist – Win 1 of 5 FREE Compliance Co-Pilot Account
                 </h2>
                 <p className="text-sm text-muted-foreground mb-8">
                   Enter your details below and we'll be in touch when a spot opens.
