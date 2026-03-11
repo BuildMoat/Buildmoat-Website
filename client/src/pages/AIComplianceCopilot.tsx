@@ -11,7 +11,7 @@ const deliverables = [
   {
     icon: Zap,
     title: "Real-time regulatory visibility",
-    description: "AI continuously tracks FCA, PRA, and EU updates as they happen — nothing slips through."
+    description: "AI continuously tracks FCA, PRA, and EU updates as they happen. Nothing slips through."
   },
   {
     icon: Clock,
@@ -21,7 +21,7 @@ const deliverables = [
   {
     icon: Shield,
     title: "Defensible governance",
-    description: "Attribution Certificates, Oversight Packs, and human sign-off — built-in SM&CR accountability at every step."
+    description: "Attribution Certificates, Oversight Packs, and human sign-off with built-in SM&CR accountability at every step."
   },
   {
     icon: FileCheck,
@@ -36,7 +36,7 @@ const deliverables = [
   {
     icon: CheckCircle2,
     title: "MOAT Framework governance",
-    description: "Powered by our proven framework — embedding AI with governance, habits, and community so it actually gets used."
+    description: "Powered by our proven framework, embedding AI with governance, habits, and community so it actually gets used."
   }
 ];
 
@@ -54,7 +54,7 @@ const howItWorks = [
   {
     number: "03",
     title: "Structured outputs delivered to your team",
-    description: "You receive structured alerts, evidence packs, and clear audit trails — ready for board reporting and regulator review."
+    description: "You receive structured alerts, evidence packs, and clear audit trails ready for board reporting and regulator review."
   }
 ];
 
@@ -65,7 +65,7 @@ export default function AIComplianceCopilot() {
     if (metaDescription) {
       metaDescription.setAttribute(
         "content",
-        "AI Compliance Co-Pilot by BuildMoat. Real-time FCA/PRA monitoring, audit-ready packs, and full governance for regulated SMBs — without hiring more heads."
+        "AI Compliance Co-Pilot by BuildMoat. Real-time FCA/PRA monitoring, audit-ready packs, and full governance for regulated SMBs, without hiring more heads."
       );
     }
   }, []);
@@ -86,7 +86,7 @@ export default function AIComplianceCopilot() {
         <div className="relative z-10 flex-1 flex items-center w-full px-8 md:px-16 lg:px-20 py-32">
           <div className="max-w-5xl mx-auto text-center w-full">
             <div className="inline-flex items-center gap-2 px-4 py-2 border border-white/20 text-white/60 text-xs font-medium tracking-[0.2em] uppercase mb-10">
-              Early Access Now Open — Limited Spots
+              Early Access Now Open. Limited Spots.
             </div>
             <h1
               className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.05] tracking-tight text-white mb-8"
@@ -100,7 +100,7 @@ export default function AIComplianceCopilot() {
               className="text-xl md:text-2xl text-white/75 leading-relaxed mb-4 max-w-3xl mx-auto"
               data-testid="text-hero-description"
             >
-              Real-time FCA/PRA monitoring, audit-ready packs, and full governance — so your small team stays ahead without hiring more heads.
+              Real-time FCA/PRA monitoring, audit-ready packs, and full governance, so your small team stays ahead without hiring more heads.
             </p>
             <p className="text-base text-white/50 mb-12 max-w-2xl mx-auto">
               Managed hybrid service: AI scans + human champions + built-in SM&CR accountability.
@@ -173,10 +173,10 @@ export default function AIComplianceCopilot() {
               THE SOLUTION
             </p>
             <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-6">
-              A managed hybrid service — not software you run yourself.
+              A managed hybrid service. Not software you run yourself.
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl">
-              BuildMoat operates the entire workflow. Powered by the MOAT Framework — embedding AI with governance, habits, and community support so it actually gets used.
+              BuildMoat operates the entire workflow. Powered by the MOAT Framework, embedding AI with governance, habits, and community support so it actually gets used.
             </p>
           </div>
 
