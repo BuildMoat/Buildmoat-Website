@@ -241,10 +241,10 @@ export default function AIComplianceCopilot() {
               Real-time FCA/PRA monitoring, audit-ready packs, and full SM&CR governance, delivered as a managed service.
             </p>
             <p className="text-base text-white/60 mb-3 max-w-2xl mx-auto">
-              AI scans + human champions + built-in accountability.
+              100% regulatory coverage + audit-ready packs.
             </p>
             <p className="text-base text-white/50 mb-12 max-w-2xl mx-auto">
-              So your small team stays ahead without hiring more heads.
+              Your team owns judgement. We own execution.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
