@@ -5,274 +5,277 @@ import { ArrowRight } from "lucide-react";
 import heroImage from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
 import founderImage from '@assets/Emeka.profile_1764187932394.png';
 
-export default function About() {
-  const values = [
-    {
-      title: "BUILD",
-      intro: "We create infrastructure, not campaigns.",
-      points: [
-        "Champion networks that last years, not workshops that last hours.",
-        "Peer learning systems that compound, not training programs that fade.",
-        "Operating models that scale, not pilots that stall."
-      ],
-      closing: "We build the layer everyone else skips."
-    },
-    {
-      title: "MEASURE",
-      intro: "We track behavior, not sentiment.",
-      points: [
-        "Not \"Do people like AI?\" but \"Do they use it daily?\"",
-        "Not \"Did they attend training?\" but \"Did usage increase?\"",
-        "Not access. Not awareness. Not satisfaction."
-      ],
-      closing: "Usage. Time saved. Referrals. Results."
-    },
-    {
-      title: "PROVE",
-      intro: "We show receipts, not promises.",
-      points: [
-        "Built 2,000-person communities with 60% engagement.",
-        "Took organizations from 15% to 75% adoption in 90 days.",
-        "Worked inside HSBC, Mastercard, Bank of England for 15 years."
-      ],
-      closing: "The work speaks. The numbers speak. We don't need to."
-    }
-  ];
+const moatFramework = [
+  {
+    letter: "M",
+    title: "Mindset",
+    description: "Overcome anxiety and resistance to AI through peer-led social proof, structured recognition, and psychological safety. People don't resist change — they resist uncertainty."
+  },
+  {
+    letter: "O",
+    title: "Operations",
+    description: "Reorganise the way teams work to integrate AI tools into daily workflows and meeting rhythms. Adoption is an operations problem, not a training problem."
+  },
+  {
+    letter: "A",
+    title: "Adoption",
+    description: "Build networks of peer champions who demonstrate habits and coach others at scale. Behaviour change spreads laterally — not top-down."
+  },
+  {
+    letter: "T",
+    title: "Transformation",
+    description: "Translate the compounding value of AI adoption into strategic defensibility. Build the moat AI cannot cross: a workforce that actually uses it."
+  }
+];
 
+const values = [
+  {
+    title: "Rigour",
+    description: "We use infrastructure, not willpower. Behaviour change has to be designed — not motivated, not announced, not hoped for. Every engagement is built around repeatable systems."
+  },
+  {
+    title: "Evidence",
+    description: "We are practitioners, not advocates. We do not celebrate adoption theatre. We only count what actually changes: daily active usage, time saved, habits formed, referrals earned."
+  },
+  {
+    title: "Grace",
+    description: "We know change is hard. People need to be enabled to adopt AI with confidence and dignity — not pressured or shamed into it. Our infrastructure is built for humans, not compliance reports."
+  }
+];
+
+export default function About() {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
-      {/* Hero Section - Spacemade Style */}
-      <section className="relative min-h-[80vh] flex items-end">
-        <div 
+
+      {/* Hero */}
+      <section className="relative min-h-[85vh] flex items-end">
+        <div
           className="absolute inset-0 bg-cover bg-center grayscale"
           style={{ backgroundImage: `url(${heroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/20"></div>
         </div>
-        <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 pb-16 md:pb-24">
+        <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 pb-20 md:pb-28">
           <div className="max-w-4xl">
-            <p className="text-sm font-medium tracking-[0.2em] text-white/60 mb-6">
-              ABOUT US
+            <p className="text-sm font-medium tracking-[0.2em] text-white/50 mb-8 uppercase">
+              About BuildMoat
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-6" data-testid="text-about-headline">
-              About
+            <h1
+              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-8"
+              data-testid="text-about-headline"
+            >
+              We started from a hard question:
+              <br />
+              <span className="text-white/60">why does AI adoption keep failing?</span>
             </h1>
-            <p className="text-xl md:text-2xl text-white/80 leading-relaxed max-w-2xl">
-              We build the human infrastructure that makes AI investments work.
+            <p className="text-xl md:text-2xl text-white/75 leading-relaxed max-w-3xl">
+              Not a technology problem. Not a resources issue. The missing layer was always human — and nobody was building it.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Our DNA Section */}
+      {/* Why We Built It */}
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 mb-20">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
             <div>
-              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
-                OUR DNA
+              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6 uppercase">
+                Why We Built It
               </p>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
-                What We Believe
+              <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
+                AI adoption fails because enterprises invest in technology and skip the infrastructure that drives behaviour change.
               </h2>
             </div>
-            <div className="lg:pt-8 space-y-8">
-              <p className="text-xl md:text-2xl leading-relaxed">
-                At BuildMoat, we believe that AI adoption fails not because of technology, but because of missing human infrastructure.
+            <div className="lg:pt-4 space-y-6 text-lg text-muted-foreground leading-relaxed">
+              <p>
+                Everywhere we looked — NHS, Mastercard, The Bank of England — organisations that had spent years and millions on enterprise-wide technology still had people at the end of the week barely touching the tools.
               </p>
-              <p className="text-xl md:text-2xl leading-relaxed">
-                This is why we build the community layer that turns 15% daily usage into 75%.
+              <p>
+                Training counts for little. Checklists do not create usage. Governance without engagement is just paper. All those tools, all the pilots, all the strategies — and nobody building the system to make sure people actually use them. Better yet, build habits that follow. That makes culture. And culture is the only part AI cannot replicate.
               </p>
-            </div>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8 pt-16 border-t border-foreground/10">
-            <div className="space-y-4">
-              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground">
-                OUR MISSION
-              </p>
-              <p className="text-2xl md:text-3xl font-bold leading-tight">
-                Help 100 enterprises close the AI adoption gap through proven human infrastructure.
-              </p>
-            </div>
-            <div className="space-y-4">
-              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground">
-                OUR VISION
-              </p>
-              <p className="text-2xl md:text-3xl font-bold leading-tight">
-                A world where AI investments actually work - where behavior change at scale is built, not hoped for.
+              <p className="text-foreground font-semibold text-xl">
+                So we built BuildMoat — the first platform dedicated to building human infrastructure for AI adoption.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Our Values Section */}
-      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-20">
-            <p className="text-sm font-medium tracking-[0.2em] text-background/60 mb-6">
-              OUR VALUES
-            </p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
-              How We Operate
-            </h2>
-          </div>
-          
-          <div className="grid lg:grid-cols-3 gap-12 lg:gap-8 mb-20">
-            {values.map((value, index) => (
-              <div key={index} className="space-y-6">
-                <h3 className="text-3xl md:text-4xl font-bold">{value.title}</h3>
-                <p className="text-xl font-medium text-background/90">{value.intro}</p>
-                <div className="space-y-3">
-                  {value.points.map((point, pointIndex) => (
-                    <p key={pointIndex} className="text-background/70 leading-relaxed">
-                      {point}
-                    </p>
-                  ))}
-                </div>
-                <p className="text-lg font-semibold pt-4 border-t border-background/20">
-                  {value.closing}
-                </p>
-              </div>
-            ))}
-          </div>
-          
-          <div className="pt-12 border-t border-background/20">
-            <p className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center">
-              BUILD. MEASURE. PROVE.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Founder Section */}
-      <section className="py-16 md:py-24 px-8 md:px-16 lg:px-20 bg-background">
+      {/* The Founder */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/20">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-3 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-1">
-              <img 
-                src={founderImage} 
-                alt="Emeka Ogbonnaya - Founder of BuildMoat" 
+              <img
+                src={founderImage}
+                alt="Emeka Ogbonnaya — Founder & CEO, BuildMoat"
                 className="w-full max-w-xs mx-auto lg:mx-0 grayscale"
                 data-testid="image-founder"
               />
-            </div>
-            <div className="lg:col-span-2">
-              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-4">
-                OUR FOUNDER
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold leading-[1.1] tracking-tight mb-6">
-                Emeka Ogbonnaya
-              </h2>
-              <div className="space-y-4 text-base text-muted-foreground leading-relaxed">
-                <p>
-                  After more than 15 years leading product, payments, and strategy initiatives at The Bank of England, Mastercard, MUFG and Accenture, Emeka reached a hard conclusion. Technology almost never fails. Adoption does.
-                </p>
-                <p>
-                  Across large, regulated institutions, he repeatedly saw the same structural flaw. Enterprises pour billions into AI infrastructure while underinvesting in the human systems that determine whether people actually change how work gets done. In the AI era, that gap is becoming the primary source of risk and competitive weakness.
-                </p>
-                <p>
-                  High-performing organizations are no longer constrained by tools. They are constrained by behavior, culture, and coordination. The companies that will win are those that intentionally build a community layer that aligns people, reshapes habits, and sustains real change.
-                </p>
-                <p>
-                  To operationalize this insight, Emeka developed the MOAT Framework. It is the strategic lens he uses to design the human infrastructure required for AI adoption while building defensibility against external competition in a world where technology rapidly commoditizes. BuildMoat was founded to turn this perspective into a disciplined, repeatable approach to enterprise AI adoption and competitive advantage.
-                </p>
-              </div>
-              <div className="mt-6">
-                <a 
-                  href="https://www.linkedin.com/in/emeka-ogbonnaya/" 
-                  target="_blank" 
+              <div className="mt-6 max-w-xs mx-auto lg:mx-0">
+                <p className="font-bold text-lg">Emeka Ogbonnaya</p>
+                <p className="text-muted-foreground text-sm">Founder & CEO</p>
+                <a
+                  href="https://www.linkedin.com/in/emeka-ogbonnaya/"
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center text-foreground font-medium group"
+                  className="inline-flex items-center text-foreground font-medium group mt-4 text-sm"
                 >
                   Connect on LinkedIn
-                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="ml-2 w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </a>
+              </div>
+            </div>
+            <div className="lg:col-span-2">
+              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6 uppercase">
+                The Founder
+              </p>
+              <h2 className="text-3xl md:text-4xl font-bold leading-[1.1] tracking-tight mb-8">
+                Built from the inside out.
+              </h2>
+              <div className="space-y-5 text-base text-muted-foreground leading-relaxed">
+                <p>
+                  I spent more than 15 years working on product, operations, and strategy inside some of the most regulated financial services firms in the world — The Bank of England, Mastercard, MUFG, and Accenture. I saw a problem that had no solution. The same failure pattern, repeated at scale, across every AI implementation I touched.
+                </p>
+                <p>
+                  They bought the technology. They ran the training. They announced the transformation programme. And twelve months later, daily active usage was still in the low teens. Not because people were resistant — because nobody had built the infrastructure to make the new behaviour stick.
+                </p>
+                <p>
+                  That observation became BuildMoat. We worked with our first client and used the MOAT Framework to turn scattered AI usage into a disciplined, repeatable practice. Adoption increased from 15% to 75% in 90 days. The community we built around it grew to over 2,000 members with a 60% sustained engagement rate — without paid acquisition.
+                </p>
+                <p>
+                  We have since taken that proof and built it into a platform. BuildMoat now works with regulated financial services firms, scaling enterprises, and teams that are tired of watching their AI investment sit idle.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* The Team Section */}
-      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+      {/* The MOAT Framework */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-16">
-            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
-              THE TEAM
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 mb-20 items-start">
+            <div>
+              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6 uppercase">
+                The MOAT Framework
+              </p>
+              <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
+                Most transformation programmes buy technology and training — and stop there.
+              </h2>
+            </div>
+            <div className="lg:pt-4">
+              <p className="text-xl text-muted-foreground leading-relaxed">
+                The MOAT Framework is the system for the four layers that turn AI investment into lasting daily habits. It is not a model — it is a repeatable operating practice.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-px bg-foreground/10">
+            {moatFramework.map((item) => (
+              <div key={item.letter} className="bg-background p-10 space-y-4">
+                <div className="flex items-baseline gap-4">
+                  <span className="text-5xl font-bold">{item.letter}</span>
+                  <span className="text-sm font-medium tracking-[0.2em] text-muted-foreground uppercase">{item.title}</span>
+                </div>
+                <p className="text-muted-foreground leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Track Record */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-20">
+            <p className="text-sm font-medium tracking-[0.2em] text-background/50 mb-6 uppercase">
+              Our Track Record
             </p>
-            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-8">
-              BuildMoat brings together a unique combination of expertise:
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+              We show receipts, not promises.
+            </h2>
+            <p className="text-background/60 text-xl mt-6 max-w-2xl leading-relaxed">
+              We measure behaviour, not sentiment. Not "do people like it?" — we log daily active usage. Not "did they attend?" — we track whether habits changed. That means only counting things that matter.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-px bg-background/10">
+            <div className="bg-foreground p-10 space-y-4">
+              <p className="text-4xl md:text-5xl font-bold">15 <span className="text-background/50">→</span> 75%</p>
+              <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">Active AI Usage, 90 Days</p>
+              <p className="text-background/70 leading-relaxed text-sm">
+                A regulated financial services firm increased daily active AI tool usage from 15% to 75% in 90 days — without changing the technology stack. What changed was the human layer.
+              </p>
+            </div>
+            <div className="bg-foreground p-10 space-y-4">
+              <p className="text-4xl md:text-5xl font-bold">60%</p>
+              <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">Sustained Community Engagement</p>
+              <p className="text-background/70 leading-relaxed text-sm">
+                A 2,000-member community built around AI adoption, sustaining 60% active engagement without paid acquisition. Infrastructure compounds; campaigns fade.
+              </p>
+            </div>
+            <div className="bg-foreground p-10 space-y-4">
+              <p className="text-4xl md:text-5xl font-bold">15 <span className="text-background/50">yrs</span></p>
+              <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">Inside the Institutions</p>
+              <p className="text-background/70 leading-relaxed text-sm">
+                The MOAT methodology was not developed in a consultancy. It was developed working inside regulated firms — The Bank of England, Mastercard, MUFG — where the cost of failed adoption is real.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-20">
+            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6 uppercase">
+              Our Values
+            </p>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+              Build. Measure. Prove.
             </h2>
           </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold">Ex-Strategy Consultants</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Rigorous analytical frameworks and business transformation experience.
-              </p>
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold">Community Consultants</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Deep expertise in building identity-driven communities that scale.
-              </p>
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold">Product Leaders</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Working together on AI transformation projects across industries.
-              </p>
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold">Governance Leads</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Operating Model Governance for Agentic AI.
-              </p>
-            </div>
+
+          <div className="grid lg:grid-cols-3 gap-px bg-foreground/10">
+            {values.map((value) => (
+              <div key={value.title} className="bg-background p-10 space-y-4">
+                <h3 className="text-2xl font-bold uppercase tracking-tight">{value.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{value.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8">
-            Ready to close the adoption gap?
-          </h2>
-          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12 max-w-2xl">
-            Most enterprises waste months debating AI strategy while adoption stays at 15%. We can diagnose your gaps in 30 minutes.
+          <p className="text-sm font-medium tracking-[0.2em] text-background/50 mb-8 uppercase">
+            More With Us
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4">
-            <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
-              <Button 
-                size="lg"
-                className="bg-foreground text-background font-medium px-8 py-6 text-base group"
-                data-testid="button-about-book"
-              >
-                Book Your Assessment
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </a>
-            <a href="https://buildmoat.co.uk/moat-framework" target="_blank" rel="noopener noreferrer">
-              <Button 
-                size="lg"
-                variant="outline" 
-                className="font-medium px-8 py-6 text-base"
-                data-testid="button-about-framework"
-              >
-                Learn Our Approach
-              </Button>
-            </a>
-          </div>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8">
+            If this resonates, let's talk about your situation.
+          </h2>
+          <p className="text-xl text-background/70 leading-relaxed mb-12 max-w-2xl">
+            Whether you want to see what we build, understand how we deliver, or just want to know if we're the right fit — book a diagnostic call and let's find out.
+          </p>
+          <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
+            <Button
+              size="lg"
+              className="bg-background text-foreground font-medium px-10 group"
+              data-testid="button-about-book"
+            >
+              Book a Diagnostic Call
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </a>
         </div>
       </section>
-      
+
       <Footer />
     </div>
   );
