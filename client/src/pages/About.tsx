@@ -168,7 +168,7 @@ export default function About() {
             </div>
             <div className="lg:pt-4">
               <p className="text-xl text-muted-foreground leading-relaxed">
-                The MOAT Framework is the system for the four layers that turn AI investment into lasting daily habits. It is not a model. It is a repeatable operating practice.
+                The MOAT Framework is not a diagnostic tool or a maturity model. It is a hands-on operating practice for building the four layers that turn AI investment into lasting daily habits.
               </p>
             </div>
           </div>
