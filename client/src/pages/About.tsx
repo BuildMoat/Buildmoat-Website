@@ -90,7 +90,7 @@ export default function About() {
             </div>
             <div className="lg:pt-4 space-y-6 text-lg text-muted-foreground leading-relaxed">
               <p>
-                Everywhere we looked: NHS, Mastercard, The Bank of England. Organisations that had spent years and millions on enterprise-wide technology still had people at the end of the week barely touching the tools.
+                Everywhere we looked: financial services, public sector, professional services. Organisations that had spent years and millions on enterprise-wide technology still had people at the end of the week barely touching the tools.
               </p>
               <p>
                 Training counts for little. Checklists do not create usage. Governance without engagement is just paper. All those tools, all the pilots, all the strategies, and nobody building the system to make sure people actually use them. Better yet, build habits that follow. That makes culture. And culture is the only part AI cannot replicate.
