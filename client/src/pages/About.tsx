@@ -143,7 +143,7 @@ export default function About() {
                   They bought the technology. They ran the training. They announced the transformation programme. And twelve months later, daily active usage was still in the low teens. Not because people were resistant. Because nobody had built the infrastructure to make the new behaviour stick.
                 </p>
                 <p>
-                  That observation became BuildMoat. We worked with our first client and used the MOAT Framework to turn scattered AI usage into a disciplined, repeatable practice. Adoption increased from 15% to 75% in 90 days. The community we built around it grew to over 2,000 members with a 60% sustained engagement rate, without paid acquisition.
+                  That observation became BuildMoat. We worked with our first client and used the MOAT Framework to turn scattered AI usage into a disciplined, repeatable practice. Adoption increased from 15% to 75% in 90 days. Not by changing the technology. By building the human infrastructure around it.
                 </p>
                 <p>
                   We have since taken that proof and built it into a platform. BuildMoat now works with regulated financial services firms, scaling enterprises, and teams that are tired of watching their AI investment sit idle.
