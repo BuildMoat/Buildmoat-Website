@@ -31,15 +31,15 @@ const moatFramework = [
 const values = [
   {
     title: "Rigour",
-    description: "We use infrastructure, not willpower. Behaviour change has to be designed, not motivated, not announced, not hoped for. Every engagement is built around repeatable systems."
+    description: "Behaviour change has to be designed, not announced. We build repeatable systems because willpower is not a strategy and good intentions do not survive a busy quarter."
   },
   {
     title: "Evidence",
-    description: "We are practitioners, not advocates. We do not celebrate adoption theatre. We only count what actually changes: daily active usage, time saved, habits formed, referrals earned."
+    description: "We are practitioners, not advocates. We do not count licences issued or training sessions attended. We count daily active usage, time saved, and habits that hold six months after we leave."
   },
   {
-    title: "Grace",
-    description: "We know change is hard. People need to be enabled to adopt AI with confidence and dignity, not pressured or shamed into it. Our infrastructure is built for humans, not compliance reports."
+    title: "Continuity",
+    description: "Most adoption gains disappear when the consultant leaves. We design for that from day one. Champion networks, embedded habits, peer systems that compound without us. The measure of our work is what holds six months after we are gone."
   }
 ];
 
