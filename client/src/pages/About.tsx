@@ -9,7 +9,7 @@ const moatFramework = [
   {
     letter: "M",
     title: "Mindset",
-    description: "Overcome anxiety and resistance to AI through peer-led social proof, structured recognition, and psychological safety. People don't resist change — they resist uncertainty."
+    description: "Overcome anxiety and resistance to AI through peer-led social proof, structured recognition, and psychological safety. People don't resist change. They resist uncertainty."
   },
   {
     letter: "O",
@@ -19,7 +19,7 @@ const moatFramework = [
   {
     letter: "A",
     title: "Adoption",
-    description: "Build networks of peer champions who demonstrate habits and coach others at scale. Behaviour change spreads laterally — not top-down."
+    description: "Build networks of peer champions who demonstrate habits and coach others at scale. Behaviour change spreads laterally, not top-down."
   },
   {
     letter: "T",
@@ -31,7 +31,7 @@ const moatFramework = [
 const values = [
   {
     title: "Rigour",
-    description: "We use infrastructure, not willpower. Behaviour change has to be designed — not motivated, not announced, not hoped for. Every engagement is built around repeatable systems."
+    description: "We use infrastructure, not willpower. Behaviour change has to be designed, not motivated, not announced, not hoped for. Every engagement is built around repeatable systems."
   },
   {
     title: "Evidence",
@@ -39,7 +39,7 @@ const values = [
   },
   {
     title: "Grace",
-    description: "We know change is hard. People need to be enabled to adopt AI with confidence and dignity — not pressured or shamed into it. Our infrastructure is built for humans, not compliance reports."
+    description: "We know change is hard. People need to be enabled to adopt AI with confidence and dignity, not pressured or shamed into it. Our infrastructure is built for humans, not compliance reports."
   }
 ];
 
@@ -70,7 +70,7 @@ export default function About() {
               <span className="text-white/60">why does AI adoption keep failing?</span>
             </h1>
             <p className="text-xl md:text-2xl text-white/75 leading-relaxed max-w-3xl">
-              Not a technology problem. Not a resources issue. The missing layer was always human — and nobody was building it.
+              Not a technology problem. Not a resources issue. The missing layer was always human. Nobody was building it.
             </p>
           </div>
         </div>
@@ -90,13 +90,13 @@ export default function About() {
             </div>
             <div className="lg:pt-4 space-y-6 text-lg text-muted-foreground leading-relaxed">
               <p>
-                Everywhere we looked — NHS, Mastercard, The Bank of England — organisations that had spent years and millions on enterprise-wide technology still had people at the end of the week barely touching the tools.
+                Everywhere we looked: NHS, Mastercard, The Bank of England. Organisations that had spent years and millions on enterprise-wide technology still had people at the end of the week barely touching the tools.
               </p>
               <p>
-                Training counts for little. Checklists do not create usage. Governance without engagement is just paper. All those tools, all the pilots, all the strategies — and nobody building the system to make sure people actually use them. Better yet, build habits that follow. That makes culture. And culture is the only part AI cannot replicate.
+                Training counts for little. Checklists do not create usage. Governance without engagement is just paper. All those tools, all the pilots, all the strategies, and nobody building the system to make sure people actually use them. Better yet, build habits that follow. That makes culture. And culture is the only part AI cannot replicate.
               </p>
               <p className="text-foreground font-semibold text-xl">
-                So we built BuildMoat — the first platform dedicated to building human infrastructure for AI adoption.
+                So we built BuildMoat: the first platform dedicated to building human infrastructure for AI adoption.
               </p>
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function About() {
             <div className="lg:col-span-1">
               <img
                 src={founderImage}
-                alt="Emeka Ogbonnaya — Founder & CEO, BuildMoat"
+                alt="Emeka Ogbonnaya, Founder and CEO, BuildMoat"
                 className="w-full max-w-xs mx-auto lg:mx-0 grayscale"
                 data-testid="image-founder"
               />
@@ -137,13 +137,13 @@ export default function About() {
               </h2>
               <div className="space-y-5 text-base text-muted-foreground leading-relaxed">
                 <p>
-                  I spent more than 15 years working on product, operations, and strategy inside some of the most regulated financial services firms in the world — The Bank of England, Mastercard, MUFG, and Accenture. I saw a problem that had no solution. The same failure pattern, repeated at scale, across every AI implementation I touched.
+                  I spent more than 15 years working on product, operations, and strategy inside some of the most regulated financial services firms in the world: The Bank of England, Mastercard, MUFG, and Accenture. I saw a problem that had no solution. The same failure pattern, repeated at scale, across every AI implementation I touched.
                 </p>
                 <p>
-                  They bought the technology. They ran the training. They announced the transformation programme. And twelve months later, daily active usage was still in the low teens. Not because people were resistant — because nobody had built the infrastructure to make the new behaviour stick.
+                  They bought the technology. They ran the training. They announced the transformation programme. And twelve months later, daily active usage was still in the low teens. Not because people were resistant. Because nobody had built the infrastructure to make the new behaviour stick.
                 </p>
                 <p>
-                  That observation became BuildMoat. We worked with our first client and used the MOAT Framework to turn scattered AI usage into a disciplined, repeatable practice. Adoption increased from 15% to 75% in 90 days. The community we built around it grew to over 2,000 members with a 60% sustained engagement rate — without paid acquisition.
+                  That observation became BuildMoat. We worked with our first client and used the MOAT Framework to turn scattered AI usage into a disciplined, repeatable practice. Adoption increased from 15% to 75% in 90 days. The community we built around it grew to over 2,000 members with a 60% sustained engagement rate, without paid acquisition.
                 </p>
                 <p>
                   We have since taken that proof and built it into a platform. BuildMoat now works with regulated financial services firms, scaling enterprises, and teams that are tired of watching their AI investment sit idle.
@@ -163,12 +163,12 @@ export default function About() {
                 The MOAT Framework
               </p>
               <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
-                Most transformation programmes buy technology and training — and stop there.
+                Most transformation programmes buy technology and training, and stop there.
               </h2>
             </div>
             <div className="lg:pt-4">
               <p className="text-xl text-muted-foreground leading-relaxed">
-                The MOAT Framework is the system for the four layers that turn AI investment into lasting daily habits. It is not a model — it is a repeatable operating practice.
+                The MOAT Framework is the system for the four layers that turn AI investment into lasting daily habits. It is not a model. It is a repeatable operating practice.
               </p>
             </div>
           </div>
@@ -198,16 +198,16 @@ export default function About() {
               We show receipts, not promises.
             </h2>
             <p className="text-background/60 text-xl mt-6 max-w-2xl leading-relaxed">
-              We measure behaviour, not sentiment. Not "do people like it?" — we log daily active usage. Not "did they attend?" — we track whether habits changed. That means only counting things that matter.
+              We measure behaviour, not sentiment. Not "do people like it?" We log daily active usage. Not "did they attend?" We track whether habits changed. That means only counting things that matter.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-px bg-background/10">
             <div className="bg-foreground p-10 space-y-4">
-              <p className="text-4xl md:text-5xl font-bold">15 <span className="text-background/50">→</span> 75%</p>
+              <p className="text-4xl md:text-5xl font-bold">15 <span className="text-background/50">to</span> 75%</p>
               <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">Active AI Usage, 90 Days</p>
               <p className="text-background/70 leading-relaxed text-sm">
-                A regulated financial services firm increased daily active AI tool usage from 15% to 75% in 90 days — without changing the technology stack. What changed was the human layer.
+                A regulated financial services firm increased daily active AI tool usage from 15% to 75% in 90 days, without changing the technology stack. What changed was the human layer.
               </p>
             </div>
             <div className="bg-foreground p-10 space-y-4">
@@ -221,7 +221,7 @@ export default function About() {
               <p className="text-4xl md:text-5xl font-bold">15 <span className="text-background/50">yrs</span></p>
               <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">Inside the Institutions</p>
               <p className="text-background/70 leading-relaxed text-sm">
-                The MOAT methodology was not developed in a consultancy. It was developed working inside regulated firms — The Bank of England, Mastercard, MUFG — where the cost of failed adoption is real.
+                The MOAT methodology was not developed in a consultancy. It was developed working inside regulated firms: The Bank of England, Mastercard, MUFG, where the cost of failed adoption is real.
               </p>
             </div>
           </div>
@@ -261,7 +261,7 @@ export default function About() {
             If this resonates, let's talk about your situation.
           </h2>
           <p className="text-xl text-background/70 leading-relaxed mb-12 max-w-2xl">
-            Whether you want to see what we build, understand how we deliver, or just want to know if we're the right fit — book a diagnostic call and let's find out.
+            Whether you want to see what we build, understand how we deliver, or just want to know if we're the right fit. Book a diagnostic call and let's find out.
           </p>
           <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
             <Button
