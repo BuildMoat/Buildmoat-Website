@@ -41,27 +41,37 @@ export default function About() {
       <Navigation />
 
       {/* Hero */}
-      <section className="relative min-h-[85vh] flex items-end">
+      <section className="relative min-h-[50vh] flex items-center justify-center">
         <div
           className="absolute inset-0 bg-cover bg-center grayscale"
           style={{ backgroundImage: `url(${heroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/20"></div>
+          <div className="absolute inset-0 bg-black/65"></div>
         </div>
-        <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 pb-20 md:pb-28">
-          <div className="max-w-4xl">
-            <p className="text-sm font-medium tracking-[0.2em] text-white/50 mb-8 uppercase">
-              About BuildMoat
-            </p>
-            <h1
-              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-8"
-              data-testid="text-about-headline"
-            >
-              We started from a question nobody in financial services wanted to answer.
-            </h1>
-            <p className="text-xl md:text-2xl text-white/75 leading-relaxed max-w-3xl">
-              When your AI model makes a bad decision, who is personally accountable? Under SM&CR, that question has a legal answer. Most firms do not have one ready.
-            </p>
+        <div className="relative z-10 text-center px-8">
+          <h1
+            className="text-5xl md:text-6xl font-bold tracking-tight text-white"
+            data-testid="text-about-headline"
+          >
+            About Us
+          </h1>
+        </div>
+      </section>
+
+      {/* Opening statement */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+            <div>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+                We started from a question nobody in financial services wanted to answer.
+              </h2>
+            </div>
+            <div className="lg:pt-4">
+              <p className="text-xl md:text-2xl text-background/75 leading-relaxed">
+                When your AI model makes a bad decision, who is personally accountable? Under SM&CR, that question has a legal answer. Most firms do not have one ready.
+              </p>
+            </div>
           </div>
         </div>
       </section>
