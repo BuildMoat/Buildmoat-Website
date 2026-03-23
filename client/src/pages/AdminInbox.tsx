@@ -134,7 +134,7 @@ export default function AdminInbox() {
       company: "",
       type: "compliance" as SubmissionType,
       typeLabel: "Compliance Waitlist",
-      detail: "AI Compliance Co-Pilot",
+      detail: "AI-Native Compliance Managed Service",
       date: new Date(e.createdAt),
     })),
   ].sort((a, b) => b.date.getTime() - a.date.getTime());

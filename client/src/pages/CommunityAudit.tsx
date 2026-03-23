@@ -279,7 +279,7 @@ export default function CommunityAudit() {
                       </p>
                       <a href="https://calendly.com/emekaogb/moat-audit-session" target="_blank" rel="noopener noreferrer">
                         <Button variant="default" className="gap-2" data-testid="button-book-audit">
-                          Book Diagnostic
+                          Book Accountability Review
                           <ArrowRight className="w-4 h-4" />
                         </Button>
                       </a>

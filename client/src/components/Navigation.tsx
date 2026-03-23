@@ -5,8 +5,8 @@ import { ChevronDown } from "lucide-react";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 
 const serviceLinks = [
+  { label: "Compliance Managed Service", href: "/services/ai-compliance-copilot", desc: "Regulatory-ready AI adoption" },
   { label: "All Services", href: "/services", desc: "Overview of everything we do" },
-  { label: "AI Compliance Co-Pilot", href: "/services/ai-compliance-copilot", desc: "Regulatory-ready AI adoption" },
 ];
 
 export default function Navigation() {
@@ -115,13 +115,13 @@ export default function Navigation() {
             </Link>
           </div>
 
-          <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
+          <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
             <Button
               variant="default"
               className="hidden xl:block px-6 py-3 text-sm rounded-full"
               data-testid="button-book-assessment"
             >
-              Book Diagnostic
+              Book Accountability Review
             </Button>
           </a>
 
@@ -197,13 +197,13 @@ export default function Navigation() {
               </Link>
 
               <div className="pt-4 border-t border-foreground/10 space-y-3">
-                <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+                <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
                   <Button
                     variant="default"
                     className="w-full px-6 py-3 text-sm"
                     data-testid="button-book-assessment-mobile"
                   >
-                    Book Diagnostic
+                    Book Accountability Review
                   </Button>
                 </a>
                 <Link href="/login" onClick={closeMenu}>

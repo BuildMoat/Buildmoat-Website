@@ -233,7 +233,7 @@ export default function Contact() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="assessment">AI Adoption Assessment</SelectItem>
-                          <SelectItem value="compliance">AI Compliance Co-Pilot</SelectItem>
+                          <SelectItem value="compliance">AI-Native Compliance Managed Service</SelectItem>
                           <SelectItem value="workshop">Agent Readiness Workshop</SelectItem>
                           <SelectItem value="pilot">30-Day Behavioral Pilot</SelectItem>
                           <SelectItem value="office">AI Adoption Office Setup</SelectItem>

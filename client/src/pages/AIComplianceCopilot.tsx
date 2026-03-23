@@ -88,12 +88,12 @@ export default function AIComplianceCopilot() {
   };
 
   useEffect(() => {
-    document.title = "AI Compliance Co-Pilot | BuildMoat";
+    document.title = "AI-Native Compliance Managed Service | BuildMoat";
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute(
         "content",
-        "AI Compliance Co-Pilot by BuildMoat. Real-time FCA/PRA monitoring, audit-ready packs, and full governance for regulated SMBs, without hiring more heads."
+        "AI-Native Compliance Managed Service by BuildMoat. Real-time FCA/PRA monitoring, audit-ready packs, and full governance for regulated SMBs, without hiring more heads."
       );
     }
   }, []);
