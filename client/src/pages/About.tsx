@@ -5,41 +5,33 @@ import { ArrowRight } from "lucide-react";
 import heroImage from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
 import founderImage from '@assets/Emeka.profile_1764187932394.png';
 
-const moatFramework = [
+const howItWorks = [
   {
-    letter: "M",
-    title: "Mindset",
-    description: "Overcome anxiety and resistance to AI through peer-led social proof, structured recognition, and psychological safety. People don't resist change. They resist uncertainty."
+    number: "01",
+    description: "AI continuously monitors FCA, PRA, and EU regulatory changes in real time, surfacing risk before it becomes exposure."
   },
   {
-    letter: "O",
-    title: "Operations",
-    description: "Reorganise the way teams work to integrate AI tools into daily workflows and meeting rhythms. Adoption is an operations problem, not a training problem."
+    number: "02",
+    description: "Named compliance professionals review every alert. Human judgement. SM&CR accountability. Nothing actioned without qualified sign-off."
   },
   {
-    letter: "A",
-    title: "Adoption",
-    description: "Build networks of peer champions who demonstrate habits and coach others at scale. Behaviour change spreads laterally, not top-down."
-  },
-  {
-    letter: "T",
-    title: "Transformation",
-    description: "Translate the compounding value of AI adoption into strategic defensibility. Build the moat AI cannot cross: a workforce that actually uses it."
+    number: "03",
+    description: "Structured outputs delivered to your team. Evidence packs, audit trails, board-ready reporting. Ready when the regulator asks."
   }
 ];
 
 const values = [
   {
     title: "Rigour",
-    description: "Behaviour change has to be designed, not announced. We build repeatable systems because willpower is not a strategy and good intentions do not survive a busy quarter."
+    description: "Compliance has to be designed, not announced. We build repeatable systems because good intentions do not survive a regulatory review."
   },
   {
     title: "Evidence",
-    description: "We are practitioners, not advocates. We do not count licences issued or training sessions attended. We count daily active usage, time saved, and habits that hold six months after we leave."
+    description: "We are practitioners, not advocates. We count audit trails completed, alerts actioned, and accountability gaps closed. Not training sessions attended."
   },
   {
     title: "Continuity",
-    description: "Most adoption gains disappear when the consultant leaves. We design for that from day one. Champion networks, embedded habits, peer systems that compound without us. The measure of our work is what holds six months after we are gone."
+    description: "Named human oversight is not a feature. It is the service. Every decision has a person behind it. Every person has a name. That is what SM&CR requires and what we deliver."
   }
 ];
 
@@ -65,12 +57,10 @@ export default function About() {
               className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-8"
               data-testid="text-about-headline"
             >
-              We started from a hard question:
-              <br />
-              <span className="text-white/60">why does AI adoption keep failing?</span>
+              We started from a question nobody in financial services wanted to answer.
             </h1>
             <p className="text-xl md:text-2xl text-white/75 leading-relaxed max-w-3xl">
-              Not a technology problem. Not a resources issue. The missing layer was always human. Nobody was building it.
+              When your AI model makes a bad decision, who is personally accountable? Under SM&CR, that question has a legal answer. Most firms do not have one ready.
             </p>
           </div>
         </div>
@@ -85,18 +75,18 @@ export default function About() {
                 Why We Built It
               </p>
               <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
-                AI adoption fails because enterprises invest in technology and skip the infrastructure that drives behaviour change.
+                Nobody built the service to close that gap. So we did.
               </h2>
             </div>
             <div className="lg:pt-4 space-y-6 text-lg text-muted-foreground leading-relaxed">
               <p>
-                Everywhere we looked: financial services, public sector, professional services. Organisations that had spent years and millions on enterprise-wide technology still had people at the end of the week barely touching the tools.
+                Financial services firms have spent years deploying AI tools. The governance documentation exists. The policies are written. The training happened.
               </p>
               <p>
-                Training counts for little. Checklists do not create usage. Governance without engagement is just paper. All those tools, all the pilots, all the strategies, and nobody building the system to make sure people actually use them. Better yet, build habits that follow. That makes culture. And culture is the only part AI cannot replicate.
+                But when something goes wrong, the accountability gap opens immediately. Who reviewed this decision? Who signed off? Who answers to the FCA?
               </p>
               <p className="text-foreground font-semibold text-xl">
-                So we built BuildMoat: the first platform dedicated to building human infrastructure for AI adoption.
+                BuildMoat is the AI-Native Compliance Managed Service for UK financial services. We combine senior compliance professionals with AI to give regulated firms named SM&CR accountability for every AI decision. Delivered as a managed service. Nothing to configure yourself.
               </p>
             </div>
           </div>
@@ -137,16 +127,13 @@ export default function About() {
               </h2>
               <div className="space-y-5 text-base text-muted-foreground leading-relaxed">
                 <p>
-                  I spent more than 15 years working on product, operations, and strategy inside some of the most regulated financial services firms in the world: The Bank of England, Mastercard, MUFG, and Accenture. I saw a problem that had no solution. The same failure pattern, repeated at scale, across every AI implementation I touched.
+                  I spent more than 15 years working on product, operations, and strategy inside the most regulated financial services firms in the world. The Bank of England, Mastercard, HSBC, BMO Capital Markets, and Accenture. I saw the same failure pattern repeated across every AI implementation I touched.
                 </p>
                 <p>
-                  They bought the technology. They ran the training. They announced the transformation programme. And twelve months later, daily active usage was still in the low teens. Not because people were resistant. Because nobody had built the infrastructure to make the new behaviour stick.
+                  Firms bought the technology. Ran the training. Announced the transformation programme. And twelve months later, nobody could answer the one question that mattered most under SM&CR. Who owns this?
                 </p>
                 <p>
-                  That observation became BuildMoat. We worked with our first client and used the MOAT Framework to turn scattered AI usage into a disciplined, repeatable practice. Adoption increased from 15% to 75% in 90 days. Not by changing the technology. By building the human infrastructure around it.
-                </p>
-                <p>
-                  We have since taken that proof and built it into a platform. BuildMoat now works with regulated financial services firms, scaling enterprises, and teams that are tired of watching their AI investment sit idle.
+                  That gap became BuildMoat.
                 </p>
               </div>
             </div>
@@ -154,32 +141,24 @@ export default function About() {
         </div>
       </section>
 
-      {/* The MOAT Framework */}
+      {/* How It Works */}
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 mb-20 items-start">
             <div>
               <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6 uppercase">
-                The MOAT Framework
+                How It Works
               </p>
               <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
-                Most transformation programmes buy technology and training, and stop there.
+                Three layers. One managed service.
               </h2>
-            </div>
-            <div className="lg:pt-4">
-              <p className="text-xl text-muted-foreground leading-relaxed">
-                The MOAT Framework is not a diagnostic tool or a maturity model. It is a hands-on operating practice for building the four layers that turn AI investment into lasting daily habits.
-              </p>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-px bg-foreground/10">
-            {moatFramework.map((item) => (
-              <div key={item.letter} className="bg-background p-10 space-y-4">
-                <div className="flex items-baseline gap-4">
-                  <span className="text-5xl font-bold">{item.letter}</span>
-                  <span className="text-sm font-medium tracking-[0.2em] text-muted-foreground uppercase">{item.title}</span>
-                </div>
+          <div className="grid md:grid-cols-3 gap-px bg-foreground/10">
+            {howItWorks.map((item) => (
+              <div key={item.number} className="bg-background p-10 space-y-4">
+                <p className="text-4xl font-bold text-muted-foreground/40">{item.number}</p>
                 <p className="text-muted-foreground leading-relaxed">{item.description}</p>
               </div>
             ))}
@@ -197,31 +176,28 @@ export default function About() {
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
               We show receipts, not promises.
             </h2>
-            <p className="text-background/60 text-xl mt-6 max-w-2xl leading-relaxed">
-              We measure behaviour, not sentiment. Not "do people like it?" We log daily active usage. Not "did they attend?" We track whether habits changed. That means only counting things that matter.
-            </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-px bg-background/10">
             <div className="bg-foreground p-10 space-y-4">
-              <p className="text-4xl md:text-5xl font-bold">15 <span className="text-background/50">to</span> 75%</p>
-              <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">Active AI Usage, 90 Days</p>
-              <p className="text-background/70 leading-relaxed text-sm">
-                A regulated financial services firm increased daily active AI tool usage from 15% to 75% in 90 days, without changing the technology stack. What changed was the human layer.
-              </p>
-            </div>
-            <div className="bg-foreground p-10 space-y-4">
-              <p className="text-4xl md:text-5xl font-bold">60%</p>
-              <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">Sustained Community Engagement</p>
-              <p className="text-background/70 leading-relaxed text-sm">
-                A 2,000-member community built around AI adoption, sustaining 60% active engagement without paid acquisition. Infrastructure compounds; campaigns fade.
-              </p>
-            </div>
-            <div className="bg-foreground p-10 space-y-4">
-              <p className="text-4xl md:text-5xl font-bold">15 <span className="text-background/50">yrs</span></p>
+              <p className="text-4xl md:text-5xl font-bold">15 <span className="text-background/50">years</span></p>
               <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">Inside the Institutions</p>
               <p className="text-background/70 leading-relaxed text-sm">
-                The MOAT methodology was not developed in a consultancy. It was developed working inside regulated firms: The Bank of England, Mastercard, MUFG, where the cost of failed adoption is real.
+                The Bank of England, Mastercard, HSBC. The methodology was built where the cost of failure is real.
+              </p>
+            </div>
+            <div className="bg-foreground p-10 space-y-4">
+              <p className="text-4xl md:text-5xl font-bold">90 <span className="text-background/50">days</span></p>
+              <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">Pilot Exit, No Penalty</p>
+              <p className="text-background/70 leading-relaxed text-sm">
+                Pilot exit option. No penalty. No lock-in. Results or we part ways cleanly.
+              </p>
+            </div>
+            <div className="bg-foreground p-10 space-y-4">
+              <p className="text-4xl md:text-5xl font-bold">£0</p>
+              <p className="text-sm font-medium tracking-[0.2em] text-background/50 uppercase">No Upfront Licence Fee</p>
+              <p className="text-background/70 leading-relaxed text-sm">
+                You pay for outcomes, not software.
               </p>
             </div>
           </div>
@@ -255,21 +231,21 @@ export default function About() {
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
         <div className="max-w-4xl mx-auto">
           <p className="text-sm font-medium tracking-[0.2em] text-background/50 mb-8 uppercase">
-            More With Us
+            If This Resonates
           </p>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8">
-            If this resonates, let's talk about your situation.
+            Book a 30-minute Accountability Review.
           </h2>
           <p className="text-xl text-background/70 leading-relaxed mb-12 max-w-2xl">
-            Whether you want to see what we build, understand how we deliver, or just want to know if we're the right fit. Book a diagnostic call and let's find out.
+            We will map your current AI decisions against your SM&CR obligations and show you exactly where your exposure sits.
           </p>
-          <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
+          <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
             <Button
               size="lg"
               className="bg-background text-foreground font-medium px-10 group"
               data-testid="button-about-book"
             >
-              Book a Diagnostic Call
+              Book Accountability Review
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </a>

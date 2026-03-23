@@ -1,0 +1,32 @@
+ABOUT BUILDMOAT
+We started from a question nobody in financial services wanted to answer.
+When your AI model makes a bad decision, who is personally accountable?
+Under SM&CR, that question has a legal answer. Most firms don't have one ready.
+WHY WE BUILT IT
+Financial services firms have spent years deploying AI tools. The governance documentation exists. The policies are written. The training happened.
+But when something goes wrong, the accountability gap opens immediately. Who reviewed this decision? Who signed off? Who answers to the FCA?
+Nobody built the service to close that gap. So we did.
+BuildMoat is the AI-Native Compliance Managed Service for UK financial services. We combine senior compliance professionals with AI to give regulated firms named SM&CR accountability for every AI decision. Delivered as a managed service. Nothing to configure yourself.
+THE FOUNDER
+Built from the inside out.
+I spent more than 15 years working on product, operations, and strategy inside the most regulated financial services firms in the world. The Bank of England, Mastercard, HSBC, BMO Capital Markets, and Accenture. I saw the same failure pattern repeated across every AI implementation I touched.
+Firms bought the technology. Ran the training. Announced the transformation programme. And twelve months later, nobody could answer the one question that mattered most under SM&CR. Who owns this?
+That gap became BuildMoat.
+Emeka Ogbonnaya, Founder and CEO
+HOW IT WORKS
+Three layers. One managed service.
+01 — AI continuously monitors FCA, PRA, and EU regulatory changes in real time, surfacing risk before it becomes exposure.
+02 — Named compliance professionals review every alert. Human judgement. SM&CR accountability. Nothing actioned without qualified sign-off.
+03 — Structured outputs delivered to your team. Evidence packs, audit trails, board-ready reporting. Ready when the regulator asks.
+OUR TRACK RECORD
+We show receipts, not promises.
+15 years — Inside the institutions. Bank of England, Mastercard, HSBC. The methodology was built where the cost of failure is real.
+90 days — Pilot exit option. No penalty. No lock-in. Results or we part ways cleanly.
+£0 — No upfront licence fee. You pay for outcomes, not software.
+OUR VALUES
+Rigour. Compliance has to be designed, not announced. We build repeatable systems because good intentions do not survive a regulatory review.
+Evidence. We are practitioners, not advocates. We count audit trails completed, alerts actioned, and accountability gaps closed. Not training sessions attended.
+Continuity. Named human oversight is not a feature. It is the service. Every decision has a person behind it. Every person has a name. That is what SM&CR requires and what we deliver.
+IF THIS RESONATES
+Book a 30-minute Accountability Review. We will map your current AI decisions against your SM&CR obligations and show you exactly where your exposure sits.
+Book Accountability Review
