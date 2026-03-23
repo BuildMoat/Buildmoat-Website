@@ -1,0 +1,29 @@
+Change 1 — Problem section
+Find the current problem section on the homepage. Replace the entire section content with:
+Eyebrow: THE PROBLEM
+Headline: Rising scrutiny. Stretched teams. No room to react late.
+Body: SMB regulated firms face rising FCA/PRA scrutiny with stretched teams. Manual monitoring eats time, risks missed updates, and leaves Heads of Compliance exposed under SM&CR.
+Bold line: Reacting late is no longer sustainable. Hiring isn't always the answer.
+Change 2 — Solution section
+Find the current solution section on the homepage. Replace the entire section content with:
+Eyebrow: THE SOLUTION
+Headline: A managed hybrid service. Not software you run yourself.
+Body: BuildMoat operates the entire workflow.
+Three numbered steps:
+
+01 / AI continuously tracks regulatory changes / FCA, PRA, EU updates surfaced in real time, before they become risks.
+02 / Human champions review and validate / Named professionals ensure context, judgement, and SM&CR accountability.
+03 / Structured outputs delivered to your team / Alerts, evidence packs, clear audit trails, ready for board reporting and reviews.
+
+Change 3 — What You Get section
+Find the current What You Get section or feature cards section on the homepage. Replace with:
+Eyebrow: WHAT YOU GET
+Headline: Everything your compliance team needs. None of the overhead.
+Six feature cards:
+
+Card 1: Real-time regulatory visibility / AI continuously tracks FCA, PRA, and EU updates as they happen. Nothing slips through.
+Card 2: Faster audit preparation / Compress audit prep from weeks to days with pre-built evidence packs and structured audit trails.
+Card 3: Defensible governance / Attribution Certificates, Oversight Packs, and human sign-off with built-in SM&CR accountability at every step.
+Card 4: No upfront licence fees / Pay for outcomes, not software you have to run yourself. We operate the whole workflow.
+Card 5: Human champions included / Your named review team validates every alert, ensuring nothing is actioned without qualified oversight.
+Card 6: Named SM&CR accountability / Every AI decision has a named individual behind it. Every individual has a documented sign-off. That's what the FCA expects.
