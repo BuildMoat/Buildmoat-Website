@@ -1,0 +1,62 @@
+You are editing the BuildMoat website homepage only. Make the following changes exactly as written. Do not change any colours, fonts, layouts, images, or any copy outside of what is listed. Confirm each change as you make it.
+Change 1 — The Problem section
+Find the section with eyebrow text THE PROBLEM and headline The AI Adoption Gap
+Replace with:
+Eyebrow: THE PROBLEM
+Headline: Your AI is making decisions. Nobody owns them.
+Body text left column:
+Most regulated firms have followed the same path.
+Checklist items:
+
+Deployed AI tools
+Written governance documentation
+Trained the team
+
+Bold statement: Then waited for someone to answer for it when something went wrong.
+Right column chart — replace the three bar chart items with:
+
+Label: Firms with AI deployed / Value: 78%  / Subtext: FCA regulated firms, 2025
+Label: Firms with named SM&CR accountability for AI / Value: 12% / Subtext: Most firms have no clear answer
+Label: BuildMoat clients / Value: 100% / Subtext: Named accountability at every layer
+
+Bottom comparison box — replace with:
+
+Cross item: AI deployed + governance docs = accountability gap
+Tick item: AI deployed + named human oversight = SM&CR ready
+
+Change 2 — The Missing Piece section
+Find the section with headline The missing piece: human infrastructure.
+Replace with:
+Headline: The missing piece: named accountability.
+Body: Your organisation has committees for technology and risk.
+Bold line: Who is personally accountable when your AI gets it wrong?
+Change 3 — MOAT Framework section
+Find the section with eyebrow HOW WE WORK and headline The MOAT Framework v2.0
+Remove this entire section from the homepage completely. Do not replace it with anything.
+Change 4 — Who We Work With section
+Find the section with eyebrow WHO WE WORK WITH and headline Built for Enterprise and Scaling SMBs
+Replace with:
+Eyebrow: WHO WE WORK WITH
+Headline: Built for regulated UK financial services firms.
+Remove the Technology and Professional Services tabs. Keep Financial Services tab only.
+Body text: We work with compliance-led firms that have deployed AI and need named human accountability at every decision point before the regulator asks for it.
+Right column — replace the fit criteria with:
+
+You have deployed AI tools but haven't defined SM&CR accountability for them
+You are preparing for FCA scrutiny of your AI governance
+Your AI pilots are stalling because nobody wants to own the risk
+You need an audit trail that holds up under regulatory review
+
+Roles section — remove Change Director, VP Operations, Head of Innovation. Keep only:
+
+Head of AI / Needs named accountability for AI decisions
+Risk Lead / Governing AI under SM&CR
+Head of Compliance / FCA audit readiness
+
+Change 5 — Closing CTA section
+Find the section with headline Ready to Build Human Infrastructure?
+Replace with:
+Headline: Know who's accountable before the regulator asks.
+Body: Book a 30-minute Accountability Review. We map your AI decisions against your SM&CR obligations and show you exactly where your exposure sits.
+CTA button: Book Accountability Review
+Do not change any colours, fonts, layouts, images, or any other copy on any page.

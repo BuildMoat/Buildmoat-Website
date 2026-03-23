@@ -2,15 +2,15 @@ import { X, Check, TrendingUp } from "lucide-react";
 
 export default function ProblemSection() {
   const playbook = [
-    "Deploy AI tools",
-    "Train employees",
-    "Set policies",
+    "Deployed AI tools",
+    "Written governance documentation",
+    "Trained the team",
   ];
 
   const usageData = [
-    { label: "Industry average today", value: 15, note: "Most organisations stall here" },
-    { label: "Training-only approach", value: 35, note: "Short spike, then drop-off" },
-    { label: "MOAT v2.0 clients (90-180 days)", value: 72, note: "Sustained daily usage", highlight: true },
+    { label: "Firms with AI deployed", value: 78, note: "FCA regulated firms, 2025" },
+    { label: "Firms with named SM&CR accountability for AI", value: 12, note: "Most firms have no clear answer" },
+    { label: "BuildMoat clients", value: 100, note: "Named accountability at every layer", highlight: true },
   ];
 
   return (
@@ -22,10 +22,10 @@ export default function ProblemSection() {
               THE PROBLEM
             </p>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-10" data-testid="text-problem-headline">
-              The AI Adoption Gap
+              Your AI is making decisions. Nobody owns them.
             </h2>
             <p className="text-xl md:text-2xl font-medium leading-relaxed mb-8 text-background/90" data-testid="text-problem-intro">
-              Most enterprises follow the same playbook:
+              Most regulated firms have followed the same path:
             </p>
 
             <div className="space-y-4 mb-10">
@@ -40,18 +40,18 @@ export default function ProblemSection() {
             </div>
 
             <p className="text-xl md:text-2xl font-bold leading-relaxed text-background" data-testid="text-problem-wonder">
-              Then wonder why only 15-20% of people use them daily.
+              Then waited for someone to answer for it when something went wrong.
             </p>
 
             <div className="mt-12 pt-10 border-t border-background/15 space-y-4">
               <p className="text-3xl md:text-4xl font-bold leading-tight" data-testid="text-problem-missing">
-                The missing piece: human infrastructure.
+                The missing piece: named accountability.
               </p>
               <p className="text-lg text-background/70" data-testid="text-problem-committees">
                 Your organisation has committees for technology and risk.
               </p>
               <p className="text-xl font-bold text-background" data-testid="text-problem-answer">
-                Who owns behaviour change at scale?
+                Who is personally accountable when your AI gets it wrong?
               </p>
             </div>
           </div>
@@ -59,7 +59,7 @@ export default function ProblemSection() {
           <div className="lg:pt-16">
             <div className="flex items-center gap-3 mb-8">
               <TrendingUp className="w-5 h-5 text-background/50" />
-              <p className="text-sm font-medium tracking-[0.2em] text-background/50">DAILY AI USAGE - INDUSTRY BENCHMARKS</p>
+              <p className="text-sm font-medium tracking-[0.2em] text-background/50">SM&CR ACCOUNTABILITY - INDUSTRY BENCHMARKS</p>
             </div>
 
             <div className="space-y-7">
@@ -87,17 +87,13 @@ export default function ProblemSection() {
             <div className="mt-10 p-6 border border-background/15 space-y-3">
               <div className="flex items-center gap-3">
                 <X className="w-4 h-4 text-background/40 flex-shrink-0" />
-                <span className="text-background/60 text-sm">Technology + Training + Policy = 15% usage</span>
+                <span className="text-background/60 text-sm">AI deployed + governance docs = accountability gap</span>
               </div>
               <div className="flex items-center gap-3">
                 <Check className="w-4 h-4 text-background flex-shrink-0" />
-                <span className="text-background font-medium text-sm">Technology + Human Infrastructure = 70%+ usage</span>
+                <span className="text-background font-medium text-sm">AI deployed + named human oversight = SM&CR ready</span>
               </div>
             </div>
-
-            <p className="text-xs text-background/30 mt-4">
-              Based on McKinsey, Gartner, and Stanford HAI 2025-2026 benchmarks and MOAT client outcomes.
-            </p>
           </div>
         </div>
       </div>

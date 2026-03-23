@@ -1,25 +1,17 @@
-import { Building2, Cpu, BarChart3, CheckCircle2 } from "lucide-react";
+import { Building2, CheckCircle2 } from "lucide-react";
 
 export default function WhoWeWorkWith() {
   const fitCriteria = [
-    "You've invested in AI but see low adoption",
-    "You're piloting agents without clear governance",
-    "Frontline teams are resistant or using shadow AI",
-    "You need human infrastructure, not just more tools"
+    "You have deployed AI tools but haven't defined SM&CR accountability for them",
+    "You are preparing for FCA scrutiny of your AI governance",
+    "Your AI pilots are stalling because nobody wants to own the risk",
+    "You need an audit trail that holds up under regulatory review",
   ];
 
   const roles = [
-    { title: "Head of AI", desc: "Needs adoption to match investment" },
-    { title: "Change Director", desc: "Managing organisation-wide shifts" },
-    { title: "VP Operations", desc: "Embedding AI into daily workflow" },
-    { title: "Head of Innovation", desc: "Scaling pilots beyond early adopters" },
-    { title: "Risk Lead", desc: "Governing AI without blocking adoption" },
-  ];
-
-  const sectors = [
-    { icon: Building2, label: "Financial Services" },
-    { icon: Cpu, label: "Technology" },
-    { icon: BarChart3, label: "Professional Services" },
+    { title: "Head of AI", desc: "Needs named accountability for AI decisions" },
+    { title: "Risk Lead", desc: "Governing AI under SM&CR" },
+    { title: "Head of Compliance", desc: "FCA audit readiness" },
   ];
 
   return (
@@ -31,20 +23,18 @@ export default function WhoWeWorkWith() {
               WHO WE WORK WITH
             </p>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8" data-testid="text-whoweworkwith-headline">
-              Built for Enterprise and Scaling SMBs
+              Built for regulated UK financial services firms.
             </h2>
 
             <div className="flex flex-wrap gap-4 mb-8">
-              {sectors.map((sector, index) => (
-                <div key={index} className="flex items-center gap-2 px-4 py-2.5 border border-foreground/10 bg-background">
-                  <sector.icon className="w-4 h-4 text-muted-foreground" />
-                  <span className="text-sm font-medium">{sector.label}</span>
-                </div>
-              ))}
+              <div className="flex items-center gap-2 px-4 py-2.5 border border-foreground/10 bg-background">
+                <Building2 className="w-4 h-4 text-muted-foreground" />
+                <span className="text-sm font-medium">Financial Services</span>
+              </div>
             </div>
 
             <p className="text-xl text-muted-foreground leading-relaxed" data-testid="text-whoweworkwith-intro">
-              We partner with enterprise teams and scaling SMBs who have the mandate and urgency to move beyond 15% AI adoption.
+              We work with compliance-led firms that have deployed AI and need named human accountability at every decision point before the regulator asks for it.
             </p>
           </div>
 
@@ -71,7 +61,7 @@ export default function WhoWeWorkWith() {
           <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-8" data-testid="text-whoweworkwith-roles-label">
             TYPICAL ROLES WE WORK WITH
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4" data-testid="text-whoweworkwith-roles">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="text-whoweworkwith-roles">
             {roles.map((role, index) => (
               <div key={index} className="bg-background p-5 space-y-1.5">
                 <p className="font-bold text-sm">{role.title}</p>
