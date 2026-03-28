@@ -2,6 +2,7 @@ import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import ProblemSection from "@/components/ProblemSection";
 import SolutionSection from "@/components/SolutionSection";
+import HowItWorks from "@/components/HowItWorks";
 import WhatYouGet from "@/components/WhatYouGet";
 import WhoWeWorkWith from "@/components/WhoWeWorkWith";
 import FinalCTA from "@/components/FinalCTA";
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <ProblemSection />
       <SolutionSection />
+      <HowItWorks />
       <WhatYouGet />
       <WhoWeWorkWith />
       <FinalCTA />

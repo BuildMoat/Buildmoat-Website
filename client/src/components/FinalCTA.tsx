@@ -8,11 +8,14 @@ export default function FinalCTA() {
         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8" data-testid="text-finalcta-headline">
           Know who's accountable before the regulator asks.
         </h2>
-        <p className="text-xl md:text-2xl text-background/70 leading-relaxed mb-12 max-w-2xl" data-testid="text-finalcta-description">
-          Book a 30-minute Accountability Review. We map your AI decisions against your SM&CR obligations and show you exactly where your exposure sits.
-        </p>
+        <div className="space-y-4 text-xl text-background/70 leading-relaxed mb-12 max-w-2xl" data-testid="text-finalcta-description">
+          <p>When the FCA reviews your AI-driven decisions, the question will not be what tool you used.</p>
+          <p>It will be:</p>
+          <p className="text-background font-bold text-2xl">Who reviewed this, and can they justify it?</p>
+          <p>We make sure that answer exists, is documented, and holds up under scrutiny.</p>
+        </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 mb-16">
+        <div className="flex flex-col sm:flex-row gap-4">
           <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
             <Button
               size="lg"

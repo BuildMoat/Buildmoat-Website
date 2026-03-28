@@ -1,27 +1,23 @@
 const features = [
   {
-    title: "Real-time regulatory visibility",
-    description: "AI continuously tracks FCA, PRA, and EU updates as they happen. Nothing slips through.",
+    title: "Named accountability for every AI decision",
+    description: "Every output has a documented owner aligned to SM&CR expectations.",
   },
   {
-    title: "Faster audit preparation",
-    description: "Compress audit prep from weeks to days with pre-built evidence packs and structured audit trails.",
+    title: "Defensible audit trails",
+    description: "Clear evidence of what was reviewed, decided, and why.",
   },
   {
-    title: "Defensible governance",
-    description: "Attribution Certificates, Oversight Packs, and human sign-off with built-in SM&CR accountability at every step.",
+    title: "Faster audit readiness",
+    description: "Move from reactive preparation to continuous audit readiness.",
   },
   {
-    title: "No upfront licence fees",
-    description: "Pay for outcomes, not software you have to run yourself. We operate the whole workflow.",
+    title: "Operational capacity without hiring",
+    description: "We run the workflow so your team can focus on judgement and strategy.",
   },
   {
-    title: "Human champions included",
-    description: "Your named review team validates every alert, ensuring nothing is actioned without qualified oversight.",
-  },
-  {
-    title: "Named SM&CR accountability",
-    description: "Every AI decision has a named individual behind it. Every individual has a documented sign-off. That's what the FCA expects.",
+    title: "Human sign-off, not blind automation",
+    description: "Nothing is actioned without qualified oversight.",
   },
 ];
 
@@ -32,13 +28,9 @@ export default function WhatYouGet() {
         <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6" data-testid="text-whatyouget-label">
           WHAT YOU GET
         </p>
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 mb-20 items-start">
-          <div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight" data-testid="text-whatyouget-headline">
-              Everything your compliance team needs. None of the overhead.
-            </h2>
-          </div>
-        </div>
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-20" data-testid="text-whatyouget-headline">
+          Built for audit. Designed for accountability.
+        </h2>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-foreground/10">
           {features.map((feature, index) => (
