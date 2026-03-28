@@ -14,7 +14,7 @@ export default function Hero() {
 
       <div className="relative z-10 flex-1 flex items-center w-full px-8 md:px-16 lg:px-20 py-32">
         <div className="max-w-5xl mx-auto text-center w-full">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.05] tracking-tight text-white mb-8" data-testid="text-hero-headline">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-8" data-testid="text-hero-headline">
             AI Compliance, With Named Accountability Built In
           </h1>
           <p className="text-xl md:text-2xl text-white/75 leading-relaxed mb-12 max-w-2xl mx-auto" data-testid="text-hero-description">
