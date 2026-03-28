@@ -18,7 +18,7 @@ export default function Hero() {
             AI Compliance, With Named Accountability Built In
           </h1>
           <p className="text-xl md:text-2xl text-white/75 leading-relaxed mb-12 max-w-2xl mx-auto" data-testid="text-hero-description">
-            Every AI-driven decision in your firm is monitored, reviewed, signed off, and audit-ready, with a named individual accountable under SM&CR.
+            Every AI-driven decision is assigned, reviewed, and signed off by a named individual, with a documented audit trail that holds under FCA scrutiny.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
@@ -44,8 +44,8 @@ export default function Hero() {
               <p className="text-xs text-white/50 mt-1 tracking-wide">Pilot exit, no penalty</p>
             </div>
             <div className="bg-black/40 backdrop-blur-sm px-6 py-5 text-center">
-              <p className="text-2xl md:text-3xl font-bold text-white">£0</p>
-              <p className="text-xs text-white/50 mt-1 tracking-wide">No upfront licence fee</p>
+              <p className="text-2xl md:text-3xl font-bold text-white">100%</p>
+              <p className="text-xs text-white/50 mt-1 tracking-wide">Every decision assigned and documented</p>
             </div>
           </div>
         </div>
