@@ -15,10 +15,10 @@ export default function Hero() {
       <div className="relative z-10 flex-1 flex items-center w-full px-8 md:px-16 lg:px-20 py-32">
         <div className="max-w-5xl mx-auto text-center w-full">
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-8" data-testid="text-hero-headline">
-            AI Compliance, With Named Accountability Built In
+            Compliance accountability,<br />without the groundwork.
           </h1>
           <p className="text-xl md:text-2xl text-white/75 leading-relaxed mb-12 max-w-2xl mx-auto" data-testid="text-hero-description">
-            Every AI-driven decision is assigned, reviewed, and signed off by a named individual, with a documented audit trail that holds under FCA scrutiny.
+            Every regulatory change tracked. Every decision documented. Every sign-off evidenced. Your Senior Manager's name on the record — without your team doing it manually.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
@@ -34,18 +34,18 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="grid grid-cols-3 gap-px bg-white/10 max-w-2xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 max-w-3xl mx-auto">
             <div className="bg-black/40 backdrop-blur-sm px-6 py-5 text-center">
-              <p className="text-2xl md:text-3xl font-bold text-white">SM&CR</p>
-              <p className="text-xs text-white/50 mt-1 tracking-wide">Named accountability built in</p>
+              <p className="text-sm font-semibold text-white tracking-wide">SM&CR-ready</p>
             </div>
             <div className="bg-black/40 backdrop-blur-sm px-6 py-5 text-center">
-              <p className="text-2xl md:text-3xl font-bold text-white">90 days</p>
-              <p className="text-xs text-white/50 mt-1 tracking-wide">Pilot exit, no penalty</p>
+              <p className="text-sm font-semibold text-white tracking-wide">Human-reviewed</p>
             </div>
             <div className="bg-black/40 backdrop-blur-sm px-6 py-5 text-center">
-              <p className="text-2xl md:text-3xl font-bold text-white">100%</p>
-              <p className="text-xs text-white/50 mt-1 tracking-wide">Every decision assigned and documented</p>
+              <p className="text-sm font-semibold text-white tracking-wide">FCA audit-ready</p>
+            </div>
+            <div className="bg-black/40 backdrop-blur-sm px-6 py-5 text-center">
+              <p className="text-sm font-semibold text-white tracking-wide">Mid-market FS</p>
             </div>
           </div>
         </div>
