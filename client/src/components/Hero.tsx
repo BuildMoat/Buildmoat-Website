@@ -18,7 +18,7 @@ export default function Hero() {
             Compliance accountability,<br />without the groundwork.
           </h1>
           <p className="text-xl md:text-2xl text-white/75 leading-relaxed mb-12 max-w-2xl mx-auto" data-testid="text-hero-description">
-            Every regulatory change tracked. Every decision documented. Every sign-off evidenced. Your Senior Manager's name on the record — without your team doing it manually.
+            Every regulatory change tracked. Every decision documented. Every sign-off evidenced. Your Senior Manager's name on the record, without your team doing it manually.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
