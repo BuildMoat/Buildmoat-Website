@@ -12,7 +12,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/65"></div>
       </div>
 
-      <div className="relative z-10 flex-1 flex items-center w-full px-8 md:px-16 lg:px-20 pt-20 pb-8">
+      <div className="relative z-10 flex-1 flex items-start w-full px-8 md:px-16 lg:px-20 pt-[45vh] pb-8">
         <div className="max-w-5xl mx-auto text-center w-full">
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-8" data-testid="text-hero-headline">
             Compliance accountability,<br />without the groundwork.
