@@ -105,10 +105,25 @@ const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; 
     subtitle: "20-Point Audit for AI Agent Deployment Readiness",
     filename: "agent-governance-checklist.pdf"
   },
-  "new-economic-moats": {
-    title: "The New Economic Moats",
-    subtitle: "The competitive advantages that hold up when AI can replicate your product overnight",
-    filename: "BuildMoat_New_Economic_Moats.pdf"
+  "ai-governance-checklist-uk-fs": {
+    title: "AI Governance Checklist for UK Financial Services",
+    subtitle: "37 control points mapped to FCA, PRA, and SM&CR requirements",
+    filename: "BuildMoat_AI_Governance_Checklist_UK_FS.pdf"
+  },
+  "smf16-smf17-playbook": {
+    title: "The SMF16/SMF17 Regulatory Change Playbook",
+    subtitle: "From FCA publication to closed action item, with an evidence trail",
+    filename: "BuildMoat_SMF16_SMF17_Regulatory_Change_Playbook.pdf"
+  },
+  "reasonable-steps-evidence-pack": {
+    title: "The Reasonable Steps Evidence Pack",
+    subtitle: "Five templates for SMF16/SMF17 leaders",
+    filename: "BuildMoat_Reasonable_Steps_Evidence_Pack.pdf"
+  },
+  "sar-aml-quality-pack": {
+    title: "The SAR & AML Case File Quality Pack",
+    subtitle: "Narrative quality standards, evidence referencing, and internal scorecard for MLROs",
+    filename: "BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf"
   }
 };
 
@@ -1323,6 +1338,26 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
     }
   });
 
+  // Direct (ungated) PDF download for reference material resources
+  app.get("/api/resources/pdf/:resourceId", async (req, res) => {
+    const { resourceId } = req.params;
+    const ungatedPdfs: Record<string, { file: string; filename: string }> = {
+      "new-economic-moats": {
+        file: "attached_assets/BuildMoat_New_Economic_Moats.pdf",
+        filename: "BuildMoat_New_Economic_Moats.pdf"
+      }
+    };
+    const resource = ungatedPdfs[resourceId];
+    if (!resource) return res.status(404).json({ error: "Resource not found" });
+    const fs = await import("fs");
+    const path = await import("path");
+    const pdfPath = path.resolve(process.cwd(), resource.file);
+    if (!fs.existsSync(pdfPath)) return res.status(404).json({ error: "File not found" });
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename="${resource.filename}"`);
+    fs.createReadStream(pdfPath).pipe(res);
+  });
+
   // Admin dashboard endpoint - fetch all leads with assessment data (protected)
   app.get("/api/admin/leads", requireAuth, async (req, res) => {
     try {
@@ -1400,7 +1435,10 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
           "persona-head-of-innovation": "attached_assets/BuildMoat_Persona_Head_of_Innovation.pdf",
           "persona-risk-compliance": "attached_assets/BuildMoat_Persona_Risk_Compliance_Lead.pdf",
           "agent-governance-checklist": "attached_assets/agent-governance-checklist.pdf",
-          "new-economic-moats": "attached_assets/BuildMoat_New_Economic_Moats.pdf"
+          "ai-governance-checklist-uk-fs": "attached_assets/BuildMoat_AI_Governance_Checklist_UK_FS.pdf",
+          "smf16-smf17-playbook": "attached_assets/BuildMoat_SMF16_SMF17_Regulatory_Change_Playbook.pdf",
+          "reasonable-steps-evidence-pack": "attached_assets/BuildMoat_Reasonable_Steps_Evidence_Pack.pdf",
+          "sar-aml-quality-pack": "attached_assets/BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf"
         };
         
         const pdfPath = path.resolve(process.cwd(), pdfPaths[resourceId]);

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reasonable Steps Evidence Pack | BuildMoat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #081B2F;
+    --charcoal: #0F2438;
+    --white: #FFFFFF;
+    --concrete: #F3F4F7;
+    --steel: #C4CCD8;
+    --grey: #6B7280;
+    --max-w: 740px;
+    --red: #DC2626;
+    --green: #16A34A;
+    --amber: #D97706;
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--navy); background: var(--white);
+    line-height: 1.6; font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero { background: var(--charcoal); color: var(--white); padding: 72px 32px 64px; text-align: center; }
+  .hero-label { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--steel); margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(26px, 4.5vw, 46px); font-weight: 700; line-height: 1.13; max-width: 640px; margin: 0 auto 20px; }
+  .hero-sub { font-size: 17px; color: var(--steel); max-width: 560px; margin: 0 auto 36px; line-height: 1.6; }
+  .hero-meta { font-size: 13px; color: var(--grey); }
+  .hero-meta span { color: var(--steel); }
+  .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+  .hero-badge { font-size: 13px; font-weight: 500; color: var(--steel); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 8px 16px; }
+
+  /* ── CONTENT ── */
+  .content { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+  .section { padding: 52px 0; border-bottom: 1px solid var(--steel); }
+  .section:last-of-type { border-bottom: none; }
+  .section-number { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin-bottom: 10px; }
+  h2 { font-size: clamp(22px, 3.2vw, 30px); font-weight: 600; line-height: 1.2; margin-bottom: 18px; }
+  h3 { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 32px 0 10px; }
+  h4 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+  p { margin-bottom: 16px; }
+  p.secondary { color: var(--grey); }
+
+  /* ── CALLOUT ── */
+  .callout { background: var(--charcoal); color: var(--white); border-radius: 8px; padding: 28px; margin: 28px 0; }
+  .callout h3 { color: var(--white); margin-top: 0; font-size: 17px; }
+  .callout p { color: var(--steel); margin-bottom: 0; font-size: 15px; }
+
+  /* ── RISK BOX ── */
+  .risk-box { border-left: 4px solid var(--red); background: #FEF2F2; padding: 18px 22px; border-radius: 0 8px 8px 0; margin: 24px 0; }
+  .risk-box h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--red); margin-bottom: 6px; }
+  .risk-box p { font-size: 15px; margin-bottom: 0; }
+
+  /* ── PILLAR TABLE ── */
+  .pillar-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+  .pillar-table thead th { text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--grey); padding: 10px 14px; border-bottom: 2px solid var(--navy); }
+  .pillar-table tbody td { padding: 12px 14px; border-bottom: 1px solid var(--steel); vertical-align: top; }
+  .pillar-table tbody td:first-child { font-weight: 500; white-space: nowrap; }
+
+  /* ── TEMPLATE CARD ── */
+  .template-card { background: var(--concrete); border: 1px solid var(--steel); border-radius: 8px; padding: 28px; margin: 28px 0; }
+  .template-card h3 { margin-top: 0; font-size: 18px; color: var(--navy); }
+  .template-card p.purpose { font-size: 14px; color: var(--grey); margin-bottom: 16px; font-style: italic; }
+
+  /* ── FIELD TABLE ── */
+  .field-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 16px 0; }
+  .field-table thead th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--grey); padding: 8px 12px; border-bottom: 2px solid var(--steel); background: var(--white); }
+  .field-table tbody td { padding: 10px 12px; border-bottom: 1px solid rgba(196,204,216,0.5); vertical-align: top; line-height: 1.5; }
+  .field-table tbody td:first-child { font-weight: 500; color: var(--navy); white-space: nowrap; min-width: 140px; }
+  .field-table tbody td:nth-child(2) { color: var(--grey); }
+
+  /* ── EXAMPLE BLOCK ── */
+  .example-block { background: var(--white); border: 1px solid var(--steel); border-radius: 6px; padding: 20px; margin: 20px 0; }
+  .example-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .example-label.good { color: var(--green); }
+  .example-label.bad { color: var(--red); }
+  .example-block table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .example-block table td { padding: 6px 10px; border-bottom: 1px solid rgba(196,204,216,0.3); vertical-align: top; }
+  .example-block table td:first-child { font-weight: 500; color: var(--navy); width: 30%; white-space: nowrap; }
+  .example-block table td:nth-child(2) { color: var(--grey); }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow-diagram { background: var(--concrete); border: 1px solid var(--steel); border-radius: 8px; padding: 24px; margin: 24px 0; text-align: center; }
+  .flow-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .flow-box { background: var(--navy); color: var(--white); font-size: 12px; font-weight: 600; padding: 10px 16px; border-radius: 6px; min-width: 120px; }
+  .flow-box.alt { background: var(--white); color: var(--navy); border: 1px solid var(--steel); }
+  .flow-arrow { color: var(--grey); font-size: 18px; font-weight: 700; }
+  .flow-arrow.down { display: block; text-align: center; margin: 6px 0; }
+
+  /* ── RISK MATRIX ── */
+  .risk-matrix { width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; }
+  .risk-matrix thead th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--grey); padding: 10px 12px; border-bottom: 2px solid var(--navy); }
+  .risk-matrix tbody td { padding: 10px 12px; border-bottom: 1px solid var(--steel); vertical-align: top; font-size: 14px; }
+  .risk-matrix .level-low { color: var(--green); font-weight: 600; }
+  .risk-matrix .level-med { color: var(--amber); font-weight: 600; }
+  .risk-matrix .level-high { color: var(--red); font-weight: 600; }
+
+  /* ── DASHBOARD GRID ── */
+  .dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin: 20px 0; }
+  .dash-cell { text-align: center; padding: 14px 10px; border-radius: 6px; background: var(--concrete); border: 1px solid var(--steel); }
+  .dash-cell .dash-num { font-size: 24px; font-weight: 700; color: var(--navy); }
+  .dash-cell .dash-label { font-size: 11px; color: var(--grey); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+
+  /* ── QUICK REF TABLE ── */
+  .qr-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; }
+  .qr-table td { padding: 10px 14px; border-bottom: 1px solid var(--steel); vertical-align: top; }
+  .qr-table td:first-child { font-weight: 500; color: var(--navy); width: 45%; }
+  .qr-table td:nth-child(2) { color: var(--grey); }
+
+  /* ── RED FLAGS LIST ── */
+  .red-flags { list-style: none; padding: 0; margin: 20px 0; }
+  .red-flags li { padding: 10px 0 10px 28px; position: relative; font-size: 15px; border-bottom: 1px solid rgba(196,204,216,0.4); }
+  .red-flags li::before { content: '✗'; position: absolute; left: 0; color: var(--red); font-weight: 700; font-size: 14px; }
+
+  /* ── FREQUENCY TABLE ── */
+  .freq-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; }
+  .freq-table td { padding: 10px 14px; border-bottom: 1px solid var(--steel); }
+  .freq-table td:first-child { font-weight: 500; }
+  .freq-table td:nth-child(2) { color: var(--grey); }
+
+  /* ── CTA ── */
+  .cta-section { background: var(--charcoal); padding: 60px 32px; text-align: center; color: var(--white); }
+  .cta-section h2 { color: var(--white); margin-bottom: 14px; font-size: clamp(22px, 3.5vw, 30px); }
+  .cta-section p { color: var(--steel); max-width: 500px; margin: 0 auto 28px; font-size: 16px; }
+  .cta-btn { display: inline-block; background: var(--white); color: var(--navy); font-family: inherit; font-size: 15px; font-weight: 600; padding: 14px 32px; border-radius: 6px; text-decoration: none; transition: opacity 0.2s; }
+  .cta-btn:hover { opacity: 0.9; }
+  .footer { text-align: center; padding: 28px; font-size: 13px; color: var(--grey); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 52px 20px 44px; }
+    .section { padding: 36px 0; }
+    .field-table, .pillar-table, .risk-matrix, .qr-table { font-size: 13px; }
+    .field-table thead th, .field-table tbody td,
+    .pillar-table thead th, .pillar-table tbody td { padding: 8px; }
+    .flow-row { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+
+  @media print {
+    .hero { padding: 32px 16px 24px; }
+    .cta-section { display: none; }
+    body { font-size: 10pt; }
+    .section { padding: 24px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-label">BuildMoat Evidence Pack</div>
+  <h1>The reasonable steps evidence pack for SMF16/SMF17 leaders</h1>
+  <p class="hero-sub">Capture decisions, challenge, approvals, exceptions, and follow-up actions before the regulator asks. Five templates. One evidence chain. Zero ambiguity.</p>
+  <p class="hero-meta"><span>Comprehensive guide</span> &middot; Version 1.0 &middot; April 2026</p>
+  <div class="hero-badges">
+    <span class="hero-badge">Decision and rationale log</span>
+    <span class="hero-badge">Challenge and escalation record</span>
+    <span class="hero-badge">Approval and exception tracker</span>
+    <span class="hero-badge">Follow-up actions log</span>
+    <span class="hero-badge">Regulatory-ready summary sheet</span>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- ═══ SECTION 1: REGULATORY CONTEXT ═══ -->
+  <section class="section">
+    <div class="section-number">Section 01</div>
+    <h2>The accountability problem most firms cannot solve</h2>
+    <p>
+      SM&CR fundamentally shifted accountability in UK financial services. Under FSMA 2000 (s.66B), a Senior Manager can be found guilty of misconduct if a contravention of a relevant requirement occurred in the area for which they are responsible, and they did not take reasonable steps to prevent or stop it.
+    </p>
+    <p>
+      The burden rests on the Senior Manager to demonstrate, not merely assert, that they acted reasonably given the information and resources available. The key word is demonstrate. The FCA does not accept verbal assurances or institutional memory as evidence.
+    </p>
+    <p>
+      The problem in practice is structural. Most firms lack contemporaneous documentation of senior management decision-making. Decisions are buried in emails. Challenge is verbal. Escalations go unrecorded. Exceptions are approved informally. Follow-up actions are agreed in meetings and never tracked to closure.
+    </p>
+
+    <div class="risk-box">
+      <h4>The test is three questions</h4>
+      <p><strong>What did you know</strong> (or should have known)? <strong>What did you do about it?</strong> And critically: <strong>can you prove it?</strong> If any of these three breaks down, your reasonable steps defence breaks down with it.</p>
+    </div>
+
+    <p>
+      This pack provides a structured evidence architecture that allows SMF16 and SMF17 holders to capture, in real time: what decision was made, why it was made, what challenge was applied, what was escalated and to whom, what exceptions were approved and under what conditions, and what follow-up was committed to and whether it closed.
+    </p>
+  </section>
+
+  <!-- ═══ SECTION 2: WHAT REASONABLE STEPS MEANS ═══ -->
+  <section class="section">
+    <div class="section-number">Section 02</div>
+    <h2>What "reasonable steps" actually means</h2>
+    <p>
+      The FCA has deliberately avoided a prescriptive checklist for reasonable steps. This is intentional, as it allows context-specific assessment. However, through enforcement actions, Dear CEO letters, and supervisory guidance, a clear pattern of expectations emerges.
+    </p>
+
+    <table class="pillar-table">
+      <thead>
+        <tr><th>Pillar</th><th>FCA expectation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Awareness</td><td>You understood the risks in your area of responsibility</td></tr>
+        <tr><td>Governance</td><td>You established or maintained adequate policies, procedures, and controls</td></tr>
+        <tr><td>Challenge</td><td>You actively questioned MI, reports, and recommendations, rather than rubber-stamping them</td></tr>
+        <tr><td>Escalation</td><td>You raised concerns upward or laterally when needed</td></tr>
+        <tr><td>Follow-through</td><td>You ensured actions were completed, not just agreed</td></tr>
+        <tr><td>Resource</td><td>You sought adequate resource and budget, and documented any shortfall</td></tr>
+        <tr><td>Training and competence</td><td>You ensured your teams and yourself were competent for the work</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <h3>The standard is not perfection</h3>
+      <p>What matters is proportionate, informed, documented action. The FCA recognises that Senior Managers operate with incomplete information and finite resources. The question is whether you acted reasonably within those constraints, and whether you can evidence that you did.</p>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 3: FIVE-PILLAR FRAMEWORK ═══ -->
+  <section class="section">
+    <div class="section-number">Section 03</div>
+    <h2>The evidence framework: five pillars</h2>
+    <p>
+      This pack is built on a five-pillar evidence architecture designed to map directly to FCA expectations. Each pillar has a dedicated template. Together, they form a chronological, auditable evidence chain that runs from initial decision through to verified closure.
+    </p>
+
+    <div class="flow-diagram">
+      <div class="flow-row">
+        <div class="flow-box">Pillar 1<br>Decision and rationale</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">Pillar 2<br>Challenge and escalation</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">Pillar 3<br>Approval and exception</div>
+      </div>
+      <div class="flow-arrow down">↓</div>
+      <div class="flow-row">
+        <div class="flow-box">Pillar 4<br>Follow-up and closure</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box" style="background:#16A34A;">Pillar 5<br>Regulatory-ready summary</div>
+      </div>
+    </div>
+    <p class="secondary">
+      Each template cross-references the others. A decision in Pillar 1 links to any challenge in Pillar 2, any exception in Pillar 3, any follow-up actions in Pillar 4, and rolls up into the quarterly summary in Pillar 5.
+    </p>
+  </section>
+
+  <!-- ═══ TEMPLATE 1: DECISION LOG ═══ -->
+  <section class="section">
+    <div class="section-number">Template 01</div>
+    <h2>Decision and rationale log</h2>
+
+    <div class="template-card">
+      <h3>Purpose</h3>
+      <p class="purpose">Record every material decision within your SMF responsibility. Capture context, inputs, alternatives considered, and rationale. Use for any decision relating to policy changes, risk acceptance, resource allocation, control changes, remediation approach, framework design, or regulatory response.</p>
+
+      <table class="field-table">
+        <thead><tr><th>Field</th><th>Guidance</th></tr></thead>
+        <tbody>
+          <tr><td>Reference number</td><td>Unique ID using format RS-DEC-[YEAR]-[SEQ], e.g. RS-DEC-2026-001</td></tr>
+          <tr><td>Date</td><td>Date the decision was made (not the date it was recorded)</td></tr>
+          <tr><td>Decision maker</td><td>Your name and SMF role</td></tr>
+          <tr><td>Subject</td><td>Brief title, e.g. "TM threshold recalibration" or "Exit of high-risk correspondent"</td></tr>
+          <tr><td>Context and background</td><td>What triggered this decision? MI, incident, audit finding, regulatory change, committee output</td></tr>
+          <tr><td>Information reviewed</td><td>List all inputs: MI packs, reports, papers, briefings, data sets, external sources</td></tr>
+          <tr><td>Options considered</td><td>Minimum two alternatives evaluated. Document why each was accepted or rejected</td></tr>
+          <tr><td>Decision taken</td><td>Clear, unambiguous statement of what was decided</td></tr>
+          <tr><td>Rationale</td><td>Why this option? Link explicitly to risk appetite, proportionality, and regulatory expectation</td></tr>
+          <tr><td>Risks and trade-offs</td><td>What residual risk was accepted? What was deprioritised? What could go wrong?</td></tr>
+          <tr><td>Stakeholders consulted</td><td>Named individuals and roles, not departments</td></tr>
+          <tr><td>Challenge applied</td><td>Was the recommendation challenged? How? Cross-reference to Template 2</td></tr>
+          <tr><td>Supporting documents</td><td>Attach or reference: board packs, MI, emails, meeting minutes</td></tr>
+          <tr><td>Follow-up required?</td><td>Yes/No. If yes, cross-reference to Template 4 with specific action items</td></tr>
+          <tr><td>Review date</td><td>When will this decision be revisited?</td></tr>
+          <tr><td>Sign-off</td><td>Signature or digital confirmation with date</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="example-block">
+      <div class="example-label good">Worked example</div>
+      <table>
+        <tr><td>Ref</td><td>RS-DEC-2026-017</td></tr>
+        <tr><td>Date</td><td>14 March 2026</td></tr>
+        <tr><td>Decision maker</td><td>Jane Smith, SMF17 (MLRO)</td></tr>
+        <tr><td>Subject</td><td>Adoption of enhanced CDD for correspondent banking relationships</td></tr>
+        <tr><td>Context</td><td>FCA Dear CEO letter (Jan 2026) flagged sector weaknesses. Internal audit rated correspondent banking controls as "requires improvement"</td></tr>
+        <tr><td>Information reviewed</td><td>Internal audit report (Feb 2026), FCA Dear CEO letter, TM alert statistics Q3-Q4 2025, 2nd line risk assessment</td></tr>
+        <tr><td>Options considered</td><td>(1) Maintain current CDD with enhanced monitoring. (2) Implement enhanced CDD with annual refresh. (3) Exit high-risk corridors entirely</td></tr>
+        <tr><td>Decision taken</td><td>Option 2: Enhanced CDD with 12-month refresh cycle for all correspondent banking relationships</td></tr>
+        <tr><td>Rationale</td><td>Proportionate to risk. Aligns with FCA expectations. Option 3 disproportionate given commercial impact. Option 1 insufficient given audit findings</td></tr>
+        <tr><td>Risks acknowledged</td><td>Resource strain on onboarding team. Potential 4-week backlog during transition</td></tr>
+        <tr><td>Stakeholders</td><td>Head of KYC Ops, CRO, 2nd Line Financial Crime, COO</td></tr>
+        <tr><td>Challenge applied</td><td>CRO challenged cost of Option 2 vs Option 1. See RS-CHL-2026-009</td></tr>
+        <tr><td>Follow-up</td><td>Yes. Monitor backlog weekly for 8 weeks. See RS-FU-2026-022</td></tr>
+        <tr><td>Review date</td><td>September 2026</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══ TEMPLATE 2: CHALLENGE & ESCALATION ═══ -->
+  <section class="section">
+    <div class="section-number">Template 02</div>
+    <h2>Challenge and escalation record</h2>
+
+    <div class="template-card">
+      <h3>Purpose</h3>
+      <p class="purpose">Document instances where you challenged information, recommendations, or proposals, and instances where you escalated concerns to the Board, ExCo, or other governance bodies. The FCA specifically looks for active challenge, not passive receipt. Rubber-stamping MI is a known enforcement trigger.</p>
+
+      <table class="field-table">
+        <thead><tr><th>Field</th><th>Guidance</th></tr></thead>
+        <tbody>
+          <tr><td>Reference number</td><td>Format RS-CHL-[YEAR]-[SEQ]</td></tr>
+          <tr><td>Date</td><td>Date of challenge or escalation</td></tr>
+          <tr><td>Raised by</td><td>Your name and SMF role</td></tr>
+          <tr><td>Forum or context</td><td>Where? Committee, 1:1, email, ad hoc meeting</td></tr>
+          <tr><td>Subject challenged</td><td>What was the recommendation, MI, proposal, or finding?</td></tr>
+          <tr><td>Nature of challenge</td><td>What specifically did you question? Data quality, methodology, risk appetite alignment, resourcing, timeline</td></tr>
+          <tr><td>Challenge detail</td><td>Describe the substance of your challenge in 3 to 5 sentences. Be specific</td></tr>
+          <tr><td>Response received</td><td>How did the recipient respond? Was the challenge addressed?</td></tr>
+          <tr><td>Outcome</td><td>Was the original proposal amended, accepted, or rejected?</td></tr>
+          <tr><td>Escalation required?</td><td>Yes/No. If yes: to whom, when, and what was the outcome?</td></tr>
+          <tr><td>Escalation detail</td><td>Body escalated to, date, response received, resolution</td></tr>
+          <tr><td>Evidence attached</td><td>Minutes, emails, annotated papers, follow-up correspondence</td></tr>
+          <tr><td>Linked decision ref</td><td>Cross-reference to Template 1 if applicable</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Escalation pathway</h3>
+    <div class="flow-diagram">
+      <div class="flow-box" style="margin-bottom:12px;">You (SMF16 or SMF17)</div>
+      <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <div class="flow-box alt">Immediate line<br><span style="font-weight:400;font-size:11px;">CEO / ExCo</span></div>
+        <div class="flow-box alt">Governance route<br><span style="font-weight:400;font-size:11px;">Risk Committee / Board</span></div>
+        <div class="flow-box alt">Regulatory route<br><span style="font-weight:400;font-size:11px;">FCA direct (s.343 / whistleblowing)</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--grey);margin-top:14px;">Document every route attempted and every response received. An undocumented escalation is an escalation that did not happen.</p>
+    </div>
+  </section>
+
+  <!-- ═══ TEMPLATE 3: EXCEPTION TRACKER ═══ -->
+  <section class="section">
+    <div class="section-number">Template 03</div>
+    <h2>Approval and exception tracker</h2>
+
+    <div class="template-card">
+      <h3>Purpose</h3>
+      <p class="purpose">Record any approval of non-standard activity or exception to policy or procedure granted within your area of responsibility. Exceptions are one of the highest-risk areas for Senior Managers. An undocumented exception is an unexplained gap. The FCA will ask: "Did you approve this? On what basis? With what conditions?"</p>
+
+      <table class="field-table">
+        <thead><tr><th>Field</th><th>Guidance</th></tr></thead>
+        <tbody>
+          <tr><td>Reference number</td><td>Format RS-EXC-[YEAR]-[SEQ]</td></tr>
+          <tr><td>Date</td><td>Date of approval or exception</td></tr>
+          <tr><td>Approved by</td><td>Your name and SMF role</td></tr>
+          <tr><td>Requestor</td><td>Named individual, role, and business area</td></tr>
+          <tr><td>Policy or procedure</td><td>Which policy or control is being excepted? Include reference number</td></tr>
+          <tr><td>Nature of exception</td><td>What specifically is being permitted outside normal parameters?</td></tr>
+          <tr><td>Justification provided</td><td>What rationale was presented by the requestor?</td></tr>
+          <tr><td>Your assessment</td><td>Your independent assessment of risk. Not a restatement of the requestor's justification</td></tr>
+          <tr><td>Conditions imposed</td><td>What guardrails did you attach? Time limit, enhanced monitoring, additional reporting</td></tr>
+          <tr><td>Expiry or review date</td><td>When does this exception lapse? Maximum recommended: 90 days</td></tr>
+          <tr><td>Escalation</td><td>Was Board or ExCo notified? Was notification required under your firm's framework?</td></tr>
+          <tr><td>Closure</td><td>Was the exception closed on time? If extended, create a new reference number</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Exception risk matrix</h3>
+    <table class="risk-matrix">
+      <thead><tr><th>Risk level</th><th>Criteria</th><th>Approval authority</th><th>Maximum duration</th></tr></thead>
+      <tbody>
+        <tr><td class="level-low">Low</td><td>Minor procedural deviation, no regulatory impact</td><td>SMF16/17 alone</td><td>30 days</td></tr>
+        <tr><td class="level-med">Medium</td><td>Control workaround, potential regulatory interest</td><td>SMF16/17 plus CRO or ExCo</td><td>60 days</td></tr>
+        <tr><td class="level-high">High</td><td>Regulatory requirement deviation, systemic control gap</td><td>Board or Risk Committee</td><td>90 days with monthly review</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══ TEMPLATE 4: FOLLOW-UP LOG ═══ -->
+  <section class="section">
+    <div class="section-number">Template 04</div>
+    <h2>Follow-up actions and closure log</h2>
+
+    <div class="template-card">
+      <h3>Purpose</h3>
+      <p class="purpose">Track all actions arising from decisions, challenges, exceptions, committee outputs, and regulatory interactions. Ensure nothing is left open. The FCA has explicitly criticised Senior Managers for "agreeing actions that were never completed or tracked." Open actions equal open liability.</p>
+
+      <table class="field-table">
+        <thead><tr><th>Field</th><th>Guidance</th></tr></thead>
+        <tbody>
+          <tr><td>Reference number</td><td>Format RS-FU-[YEAR]-[SEQ]</td></tr>
+          <tr><td>Date raised</td><td>When was the action created?</td></tr>
+          <tr><td>Source</td><td>Where did it originate? Decision log, challenge, committee, audit, regulatory interaction</td></tr>
+          <tr><td>Linked reference</td><td>Cross-reference to the originating template</td></tr>
+          <tr><td>Action owner</td><td>Named individual responsible for delivery. Not a team or department</td></tr>
+          <tr><td>Action description</td><td>Clear, specific, measurable. "Improve controls" is not an action. "Recalibrate TM threshold for correspondent banking to capture transactions above X by [date]" is an action</td></tr>
+          <tr><td>Due date</td><td>Original deadline</td></tr>
+          <tr><td>Status</td><td>Overdue, in progress, complete, or deferred</td></tr>
+          <tr><td>Progress notes</td><td>Updates with dates at each review point</td></tr>
+          <tr><td>Revised due date</td><td>If extended, with written justification for the extension</td></tr>
+          <tr><td>Evidence of completion</td><td>What proves it is done? Report, configuration change, sign-off, test result</td></tr>
+          <tr><td>Closed by and date</td><td>Your sign-off confirming closure</td></tr>
+          <tr><td>Verification</td><td>Was closure independently verified? By whom?</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Monthly dashboard view</h3>
+    <p class="secondary">Track aggregate status across all action sources. Report to governance committee monthly.</p>
+    <div class="dashboard">
+      <div class="dash-cell"><div class="dash-num">—</div><div class="dash-label">Total</div></div>
+      <div class="dash-cell" style="border-color:#BBF7D0;"><div class="dash-num" style="color:var(--green);">—</div><div class="dash-label">Closed</div></div>
+      <div class="dash-cell"><div class="dash-num" style="color:var(--amber);">—</div><div class="dash-label">On track</div></div>
+      <div class="dash-cell" style="border-color:#FECACA;"><div class="dash-num" style="color:var(--red);">—</div><div class="dash-label">Overdue</div></div>
+      <div class="dash-cell"><div class="dash-num" style="color:var(--grey);">—</div><div class="dash-label">Deferred</div></div>
+    </div>
+  </section>
+
+  <!-- ═══ TEMPLATE 5: SUMMARY SHEET ═══ -->
+  <section class="section">
+    <div class="section-number">Template 05</div>
+    <h2>Regulatory-ready evidence summary sheet</h2>
+
+    <div class="template-card">
+      <h3>Purpose</h3>
+      <p class="purpose">A single-page summary per quarter (or per regulatory event) that consolidates your reasonable steps evidence into a format ready for FCA or PRA review, or s.166 skilled person assessment. Complete this at the end of each quarter.</p>
+
+      <table class="field-table">
+        <thead><tr><th>Area</th><th>Content required</th></tr></thead>
+        <tbody>
+          <tr><td>Senior Manager</td><td>Name, SMF role, Statement of Responsibilities reference</td></tr>
+          <tr><td>Key decisions made</td><td>2 to 3 sentence summary of material decisions this quarter, with reference numbers</td></tr>
+          <tr><td>Challenge exercised</td><td>2 to 3 sentence summary of key challenges raised, with reference numbers</td></tr>
+          <tr><td>Exceptions approved</td><td>Count, highest risk level, conditions imposed, and reference numbers</td></tr>
+          <tr><td>Actions tracked</td><td>Total, closed, overdue (with explanations for any overdue items)</td></tr>
+          <tr><td>MI reviewed</td><td>List key MI packs and reports reviewed this quarter</td></tr>
+          <tr><td>Committees attended</td><td>List with attendance rate percentage</td></tr>
+          <tr><td>Training completed</td><td>Personal and team training: topics, dates, completion rates</td></tr>
+          <tr><td>Resource issues raised</td><td>Any resource or budget concerns escalated. To whom, and what was the outcome</td></tr>
+          <tr><td>Regulatory engagement</td><td>Any FCA or PRA contact, s.166 activity, audit findings responded to</td></tr>
+          <tr><td>Emerging risks flagged</td><td>Risks identified and escalated this quarter</td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:20px; padding:16px; background:var(--white); border:1px solid var(--steel); border-radius:6px;">
+        <p style="font-size:14px; color:var(--grey); margin-bottom:8px;"><strong>Self-assessment statement (complete each quarter):</strong></p>
+        <p style="font-size:14px; color:var(--navy); margin-bottom:0; font-style:italic;">"In my judgement, I have taken reasonable steps proportionate to the risks in my area of responsibility this quarter. The areas requiring continued focus are: [1 to 2 sentences]."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ QUICK REFERENCE ═══ -->
+  <section class="section">
+    <div class="section-number">Quick reference</div>
+    <h2>What the FCA will ask, and where your evidence lives</h2>
+
+    <table class="qr-table">
+      <tr><td>What is your area of responsibility?</td><td>Statement of Responsibilities (SoR)</td></tr>
+      <tr><td>What risks exist in that area?</td><td>Risk assessments, MI packs, audit reports</td></tr>
+      <tr><td>What controls are in place?</td><td>Policy framework, control inventory</td></tr>
+      <tr><td>How do you monitor effectiveness?</td><td>MI dashboards, committee attendance records</td></tr>
+      <tr><td>When did you challenge?</td><td>Template 2: Challenge and escalation record</td></tr>
+      <tr><td>When did you escalate?</td><td>Template 2: Escalation section</td></tr>
+      <tr><td>What exceptions did you approve?</td><td>Template 3: Approval and exception tracker</td></tr>
+      <tr><td>Did you follow through?</td><td>Template 4: Follow-up actions log</td></tr>
+      <tr><td>Can you evidence all of this?</td><td>Template 5: Quarterly summary sheet</td></tr>
+    </table>
+
+    <h3>Red flags the FCA looks for</h3>
+    <ul class="red-flags">
+      <li>No contemporaneous records. Evidence created after the fact has significantly less weight</li>
+      <li>Decisions made without documented rationale</li>
+      <li>MI received but never challenged. Passive receipt signals passive oversight</li>
+      <li>Exceptions with no expiry date or conditions attached</li>
+      <li>Actions agreed but never tracked to closure</li>
+      <li>Escalations not documented. Verbal escalation is invisible to a supervisor</li>
+      <li>Gaps between the Statement of Responsibilities and actual oversight activity</li>
+    </ul>
+  </section>
+
+  <!-- ═══ USAGE GUIDANCE ═══ -->
+  <section class="section">
+    <div class="section-number">Guidance</div>
+    <h2>Usage and best practices</h2>
+
+    <h3>Frequency</h3>
+    <table class="freq-table">
+      <tr><td>Decision log</td><td>Per event, at the time of decision</td></tr>
+      <tr><td>Challenge record</td><td>Per event, within 24 hours</td></tr>
+      <tr><td>Exception tracker</td><td>Per event, before the exception takes effect</td></tr>
+      <tr><td>Follow-up log</td><td>Updated weekly, reviewed monthly</td></tr>
+      <tr><td>Evidence summary</td><td>Completed quarterly</td></tr>
+    </table>
+
+    <h3>Storage</h3>
+    <p>
+      Maintain in a secure, version-controlled location: SharePoint, GRC tool, or dedicated compliance register. Ensure dual access (you plus compliance or legal) in case of departure. Never store solely in personal email. The evidence must survive your tenure.
+    </p>
+
+    <h3>Tone and language</h3>
+    <p>
+      Write every entry as if the FCA is reading it tomorrow. Factual, specific, evidence-linked. Avoid vague language: "broadly comfortable" and "generally okay" are not defensible positions. Use precise language: "I reviewed X, challenged Y, approved Z with conditions A, B, and C."
+    </p>
+
+    <div class="callout">
+      <h3>The fundamental discipline</h3>
+      <p>Every material decision, challenge, exception, and follow-up action should have a reference number, a date, a named owner, and a documented outcome. If it does not exist in writing with these four elements, it does not exist for regulatory purposes.</p>
+    </div>
+  </section>
+
+  <!-- ═══ APPENDIX ═══ -->
+  <section class="section">
+    <div class="section-number">Appendix</div>
+    <h2>Regulatory references</h2>
+    <table class="pillar-table">
+      <thead><tr><th>Reference</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Senior Managers Regime</td><td>FCA Handbook SYSC 25</td></tr>
+        <tr><td>Duty of Responsibility</td><td>FSMA 2000, s.66B</td></tr>
+        <tr><td>Statement of Responsibilities</td><td>SUP 10C</td></tr>
+        <tr><td>Prescribed Responsibilities</td><td>SYSC 24.2</td></tr>
+        <tr><td>PRA expectations</td><td>PRA Supervisory Statement SS28/15</td></tr>
+        <tr><td>FCA approach to SM&CR</td><td>FCA Guide for solo-regulated firms</td></tr>
+        <tr><td>Enforcement (reasonable steps)</td><td>FCA Final Notices (various)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <h2>From templates to automated evidence trails</h2>
+  <p>BuildMoat turns these five templates into a continuous, auditable accountability system. Every decision, challenge, exception, and follow-up tracked and evidenced automatically.</p>
+  <a href="https://buildmoat.co.uk" class="cta-btn">See how BuildMoat works &rarr;</a>
+</section>
+
+<footer class="footer">&copy; 2026 BuildMoat &middot; buildmoat.co.uk</footer>
+
+</body>
+</html>

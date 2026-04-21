@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMF16/SMF17 Regulatory Change Playbook | BuildMoat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #081B2F;
+    --charcoal: #0F2438;
+    --white: #FFFFFF;
+    --concrete: #F3F4F7;
+    --steel: #C4CCD8;
+    --grey: #6B7280;
+    --max-w: 720px;
+    --red-subtle: #DC2626;
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 80px 32px 72px;
+    text-align: center;
+  }
+  .hero-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 4.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 620px;
+    margin: 0 auto 24px;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--steel);
+    max-width: 540px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    font-size: 13px;
+    color: var(--grey);
+    letter-spacing: 0.5px;
+  }
+  .hero-meta span { color: var(--steel); }
+
+  /* ── CONTENT ── */
+  .content { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+  .section { padding: 56px 0; border-bottom: 1px solid var(--steel); }
+  .section:last-of-type { border-bottom: none; }
+  .section-number {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--grey); margin-bottom: 12px;
+  }
+  h2 {
+    font-size: clamp(24px, 3.5vw, 34px);
+    font-weight: 600; line-height: 1.2; margin-bottom: 20px;
+  }
+  h3 { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 36px 0 12px; }
+  p { margin-bottom: 18px; }
+  p.secondary { color: var(--grey); }
+
+  /* ── PROCESS FLOW ── */
+  .flow { margin: 32px 0; }
+  .flow-step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0 20px;
+    position: relative;
+    padding-bottom: 32px;
+  }
+  .flow-step:last-child { padding-bottom: 0; }
+  .flow-step::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 56px;
+    bottom: 0;
+    width: 2px;
+    background: var(--steel);
+  }
+  .flow-step:last-child::before { display: none; }
+  .flow-num {
+    width: 56px;
+    height: 56px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .flow-content { padding-top: 4px; }
+  .flow-content h4 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .flow-content p {
+    font-size: 15px;
+    color: var(--grey);
+    margin-bottom: 8px;
+    line-height: 1.55;
+  }
+
+  /* ── OWNER TAG ── */
+  .owner-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+  .owner-smf16 { background: #E8EDF3; color: var(--navy); }
+  .owner-smf17 { background: #F0E6E6; color: #7C2D12; }
+  .owner-board { background: #E6F0E8; color: #14532D; }
+  .owner-both { background: #F5F0E6; color: #78350F; }
+
+  /* ── EVIDENCE CARD ── */
+  .evidence-card {
+    background: var(--concrete);
+    border: 1px solid var(--steel);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+  .evidence-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--grey);
+    margin-bottom: 12px;
+  }
+  .evidence-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .evidence-card li {
+    padding: 8px 0 8px 24px;
+    position: relative;
+    font-size: 15px;
+    color: var(--navy);
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(196,204,216,0.4);
+  }
+  .evidence-card li:last-child { border-bottom: none; }
+  .evidence-card li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--grey);
+    font-weight: 500;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--charcoal);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 32px;
+    margin: 36px 0;
+  }
+  .callout h3 { color: var(--white); margin-top: 0; font-size: 18px; }
+  .callout p { color: var(--steel); margin-bottom: 0; font-size: 16px; }
+
+  /* ── RISK BOX ── */
+  .risk-box {
+    border-left: 4px solid var(--red-subtle);
+    background: #FEF2F2;
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin: 28px 0;
+  }
+  .risk-box h4 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--red-subtle);
+    margin-bottom: 8px;
+  }
+  .risk-box p { font-size: 15px; margin-bottom: 0; color: var(--navy); }
+
+  /* ── TABLE ── */
+  .role-table {
+    width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 15px;
+  }
+  .role-table thead th {
+    text-align: left; font-weight: 600; font-size: 12px;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey);
+    padding: 12px 16px; border-bottom: 2px solid var(--navy);
+  }
+  .role-table tbody td {
+    padding: 14px 16px; border-bottom: 1px solid var(--steel); vertical-align: top;
+  }
+  .role-table tbody td:first-child { font-weight: 500; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--charcoal);
+    padding: 64px 32px;
+    text-align: center;
+    color: var(--white);
+  }
+  .cta-section h2 { color: var(--white); margin-bottom: 16px; font-size: clamp(24px, 3.5vw, 32px); }
+  .cta-section p { color: var(--steel); max-width: 480px; margin: 0 auto 32px; font-size: 17px; }
+  .cta-btn {
+    display: inline-block; background: var(--white); color: var(--navy);
+    font-family: inherit; font-size: 15px; font-weight: 600;
+    padding: 14px 32px; border-radius: 6px; text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .cta-btn:hover { opacity: 0.9; }
+  .footer { text-align: center; padding: 32px; font-size: 13px; color: var(--grey); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 56px 20px 48px; }
+    .section { padding: 40px 0; }
+    .flow-step { grid-template-columns: 44px 1fr; gap: 0 14px; }
+    .flow-num { width: 44px; height: 44px; font-size: 15px; }
+    .flow-step::before { left: 22px; top: 44px; }
+    .role-table { font-size: 14px; }
+    .role-table thead th, .role-table tbody td { padding: 10px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-label">BuildMoat Playbook</div>
+  <h1>The SMF16/SMF17 regulatory change playbook</h1>
+  <p class="hero-sub">From FCA publication to closed action item, with an evidence trail your supervisor can follow. Six stages. Clear ownership. No ambiguity.</p>
+  <p class="hero-meta"><span>10 min read</span> &middot; Updated April 2026</p>
+</header>
+
+<main class="content">
+
+  <!-- SECTION 1: WHY THIS MATTERS -->
+  <section class="section">
+    <div class="section-number">Context</div>
+    <h2>The accountability gap the FCA keeps finding</h2>
+    <p>
+      The FCA reported a 23% increase in enforcement actions in early 2025 compared to the previous year. In the same period, Barclays was fined &pound;42 million for failures in managing financial crime risk. These are not failures of intent. They are failures of process: regulatory changes identified but not assessed, assessments completed but not actioned, actions taken but not evidenced.
+    </p>
+    <p>
+      Under SM&CR, SMF16 (Compliance Oversight) and SMF17 (Money Laundering Reporting Officer) carry personal regulatory accountability. If a regulatory change falls within your remit and the firm's response is inadequate, the FCA's Duty of Responsibility under FSMA means you can be held personally accountable. Not the firm. You.
+    </p>
+    <p>
+      The FCA has been clear that Statements of Responsibilities often become outdated documents filed at authorisation and never revisited. The Treasury Select Committee's January 2026 report was blunt: regulators are not doing enough, and firms should expect comprehensive AI and compliance guidance by end of 2026. The direction of travel is more scrutiny, more expectation, more accountability.
+    </p>
+
+    <div class="risk-box">
+      <h4>The real risk</h4>
+      <p>Most firms have a regulatory change process. Few can produce the evidence trail that proves it was followed. When the FCA asks "show me how this change was assessed, who owned it, and when it was closed," the answer cannot be "it's in someone's email."</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ROLE CLARITY -->
+  <section class="section">
+    <div class="section-number">Ownership</div>
+    <h2>Who owns what: SMF16 vs SMF17</h2>
+    <p>
+      Before the process, the boundaries. These two roles overlap in practice but the FCA expects distinct accountability. Every regulatory change item should be tagged to one primary owner from the point of identification.
+    </p>
+    <table class="role-table">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>SMF16 (Compliance Oversight)</th>
+          <th>SMF17 (MLRO)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Core mandate</td>
+          <td>Ensuring the firm operates within FCA rules, advising on policy, preventing compliance breaches</td>
+          <td>Overseeing AML/CTF compliance, submitting SARs, ensuring the firm's AML framework is fit for purpose</td>
+        </tr>
+        <tr>
+          <td>Regulatory change scope</td>
+          <td>FCA Handbook changes, Consumer Duty updates, conduct rules, SYSC amendments, operational resilience</td>
+          <td>MLR amendments, sanctions regime changes, JMLSG guidance updates, NCA directives</td>
+        </tr>
+        <tr>
+          <td>Evidence obligation</td>
+          <td>Compliance monitoring plan, policy version control, board reporting packs</td>
+          <td>SAR decision logs, AML risk assessment updates, training records, screening system calibration</td>
+        </tr>
+        <tr>
+          <td>Escalation route</td>
+          <td>Board or governing body via compliance report</td>
+          <td>MLRO report to board; direct reporting line to NCA where required</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="secondary">
+      Where a regulatory change spans both domains (for example, Consumer Duty requirements affecting customer due diligence processes), designate a primary owner and a consulted party. Never leave it as "shared." Shared means no one owns it.
+    </p>
+  </section>
+
+  <!-- SECTION 3: THE SIX-STAGE PROCESS -->
+  <section class="section">
+    <div class="section-number">The process</div>
+    <h2>Six stages from publication to closure</h2>
+    <p>
+      This is the end-to-end lifecycle for any regulatory change that touches your firm. Each stage has a defined output, a responsible owner, and an evidence artefact. If any stage is skipped, the trail breaks.
+    </p>
+
+    <div class="flow">
+
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h4>Identification and capture</h4>
+          <p>The regulatory change is identified through horizon scanning: FCA Handbook updates, consultation papers, policy statements, Dear CEO letters, sector-specific regulatory priority reports (introduced February 2026), PRA supervisory statements, or JMLSG guidance. The item is logged with a unique reference, source, publication date, and initial classification (conduct, prudential, financial crime, operational resilience).</p>
+          <span class="owner-tag owner-both">Primary: SMF16 or SMF17 depending on domain</span>
+
+          <div class="evidence-card">
+            <h4>Evidence artefact</h4>
+            <ul>
+              <li>Regulatory change register entry with unique ID, source link, and classification</li>
+              <li>Date-stamped capture confirmation (automated feed or manual log)</li>
+              <li>Initial owner assignment with rationale</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h4>Impact assessment</h4>
+          <p>The assigned owner assesses how the change affects the firm's existing policies, processes, systems, and controls. This includes evaluating whether current procedures align with the new requirement, identifying gaps or conflicts, estimating the financial and operational cost of implementation, and determining which business units and functions are affected. For material changes, the assessment should reference the firm's risk appetite statement.</p>
+          <span class="owner-tag owner-smf16">Primary: SMF16</span> <span class="owner-tag owner-smf17">Consulted: SMF17 where AML/CTF is in scope</span>
+
+          <div class="evidence-card">
+            <h4>Evidence artefact</h4>
+            <ul>
+              <li>Written impact assessment document (not verbal, not in email)</li>
+              <li>Gap analysis mapping current state to required state</li>
+              <li>Affected function and system inventory</li>
+              <li>Estimated implementation timeline and resource requirement</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h4>Action planning and ownership assignment</h4>
+          <p>Concrete remediation actions are defined and assigned to named individuals (not teams, not departments). Each action has a deadline, a defined deliverable, and a responsible person who can be held to account. Where the change requires policy redrafting, system reconfiguration, or training programme updates, each is a separate action item with its own timeline.</p>
+          <span class="owner-tag owner-smf16">Primary: SMF16</span>
+
+          <div class="evidence-card">
+            <h4>Evidence artefact</h4>
+            <ul>
+              <li>Action plan with named owners, deadlines, and deliverables</li>
+              <li>Dependencies mapped (system changes, third-party involvement, board approval)</li>
+              <li>Escalation triggers defined (what happens if a deadline is missed)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <h4>Review and challenge</h4>
+          <p>Before implementation, the proposed response is reviewed by someone independent of the action owners. For material changes, this should include the board or a designated governance committee. The review tests whether the proposed actions actually close the gaps identified in Stage 2, whether the timeline is realistic, and whether the firm's response is proportionate. This is not a rubber stamp. It is a genuine challenge function.</p>
+          <span class="owner-tag owner-board">Primary: Board or governance committee</span>
+
+          <div class="evidence-card">
+            <h4>Evidence artefact</h4>
+            <ul>
+              <li>Meeting minutes or review notes with named attendees</li>
+              <li>Challenges raised and how they were resolved</li>
+              <li>Formal approval or conditional approval with requirements</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <h4>Implementation and monitoring</h4>
+          <p>Actions are executed against the agreed plan. Progress is tracked against milestones. Where actions involve policy changes, the new policy version is published with a version number, effective date, and summary of changes. Where training is required, completion is tracked by individual, not by department percentage. The SMF16 or SMF17 monitors implementation progress and escalates delays before deadlines are breached.</p>
+          <span class="owner-tag owner-both">Primary: Action owners, monitored by SMF16/SMF17</span>
+
+          <div class="evidence-card">
+            <h4>Evidence artefact</h4>
+            <ul>
+              <li>Progress tracker with milestone completion dates</li>
+              <li>Updated policy documents with version control</li>
+              <li>Individual training completion records (not aggregate statistics)</li>
+              <li>System change confirmation from IT or vendor</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">6</div>
+        <div class="flow-content">
+          <h4>Closure and attestation</h4>
+          <p>The regulatory change item is formally closed only when all actions are complete and evidenced. The SMF16 or SMF17 attests that the firm's response is adequate and that the evidence trail is intact. The closed item remains in the register permanently for audit purposes. Closure is not "we think we're done." It is "here is the documented proof that every gap has been addressed."</p>
+          <span class="owner-tag owner-smf16">Attestation: SMF16 or SMF17</span>
+
+          <div class="evidence-card">
+            <h4>Evidence artefact</h4>
+            <ul>
+              <li>Formal closure sign-off with date and SMF holder name</li>
+              <li>Post-implementation review summary (for material changes)</li>
+              <li>Complete evidence pack linked from register entry</li>
+              <li>Next scheduled review date (for ongoing obligations)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: COMMON FAILURES -->
+  <section class="section">
+    <div class="section-number">What goes wrong</div>
+    <h2>Five failure patterns the FCA sees repeatedly</h2>
+
+    <h3>1. The identification gap</h3>
+    <p>
+      The firm relies on ad hoc scanning. Someone reads an FCA update, mentions it in a meeting, but it never enters a formal register. Three months later, no one can confirm whether it was assessed. The FCA's new sector-specific Regulatory Priority Reports, published from February 2026, are explicitly designed for board and senior management consumption. If you are not systematically ingesting these, you have a gap.
+    </p>
+
+    <h3>2. Assessment without documentation</h3>
+    <p>
+      The compliance team discussed the change and concluded it has minimal impact. But there is no written record. When a supervisor asks how the firm assessed the change, the answer is institutional memory. Memory is not evidence.
+    </p>
+
+    <h3>3. Actions assigned to teams, not people</h3>
+    <p>
+      "Operations will handle it" is not an action plan. Under SM&CR, accountability is personal. If an action fails, the FCA wants to know which individual was responsible, not which department was notified.
+    </p>
+
+    <h3>4. No independent challenge</h3>
+    <p>
+      The person who assessed the impact is the same person who approved the response. The FCA expects governance separation. For material changes, the review function should be independent of the execution function.
+    </p>
+
+    <h3>5. Closure without attestation</h3>
+    <p>
+      Actions are completed but the register item is never formally closed. It sits in an ambiguous "in progress" state indefinitely. Without formal closure and SMF attestation, the evidence trail is incomplete. The FCA can treat an unclosed item as an open compliance gap.
+    </p>
+  </section>
+
+  <!-- SECTION 5: AI CHANGES THE GAME -->
+  <section class="section">
+    <div class="section-number">Looking ahead</div>
+    <h2>AI adds a new dimension to regulatory change</h2>
+    <p>
+      The Treasury Select Committee's January 2026 report recommended that the FCA publish comprehensive guidance on how existing consumer protection rules apply to AI, and on what level of assurance is expected from senior managers under SM&CR for harm caused through AI. This guidance is expected by end of 2026.
+    </p>
+    <p>
+      For SMF16 and SMF17 holders, this means the regulatory change pipeline is about to accelerate. AI governance expectations will arrive as amendments to existing frameworks, not as a standalone rulebook. They will need to flow through the same six-stage process: identified, assessed, planned, reviewed, implemented, and closed with evidence.
+    </p>
+
+    <div class="callout">
+      <h3>The question to answer now</h3>
+      <p>Can your current regulatory change process handle a 2x increase in volume and complexity, with the same evidence standards, without adding headcount? If the answer is no, the process itself needs to be rearchitected before the AI guidance arrives.</p>
+    </div>
+  </section>
+
+</main>
+
+<section class="cta-section">
+  <h2>From process to platform</h2>
+  <p>BuildMoat is building the compliance accountability infrastructure that turns this playbook into an automated, auditable workflow. Regulatory intelligence, ownership mapping, and evidence trails in one system.</p>
+  <a href="https://buildmoat.co.uk" class="cta-btn">See how BuildMoat works &rarr;</a>
+</section>
+
+<footer class="footer">
+  &copy; 2026 BuildMoat &middot; buildmoat.co.uk
+</footer>
+
+</body>
+</html>

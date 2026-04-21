@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The SAR / AML Case File Quality Pack | BuildMoat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #081B2F;
+    --charcoal: #0F2438;
+    --white: #FFFFFF;
+    --concrete: #F3F4F7;
+    --steel: #C4CCD8;
+    --grey: #6B7280;
+    --max-w: 740px;
+    --red: #DC2626;
+    --green: #16A34A;
+    --amber: #D97706;
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--navy); background: var(--white);
+    line-height: 1.6; font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero { background: var(--charcoal); color: var(--white); padding: 72px 32px 64px; text-align: center; }
+  .hero-label { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--steel); margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(26px, 4.5vw, 44px); font-weight: 700; line-height: 1.13; max-width: 620px; margin: 0 auto 20px; }
+  .hero-sub { font-size: 17px; color: var(--steel); max-width: 560px; margin: 0 auto 36px; line-height: 1.6; }
+  .hero-meta { font-size: 13px; color: var(--grey); }
+  .hero-meta span { color: var(--steel); }
+  .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+  .hero-badge { font-size: 13px; font-weight: 500; color: var(--steel); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 8px 16px; }
+
+  .content { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+  .section { padding: 52px 0; border-bottom: 1px solid var(--steel); }
+  .section:last-of-type { border-bottom: none; }
+  .section-number { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin-bottom: 10px; }
+  h2 { font-size: clamp(22px, 3.2vw, 30px); font-weight: 600; line-height: 1.2; margin-bottom: 18px; }
+  h3 { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 32px 0 10px; }
+  h4 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+  p { margin-bottom: 16px; }
+  p.secondary { color: var(--grey); }
+
+  .callout { background: var(--charcoal); color: var(--white); border-radius: 8px; padding: 28px; margin: 28px 0; }
+  .callout h3 { color: var(--white); margin-top: 0; font-size: 17px; }
+  .callout p { color: var(--steel); margin-bottom: 0; font-size: 15px; }
+
+  .risk-box { border-left: 4px solid var(--red); background: #FEF2F2; padding: 18px 22px; border-radius: 0 8px 8px 0; margin: 24px 0; }
+  .risk-box h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--red); margin-bottom: 6px; }
+  .risk-box p { font-size: 15px; margin-bottom: 0; }
+
+  /* ── TABLES ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; }
+  .data-table thead th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--grey); padding: 10px 12px; border-bottom: 2px solid var(--navy); }
+  .data-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--steel); vertical-align: top; line-height: 1.5; }
+  .data-table tbody td:first-child { font-weight: 500; color: var(--navy); }
+
+  .field-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 16px 0; }
+  .field-table thead th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--grey); padding: 8px 12px; border-bottom: 2px solid var(--steel); background: var(--white); }
+  .field-table tbody td { padding: 10px 12px; border-bottom: 1px solid rgba(196,204,216,0.5); vertical-align: top; line-height: 1.5; }
+  .field-table tbody td:first-child { font-weight: 500; color: var(--navy); min-width: 130px; }
+  .field-table tbody td:nth-child(2) { color: var(--grey); }
+
+  /* ── TEMPLATE CARD ── */
+  .template-card { background: var(--concrete); border: 1px solid var(--steel); border-radius: 8px; padding: 28px; margin: 28px 0; }
+  .template-card h3 { margin-top: 0; font-size: 18px; }
+  .template-card p.purpose { font-size: 14px; color: var(--grey); margin-bottom: 16px; font-style: italic; }
+
+  /* ── CHECKLIST ── */
+  .checklist-group { margin: 24px 0; }
+  .checklist-group-header { font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey); padding: 10px 0; border-bottom: 2px solid var(--navy); margin-bottom: 0; }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { display: grid; grid-template-columns: 32px 28px 1fr; gap: 8px; padding: 12px 0; border-bottom: 1px solid rgba(196,204,216,0.4); align-items: start; font-size: 14px; line-height: 1.5; }
+  .checklist li:last-child { border-bottom: none; }
+  .check-num { font-size: 12px; font-weight: 600; color: var(--grey); padding-top: 2px; }
+  .check-box { width: 20px; height: 20px; border: 2px solid var(--steel); border-radius: 3px; margin-top: 1px; flex-shrink: 0; }
+
+  /* ── NARRATIVE EXAMPLES ── */
+  .narrative-block { border-radius: 8px; padding: 24px; margin: 20px 0; font-size: 14px; line-height: 1.7; }
+  .narrative-block.bad { background: #FEF2F2; border: 1px solid #FECACA; }
+  .narrative-block.good { background: #F0FDF4; border: 1px solid #BBF7D0; }
+  .narrative-label { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .narrative-label.bad { color: var(--red); }
+  .narrative-label.good { color: var(--green); }
+
+  /* ── DO/DONT TABLE ── */
+  .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+  .dodont-col { padding: 20px; border-radius: 8px; font-size: 14px; }
+  .dodont-col.do { background: #F0FDF4; border: 1px solid #BBF7D0; }
+  .dodont-col.dont { background: #FEF2F2; border: 1px solid #FECACA; }
+  .dodont-col h4 { margin-bottom: 12px; }
+  .dodont-col.do h4 { color: var(--green); }
+  .dodont-col.dont h4 { color: var(--red); }
+  .dodont-col ul { list-style: none; padding: 0; }
+  .dodont-col li { padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.06); line-height: 1.5; }
+  .dodont-col li:last-child { border-bottom: none; }
+
+  /* ── CONSENT CLOCK ── */
+  .clock-flow { background: var(--concrete); border: 1px solid var(--steel); border-radius: 8px; padding: 24px; margin: 24px 0; }
+  .clock-step { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(196,204,216,0.4); }
+  .clock-step:last-child { border-bottom: none; }
+  .clock-marker { width: 36px; height: 36px; background: var(--navy); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .clock-text { font-size: 14px; line-height: 1.5; }
+  .clock-text strong { font-weight: 600; }
+
+  /* ── SCORECARD ── */
+  .scorecard { width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; }
+  .scorecard thead th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--grey); padding: 10px 12px; border-bottom: 2px solid var(--navy); }
+  .scorecard tbody td { padding: 10px 12px; border-bottom: 1px solid var(--steel); vertical-align: top; }
+  .scorecard tbody td:first-child { font-weight: 500; }
+  .scorecard tbody td:last-child { text-align: center; font-weight: 600; color: var(--grey); }
+
+  .score-bands { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 20px 0; }
+  .score-band { padding: 16px; border-radius: 8px; text-align: center; }
+  .score-band.green { background: #F0FDF4; border: 1px solid #BBF7D0; }
+  .score-band.amber { background: #FFFBEB; border: 1px solid #FDE68A; }
+  .score-band.orange { background: #FFF7ED; border: 1px solid #FED7AA; }
+  .score-band.red { background: #FEF2F2; border: 1px solid #FECACA; }
+  .score-band h4 { font-size: 13px; margin-bottom: 4px; }
+  .score-band.green h4 { color: var(--green); }
+  .score-band.amber h4 { color: var(--amber); }
+  .score-band.orange h4 { color: #EA580C; }
+  .score-band.red h4 { color: var(--red); }
+  .score-band p { font-size: 12px; color: var(--grey); margin: 0; line-height: 1.4; }
+
+  /* ── DEFICIENCY TABLE ── */
+  .deficiency-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; }
+  .deficiency-table thead th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--grey); padding: 10px 12px; border-bottom: 2px solid var(--navy); }
+  .deficiency-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--steel); vertical-align: top; line-height: 1.5; }
+
+  /* ── CTA ── */
+  .cta-section { background: var(--charcoal); padding: 60px 32px; text-align: center; color: var(--white); }
+  .cta-section h2 { color: var(--white); margin-bottom: 14px; font-size: clamp(22px, 3.5vw, 30px); }
+  .cta-section p { color: var(--steel); max-width: 500px; margin: 0 auto 28px; font-size: 16px; }
+  .cta-btn { display: inline-block; background: var(--white); color: var(--navy); font-family: inherit; font-size: 15px; font-weight: 600; padding: 14px 32px; border-radius: 6px; text-decoration: none; transition: opacity 0.2s; }
+  .cta-btn:hover { opacity: 0.9; }
+  .footer { text-align: center; padding: 28px; font-size: 13px; color: var(--grey); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 52px 20px 44px; }
+    .section { padding: 36px 0; }
+    .dodont { grid-template-columns: 1fr; }
+    .checklist li { grid-template-columns: 24px 22px 1fr; gap: 6px; }
+    .score-bands { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media print {
+    .hero { padding: 32px 16px 24px; }
+    .cta-section { display: none; }
+    body { font-size: 10pt; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-label">BuildMoat Quality Pack</div>
+  <h1>The SAR and AML case file quality pack for MLROs</h1>
+  <p class="hero-sub">What a strong SAR case file actually looks like. Narrative quality standards, evidence referencing, deadline tracking, and an internal quality scorecard. Built for law enforcement readiness, not defensive filing.</p>
+  <p class="hero-meta"><span>Comprehensive guide</span> &middot; Version 1.0 &middot; April 2026</p>
+  <div class="hero-badges">
+    <span class="hero-badge">Case file quality checklist</span>
+    <span class="hero-badge">Narrative writing guide</span>
+    <span class="hero-badge">Evidence referencing standards</span>
+    <span class="hero-badge">Consent clock tracker</span>
+    <span class="hero-badge">Internal quality scorecard</span>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- ═══ SECTION 1: WHY QUALITY MATTERS ═══ -->
+  <section class="section">
+    <div class="section-number">Section 01</div>
+    <h2>Why SAR quality matters more than SAR volume</h2>
+    <p>
+      Suspicious Activity Reports are the primary mechanism through which the UK's regulated sector discharges its obligations under the Proceeds of Crime Act 2002 and the Terrorism Act 2000. The NCA receives hundreds of thousands of SARs every year. The consistent finding in the NCA's annual reports is that a significant proportion lack clear articulation of suspicion, adequate supporting evidence, coherent narratives linking activity to predicate offence typologies, and proper consent tracking where applicable.
+    </p>
+    <p>
+      Volume does not equal quality. A defensive SAR filed without genuine suspicion wastes NCA resources and does not protect the firm. An intelligence-grade SAR with a clear narrative, indexed evidence, and a documented MLRO decision is what actually serves the purpose.
+    </p>
+
+    <table class="data-table">
+      <thead><tr><th>Risk dimension</th><th>Consequence of poor quality</th></tr></thead>
+      <tbody>
+        <tr><td>Regulatory</td><td>FCA criticism in s.166 reviews. Enforcement action for systems and controls failures</td></tr>
+        <tr><td>Criminal</td><td>Personal liability under POCA s.330-332 for failure to disclose</td></tr>
+        <tr><td>Operational</td><td>Law enforcement unable to action intelligence. Consent delays</td></tr>
+        <tr><td>Reputational</td><td>Internal audit findings. Board challenge. Damaged regulatory relationship</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══ SECTION 2: LEGAL FRAMEWORK ═══ -->
+  <section class="section">
+    <div class="section-number">Section 02</div>
+    <h2>Legal framework: POCA, TA, and the MLRO's duty</h2>
+
+    <table class="data-table">
+      <thead><tr><th>Legislation</th><th>Section</th><th>Obligation</th></tr></thead>
+      <tbody>
+        <tr><td>POCA 2002</td><td>s.327</td><td>Concealing criminal property</td></tr>
+        <tr><td>POCA 2002</td><td>s.328</td><td>Entering into or becoming concerned in arrangements</td></tr>
+        <tr><td>POCA 2002</td><td>s.329</td><td>Acquisition, use, or possession of criminal property</td></tr>
+        <tr><td>POCA 2002</td><td>s.330</td><td>Failure to disclose (regulated sector). The MLRO's core duty</td></tr>
+        <tr><td>POCA 2002</td><td>s.331</td><td>Failure to disclose (nominated officer / MLRO)</td></tr>
+        <tr><td>POCA 2002</td><td>s.335</td><td>Appropriate consent (defence against principal offences)</td></tr>
+        <tr><td>POCA 2002</td><td>s.336</td><td>Nominated officer consent provisions</td></tr>
+        <tr><td>POCA 2002</td><td>s.333A</td><td>Tipping off (regulated sector). Up to 2 years imprisonment</td></tr>
+        <tr><td>TA 2000</td><td>s.21A</td><td>Failure to disclose (regulated sector, terrorism)</td></tr>
+        <tr><td>MLR 2017</td><td>Reg. 21</td><td>Internal reporting procedures</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <h3>Standard SAR vs DAML: the critical distinction</h3>
+      <p>A standard SAR reports suspicion where no ongoing activity requires consent. A DAML (Defence Against Money Laundering) SAR requests permission to continue with a specific transaction or activity. Getting the consent clock wrong on a DAML can result in criminal liability for proceeding without consent, or commercial harm from unnecessary holds. Every SAR must be correctly classified from the outset.</p>
+    </div>
+
+    <p>
+      The suspicion threshold is lower than most analysts assume. It is more than a fanciful possibility but less than prima facie proof. It is a state of mind where something is thought likely or possible. The legal test is suspicion, not certainty. The filing obligation arises "as soon as is practicable" after suspicion forms. Best practice is an internal SLA of 5 to 10 working days from internal report to SAR submission.
+    </p>
+  </section>
+
+  <!-- ═══ SECTION 3: ANATOMY ═══ -->
+  <section class="section">
+    <div class="section-number">Section 03</div>
+    <h2>Anatomy of a strong SAR case file</h2>
+    <p>
+      A SAR case file is not just the SAR submission form. It is the complete internal record supporting the disclosure decision. It must answer six questions: How did suspicion arise? What is the suspicious activity? Why is it suspicious? What evidence supports the suspicion? What decision was made? What happened next?
+    </p>
+
+    <div class="template-card">
+      <h3>Complete case file structure</h3>
+      <table class="field-table">
+        <thead><tr><th>Component</th><th>Contents</th></tr></thead>
+        <tbody>
+          <tr><td>1. Case summary sheet</td><td>One-page overview: subject, trigger, key dates, decision, status</td></tr>
+          <tr><td>2. Internal report</td><td>The trigger document: staff STR, TM alert, third-party referral, or self-identification</td></tr>
+          <tr><td>3. Investigation record</td><td>CDD/EDD file review notes, transaction analysis, open-source research, internal records review, typology mapping</td></tr>
+          <tr><td>4. SAR narrative</td><td>The narrative as submitted to NCA via SAR Online</td></tr>
+          <tr><td>5. Evidence pack</td><td>Transaction records, CDD documents, screening results, TM alert details, correspondence, open-source prints. All indexed</td></tr>
+          <tr><td>6. MLRO decision record</td><td>Decision (disclose or not disclose), rationale, and sign-off</td></tr>
+          <tr><td>7. Consent tracker</td><td>For DAML cases: submission date, 7-day deadline, NCA response, 31-day moratorium if refused, final clearance</td></tr>
+          <tr><td>8. Post-SAR actions</td><td>Enhanced monitoring applied? Relationship exit considered? Follow-up SARs required? Case closure record</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 4: CHECKLIST ═══ -->
+  <section class="section">
+    <div class="section-number">Section 04</div>
+    <h2>The SAR case file quality checklist</h2>
+    <p>Use this for every case file before closure. 35 control points across six domains.</p>
+
+    <div class="checklist-group">
+      <div class="checklist-group-header">A. Trigger and receipt</div>
+      <ul class="checklist">
+        <li><span class="check-num">1</span><div class="check-box"></div><span>Internal report or trigger event documented</span></li>
+        <li><span class="check-num">2</span><div class="check-box"></div><span>Source of suspicion identified (staff, TM system, third-party referral)</span></li>
+        <li><span class="check-num">3</span><div class="check-box"></div><span>Date of internal report recorded</span></li>
+        <li><span class="check-num">4</span><div class="check-box"></div><span>Reporter acknowledged (if applicable under internal procedures)</span></li>
+        <li><span class="check-num">5</span><div class="check-box"></div><span>Tipping-off risk assessed and documented</span></li>
+      </ul>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-header">B. Investigation and analysis</div>
+      <ul class="checklist">
+        <li><span class="check-num">6</span><div class="check-box"></div><span>CDD/EDD file reviewed and findings documented</span></li>
+        <li><span class="check-num">7</span><div class="check-box"></div><span>Transaction analysis completed with defined date range</span></li>
+        <li><span class="check-num">8</span><div class="check-box"></div><span>Adverse media and open-source checks conducted</span></li>
+        <li><span class="check-num">9</span><div class="check-box"></div><span>Sanctions and PEP screening refreshed</span></li>
+        <li><span class="check-num">10</span><div class="check-box"></div><span>Internal records reviewed (complaints, notes, prior SARs)</span></li>
+        <li><span class="check-num">11</span><div class="check-box"></div><span>Typology or red flag mapping documented</span></li>
+        <li><span class="check-num">12</span><div class="check-box"></div><span>Investigation proportionate to risk (not over-investigated or under-investigated)</span></li>
+      </ul>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-header">C. SAR narrative</div>
+      <ul class="checklist">
+        <li><span class="check-num">13</span><div class="check-box"></div><span>Narrative clearly articulates the suspicion</span></li>
+        <li><span class="check-num">14</span><div class="check-box"></div><span>Narrative describes the who, what, when, where, and how</span></li>
+        <li><span class="check-num">15</span><div class="check-box"></div><span>Narrative links activity to offence type or typology</span></li>
+        <li><span class="check-num">16</span><div class="check-box"></div><span>Narrative is written for law enforcement (not compliance jargon)</span></li>
+        <li><span class="check-num">17</span><div class="check-box"></div><span>Narrative includes relevant financial amounts</span></li>
+        <li><span class="check-num">18</span><div class="check-box"></div><span>Narrative cross-references indexed evidence</span></li>
+        <li><span class="check-num">19</span><div class="check-box"></div><span>Narrative avoids speculation and is fact-based throughout</span></li>
+        <li><span class="check-num">20</span><div class="check-box"></div><span>Glossary provided for any technical terms used</span></li>
+      </ul>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-header">D. Decision and sign-off</div>
+      <ul class="checklist">
+        <li><span class="check-num">21</span><div class="check-box"></div><span>MLRO decision recorded (disclose or not disclose)</span></li>
+        <li><span class="check-num">22</span><div class="check-box"></div><span>Rationale documented (including for non-disclosure decisions)</span></li>
+        <li><span class="check-num">23</span><div class="check-box"></div><span>Decision date recorded</span></li>
+        <li><span class="check-num">24</span><div class="check-box"></div><span>MLRO sign-off present</span></li>
+        <li><span class="check-num">25</span><div class="check-box"></div><span>Peer review or QA completed (if applicable under firm's framework)</span></li>
+      </ul>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-header">E. Consent (DAML cases only)</div>
+      <ul class="checklist">
+        <li><span class="check-num">26</span><div class="check-box"></div><span>DAML clearly flagged in SAR submission</span></li>
+        <li><span class="check-num">27</span><div class="check-box"></div><span>Transaction or activity requiring consent is specifically identified</span></li>
+        <li><span class="check-num">28</span><div class="check-box"></div><span>Consent clock tracked (7 working days plus 31 calendar days)</span></li>
+        <li><span class="check-num">29</span><div class="check-box"></div><span>Business notified of hold or proceed decision</span></li>
+        <li><span class="check-num">30</span><div class="check-box"></div><span>Consent outcome recorded with date</span></li>
+      </ul>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-header">F. Post-SAR actions</div>
+      <ul class="checklist">
+        <li><span class="check-num">31</span><div class="check-box"></div><span>Enhanced monitoring applied (with rationale for yes or no)</span></li>
+        <li><span class="check-num">32</span><div class="check-box"></div><span>Relationship exit considered (with rationale for yes or no)</span></li>
+        <li><span class="check-num">33</span><div class="check-box"></div><span>Follow-up SAR required? (with timeline if yes)</span></li>
+        <li><span class="check-num">34</span><div class="check-box"></div><span>Case closure record completed</span></li>
+        <li><span class="check-num">35</span><div class="check-box"></div><span>File indexed and stored securely</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 5: NARRATIVE GUIDE ═══ -->
+  <section class="section">
+    <div class="section-number">Section 05</div>
+    <h2>Narrative writing guide</h2>
+    <p>
+      The SAR narrative is the most scrutinised element. It is what law enforcement reads. It is what the FCA reviews in a s.166. It is what distinguishes a useful SAR from noise. Write every narrative for a detective with no financial services background.
+    </p>
+
+    <h3>The six-part narrative structure</h3>
+    <table class="data-table">
+      <thead><tr><th>Section</th><th>Content</th><th>Length</th></tr></thead>
+      <tbody>
+        <tr><td>1. Subject</td><td>Who is the subject? Name, DOB, account details, relationship tenure</td><td>2 to 3 sentences</td></tr>
+        <tr><td>2. Trigger</td><td>How did suspicion arise? Alert type, staff report, periodic review</td><td>1 to 2 sentences</td></tr>
+        <tr><td>3. Activity</td><td>What is the suspicious conduct? Transactions, behaviour, patterns with specific amounts and dates</td><td>3 to 5 sentences</td></tr>
+        <tr><td>4. Analysis</td><td>Why is this suspicious? Inconsistency with profile, typology match, absence of legitimate explanation</td><td>3 to 5 sentences</td></tr>
+        <tr><td>5. Evidence</td><td>What supports the analysis? Reference evidence pack items by index number</td><td>2 to 3 sentences</td></tr>
+        <tr><td>6. Assessment</td><td>MLRO's overall assessment. State the POCA or TA section relied upon</td><td>1 to 2 sentences</td></tr>
+      </tbody>
+    </table>
+
+    <div class="narrative-block bad">
+      <div class="narrative-label bad">Weak narrative: what not to write</div>
+      <p>"We are filing this SAR because there is suspicious activity on the account. The customer has been making transactions that seem unusual. We think this could be money laundering."</p>
+      <p style="margin-top:12px;margin-bottom:0;font-size:13px;color:var(--red);"><strong>Problems:</strong> No specifics (who, what, when, how much). "Seem unusual" compared to what? "Could be" what type of ML? No evidence referenced. Useless to law enforcement.</p>
+    </div>
+
+    <div class="narrative-block good">
+      <div class="narrative-label good">Strong narrative: the standard to meet</div>
+      <p>"This SAR relates to [Full Name], DOB [XX/XX/XXXX], holder of current account [XXXXXXXX], sort code [XX-XX-XX], opened on [date]. The customer's stated occupation is [occupation] with declared annual income of &pound;[amount].</p>
+      <p>Suspicion was triggered by Transaction Monitoring alert [ref: TM-XXXX] on [date], which identified [number] cash deposits totalling &pound;[amount] over a [X]-week period between [date] and [date], each structured below the &pound;[threshold] reporting threshold.</p>
+      <p>Analysis of the account shows: (1) cash deposits are inconsistent with the customer's declared income of &pound;[amount]; (2) funds are typically withdrawn via international wire within 48 hours of deposit to [jurisdiction]; (3) no legitimate commercial explanation has been identified; (4) the pattern is consistent with FATF typology [ref] relating to structuring with rapid cross-border layering.</p>
+      <p>CDD review confirms the customer provided [document type] at onboarding. Enhanced due diligence was conducted on [date]. Adverse media screening identified [finding or 'no adverse findings']. Evidence is referenced at items E1 to E7 in the attached evidence index.</p>
+      <p style="margin-bottom:0;">In my assessment as MLRO, the activity gives rise to a suspicion of money laundering, specifically [predicate offence type if identifiable]. This SAR is filed under POCA s.330."</p>
+    </div>
+
+    <div class="dodont">
+      <div class="dodont-col do">
+        <h4>Do</h4>
+        <ul>
+          <li>Use specific dates, amounts, and account numbers</li>
+          <li>Reference FATF or industry typologies</li>
+          <li>Write for a detective, not a compliance officer</li>
+          <li>State facts, then analysis, then assessment</li>
+          <li>Reference evidence index items (E1, E2, etc.)</li>
+          <li>Include negative findings ("no adverse media found")</li>
+          <li>State the POCA or TA section relied upon</li>
+        </ul>
+      </div>
+      <div class="dodont-col dont">
+        <h4>Do not</h4>
+        <ul>
+          <li>Use vague terms ("recently," "large amounts")</li>
+          <li>Say "looks suspicious" without explaining why</li>
+          <li>Use internal jargon or unexplained acronyms</li>
+          <li>Mix facts with speculation</li>
+          <li>Attach evidence without referencing it in the narrative</li>
+          <li>Omit negative findings</li>
+          <li>Leave the legal basis ambiguous</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 6: EVIDENCE REFERENCING ═══ -->
+  <section class="section">
+    <div class="section-number">Section 06</div>
+    <h2>Evidence referencing standards</h2>
+    <p>Every piece of evidence in the case file must be indexed, referenced in the narrative, and retrievable. Every narrative claim must have at least one evidence reference.</p>
+
+    <div class="template-card">
+      <h3>Evidence index template</h3>
+      <table class="field-table">
+        <thead><tr><th>Ref</th><th>Description</th><th>Source</th><th>Date</th><th>Narrative cross-ref</th></tr></thead>
+        <tbody>
+          <tr><td>E1</td><td>TM alert report</td><td>TM system</td><td>[Date]</td><td>Narrative section 2</td></tr>
+          <tr><td>E2</td><td>Account statement (6 months)</td><td>Core banking</td><td>[Date range]</td><td>Narrative section 3</td></tr>
+          <tr><td>E3</td><td>CDD file and ID document</td><td>KYC system</td><td>[Onboarding date]</td><td>Narrative section 5</td></tr>
+          <tr><td>E4</td><td>EDD review notes</td><td>Analyst [Name]</td><td>[Date]</td><td>Narrative section 5</td></tr>
+          <tr><td>E5</td><td>Adverse media search results</td><td>[Provider]</td><td>[Date]</td><td>Narrative section 5</td></tr>
+          <tr><td>E6</td><td>Wire transfer confirmations</td><td>Payments system</td><td>[Date range]</td><td>Narrative section 3</td></tr>
+          <tr><td>E7</td><td>Open-source research</td><td>Companies House</td><td>[Date]</td><td>Narrative section 4</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px; color:var(--grey); margin-top:12px; margin-bottom:0;">
+        <strong>Rules:</strong> Evidence must be dated and sourced. Evidence must be stored in the case file, not just referenced externally. Screenshots must include URL, date, and analyst name. Retain evidence for minimum 5 years post-relationship (MLR 2017, Reg. 40).
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 7: CONSENT TRACKER ═══ -->
+  <section class="section">
+    <div class="section-number">Section 07</div>
+    <h2>Consent clock tracker</h2>
+    <p>
+      For DAML consent SARs, timing is legally critical. Getting the consent clock wrong can result in criminal liability for proceeding without consent, or commercial harm from unnecessary holds on legitimate transactions. Track every date, every communication, every decision.
+    </p>
+
+    <div class="clock-flow">
+      <div class="clock-step">
+        <div class="clock-marker">1</div>
+        <div class="clock-text"><strong>SAR submitted to NCA.</strong> Record exact date and time. Consent period begins the next working day.</div>
+      </div>
+      <div class="clock-step">
+        <div class="clock-marker">2</div>
+        <div class="clock-text"><strong>7 working day notice period.</strong> NCA has 7 working days (excluding weekends and bank holidays) to respond. Three outcomes: consent granted (proceed), consent refused (moratorium starts), no response (deemed consent, proceed).</div>
+      </div>
+      <div class="clock-step">
+        <div class="clock-marker">3</div>
+        <div class="clock-text"><strong>If refused: 31 calendar day moratorium.</strong> This is calendar days, including weekends. NCA may apply to court for a restraint order during this period.</div>
+      </div>
+      <div class="clock-step">
+        <div class="clock-marker">4</div>
+        <div class="clock-text"><strong>Moratorium outcome.</strong> If court order obtained: continue hold. If no order by day 31: deemed consent, proceed. Record outcome and notify business.</div>
+      </div>
+      <div class="clock-step">
+        <div class="clock-marker">5</div>
+        <div class="clock-text"><strong>Document everything.</strong> Record all dates in the tracker. Notify the business of every hold and proceed decision with date and method.</div>
+      </div>
+    </div>
+
+    <div class="risk-box">
+      <h4>Critical rules</h4>
+      <p>Do not proceed with the transaction before consent or deemed consent. "Working days" exclude weekends and bank holidays. The 31-day moratorium is calendar days including weekends. If in doubt, do not release. Seek legal advice. Document every date, every communication, every decision.</p>
+    </div>
+
+    <div class="template-card">
+      <h3>Consent tracker fields</h3>
+      <table class="field-table">
+        <thead><tr><th>Field</th><th>Guidance</th></tr></thead>
+        <tbody>
+          <tr><td>SAR reference</td><td>Link to case file</td></tr>
+          <tr><td>Subject name</td><td>Full name</td></tr>
+          <tr><td>Activity requiring consent</td><td>Specific transaction: "Process outbound wire of &pound;X to [beneficiary]"</td></tr>
+          <tr><td>SAR submitted to NCA</td><td>Date and time</td></tr>
+          <tr><td>Consent period start</td><td>Next working day after submission</td></tr>
+          <tr><td>7 working day deadline</td><td>Calculate excluding weekends and bank holidays</td></tr>
+          <tr><td>NCA response</td><td>Consent granted, consent refused, or no response (deemed consent)</td></tr>
+          <tr><td>NCA response date</td><td>Date</td></tr>
+          <tr><td>If refused: moratorium start</td><td>Date of refusal</td></tr>
+          <tr><td>31 calendar day end</td><td>Calculate including weekends</td></tr>
+          <tr><td>Moratorium outcome</td><td>Restraint order obtained, or no order (proceed)</td></tr>
+          <tr><td>Final decision</td><td>Proceed, continue hold, or exit relationship</td></tr>
+          <tr><td>Business notified</td><td>Date, method, and recipient</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 8: SCORECARD ═══ -->
+  <section class="section">
+    <div class="section-number">Section 08</div>
+    <h2>Internal SAR quality scorecard</h2>
+    <p>
+      For the MLRO or Deputy MLRO to QA case files on a sample basis. Recommended: 10 to 20% monthly sample, 100% of high-risk cases. Score each criterion from 1 (poor) to 5 (excellent).
+    </p>
+
+    <table class="scorecard">
+      <thead><tr><th>Criteria</th><th>What 1 (poor) looks like</th><th>What 5 (excellent) looks like</th><th>Score /5</th></tr></thead>
+      <tbody>
+        <tr><td>Trigger documented</td><td>No trigger recorded</td><td>Clear trigger with date, source, and context</td><td></td></tr>
+        <tr><td>Investigation depth</td><td>No investigation conducted</td><td>Comprehensive, multi-source, proportionate, documented</td><td></td></tr>
+        <tr><td>Narrative quality</td><td>Unintelligible or boilerplate</td><td>Exemplary: law enforcement ready, fully structured</td><td></td></tr>
+        <tr><td>Evidence referenced</td><td>No evidence in file</td><td>Fully indexed, cross-referenced to narrative, stored securely</td><td></td></tr>
+        <tr><td>Decision and rationale</td><td>No decision recorded</td><td>Decision, rationale, sign-off, and independent review</td><td></td></tr>
+        <tr><td>Consent tracking (DAML)</td><td>Not tracked</td><td>Full clock tracked with business notifications and outcome</td><td></td></tr>
+        <tr><td>Post-SAR actions</td><td>None documented</td><td>Fully documented, tracked, and closed</td><td></td></tr>
+        <tr><td>File organisation</td><td>Disorganised, incomplete</td><td>Exemplary: audit and regulator ready</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:14px; color:var(--grey); margin-top:8px;">Total score out of 40.</p>
+
+    <div class="score-bands">
+      <div class="score-band green"><h4>35 to 40</h4><p>Excellent. Exemplar file. No action required</p></div>
+      <div class="score-band amber"><h4>25 to 34</h4><p>Adequate. Minor improvements. Analyst coaching</p></div>
+      <div class="score-band orange"><h4>15 to 24</h4><p>Below standard. Remediation required. Reopen if necessary</p></div>
+      <div class="score-band red"><h4>Below 15</h4><p>Unacceptable. Escalate to MLRO. Immediate remediation</p></div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 9: COMMON DEFICIENCIES ═══ -->
+  <section class="section">
+    <div class="section-number">Section 09</div>
+    <h2>Ten common deficiencies and how to fix them</h2>
+
+    <table class="deficiency-table">
+      <thead><tr><th>#</th><th>Deficiency</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Defensive SARs filed without genuine suspicion to cover the firm</td><td>Train analysts on the suspicion threshold. Require documented rationale for every filing decision</td></tr>
+        <tr><td>2</td><td>Narrative says "suspicious" but never explains why</td><td>Mandate the six-part narrative structure for every SAR</td></tr>
+        <tr><td>3</td><td>No evidence index in the case file</td><td>Require an indexed evidence pack for every case, referenced in the narrative</td></tr>
+        <tr><td>4</td><td>Consent clock not tracked for DAML cases</td><td>Implement the consent tracker with automated calendar alerts</td></tr>
+        <tr><td>5</td><td>No post-SAR monitoring applied</td><td>Require a post-SAR action record for every disclosure decision</td></tr>
+        <tr><td>6</td><td>MLRO decision not recorded</td><td>Mandate MLRO sign-off for every case (disclose and non-disclose)</td></tr>
+        <tr><td>7</td><td>Non-disclosure decisions undocumented</td><td>Treat non-disclosure with the same rigour. Record rationale, evidence reviewed, and conclusion</td></tr>
+        <tr><td>8</td><td>Jargon-heavy narratives that law enforcement cannot action</td><td>Write for a detective with no financial services background. Test with someone outside your team</td></tr>
+        <tr><td>9</td><td>Delayed filing beyond "as soon as practicable"</td><td>Track time from internal report to SAR submission. Set an SLA of 5 to 10 working days</td></tr>
+        <tr><td>10</td><td>No QA process for case file quality</td><td>Implement the quality scorecard on a monthly sample basis</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══ SECTION 10: POCA QUICK REF ═══ -->
+  <section class="section">
+    <div class="section-number">Quick reference</div>
+    <h2>POCA and TA obligations at a glance</h2>
+
+    <table class="data-table">
+      <thead><tr><th>Section</th><th>Offence</th><th>Maximum penalty</th></tr></thead>
+      <tbody>
+        <tr><td>POCA s.327</td><td>Concealing criminal property</td><td>14 years imprisonment</td></tr>
+        <tr><td>POCA s.328</td><td>Entering into arrangements</td><td>14 years imprisonment</td></tr>
+        <tr><td>POCA s.329</td><td>Acquisition, use, or possession</td><td>14 years imprisonment</td></tr>
+        <tr><td>POCA s.330</td><td>Failure to disclose (regulated sector)</td><td>5 years imprisonment</td></tr>
+        <tr><td>POCA s.331</td><td>Failure to disclose (nominated officer / MLRO)</td><td>5 years imprisonment</td></tr>
+        <tr><td>POCA s.333A</td><td>Tipping off (regulated sector)</td><td>2 years imprisonment</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <h3>Implementation roadmap</h3>
+      <p><strong>Week 1:</strong> Distribute pack to all SAR analysts and Deputy MLROs. <strong>Week 2:</strong> Conduct training session on narrative writing and evidence standards. <strong>Week 3:</strong> Implement consent tracker for all active DAML cases. <strong>Week 4:</strong> Begin monthly QA using the quality scorecard. <strong>Weeks 5 to 8:</strong> Retrospective review of last quarter's case files. <strong>Week 9 onwards:</strong> Embed into BAU with quarterly reporting to Board or Risk Committee.</p>
+    </div>
+  </section>
+
+  <!-- ═══ APPENDIX ═══ -->
+  <section class="section">
+    <div class="section-number">Appendix</div>
+    <h2>Regulatory references</h2>
+    <table class="data-table">
+      <thead><tr><th>Reference</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Proceeds of Crime Act 2002</td><td>UK Legislation</td></tr>
+        <tr><td>Terrorism Act 2000</td><td>UK Legislation</td></tr>
+        <tr><td>Money Laundering Regulations 2017 (as amended)</td><td>UK Legislation</td></tr>
+        <tr><td>JMLSG Guidance (Parts 1 and 2)</td><td>Joint Money Laundering Steering Group</td></tr>
+        <tr><td>NCA SAR Guidance and Reporter Booklet</td><td>National Crime Agency</td></tr>
+        <tr><td>FCA Financial Crime Guide (FCG)</td><td>FCA Handbook</td></tr>
+        <tr><td>FCA Handbook SYSC 6.3 (Financial Crime)</td><td>FCA</td></tr>
+        <tr><td>FATF Typologies and Guidance</td><td>Financial Action Task Force</td></tr>
+        <tr><td>Home Office Circular: Consent Under POCA</td><td>Home Office</td></tr>
+        <tr><td>NCA SARs Annual Report</td><td>National Crime Agency</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <h2>From case files to continuous evidence</h2>
+  <p>BuildMoat automates SAR quality tracking, consent clock management, and MLRO decision trails. Every case file monitored against the standards in this pack, continuously.</p>
+  <a href="https://buildmoat.co.uk" class="cta-btn">See how BuildMoat works &rarr;</a>
+</section>
+
+<footer class="footer">&copy; 2026 BuildMoat &middot; buildmoat.co.uk</footer>
+
+</body>
+</html>

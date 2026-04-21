@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap } from "lucide-react";
+import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap, Scale, BookOpen, Briefcase, Search } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
@@ -55,13 +55,22 @@ const guides = [
     title: "The AI Adoption Office",
     description: "A reference model for enterprise AI adoption. Learn how to build the permanent function that turns deployed AI into sustained behavior change.",
     link: "/guides/ai-adoption-office",
-    icon: Building2
+    icon: Building2,
+    isExternal: false
   },
   {
     title: "Agent Productionization in the Enterprise",
     description: "A board-level perspective on scaling AI agents safely, credibly, and at pace. Why agent productionization is a leadership challenge, not a software problem.",
     link: "/guides/agent-productionization",
-    icon: ClipboardCheck
+    icon: ClipboardCheck,
+    isExternal: false
+  },
+  {
+    title: "The New Economic Moats",
+    description: "A field guide to the competitive advantages that hold up when AI can replicate your product overnight. The old moats are flooding — here's what replaces them.",
+    link: "/api/resources/pdf/new-economic-moats",
+    icon: Zap,
+    isExternal: true
   }
 ];
 
@@ -88,11 +97,32 @@ const downloadables = [
     icon: ClipboardCheck
   },
   {
-    id: "new-economic-moats",
-    title: "The New Economic Moats",
-    subtitle: "BuildMoat Briefing — April 2026",
-    description: "A field guide to the competitive advantages that actually hold up when AI can replicate your product overnight. The old moats are flooding — here's what replaces them.",
-    icon: Zap
+    id: "ai-governance-checklist-uk-fs",
+    title: "AI Governance Checklist for UK Financial Services",
+    subtitle: "37 Control Points — FCA, PRA & SM&CR",
+    description: "Mapped to Consumer Duty, SM&CR, SYSC, and PRA SS1/23. Use it as a gap analysis tool, a board reporting artefact, or a supervisory preparation document.",
+    icon: Scale
+  },
+  {
+    id: "smf16-smf17-playbook",
+    title: "The SMF16/SMF17 Regulatory Change Playbook",
+    subtitle: "From FCA Publication to Closed Action Item",
+    description: "Six stages with clear ownership and an evidence trail your supervisor can follow. Built for the compliance officer who needs to prove accountability, not just intent.",
+    icon: BookOpen
+  },
+  {
+    id: "reasonable-steps-evidence-pack",
+    title: "The Reasonable Steps Evidence Pack",
+    subtitle: "Five Templates for SMF16/SMF17 Leaders",
+    description: "Capture decisions, challenge, approvals, exceptions, and follow-up actions before the regulator asks. Decision logs, escalation records, approval trackers, and a regulatory-ready summary sheet.",
+    icon: Briefcase
+  },
+  {
+    id: "sar-aml-quality-pack",
+    title: "The SAR & AML Case File Quality Pack",
+    subtitle: "Narrative Quality Standards for MLROs",
+    description: "What a strong SAR case file actually looks like. Narrative quality standards, evidence referencing, deadline tracking, and an internal quality scorecard. Built for law enforcement readiness, not defensive filing.",
+    icon: Search
   }
 ];
 
@@ -267,26 +297,48 @@ export default function Resources() {
           <div className="grid md:grid-cols-2 gap-8">
             {guides.map((guide, index) => {
               const IconComponent = guide.icon;
+              const isPdf = guide.isExternal && guide.link.endsWith("pdf") || guide.link.startsWith("/api/");
               
-              return (
-                <Link key={index} href={guide.link} data-testid={`link-guide-${index}`}>
-                  <div className="bg-background p-8 hover-elevate h-full">
-                    <div className="flex items-start gap-4">
-                      <div className="bg-foreground text-background p-3 flex-shrink-0">
-                        <IconComponent className="w-6 h-6" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="text-xl font-bold mb-2">{guide.title}</h3>
-                        <p className="text-muted-foreground mb-4">
-                          {guide.description}
-                        </p>
-                        <div className="flex items-center gap-1 font-medium group">
-                          <span>Read Guide</span>
-                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                        </div>
+              const cardContent = (
+                <div className="bg-background p-8 hover-elevate h-full">
+                  <div className="flex items-start gap-4">
+                    <div className="bg-foreground text-background p-3 flex-shrink-0">
+                      <IconComponent className="w-6 h-6" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-bold mb-2">{guide.title}</h3>
+                      <p className="text-muted-foreground mb-4">
+                        {guide.description}
+                      </p>
+                      <div className="flex items-center gap-1 font-medium group">
+                        {isPdf ? (
+                          <>
+                            <Download className="w-4 h-4" />
+                            <span>Download PDF</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>Read Guide</span>
+                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
+                </div>
+              );
+
+              if (guide.isExternal) {
+                return (
+                  <a key={index} href={guide.link} target="_blank" rel="noopener noreferrer" className="block" data-testid={`link-guide-${index}`}>
+                    {cardContent}
+                  </a>
+                );
+              }
+
+              return (
+                <Link key={index} href={guide.link} data-testid={`link-guide-${index}`}>
+                  {cardContent}
                 </Link>
               );
             })}
