@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain } from "lucide-react";
+import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
@@ -86,6 +86,13 @@ const downloadables = [
     subtitle: "20-Point Audit for AI Agent Deployment Readiness",
     description: "A comprehensive 20-point checklist covering data privacy, EU AI Act compliance, error accountability, operational governance, and community governance for safe AI agent deployment.",
     icon: ClipboardCheck
+  },
+  {
+    id: "new-economic-moats",
+    title: "The New Economic Moats",
+    subtitle: "BuildMoat Briefing — April 2026",
+    description: "A field guide to the competitive advantages that actually hold up when AI can replicate your product overnight. The old moats are flooding — here's what replaces them.",
+    icon: Zap
   }
 ];
 

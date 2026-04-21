@@ -104,6 +104,11 @@ const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; 
     title: "AI Agent Governance Checklist",
     subtitle: "20-Point Audit for AI Agent Deployment Readiness",
     filename: "agent-governance-checklist.pdf"
+  },
+  "new-economic-moats": {
+    title: "The New Economic Moats",
+    subtitle: "The competitive advantages that hold up when AI can replicate your product overnight",
+    filename: "BuildMoat_New_Economic_Moats.pdf"
   }
 };
 
@@ -1394,7 +1399,8 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
           "persona-vp-operations": "attached_assets/BuildMoat_Persona_VP_Operations.pdf",
           "persona-head-of-innovation": "attached_assets/BuildMoat_Persona_Head_of_Innovation.pdf",
           "persona-risk-compliance": "attached_assets/BuildMoat_Persona_Risk_Compliance_Lead.pdf",
-          "agent-governance-checklist": "attached_assets/agent-governance-checklist.pdf"
+          "agent-governance-checklist": "attached_assets/agent-governance-checklist.pdf",
+          "new-economic-moats": "attached_assets/BuildMoat_New_Economic_Moats.pdf"
         };
         
         const pdfPath = path.resolve(process.cwd(), pdfPaths[resourceId]);
