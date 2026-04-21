@@ -68,9 +68,9 @@ const guides = [
   {
     title: "The New Economic Moats",
     description: "A field guide to the competitive advantages that hold up when AI can replicate your product overnight. The old moats are flooding — here's what replaces them.",
-    link: "/api/resources/pdf/new-economic-moats",
+    link: "/guides/new-economic-moats",
     icon: Zap,
-    isExternal: true
+    isExternal: false
   }
 ];
 
