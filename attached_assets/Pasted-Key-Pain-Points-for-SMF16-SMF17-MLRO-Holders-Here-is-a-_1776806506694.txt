@@ -1,0 +1,118 @@
+Key Pain Points for SMF16, SMF17 & MLRO Holders
+
+Here is a comprehensive breakdown of the pain points these senior managers face, organised by theme and role. This should be invaluable for targeting your lead magnets and content strategy.
+
+1. 🔴 PERSONAL LIABILITY & THE "ACCOUNTABILITY TRAP"
+
+Affects: SMF16, SMF17/MLRO
+
+The UK legislative framework places high importance on personal accountability for senior management in compliance roles. There is historical evidence of both firms and their MLRO receiving separate disciplinary penalties as a result of the organisation failing to meet their AML obligations.nortonrosefulbright
+
+Under the MLR 2017, the MLRO (as the designated senior manager) can be held personally accountable for systemic compliance failures. Under SM&CR, the FCA can pursue enforcement action against the SMF17 holder directly, including prohibition, financial penalties, and public censure. The personal liability exposure means that accepting the MLRO role without genuine authority, adequate resources, and senior management backing is not merely professionally inadvisable — it may expose the individual to consequences that cannot be mitigated after the fact.
+
+The pain: These individuals carry criminal and regulatory liability under POCA s.330-331 and SM&CR, yet often lack the authority, resources, or board backing to actually discharge that responsibility. It's a deeply asymmetric risk profile.Compliance Consultan...
+
+2. 🔴 LACK OF BOARD SUPPORT & EXECUTIVE BUY-IN
+
+Affects: SMF17/MLRO primarily, SMF16 secondarily
+
+"The MLRO role increasingly has no standing with the board, and is increasingly being demoted in governance structures. Many complain that once you start to push back at the board level, you can be seen as someone who is disrupting business when it is a tough time commercially."Compliance Corylated
+
+Another significant issue is the difficulty MLROs face in achieving executive buy-in for AML initiatives. Without the support of senior management, MLROs are often left in a precarious position. They must choose between whistleblowing, which could jeopardize their careers, or resigning, which might be seen as an admission of complicity in AML failings. This "rock and a hard place" scenario creates an uncomfortable and unsustainable working environment for MLROs.finscan
+
+"Senior bank executives don't appreciate the complexity of the MLRO role, and that's one of the reasons why people are not willing to become MLROs: they don't feel supported."
+
+The pain: MLROs and compliance officers are expected to challenge the business, but doing so can end careers. The role has been systematically deprioritised in many firms.Compliance Corylated
+
+3. 🔴 ROLE DOWNGRADING, UNDER-RESOURCING & UNDERPAYMENT
+
+Affects: SMF17/MLRO
+
+The money laundering reporting officer (MLRO) role has been downgraded in seniority, leaving financial crime professionals feeling exposed to retaliation, regulatory sanctions, and professional exclusion. Outside of the top-tier banks, firms are hiring younger, less experienced financial crime practitioners to the SMF17 position — both because they are cheaper, and the role is not considered to be as important.Compliance Corylated
+
+Younger MLROs are also paid a lot less. Fintechs, in particular, are seeking to pay them between £80,000-£100,000, which is too low, according to experts. At most established banks, MLRO salary ranges between £160,000 and £250,000.Compliance Corylated
+
+Resource constraints involve balancing limited resources with growing compliance demands. Organisations must provide the MLRO with sufficient staff, budget, and technology to perform their role effectively.
+
+The pain: Firms want the accountability filled cheaply but don't invest in the seniority, experience, or resources the role demands.facctumfacctum
+
+4. 🔴 DUAL-HATTING & ROLE CONFLICTS (SMF16 + SMF17 Combined)
+
+Affects: SMF16 & SMF17 jointly
+
+Combining SMF16 (Compliance Oversight) and SMF17 (Money Laundering Reporting Officer) roles into a single position is another contentious issue. While this might be feasible in small fintech companies, it is widely regarded as impractical for larger firms. The responsibilities and expertise required for each role are substantial and merging them often leads to inefficiencies and increased risk of non-compliance. The consensus among MLROs is that this practice is not fit for purpose in 90% of companies.finscan
+
+The FCA warned firms that SMF16 and SMF17 applicants who do not commit sufficient time to the roles "tend to be unsuccessful." From its founding in 2016 until 2022, Starling assigned a single senior manager to the compliance and anti-money laundering senior management functions.Compliance CorylatedCompliance Corylated
+
+This can be a particular challenge for smaller firms, where the SMF 16/17 candidates may need to carry out multiple roles.
+
+The pain: Especially in fintechs and smaller firms, one person is expected to be compliance officer, MLRO, and often wear additional hats — creating conflicts of interest and insufficient coverage.Ocorian
+
+5. 🔴 SAR BACKLOGS, VOLUME & QUALITY PRESSURE
+
+Affects: SMF17/MLRO
+
+Managing high volumes of alerts: With transaction monitoring systems generating large numbers of alerts, MLROs must prioritize and investigate efficiently to avoid backlog and missed risks. AML laws and regulations frequently change, especially with the rise of new technologies like cryptocurrencies.getfocal
+
+Financial institutions filed over 3.6 million SARs in 2022 — a 57% increase from pre-pandemic 2019 levels. And the number continued growing and set a new record in 2023 at 4.6 million. Meanwhile, the average investigation time has ballooned from 1.5 days to 4+ days per case due to manual processes.skan
+
+Common FCA enforcement triggers include: poor SAR documentation — decisions to file or not to file SARs are undocumented or inadequately reasoned; generic or stale policies; training deficits; nominal MLRO arrangements; and failure to escalate.
+
+The pain: Volume is exploding, resources are static, and every unfiled or poorly documented SAR is a personal criminal exposure.Compliance Consultan...
+
+6. 🔴 EVIDENCING "REASONABLE STEPS" — THE DOCUMENTATION BURDEN
+
+Affects: SMF16 & SMF17
+
+Consider a situation where a senior manager (SMF16) leaves and is replaced. If the new SMF's SoR isn't updated for six months, the firm may face regulatory censure if a compliance failure occurs in that period. However, if the firm's governance dashboard flagged the SoR update delay, escalated it, documented board oversight, then the firm can demonstrate the controls and governance were in place. That evidences effective accountability, not just regulation-fulfilment.Comply
+
+The MLRO is the firm's primary point of accountability for AML matters during FCA supervisory visits, thematic reviews, and enforcement investigations. The FCA's AML supervisory framework includes both desk-based reviews and on-site visits, during which the MLRO's documented decision-making, risk assessments, and SAR records will be examined.
+
+The pain: Most decisions, challenges, and escalations happen verbally or in emails — when the FCA asks "show me your reasonable steps," the evidence doesn't exist in a structured, defensible form.Compliance Consultan...
+
+7. 🔴 REGULATORY CHANGE OVERLOAD & HORIZON SCANNING
+
+Affects: SMF16 primarily
+
+The SMF16 role requires a forward-thinking approach, continuously monitoring changes in regulatory landscapes and adapting the organisation's compliance strategies accordingly.rutherfordsearchrutherfordsearch
+
+The FCA's Annual Report and Accounts 2024/25 records 37 Final Notices, over £186 million in fines and five criminal convictions. Financial crime was again the leading source of enforcement activity, with particular focus on AML controls, sanctions compliance, transaction monitoring and crypto-asset firms.Regulatory & Complia...
+
+Key regulatory changes bearing down simultaneously include:
+
+Firms must refresh their written risk assessments to address AI-enabled fraud, sanctions breaches and proliferation financing risks, and update CDD/EDD policies in line with revised MLR triggers, source of funds and PEP guidance.
+-Regulatory & Complia... Failure to Prevent Fraud (FTPF) is in force from 1 September 2025, applying to large organisations. The defence requires having "reasonable procedures" to prevent fraud.
+-Regulatory & Complia... HMT has confirmed its intention to implement a new Single Professional Services Supervisor (SPSS) model, with the FCA becoming the sole AML/CTF supervisor for in-scope legal, accountancy, and trust service providers.
+The pain: The pace of regulatory change is relentless — Consumer Duty, ECCTA, MLR amendments, sanctions, crypto, AI governance — and SMF16 holders must track, interpret, and implement all of it, often with minimal team support.A&O Shearman
+
+8. 🔴 TECHNOLOGY COMPETENCE GAP & AI GOVERNANCE
+
+Affects: SMF16 & SMF17/MLRO
+
+As technology enhancements play an increasingly key role in financial crime compliance, MLROs are also expected to be able to articulate to regulators how any FinTech/RegTech solution deployed within their organisation helps facilitate financial crime risk identification, mitigation and prevention. This therefore requires a certain level of data/technological competence from the MLRO, as well as a strong risk management skillset.nortonrosefulbright
+
+As AML frameworks become more data-driven, the MLRO's responsibilities are expanding. Technology is transforming how compliance is executed, and future MLROs are expected to combine regulatory expertise with data analytics and AI literacy.
+
+The pain: AI tools are entering compliance workflows (TM, SAR drafting, CDD) but SMF holders lack frameworks to govern them, and the FCA expects them to explain and defend these tools.facctum
+
+9. 🔴 TALENT PIPELINE & SUCCESSION FRAGILITY
+
+Affects: SMF16 & SMF17
+
+Finding "fit and proper" SMFs amid a competitive market is tough — especially with 2025's emphasis on L&D plans requiring 5–7 courses annually on topics like AML and Conduct Rules.Fundsure
+
+Experienced UK MLROs and financial crime subject matter experts are increasingly quitting financial institutions to work as independent contractors and consultants to protect themselves.Compliance Corylated
+
+In the current climate, finding and retaining a suitable candidate is no mean feat for institutions.
+
+The pain: Senior talent is fleeing the permanent MLRO role due to liability exposure, and the FCA's increasing competency scrutiny makes replacement slow (6-12 month approval cycles).nortonrosefulbright
+
+10. 🔴 FCA SCRUTINY & ENFORCEMENT INTENSITY
+
+Affects: SMF16 & SMF17/MLRO
+
+The FCA continues to focus on financial crime, AML and sanctions, having written to firms at least three times since 2021 about weaknesses observed in their systems and controls. It has commissioned 77 financial crime skilled persons reviews since 2019/20, with 23 of these in 2023/24.Compliance Corylated
+
+Starling Bank and Metro Bank's recent FCA fines were caused, in part, by inexperience and governance failings. The FCA described Starling's senior management "as a whole" lacking the "required AML skills or experience." The FCA says the Starling team's inexperience caused the bank's financial crime compliance failings.
+
+The pain: The FCA is actively naming individuals, commissioning s.166 reviews, and publishing final notices. These are career-ending actions for the named SMF holder.

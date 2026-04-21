@@ -124,6 +124,11 @@ const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; 
     title: "The SAR & AML Case File Quality Pack",
     subtitle: "Narrative quality standards, evidence referencing, and internal scorecard for MLROs",
     filename: "BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf"
+  },
+  "smf-mlro-pain-point-library": {
+    title: "The SMF16, SMF17 & MLRO Pain Point Library",
+    subtitle: "Ten structural challenges facing senior compliance and financial crime leaders",
+    filename: "BuildMoat_SMF16_SMF17_MLRO_Pain_Point_Library.pdf"
   }
 };
 
@@ -1438,7 +1443,8 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
           "ai-governance-checklist-uk-fs": "attached_assets/BuildMoat_AI_Governance_Checklist_UK_FS.pdf",
           "smf16-smf17-playbook": "attached_assets/BuildMoat_SMF16_SMF17_Regulatory_Change_Playbook.pdf",
           "reasonable-steps-evidence-pack": "attached_assets/BuildMoat_Reasonable_Steps_Evidence_Pack.pdf",
-          "sar-aml-quality-pack": "attached_assets/BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf"
+          "sar-aml-quality-pack": "attached_assets/BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf",
+          "smf-mlro-pain-point-library": "attached_assets/BuildMoat_SMF16_SMF17_MLRO_Pain_Point_Library.pdf"
         };
         
         const pdfPath = path.resolve(process.cwd(), pdfPaths[resourceId]);

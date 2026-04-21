@@ -123,6 +123,13 @@ const downloadables = [
     subtitle: "Narrative Quality Standards for MLROs",
     description: "What a strong SAR case file actually looks like. Narrative quality standards, evidence referencing, deadline tracking, and an internal quality scorecard. Built for law enforcement readiness, not defensive filing.",
     icon: Search
+  },
+  {
+    id: "smf-mlro-pain-point-library",
+    title: "The SMF16, SMF17 & MLRO Pain Point Library",
+    subtitle: "Ten Structural Challenges for Senior Compliance Leaders",
+    description: "A frank breakdown of the ten recurring pain points that define the SMF16, SMF17, and MLRO roles — personal liability, documentation burden, SAR volume, regulatory change overload, and more. Written for regulated firms and the advisers who serve them.",
+    icon: UserCog
   }
 ];
 
