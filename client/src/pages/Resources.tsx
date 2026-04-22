@@ -71,6 +71,13 @@ const guides = [
     link: "/guides/new-economic-moats",
     icon: Zap,
     isExternal: false
+  },
+  {
+    title: "The Accountability Gap",
+    description: "Ten structural challenges facing SMF16 and SMF17 holders — personal liability, documentation gaps, SAR pressure, regulatory overload — and what actually closes each one.",
+    link: "/guides/accountability-gap",
+    icon: Scale,
+    isExternal: false
   }
 ];
 

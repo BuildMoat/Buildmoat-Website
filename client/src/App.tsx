@@ -30,6 +30,7 @@ import PilotWaitlist from "@/pages/PilotWaitlist";
 import AIAdoptionOffice from "@/pages/AIAdoptionOffice";
 import AgentProductionization from "@/pages/AgentProductionization";
 import NewEconomicMoats from "@/pages/NewEconomicMoats";
+import AccountabilityGap from "@/pages/AccountabilityGap";
 import AIAdoptionSprint from "@/pages/AIAdoptionSprint";
 import AIConsumptionCalculator from "@/pages/AIConsumptionCalculator";
 import AISkillsMapper from "@/pages/AISkillsMapper";
@@ -87,6 +88,7 @@ function Router() {
       <Route path="/guides/ai-adoption-office" component={AIAdoptionOffice} />
       <Route path="/guides/agent-productionization" component={AgentProductionization} />
       <Route path="/guides/new-economic-moats" component={NewEconomicMoats} />
+      <Route path="/guides/accountability-gap" component={AccountabilityGap} />
       <Route path="/ai-consumption-calculator" component={AIConsumptionCalculator} />
       <Route path="/ai-skills-mapper" component={AISkillsMapper} />
       <Route path="/services/ai-compliance-copilot" component={AIComplianceCopilot} />
