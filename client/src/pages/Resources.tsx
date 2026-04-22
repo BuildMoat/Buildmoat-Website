@@ -67,14 +67,14 @@ const guides = [
   },
   {
     title: "The New Economic Moats",
-    description: "A field guide to the competitive advantages that hold up when AI can replicate your product overnight. The old moats are flooding — here's what replaces them.",
+    description: "A field guide to the competitive advantages that hold up when AI can replicate your product overnight. The old moats are flooding - here's what replaces them.",
     link: "/guides/new-economic-moats",
     icon: Zap,
     isExternal: false
   },
   {
     title: "The Accountability Gap",
-    description: "Ten structural challenges facing SMF16 and SMF17 holders — personal liability, documentation gaps, SAR pressure, regulatory overload — and what actually closes each one.",
+    description: "Ten structural challenges facing SMF16 and SMF17 holders - personal liability, documentation gaps, SAR pressure, regulatory overload - and what actually closes each one.",
     link: "/guides/accountability-gap",
     icon: Scale,
     isExternal: false
@@ -106,7 +106,7 @@ const downloadables = [
   {
     id: "ai-governance-checklist-uk-fs",
     title: "AI Governance Checklist for UK Financial Services",
-    subtitle: "37 Control Points — FCA, PRA & SM&CR",
+    subtitle: "37 Control Points - FCA, PRA & SM&CR",
     description: "Mapped to Consumer Duty, SM&CR, SYSC, and PRA SS1/23. Use it as a gap analysis tool, a board reporting artefact, or a supervisory preparation document.",
     icon: Scale
   },
@@ -135,7 +135,7 @@ const downloadables = [
     id: "smf-mlro-pain-point-library",
     title: "The SMF16, SMF17 & MLRO Pain Point Library",
     subtitle: "Ten Structural Challenges for Senior Compliance Leaders",
-    description: "A frank breakdown of the ten recurring pain points that define the SMF16, SMF17, and MLRO roles — personal liability, documentation burden, SAR volume, regulatory change overload, and more. Written for regulated firms and the advisers who serve them.",
+    description: "A frank breakdown of the ten recurring pain points that define the SMF16, SMF17, and MLRO roles - personal liability, documentation burden, SAR volume, regulatory change overload, and more. Written for regulated firms and the advisers who serve them.",
     icon: UserCog
   }
 ];

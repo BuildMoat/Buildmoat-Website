@@ -70,10 +70,10 @@ const pillars = [
 ];
 
 const flywheelSteps = [
-  { step: "1", text: "Accountability is assigned — leaders own AI decisions" },
-  { step: "2", text: "Ownership is embedded — decisions happen inside governed workflows" },
-  { step: "3", text: "Attribution becomes habitual — audit trails are created by default" },
-  { step: "4", text: "The system sustains itself — compliance becomes structural" },
+  { step: "1", text: "Accountability is assigned - leaders own AI decisions" },
+  { step: "2", text: "Ownership is embedded - decisions happen inside governed workflows" },
+  { step: "3", text: "Attribution becomes habitual - audit trails are created by default" },
+  { step: "4", text: "The system sustains itself - compliance becomes structural" },
   { step: "→", text: "Stronger ownership → more consistent attribution → system reinforces itself" },
 ];
 
@@ -268,7 +268,7 @@ export default function MoatFramework() {
         </div>
       </section>
 
-      {/* How the MOAT Framework Works — Four Pillars */}
+      {/* How the MOAT Framework Works - Four Pillars */}
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
           <div className="mb-20">
@@ -365,7 +365,7 @@ export default function MoatFramework() {
         </div>
       </section>
 
-      {/* Why MOAT Wins — Comparison Table */}
+      {/* Why MOAT Wins - Comparison Table */}
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
           <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">WHY MOAT WINS</p>

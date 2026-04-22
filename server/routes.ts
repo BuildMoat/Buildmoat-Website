@@ -371,7 +371,7 @@ function getProductAssessmentEmailTemplate(
       ],
       ctaText: "Book Your Defensibility Diagnostic",
       ctaLink: "https://calendly.com/emekaogb/ai-defensibility-diagnostic",
-      urgency: "You need strategic intervention. The MOAT Framework™ implementation isn't optional—it's survival."
+      urgency: "You need strategic intervention. The MOAT Framework™ implementation isn't optional-it's survival."
     },
     high: {
       subject: `Your Product AI Risk Score: ${score}/60 - HIGH RISK`,
@@ -420,7 +420,7 @@ function getProductAssessmentEmailTemplate(
     low: {
       subject: `Your Product AI Risk Score: ${score}/60 - LOW RISK (Defensible)`,
       intro: "Congratulations. Your product has transcended features and become a community-powered platform.",
-      whatThisMeans: "Users stay because of the relationships, reputation, and identity they've built—not because of your feature set. You have genuine network effects where each user makes the product more valuable for everyone.",
+      whatThisMeans: "Users stay because of the relationships, reputation, and identity they've built-not because of your feature set. You have genuine network effects where each user makes the product more valuable for everyone.",
       threats: [
         "Community is core to value proposition",
         "Strong network effects and organic growth",
@@ -2037,7 +2037,7 @@ Style the HTML with:
 
 Thanks for your interest in the 30-Day AI Adoption Pilot.
 
-We're running a small number of pilots in January to help organisations make AI adoption visible, social, and measurable — without new tools or employee monitoring.
+We're running a small number of pilots in January to help organisations make AI adoption visible, social, and measurable - without new tools or employee monitoring.
 
 I'll be in touch shortly with more details.
 
@@ -2062,7 +2062,7 @@ Founder, Build Moat`,
   </p>
   
   <p style="font-size: 16px; line-height: 1.6;">
-    We're running a small number of pilots in January to help organisations make AI adoption <strong>visible</strong>, <strong>social</strong>, and <strong>measurable</strong> — without new tools or employee monitoring.
+    We're running a small number of pilots in January to help organisations make AI adoption <strong>visible</strong>, <strong>social</strong>, and <strong>measurable</strong> - without new tools or employee monitoring.
   </p>
   
   <p style="font-size: 16px; line-height: 1.6;">
@@ -2100,7 +2100,7 @@ Founder, Build Moat`,
 
 Thanks for joining the BuildMoat Workshop waitlist.
 
-Most organisations see only 15% AI adoption. The BuildMoat Workshop will show you why—and how to fix it using the MOAT Framework.
+Most organisations see only 15% AI adoption. The BuildMoat Workshop will show you why-and how to fix it using the MOAT Framework.
 
 You'll be among the first to access the January 2026 cohort. Limited to 15 participants to ensure depth and peer connection.
 
@@ -2129,7 +2129,7 @@ Founder, Build Moat`,
   </p>
   
   <p style="font-size: 16px; line-height: 1.6; color: #9CA3AF;">
-    Most organisations see only 15% AI adoption. The BuildMoat Workshop will show you why—and how to fix it using the <strong style="color: #C9A227;">MOAT Framework</strong>.
+    Most organisations see only 15% AI adoption. The BuildMoat Workshop will show you why-and how to fix it using the <strong style="color: #C9A227;">MOAT Framework</strong>.
   </p>
   
   <p style="font-size: 16px; line-height: 1.6; color: #E2E8F0;">
@@ -2309,7 +2309,7 @@ Founder, BuildMoat`,
             <p><strong>Email:</strong> ${entry.email}</p>
             <p><strong>Date:</strong> ${new Date().toLocaleString("en-GB")}</p>
             <hr/>
-            <p style="color:#666;font-size:12px;">AI Compliance Co-Pilot — Win 1 of 5 FREE Accounts</p>
+            <p style="color:#666;font-size:12px;">AI Compliance Co-Pilot - Win 1 of 5 FREE Accounts</p>
           `,
         });
       } catch (emailErr) {

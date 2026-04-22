@@ -252,7 +252,7 @@ export default function AccountabilityGap() {
             If you hold SMF16 (Compliance Oversight) or SMF17 (Money Laundering Reporting Officer) in a UK-regulated firm, you carry a weight that most of your colleagues do not fully appreciate. Under SM&amp;CR and POCA, your accountability is personal. Your liability is criminal. And the tools most firms give you to discharge that responsibility have not kept pace with either the regulatory expectation or the operational complexity.
           </p>
           <p>
-            This page documents the ten pain points we hear most often from SMF16 and SMF17 holders across banks, insurers, fintechs, and wealth managers. For each one, we describe the reality, explain why it persists, and set out what resolves it — whether that is a BuildMoat platform capability, a structural governance change, or a best-practice approach that any firm can implement.
+            This page documents the ten pain points we hear most often from SMF16 and SMF17 holders across banks, insurers, fintechs, and wealth managers. For each one, we describe the reality, explain why it persists, and set out what resolves it - whether that is a BuildMoat platform capability, a structural governance change, or a best-practice approach that any firm can implement.
           </p>
           <p>
             We are not going to pretend that software solves everything. Some of these problems require board-level governance reform. Some require firms to pay for the seniority the role demands. We will be specific about which is which.

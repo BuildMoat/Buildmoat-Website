@@ -132,7 +132,7 @@ export default function NewEconomicMoats() {
               <div>
                 <h3 className="text-2xl font-bold mb-4">1. Distribution ownership</h3>
                 <p className="text-muted-foreground leading-relaxed mb-3">
-                  Models commoditise. Reaching users does not. The organisations that own the customer pipe — through direct relationships, embedded partnerships, or viral acquisition mechanics — control the one asset that cannot be open-sourced. OpenAI's integration into Microsoft Office. NVIDIA's CUDA lock-in. ServiceNow's workflow dominance. In each case, the moat is not the model. It is the channel.
+                  Models commoditise. Reaching users does not. The organisations that own the customer pipe - through direct relationships, embedded partnerships, or viral acquisition mechanics - control the one asset that cannot be open-sourced. OpenAI's integration into Microsoft Office. NVIDIA's CUDA lock-in. ServiceNow's workflow dominance. In each case, the moat is not the model. It is the channel.
                 </p>
                 <p className="text-sm text-muted-foreground italic">
                   Ask yourself: if a competitor cloned your product tomorrow, would your customers still be unreachable to them?
@@ -152,14 +152,14 @@ export default function NewEconomicMoats() {
               <div>
                 <h3 className="text-2xl font-bold mb-4">3. Momentum and iteration speed</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  When AI landscapes shift weekly, the organisations that ship first and iterate fastest capture mindshare before competitors finish their planning cycles. This is not "move fast and break things." It is disciplined speed — building in public, launching demonstrations that force the market to react to you rather than the other way around. Perplexity seized search momentum this way. ElevenLabs used hackathons and viral demos to define a category before incumbents could respond.
+                  When AI landscapes shift weekly, the organisations that ship first and iterate fastest capture mindshare before competitors finish their planning cycles. This is not "move fast and break things." It is disciplined speed - building in public, launching demonstrations that force the market to react to you rather than the other way around. Perplexity seized search momentum this way. ElevenLabs used hackathons and viral demos to define a category before incumbents could respond.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-2xl font-bold mb-4">4. Workflow depth</h3>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  A standalone AI tool is easy to swap. An AI system embedded into daily operational workflows — touching decisions, approvals, evidence trails, and reporting — becomes load-bearing infrastructure. Removing it means rebuilding processes, not just switching vendors. This is the "system of intelligence" layer: not a feature, but a substrate the organisation runs on.
+                  A standalone AI tool is easy to swap. An AI system embedded into daily operational workflows - touching decisions, approvals, evidence trails, and reporting - becomes load-bearing infrastructure. Removing it means rebuilding processes, not just switching vendors. This is the "system of intelligence" layer: not a feature, but a substrate the organisation runs on.
                 </p>
                 <div className="bg-foreground text-background p-8">
                   <h4 className="text-lg font-bold mb-3">For regulated industries, this matters double</h4>
@@ -231,7 +231,7 @@ export default function NewEconomicMoats() {
             </ol>
 
             <p className="text-lg text-muted-foreground leading-relaxed">
-              The hard truth: most organisations are still optimising traditional moats while the ground shifts beneath them. The ones that adapt — by building proprietary loops, embedding into operational workflows, and owning their distribution — will define the next decade. The rest will compete on price.
+              The hard truth: most organisations are still optimising traditional moats while the ground shifts beneath them. The ones that adapt - by building proprietary loops, embedding into operational workflows, and owning their distribution - will define the next decade. The rest will compete on price.
             </p>
           </section>
 
