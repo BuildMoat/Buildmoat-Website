@@ -31,7 +31,7 @@ export default function WorksSection() {
               Projects that speak<br />louder than words.
             </h2>
           </div>
-          <Link href="/services">
+          <Link href="/solutions">
             <button className="hidden md:flex items-center gap-2 text-base font-medium hover-elevate px-4 py-2" data-testid="link-view-works">
               <span>view all works</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -45,7 +45,7 @@ export default function WorksSection() {
 
         <div className="grid md:grid-cols-2 gap-8">
           {works.map((work, index) => (
-            <Link key={index} href="/services">
+            <Link key={index} href="/solutions">
               <div className="group cursor-pointer" data-testid={`work-card-${index}`}>
                 <div className="relative overflow-hidden mb-6 aspect-[4/3]">
                   <img 

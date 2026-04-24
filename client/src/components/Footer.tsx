@@ -151,8 +151,8 @@ export default function Footer() {
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">FAQ</p>
               </Link>
               <br />
-              <Link href="/services" data-testid="link-footer-services">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Services</p>
+              <Link href="/solutions" data-testid="link-footer-solutions">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Solutions</p>
               </Link>
             </div>
           </div>
@@ -160,10 +160,6 @@ export default function Footer() {
           <div>
             <p className="text-sm uppercase tracking-widest mb-6 font-medium">Resources</p>
             <div className="space-y-3">
-              <Link href="/ai-consumption-calculator" data-testid="link-footer-calculator">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">AI Consumption Calculator</p>
-              </Link>
-              <br />
               <Link href="/guides/ai-adoption-office" data-testid="link-footer-adoption-office">
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">AI Adoption Office</p>
               </Link>

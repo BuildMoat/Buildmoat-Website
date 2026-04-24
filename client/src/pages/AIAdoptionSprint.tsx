@@ -597,7 +597,7 @@ export default function AIAdoptionSprint() {
             <Link href="/">
               <span className="text-sm text-gray-500 hover:text-black transition-colors cursor-pointer">Home</span>
             </Link>
-            <Link href="/services">
+            <Link href="/solutions">
               <span className="text-sm text-gray-500 hover:text-black transition-colors cursor-pointer">Services</span>
             </Link>
             <a 

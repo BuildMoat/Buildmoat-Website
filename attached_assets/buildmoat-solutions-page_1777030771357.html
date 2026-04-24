@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildMoat — Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --navy: #081B2F;
+    --charcoal: #0F2438;
+    --white: #FFFFFF;
+    --concrete: #F3F4F7;
+    --steel: #C4CCD8;
+    --grey: #6B7280;
+  }
+  body { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; color:var(--navy); background:var(--white); -webkit-font-smoothing:antialiased; }
+
+  /* ─── NAV ─── */
+  nav { display:flex; align-items:center; justify-content:space-between; max-width:1120px; margin:0 auto; padding:20px 24px; }
+  .logo { font-weight:600; font-size:20px; color:var(--navy); text-decoration:none; letter-spacing:-0.3px; }
+  .nav-links { display:flex; align-items:center; gap:32px; }
+  .nav-links a { font-size:14px; font-weight:500; color:var(--grey); text-decoration:none; transition:color .2s; }
+  .nav-links a:hover, .nav-links a.active { color:var(--navy); }
+  .nav-cta { background:var(--navy); color:var(--white) !important; padding:10px 20px; border-radius:6px; font-weight:600 !important; font-size:14px !important; transition:background .2s; }
+  .nav-cta:hover { background:var(--charcoal); }
+
+  /* ─── HERO ─── */
+  .hero { background:var(--charcoal); padding:100px 24px 90px; text-align:center; }
+  .hero-inner { max-width:720px; margin:0 auto; }
+  .hero-eyebrow { font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel); margin-bottom:20px; }
+  .hero h1 { font-size:48px; font-weight:600; color:var(--white); line-height:1.12; margin-bottom:20px; letter-spacing:-0.5px; }
+  .hero p { font-size:18px; color:var(--steel); line-height:1.6; max-width:600px; margin:0 auto; }
+
+  /* ─── SECTION UTIL ─── */
+  .section { padding:80px 24px; max-width:1120px; margin:0 auto; }
+  .section-alt { background:var(--concrete); }
+  .section-alt .section { max-width:1120px; margin:0 auto; padding:80px 24px; }
+  .eyebrow { font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--grey); margin-bottom:12px; }
+  h2 { font-size:36px; font-weight:600; line-height:1.2; margin-bottom:16px; letter-spacing:-0.3px; }
+  .section-lead { font-size:17px; color:var(--grey); line-height:1.6; max-width:640px; margin-bottom:48px; }
+
+  /* ─── SOLUTION BLOCKS ─── */
+  .solution { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; padding-bottom:64px; margin-bottom:64px; border-bottom:1px solid var(--steel); }
+  .solution:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .solution-content {}
+  .solution-num { font-size:12px; font-weight:600; color:var(--steel); letter-spacing:0.08em; margin-bottom:10px; text-transform:uppercase; }
+  .solution h3 { font-size:28px; font-weight:600; margin-bottom:12px; line-height:1.25; }
+  .solution-tagline { font-size:16px; color:var(--grey); font-weight:500; margin-bottom:16px; font-style:italic; }
+  .solution p { font-size:15px; color:var(--grey); line-height:1.65; margin-bottom:12px; }
+  .solution-aside { background:var(--concrete); border:1px solid var(--steel); border-radius:8px; padding:28px 24px; }
+  .aside-heading { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--navy); margin-bottom:16px; }
+  .aside-item { margin-bottom:14px; }
+  .aside-item:last-child { margin-bottom:0; }
+  .aside-label { font-size:13px; font-weight:600; color:var(--navy); margin-bottom:2px; }
+  .aside-value { font-size:13px; color:var(--grey); line-height:1.5; }
+
+  /* ─── WHO IT'S FOR ─── */
+  .personas-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .persona-card { background:var(--white); border:1px solid var(--steel); border-radius:8px; padding:28px 24px; }
+  .persona-role { font-size:16px; font-weight:600; margin-bottom:8px; }
+  .persona-pain { font-size:14px; color:var(--grey); line-height:1.55; margin-bottom:12px; }
+  .persona-outcome { font-size:14px; color:var(--navy); font-weight:500; line-height:1.5; }
+
+  /* ─── CTA ─── */
+  .cta-section { background:var(--navy); padding:72px 24px; text-align:center; }
+  .cta-section h2 { color:var(--white); margin-bottom:12px; }
+  .cta-section p { font-size:17px; color:var(--steel); max-width:520px; margin:0 auto 32px; line-height:1.6; }
+  .cta-btn { display:inline-block; background:var(--white); color:var(--navy); padding:14px 28px; border-radius:6px; font-weight:600; font-size:15px; text-decoration:none; }
+
+  /* ─── FOOTER ─── */
+  footer { padding:32px 24px; text-align:center; font-size:13px; color:var(--grey); border-top:1px solid var(--steel); }
+
+  @media(max-width:768px) {
+    .hero h1 { font-size:32px; }
+    h2 { font-size:28px; }
+    .solution { grid-template-columns:1fr; gap:24px; }
+    .personas-grid { grid-template-columns:1fr; }
+    .nav-links { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="/" class="logo">BuildMoat</a>
+  <div class="nav-links">
+    <a href="/platform">Platform</a>
+    <a href="/solutions" class="active">Solutions</a>
+    <a href="/resources">Resources</a>
+    <a href="/about">About</a>
+    <a href="/book" class="nav-cta">Book accountability review</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Solutions</div>
+    <h1>Your problem. Our platform.</h1>
+    <p>BuildMoat solves four compliance challenges that cost UK financial services firms time, money, and regulatory exposure. Each is addressed by a specific part of the platform.</p>
+  </div>
+</div>
+
+<!-- ═══ SOLUTION 01 ═══ -->
+<div class="section">
+
+  <div class="solution">
+    <div class="solution-content">
+      <div class="solution-num">Solution 01</div>
+      <h3>SM&CR compliance</h3>
+      <div class="solution-tagline">When the regulator asks who was accountable, you need an answer that holds up.</div>
+      <p>Most firms maintain their SM&CR Responsibility Maps in spreadsheets updated once a quarter. Attestation cycles are manual. Evidence is scattered across email chains, shared drives, and board packs that nobody can locate under pressure.</p>
+      <p>BuildMoat's Accountability Engine maps every regulatory obligation to a named Senior Manager or Certified Person in a single, structured, auditable system. When something changes, the map updates. When evidence is needed, it's already there.</p>
+      <p>The platform generates Attribution Certificates, Quarterly Oversight Packs, and Emergent Event Protocols. Each one is version-controlled and signed off by the accountable person.</p>
+    </div>
+    <div class="solution-aside">
+      <div class="aside-heading">What this replaces</div>
+      <div class="aside-item">
+        <div class="aside-label">Manual Responsibility Maps</div>
+        <div class="aside-value">Spreadsheets that go stale between quarterly updates. Nobody trusts them when the FCA calls.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-label">Attestation email chains</div>
+        <div class="aside-value">Annual sign-off cycles that prove the process happened but not that accountability was exercised.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-label">Scattered evidence folders</div>
+        <div class="aside-value">Board minutes in one place, policy sign-offs in another, breach logs in a third. None connected to the person accountable.</div>
+      </div>
+      <div class="aside-item" style="margin-top:20px; padding-top:14px; border-top:1px solid var(--steel);">
+        <div class="aside-label">Platform module</div>
+        <div class="aside-value">SM&CR Accountability Engine (Module 02)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SOLUTION 02 ═══ -->
+  <div class="solution">
+    <div class="solution-content">
+      <div class="solution-num">Solution 02</div>
+      <h3>Consumer Duty evidence</h3>
+      <div class="solution-tagline">You can't prove outcomes were considered if you never recorded them.</div>
+      <p>Consumer Duty requires firms to demonstrate they are delivering good outcomes for retail customers. The challenge is not understanding the requirement. It is producing the evidence trail that proves your firm acted on it.</p>
+      <p>BuildMoat connects Consumer Duty obligations to your existing accountability structure. The Evidence Management Agent tracks product governance decisions, vulnerability assessments, and outcome monitoring against named owners. When the board report is due, the Submissions Co-pilot assembles the evidence into a structured first draft.</p>
+      <p>Instead of three compliance analysts spending six weeks compiling a Consumer Duty board pack, the platform produces a first draft in hours. The human reviews, refines, and presents.</p>
+    </div>
+    <div class="solution-aside">
+      <div class="aside-heading">What this replaces</div>
+      <div class="aside-item">
+        <div class="aside-label">Manual board pack assembly</div>
+        <div class="aside-value">Weeks of analyst time gathering evidence from disparate sources into a single narrative.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-label">Disconnected outcome monitoring</div>
+        <div class="aside-value">Data sitting in MI dashboards that nobody links to the governance framework.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-label">Big Four engagement fees</div>
+        <div class="aside-value">£100k to £250k per Consumer Duty engagement for what is fundamentally an evidence assembly task.</div>
+      </div>
+      <div class="aside-item" style="margin-top:20px; padding-top:14px; border-top:1px solid var(--steel);">
+        <div class="aside-label">Platform modules</div>
+        <div class="aside-value">SM&CR Accountability Engine (Module 02) + Supervisory Submissions Co-pilot (Module 03)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SOLUTION 03 ═══ -->
+  <div class="solution">
+    <div class="solution-content">
+      <div class="solution-num">Solution 03</div>
+      <h3>Regulatory change management</h3>
+      <div class="solution-tagline">By the time a consultant tells you about a regulatory change, you're already behind.</div>
+      <p>UK financial regulators publish policy statements, consultation papers, and Dear CEO letters across multiple channels. Most compliance teams rely on industry newsletters, Big Four alerts, or manual horizon scanning to stay current. The result is a lag between publication and awareness that creates genuine regulatory risk.</p>
+      <p>BuildMoat's Regulatory Intelligence module monitors continuously across UK regulators. The Watch Agent detects a change, diffs it against existing policy, scores its materiality for your firm specifically, and routes an alert to the accountable Senior Manager. Not a generic update. A firm-specific assessment with ownership already assigned.</p>
+      <p>This turns regulatory change from something your team reacts to into something the platform manages proactively.</p>
+    </div>
+    <div class="solution-aside">
+      <div class="aside-heading">What this replaces</div>
+      <div class="aside-item">
+        <div class="aside-label">Horizon scanning spreadsheets</div>
+        <div class="aside-value">Quarterly reviews of changes that happened months ago. Always lagging, never comprehensive.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-label">Consultant alerts</div>
+        <div class="aside-value">Generic industry updates that don't tell you which obligations are affected or who in your firm owns them.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-label">Manual impact assessments</div>
+        <div class="aside-value">Senior compliance staff spending hours working out whether a change is material before they've even started acting on it.</div>
+      </div>
+      <div class="aside-item" style="margin-top:20px; padding-top:14px; border-top:1px solid var(--steel);">
+        <div class="aside-label">Platform module</div>
+        <div class="aside-value">Regulatory Intelligence (Module 01)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SOLUTION 04 ═══ -->
+  <div class="solution">
+    <div class="solution-content">
+      <div class="solution-num">Solution 04</div>
+      <h3>AI governance for financial services</h3>
+      <div class="solution-tagline">Your firm is already using AI. The question is whether anyone is accountable for it.</div>
+      <p>As AI tools and agentic workflows enter financial services operations, the accountability gap widens. Model risk management frameworks designed for traditional quantitative models do not cover large language models, autonomous agents, or embedded AI decision-making. The FCA has not issued prescriptive AI rules, but SM&CR already requires that every material business decision has a named Senior Manager behind it. AI decisions are not exempt.</p>
+      <p>BuildMoat extends SM&CR accountability to AI-specific risks. The Attribution Certificate names the Senior Manager accountable for each AI agent before it goes live. The Quarterly Oversight Pack structures ongoing review. The Emergent Event Protocol defines what happens when an agent behaves outside approved parameters.</p>
+      <p>This is not a generic AI governance framework. It is accountability infrastructure built on the regulatory regime your firm is already subject to.</p>
+    </div>
+    <div class="solution-aside">
+      <div class="aside-heading">What this replaces</div>
+      <div class="aside-item">
+        <div class="aside-label">Generic AI ethics policies</div>
+        <div class="aside-value">Well-intentioned documents that nobody reads and that have no regulatory weight under SM&CR.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-label">Missing AI risk ownership</div>
+        <div class="aside-value">AI tools deployed without a named person accountable for their outputs. A regulatory gap hiding in plain sight.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-label">Model risk frameworks that don't fit</div>
+        <div class="aside-value">SS1/23 was written for traditional models. LLMs and agents need a different accountability structure.</div>
+      </div>
+      <div class="aside-item" style="margin-top:20px; padding-top:14px; border-top:1px solid var(--steel);">
+        <div class="aside-label">Platform modules</div>
+        <div class="aside-value">All three modules. AI governance is not a separate product. It is the platform applied to AI-specific obligations.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ WHO IT'S FOR ═══ -->
+<div class="section-alt">
+  <div class="section">
+    <div class="eyebrow">Who it's for</div>
+    <h2>Built for the people who carry the risk</h2>
+    <p class="section-lead">BuildMoat is designed for three roles inside UK regulated financial services firms. Each uses the platform differently. Each has a different reason to care.</p>
+    <div class="personas-grid">
+      <div class="persona-card">
+        <div class="persona-role">Head of Compliance</div>
+        <div class="persona-pain">You are managing SM&CR obligations across dozens of Senior Managers with spreadsheets, email attestations, and quarterly reviews that are always out of date. You need a system that keeps the Responsibility Map current and the evidence trail clean without adding headcount.</div>
+        <div class="persona-outcome">BuildMoat replaces your manual compliance infrastructure with a single platform where obligations, evidence, and accountability are connected and auditable.</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-role">Senior Manager (SMF)</div>
+        <div class="persona-pain">Your name is on the Responsibility Map. If something goes wrong in your area, the FCA will ask what reasonable steps you took. Right now you rely on quarterly packs that tell you what happened weeks ago. You need visibility into your obligations in real time, not retrospect.</div>
+        <div class="persona-outcome">BuildMoat gives you a structured record of the reasonable steps you are taking, documented as you take them. The Attribution Certificate and Oversight Pack are your evidence, not your admin burden.</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-role">Chief Risk Officer / Risk Lead</div>
+        <div class="persona-pain">AI tools are entering your firm's operations. You need to extend existing risk frameworks to cover model outputs, agent decisions, and automated workflows without building an entirely new governance structure from scratch.</div>
+        <div class="persona-outcome">BuildMoat extends SM&CR accountability to AI-specific risks using the regulatory framework your firm already operates under. No new regime. Just the existing one applied properly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CTA ═══ -->
+<div class="cta-section">
+  <h2>Start with a 30-minute accountability review</h2>
+  <p>We assess your current SM&CR obligations, identify the gaps, and show you exactly where the platform fits. No pitch. Just diagnosis.</p>
+  <a href="/book" class="cta-btn">Book accountability review</a>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>&copy; 2026 BuildMoat &middot; buildmoat.co.uk</footer>
+
+</body>
+</html>

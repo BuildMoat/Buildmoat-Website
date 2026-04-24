@@ -356,7 +356,7 @@ export default function AgentProductionization() {
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </a>
-                <Link href="/services">
+                <Link href="/solutions">
                   <Button variant="outline" className="px-8" data-testid="button-view-services">
                     View Our Services
                   </Button>
