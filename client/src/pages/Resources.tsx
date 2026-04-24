@@ -17,30 +17,6 @@ const resources = [
     available: true
   },
   {
-    title: "AI Consumption Gap Calculator",
-    description: "Measure the gap between your AI spend and actual usage. Get personalized intervention recommendations.",
-    link: "/ai-consumption-calculator",
-    isExternal: false,
-    icon: TrendingUp,
-    available: true
-  },
-  {
-    title: "AI Defensibility Assessment",
-    description: "Measure your business exposure to AI commoditisation and discover how to build a moat in the AI era.",
-    link: "/assessment",
-    isExternal: false,
-    icon: ClipboardCheck,
-    available: true
-  },
-  {
-    title: "AI Product Readiness Assessment",
-    description: "Evaluate your product's defensibility against AI replication and get actionable recommendations.",
-    link: "/product-assessment",
-    isExternal: false,
-    icon: FileText,
-    available: true
-  },
-  {
     title: "The BuildMoat Newsletter",
     description: "The AI adoption newsletter for enterprise leaders.",
     link: "https://buildmoat.beehiiv.com",

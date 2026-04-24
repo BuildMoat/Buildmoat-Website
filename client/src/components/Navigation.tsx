@@ -54,11 +54,20 @@ export default function Navigation() {
                 About
               </span>
             </Link>
-            <Link href="/moat-framework" data-testid="link-framework">
+
+            <Link href="/platform" data-testid="link-platform">
               <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
-                location === "/moat-framework" ? "opacity-100" : "opacity-70"
+                location === "/platform" ? "opacity-100" : "opacity-70"
               }`}>
-                MOAT Framework
+                Platform
+              </span>
+            </Link>
+
+            <Link href="/solutions" data-testid="link-solutions">
+              <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
+                location === "/solutions" ? "opacity-100" : "opacity-70"
+              }`}>
+                Solutions
               </span>
             </Link>
 
@@ -159,11 +168,18 @@ export default function Navigation() {
                   About
                 </div>
               </Link>
-              <Link href="/moat-framework" onClick={closeMenu}>
+              <Link href="/platform" onClick={closeMenu}>
                 <div className={`cursor-pointer text-base font-medium py-2 ${
-                  location === "/moat-framework" ? "opacity-100" : "opacity-70"
-                }`} data-testid="link-framework-mobile">
-                  MOAT Framework
+                  location === "/platform" ? "opacity-100" : "opacity-70"
+                }`} data-testid="link-platform-mobile">
+                  Platform
+                </div>
+              </Link>
+              <Link href="/solutions" onClick={closeMenu}>
+                <div className={`cursor-pointer text-base font-medium py-2 ${
+                  location === "/solutions" ? "opacity-100" : "opacity-70"
+                }`} data-testid="link-solutions-mobile">
+                  Solutions
                 </div>
               </Link>
 
