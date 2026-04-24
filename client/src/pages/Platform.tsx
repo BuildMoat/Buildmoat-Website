@@ -8,17 +8,17 @@ const steps = [
   {
     num: "01",
     title: "Detect",
-    body: "Regulatory Intelligence monitors every relevant UK regulator continuously. When something changes, the platform captures it, diffs the policy, and scores materiality for your firm specifically.",
+    body: "We monitor regulators and flag what matters to your firm.",
   },
   {
     num: "02",
     title: "Map",
-    body: "The Accountability Engine takes each obligation and connects it to a named Senior Manager or Certified Person. No orphaned requirements. No ambiguous ownership. Every obligation has a face.",
+    body: "Every obligation is assigned to a named owner. No gaps. No ambiguity.",
   },
   {
     num: "03",
     title: "Evidence",
-    body: "The Submissions Co-pilot assembles the evidence trail into board-ready packs and regulatory filings. What used to take weeks of manual assembly becomes a first draft generated in hours.",
+    body: "We turn activity into audit-ready outputs and submissions.",
   },
 ];
 
@@ -28,10 +28,8 @@ const modules = [
     tagStyle: "bg-blue-50 dark:bg-blue-950 text-blue-800 dark:text-blue-200",
     title: "Regulatory Intelligence",
     sub: "Powered by the Watch Agent",
-    paras: [
-      "Continuous monitoring across UK financial regulators. The Watch Agent scans for regulatory publications, consultations, policy statements, and enforcement actions. When it detects a change, it diffs the policy against your firm's existing obligation map, scores the materiality, and routes an alert to the accountable Senior Manager.",
-      "This transforms your compliance function from reactive to proactive. Instead of discovering a regulatory change weeks after publication when a consultant flags it, your team knows within hours and already has a materiality assessment attached.",
-    ],
+    summary: "Spots regulatory change early and tells you what matters.",
+    detail: "Replaces manual scanning and delayed alerts.",
     replaces: "Manual horizon scanning, consultant alerts, industry newsletter triage",
     activation: "Months 4 to 12 of engagement, after the obligation map is established",
   },
@@ -40,22 +38,18 @@ const modules = [
     tagStyle: "bg-foreground text-background",
     title: "SM&CR Accountability Engine",
     sub: "Powered by the Obligation Mapping Agent and Evidence Management Agent",
-    paras: [
-      "The centre of the platform. Every regulatory requirement is connected to a named Senior Manager or Certified Person in your firm's Responsibility Map. The Obligation Mapping Agent structures each requirement against the FCA's prescribed responsibilities. The Evidence Management Agent tracks attestation, maintains audit trails, and flags gaps before they become findings.",
-      "The platform generates three core documents that form your accountability infrastructure: the Attribution Certificate, the Quarterly AI Oversight Pack, and the Emergent Event Protocol. Each is version-controlled, signed off by the accountable Senior Manager, and stored in a single auditable record.",
-    ],
+    summary: "Maps every obligation to a named individual and tracks evidence.",
+    detail: "Creates a clear, auditable record of who is responsible for what. Replaces spreadsheets, manual tracking, and scattered evidence.",
     replaces: "Spreadsheet-based Responsibility Maps, manual attestation cycles, scattered evidence folders",
     activation: "Day one. This is where every engagement starts.",
   },
   {
     tag: "Module 03 - Output",
     tagStyle: "bg-muted text-foreground",
-    title: "Supervisory Submissions Co-pilot",
+    title: "Submissions Co-pilot",
     sub: "Powered by the Policy Drafting Agent and Submissions Agent",
-    paras: [
-      "When a supervisory deadline approaches, the platform ingests accumulated data from Modules 01 and 02 and produces a first-draft submission. ICAAP narratives. Consumer Duty board reports. S166 evidence packs. The Policy Drafting Agent maintains your internal policies and routes changes for sign-off. The Submissions Agent assembles the final pack. A human reviews and submits.",
-      "This is where the platform pays for itself most visibly. A single ICAAP or Consumer Duty engagement with a Big Four firm costs between £100k and £250k. The Co-pilot produces a comparable first draft at a fraction of the cost and timeline.",
-    ],
+    summary: "Turns your data into first-draft reports and regulatory submissions.",
+    detail: "Cuts weeks of work down to hours.",
     replaces: "Big Four compliance engagements, weeks of manual report assembly, policy management overhead",
     activation: "Months 6 to 18, once sufficient evidence trail exists in the platform",
   },
@@ -72,26 +66,26 @@ const agents = [
 const outputs = [
   {
     title: "Attribution Certificate",
-    body: "Pre-deployment accountability document. Names the Senior Manager accountable for each AI agent's outputs. Confirms reasonable steps. Signed and stored before any agent goes live.",
+    body: "Pre-deployment accountability document. Names the Senior Manager accountable for each AI agent's outputs. Confirmed and signed before any agent goes live.",
   },
   {
     title: "Quarterly AI Oversight Pack",
-    body: "Structured 45-minute review pack covering agent performance, exception dashboard, escalation log, and recommended actions. Agenda issued five business days in advance.",
+    body: "Structured 45-minute review pack covering agent performance, exception dashboard, escalation log, and recommended actions.",
   },
   {
     title: "Emergent Event Protocol",
-    body: "Triggered when agent behaviour falls outside approved parameters. Documents the event, escalation path, containment steps, and regulatory notification requirements.",
+    body: "Triggered when agent behaviour falls outside approved parameters. Documents the event, escalation path, containment steps, and notification requirements.",
   },
 ];
 
 const principles = [
   {
-    title: "Human-in-the-loop by design",
-    body: "Every agent output has a named human approval gate. The agent does the work. The Senior Manager exercises judgment. The platform records both. This is the only architecture that satisfies SM&CR's personal accountability requirement.",
+    title: "Human in control",
+    body: "AI supports decisions. It doesn't replace them.",
   },
   {
-    title: "The data moat agents run on",
-    body: "Agents are only as good as the data foundation they operate on. BuildMoat builds the obligation map, evidence trail, and regulatory knowledge graph first. Then agents run on top of it. Every client interaction makes the agents more accurate. No competitor can replicate this from a standing start.",
+    title: "Data first",
+    body: "Strong outputs come from structured data. That's the foundation.",
   },
 ];
 
@@ -113,10 +107,13 @@ export default function Platform() {
             Accountability Intelligence Platform
           </p>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight mb-6">
-            One platform. Three modules. Five agents.
+            One platform. Real accountability.
           </h1>
-          <p className="text-lg text-white/75 leading-relaxed mb-8 max-w-xl mx-auto">
-            BuildMoat replaces manual compliance workflows with structured, auditable accountability, powered by AI agents that do the work while Senior Managers retain the judgment.
+          <p className="text-lg text-white/75 leading-relaxed mb-3 max-w-xl mx-auto">
+            BuildMoat replaces manual compliance work with AI-supported workflows that are structured, auditable, and tied to real ownership.
+          </p>
+          <p className="text-base text-white/55 leading-relaxed mb-8 max-w-lg mx-auto">
+            AI does the heavy lifting. Senior Managers stay in control.
           </p>
           <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
             <Button variant="outline" className="bg-white/10 border-white/30 text-white backdrop-blur-sm px-7 py-3 text-sm font-semibold rounded-full">
@@ -130,10 +127,8 @@ export default function Platform() {
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-muted-foreground mb-3">How it works</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Regulatory change in. Accountability out.</h2>
-          <p className="text-base text-muted-foreground leading-relaxed max-w-xl mb-12">
-            The platform operates as a single system activated in sequence. Each module builds on the data foundation of the one before it.
-          </p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Regulatory change in. Accountability out.</h2>
+          <p className="text-base text-muted-foreground leading-relaxed max-w-sm mb-12">A simple system. Three steps.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {steps.map((step, i) => (
               <div key={step.num} className="relative">
@@ -153,9 +148,9 @@ export default function Platform() {
       <section className="py-20 px-6 bg-foreground">
         <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-white/50 mb-3">Platform architecture</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Three modules. Sequentially activated.</h2>
-          <p className="text-base text-white/60 leading-relaxed max-w-xl mb-12">
-            The platform is built as one system, not three products. Modules are activated in sequence as client trust deepens and the agent data foundation matures.
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">Three modules. One system.</h2>
+          <p className="text-base text-white/55 leading-relaxed max-w-xl mb-12">
+            Each module builds on the last. No disconnected tools. No duplicate work.
           </p>
           <div className="space-y-6">
             {modules.map((mod) => (
@@ -165,9 +160,8 @@ export default function Platform() {
                 </span>
                 <h3 className="text-2xl font-bold text-white mb-1">{mod.title}</h3>
                 <p className="text-sm font-medium text-white/50 mb-5">{mod.sub}</p>
-                {mod.paras.map((p, i) => (
-                  <p key={i} className="text-sm text-white/65 leading-relaxed mb-3 last:mb-0">{p}</p>
-                ))}
+                <p className="text-base text-white/80 leading-relaxed mb-2">{mod.summary}</p>
+                <p className="text-sm text-white/55 leading-relaxed mb-0">{mod.detail}</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-7 pt-6 border-t border-white/10">
                   <div>
                     <p className="text-xs font-semibold text-white mb-1">What it replaces</p>
@@ -188,9 +182,9 @@ export default function Platform() {
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-muted-foreground mb-3">Agent architecture</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Five specialised AI agents</h2>
-          <p className="text-base text-muted-foreground leading-relaxed max-w-xl mb-12">
-            Each agent has a defined scope, a human approval gate, and a clear replacement target. The agent does the work. The Senior Manager exercises judgment. The platform records both.
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Five focused agents</h2>
+          <p className="text-base text-muted-foreground leading-relaxed max-w-sm mb-12">
+            Each agent does one job well. Humans review. The system records both.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {agents.map((agent) => (
@@ -215,9 +209,9 @@ export default function Platform() {
       <section className="py-20 px-6 bg-muted/40">
         <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-muted-foreground mb-3">Platform outputs</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">What the platform produces</h2>
-          <p className="text-base text-muted-foreground leading-relaxed max-w-xl mb-12">
-            Every output is version-controlled, signed off by the accountable Senior Manager, and stored in a single auditable record.
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">What you actually get</h2>
+          <p className="text-base text-muted-foreground leading-relaxed max-w-md mb-12">
+            Clear, structured outputs. Signed, tracked, and ready when needed.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {outputs.map((out) => (
@@ -234,9 +228,9 @@ export default function Platform() {
       <section className="py-20 px-6 bg-foreground">
         <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-white/50 mb-3">Design principles</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Built for regulated environments</h2>
-          <p className="text-base text-white/60 leading-relaxed max-w-xl mb-12">
-            Under SM&CR, a Senior Manager cannot delegate personal accountability to software. That constraint is not a limitation. It is the design principle that makes BuildMoat defensible with the FCA.
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">Built for real accountability</h2>
+          <p className="text-base text-white/55 leading-relaxed max-w-md mb-12">
+            Every design decision comes back to one question: does this hold up under regulatory scrutiny?
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {principles.map((p) => (
@@ -251,11 +245,12 @@ export default function Platform() {
 
       {/* CTA */}
       <section className="py-20 px-6 text-center bg-background">
-        <div className="max-w-xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Start with a 30-minute accountability review</h2>
-          <p className="text-base text-muted-foreground leading-relaxed mb-8">
-            We assess your current SM&CR obligations, identify gaps, and show you exactly where the platform fits. No pitch. Just diagnosis.
+        <div className="max-w-lg mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Start with a 30-minute review</h2>
+          <p className="text-base text-muted-foreground leading-relaxed mb-2">
+            We'll show you where you stand and where this fits.
           </p>
+          <p className="text-sm text-muted-foreground mb-8">No pitch. Just clarity.</p>
           <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
             <Button size="lg" className="rounded-full px-8">
               Book Accountability Review <ArrowRight className="ml-2 w-4 h-4" />
