@@ -10,7 +10,6 @@ export default function Navigation() {
   const closeMenu = () => setIsMenuOpen(false);
 
   const navLinks = [
-    { label: "About", href: "/about", testId: "link-about" },
     { label: "Platform", href: "/platform", testId: "link-platform" },
     { label: "Solutions", href: "/solutions", testId: "link-solutions" },
     { label: "Contact", href: "/contact", testId: "link-contact" },
