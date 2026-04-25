@@ -25,6 +25,7 @@ import AISkillsMapper from "@/pages/AISkillsMapper";
 import AdminInbox from "@/pages/AdminInbox";
 import Platform from "@/pages/Platform";
 import Solutions from "@/pages/Solutions";
+import Assessment from "@/pages/Assessment";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
@@ -70,6 +71,7 @@ function Router() {
       <Route path="/guides/accountability-gap" component={AccountabilityGap} />
       <Route path="/ai-skills-mapper" component={AISkillsMapper} />
       <Route path="/admin/inbox" component={AdminInbox} />
+      <Route path="/assessment" component={Assessment} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -2345,6 +2345,189 @@ Founder, BuildMoat`,
     }
   });
 
+  // AI Readiness Assessment submission
+  app.post("/api/assessment-submit", async (req, res) => {
+    const { name, email, role, totalScore, tier, sectionScores } = req.body;
+    if (!email) {
+      return res.status(400).json({ error: "Email is required" });
+    }
+
+    // Return success immediately - all integrations run in background
+    res.json({ success: true });
+
+    // Background: Beehiiv + SendGrid
+    (async () => {
+      // 1. Beehiiv
+      try {
+        const apiKey = process.env.BEEHIIV_API_KEY;
+        const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
+        if (apiKey && publicationId) {
+          const tierTag = `ai-readiness-${tier === "AI-Ready" ? "ready" : tier.toLowerCase()}`;
+          const beehiivRes = await fetch(
+            `https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`,
+            {
+              method: "POST",
+              headers: {
+                "Authorization": `Bearer ${apiKey}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                email,
+                reactivate_existing: true,
+                send_welcome_email: false,
+                utm_source: "ai-readiness-assessment",
+                custom_fields: [
+                  { name: "name", value: name || "" },
+                  { name: "role", value: role || "" },
+                  { name: "total_score", value: String(totalScore) },
+                  { name: "tier", value: tier },
+                ],
+                tags: [tierTag, "ai-readiness-assessment"],
+              }),
+            }
+          );
+          const beehiivData = await beehiivRes.json();
+          if (beehiivRes.ok) {
+            console.log(`Assessment Beehiiv subscriber added: ${email} tier=${tier}`);
+          } else {
+            console.error(`Assessment Beehiiv error for ${email}:`, JSON.stringify(beehiivData));
+          }
+        } else {
+          console.warn("Beehiiv credentials not configured for assessment submit");
+        }
+      } catch (beehiivErr) {
+        console.error("Assessment Beehiiv submission failed:", beehiivErr);
+      }
+
+      // 2. SendGrid results email
+      try {
+        const { client, fromEmail } = await getUncachableSendGridClient();
+
+        const sectionNames: Record<string, string> = {
+          literacy: "AI Literacy",
+          role:     "AI in Your Role",
+          risk:     "AI Risk Awareness",
+          career:   "Career Positioning",
+        };
+
+        const gapAdvice: Record<string, string> = {
+          literacy: "Your AI literacy needs attention. You should build foundational understanding of how AI systems work, including LLMs, hallucination risks, and prompt engineering. Start with a structured course and begin using AI tools daily.",
+          role:     "AI is not yet integrated into your daily work. Start by identifying 3 tasks AI could assist with this week, and experiment with using Claude or ChatGPT for regulatory research, policy drafting, or report summarisation.",
+          risk:     "Your AI risk awareness is a gap. You need to understand how AI-specific risks (bias, explainability, accountability) map to existing regulatory frameworks like SM&CR and the EU AI Act. This is essential for your credibility.",
+          career:   "Your career positioning does not reflect AI capability. Update your CV and LinkedIn profile, complete at least one AI-related certification, and develop your positioning statement for the AI + GRC intersection.",
+        };
+
+        const productRecs: Record<string, { name: string; price: string; cta: string }> = {
+          "AI-Ready":  { name: "AI-Proof Your GRC Career Course",   price: "£299", cta: "Designed for professionals at your level who want to formalise their expertise and build market authority." },
+          "Competent": { name: "AI-Proof Your GRC Career Playbook", price: "£39",  cta: "The structured 12-month plan and practical tools to close your gaps and move into the AI-Ready tier." },
+          "Aware":     { name: "AI Literacy Toolkit",               price: "£19",  cta: "Build your foundation, then progress to the Playbook for your career strategy." },
+          "Unaware":   { name: "AI Literacy Toolkit",               price: "£19",  cta: "Your starting point. Essential knowledge and practical tools to move from Unaware to Aware within 90 days." },
+        };
+
+        const tierColors: Record<string, string> = {
+          "AI-Ready": "#1a7431", "Competent": "#1a5276", "Aware": "#9a6700", "Unaware": "#b91c1c",
+        };
+
+        const product = productRecs[tier] || productRecs["Aware"];
+        const tierColor = tierColors[tier] || "#081B2F";
+
+        const scoreRows = Object.entries(sectionScores || {}).map(([key, val]) => {
+          const pct = Number(val);
+          const barColor = pct >= 75 ? "#1a7431" : pct >= 50 ? "#1a5276" : pct >= 25 ? "#9a6700" : "#b91c1c";
+          return `
+            <tr>
+              <td style="padding:8px 0;font-size:13px;color:#6B7280;">${sectionNames[key] || key}</td>
+              <td style="padding:8px 0;font-size:13px;font-weight:600;color:${barColor};text-align:right;">${pct}%</td>
+            </tr>`;
+        }).join("");
+
+        const gapEntries = Object.entries(sectionScores || {})
+          .sort(([, a], [, b]) => Number(a) - Number(b))
+          .slice(0, 3);
+
+        const gapRows = gapEntries.map(([key], i) => `
+          <div style="margin-bottom:16px;padding:16px;background:#F3F4F7;border-radius:6px;border-left:4px solid #9a6700;">
+            <p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#081B2F;">${i + 1}. ${sectionNames[key] || key}</p>
+            <p style="margin:0;font-size:13px;color:#6B7280;line-height:1.6;">${gapAdvice[key] || ""}</p>
+          </div>`).join("");
+
+        const displayName = name ? `, ${name}` : "";
+        const subject = `${name ? name + ", your" : "Your"} AI Readiness Score: ${totalScore}/100`;
+
+        const html = `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:Inter,Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f5;padding:40px 20px;">
+    <tr><td>
+      <table width="600" cellpadding="0" cellspacing="0" align="center" style="max-width:600px;width:100%;background:white;border-radius:8px;overflow:hidden;">
+        <!-- Header -->
+        <tr>
+          <td style="background:#081B2F;padding:40px 40px 32px;text-align:center;">
+            <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(196,204,216,0.7);">BuildMoat AI Readiness Assessment</p>
+            <div style="font-size:64px;font-weight:700;color:white;line-height:1;margin:16px 0 4px;">${totalScore}</div>
+            <p style="margin:0 0 16px;font-size:13px;color:#C4CCD8;">out of 100</p>
+            <span style="display:inline-block;padding:6px 20px;border-radius:999px;font-size:13px;font-weight:600;background:${tierColor}22;color:${tierColor};">${tier}</span>
+          </td>
+        </tr>
+        <!-- Body -->
+        <tr>
+          <td style="padding:40px;">
+            <p style="margin:0 0 24px;font-size:15px;color:#081B2F;line-height:1.6;">Hi${displayName},</p>
+            <p style="margin:0 0 32px;font-size:14px;color:#6B7280;line-height:1.7;">Here are your full AI Readiness results across all four dimensions.</p>
+
+            <!-- Section scores -->
+            <p style="margin:0 0 12px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7280;font-weight:600;">Section Scores</p>
+            <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:32px;">
+              ${scoreRows}
+            </table>
+
+            <!-- Gaps -->
+            <p style="margin:0 0 12px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7280;font-weight:600;">Your 3 Biggest Gaps</p>
+            ${gapRows}
+
+            <!-- Product -->
+            <div style="margin-top:32px;background:#081B2F;border-radius:8px;padding:28px;">
+              <p style="margin:0 0 8px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);">Recommended Next Step</p>
+              <p style="margin:0 0 8px;font-size:20px;font-weight:700;color:white;">${product.name}</p>
+              <p style="margin:0 0 20px;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">${product.cta}</p>
+              <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" style="display:inline-block;padding:12px 24px;background:white;color:#081B2F;font-size:13px;font-weight:600;border-radius:6px;text-decoration:none;margin-right:12px;">Get the ${product.name} - ${product.price}</a>
+            </div>
+
+            <div style="margin-top:24px;text-align:center;">
+              <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" style="display:inline-block;padding:12px 24px;background:#081B2F;color:white;font-size:13px;font-weight:600;border-radius:6px;text-decoration:none;">Book a free accountability review</a>
+            </div>
+          </td>
+        </tr>
+        <!-- Footer -->
+        <tr>
+          <td style="padding:24px 40px;border-top:1px solid #F3F4F7;text-align:center;">
+            <p style="margin:0;font-size:12px;color:#6B7280;">BuildMoat - buildmoat.co.uk</p>
+            <p style="margin:4px 0 0;font-size:11px;color:#C4CCD8;">You can unsubscribe from these emails at any time.</p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+
+        await (client as any).send({
+          to: email,
+          from: { email: fromEmail, name: "BuildMoat" },
+          subject,
+          text: `Your AI Readiness Score: ${totalScore}/100 (${tier}). View your full results at buildmoat.co.uk/assessment.`,
+          html,
+        });
+
+        console.log(`Assessment results email sent to ${email}`);
+      } catch (emailErr) {
+        console.error("Assessment results email failed:", emailErr);
+      }
+    })();
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
