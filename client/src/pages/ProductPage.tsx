@@ -16,6 +16,7 @@ interface Product {
   title: string;
   subtitle: string;
   price: string;
+  originalPrice?: string;
   eyebrow: string;
   tagline: string;
   description: string;
@@ -32,66 +33,56 @@ const products: Record<string, Product> = {
     id: "ai-literacy-toolkit",
     title: "AI Literacy Toolkit",
     subtitle: "Essential AI Knowledge for GRC Professionals in UK Financial Services",
-    price: "£19",
+    price: "£49",
+    originalPrice: "£69",
     eyebrow: "PREMIUM RESOURCE",
-    tagline: "Move from AI-unaware to AI-literate, and stay there.",
+    tagline: "Practical AI fluency for regulated financial services professionals, without technical jargon or reckless shortcuts.",
     description:
-      "You're being asked to govern, audit, and advise on AI systems. That's difficult if you're still unsure how they actually work. This toolkit gives you the foundational knowledge you need, explained in the language of compliance and risk, not computer science.",
+      "You work in compliance, risk, AML, financial crime, controls, or operations. AI tools are entering your world whether you invited them or not. This toolkit gives you the vocabulary, frameworks, and practical prompts to engage with AI on your terms, safely and credibly within a regulated environment.",
     icon: Brain,
     audience: [
-      "Compliance officers reviewing AI-related policies for the first time",
-      "Risk managers asked to assess AI vendor proposals",
-      "SMF16/SMF17 holders with AI systems in their accountability scope",
-      "MLROs navigating AI-powered transaction monitoring",
-      "GRC professionals who want to contribute meaningfully in AI governance conversations",
+      "Compliance analysts, AML specialists, and financial crime investigators",
+      "Risk managers and controls professionals in regulated firms",
+      "Governance officers and operations professionals in financial services",
+      "Anyone in the first or second line of defence who needs to understand AI as a user and risk-aware practitioner",
+      "SMF holders with AI systems in their accountability scope",
     ],
     whatsInside: [
       {
-        heading: "Module 1: How LLMs Actually Work",
+        heading: "Stage 1: Understand",
         items: [
-          "Plain-English explanation of large language models",
-          "Why AI systems hallucinate, and what that means for your firm",
-          "The difference between deterministic and probabilistic systems",
-          "Why you cannot test AI the same way you test traditional software",
+          "The AI Jargon Buster: 60 essential AI terms explained in plain English with financial services context",
+          "AI Safe-Use Principles for Financial Services: 8 principles for using AI responsibly in a regulated environment",
+          "The Traffic Light Use-Case Framework: assess whether an AI use case is low, medium, or high risk",
         ],
       },
       {
-        heading: "Module 2: Prompt Engineering for GRC",
+        heading: "Stage 2: Apply",
         items: [
-          "How to write prompts that produce reliable, auditable outputs",
-          "Common prompt failure modes and how to catch them",
-          "Practical prompt templates for regulatory research, gap analysis, and policy drafting",
-          "How to document and version-control prompts for evidence purposes",
+          "The AI Prompt Library for GRC Professionals: 60 tested, role-specific prompts across compliance, AML, risk, financial crime, and controls",
+          "The Output Validation Checklist: a repeatable checklist for verifying every AI output before you use it",
+          "The AI Pilot Proposal Template: a ready-made template for proposing a safe AI use case to your manager or team",
         ],
       },
       {
-        heading: "Module 3: AI Risk in a Regulatory Context",
+        heading: "Stage 3: Grow",
         items: [
-          "The FCA and PRA's current position on AI governance",
-          "Consumer Duty implications of AI-driven decisions",
-          "How SM&CR accountability maps to AI system ownership",
-          "Key vocabulary: model risk, explainability, bias, drift, and proxies",
-        ],
-      },
-      {
-        heading: "Module 4: Your 90-Day AI Literacy Plan",
-        items: [
-          "Self-assessment: where you sit on the AI literacy spectrum today",
-          "A prioritised reading and learning list by role",
-          "A 30-60-90 day tracker to embed AI literacy into your working week",
-          "Conversation starters for your next AI governance meeting",
+          "The AI Literacy Self-Assessment: score yourself honestly and identify your priority gaps",
+          "The Personal AI Upskilling Roadmap: a 30/90-day plan to build AI fluency into your working week",
+          "The 'How to Talk About AI' Cheat Sheet: practical language for interviews, performance reviews, and conversations with your manager",
+          "The Quick Reference Card: a one-page summary of everything that matters most",
         ],
       },
     ],
     outcomes: [
-      "Understand what AI systems are doing under the hood, without needing a technical background",
-      "Speak confidently in AI governance committees and regulatory conversations",
-      "Identify the right questions to ask when reviewing AI vendor proposals",
-      "Know where hallucination risk creates compliance exposure",
-      "Build a personal AI literacy plan that fits your role and time",
+      "A working AI vocabulary you can use in meetings, vendor reviews, and regulatory conversations",
+      "Confidence to use AI tools safely without breaching data protection or firm policy",
+      "60 ready-to-use prompts mapped to your specific function and role",
+      "A personal upskilling plan with clear 30 and 90-day milestones",
+      "The language to talk about AI competently in interviews and performance reviews",
     ],
     format: "PDF, immediate download after purchase",
-    length: "Approx. 60 pages",
+    length: "Full toolkit with 10 components across 3 stages",
   },
 
   "grc-career-playbook": {
@@ -316,7 +307,17 @@ export default function ProductPage() {
                   <div className="bg-background text-foreground p-3">
                     <IconComponent className="w-6 h-6" />
                   </div>
-                  <span className="text-3xl font-bold text-background" data-testid="text-product-price">{product.price}</span>
+                  <div className="flex flex-col" data-testid="text-product-price">
+                    {product.originalPrice && (
+                      <span className="text-sm text-background/40 line-through">{product.originalPrice}</span>
+                    )}
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-3xl font-bold text-background">{product.price}</span>
+                      {product.originalPrice && (
+                        <span className="text-xs font-semibold bg-background text-foreground px-2 py-0.5 uppercase tracking-wide">Sale</span>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 <div className="space-y-2 mb-6">
@@ -440,6 +441,13 @@ export default function ProductPage() {
           <h2 className="text-4xl md:text-5xl font-bold mb-6">{product.title}</h2>
           <p className="text-xl text-background/70 mb-10">{product.subtitle}</p>
 
+          {product.originalPrice && (
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <span className="text-background/40 line-through text-lg">{product.originalPrice}</span>
+              <span className="text-background text-2xl font-bold">{product.price}</span>
+              <span className="text-xs font-semibold bg-background text-foreground px-2 py-0.5 uppercase tracking-wide">Sale</span>
+            </div>
+          )}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap">
             <button
               onClick={handleBuy}

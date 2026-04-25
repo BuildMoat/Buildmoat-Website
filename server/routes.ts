@@ -170,10 +170,10 @@ const PAID_RESOURCES: Record<string, {
   "ai-literacy-toolkit": {
     title: "AI Literacy Toolkit",
     subtitle: "Essential AI Knowledge for GRC Professionals in UK Financial Services",
-    displayPrice: "£19",
-    pricePence: 1900,
+    displayPrice: "£49",
+    pricePence: 4900,
     currency: "gbp",
-    stripePriceId: "price_1TQ4lrK9tUD9PbV807uGyPIv",
+    stripePriceId: "price_1TQAizK9tUD9PbV8j4WizVcC",
     filename: "BuildMoat_AI_Literacy_Toolkit.pdf",
   },
 };

@@ -124,7 +124,8 @@ const paidDownloadables = [
     title: "AI Literacy Toolkit",
     subtitle: "Essential AI Knowledge for GRC Professionals in UK Financial Services",
     description: "Build your foundational understanding of LLMs, hallucination risks, and prompt engineering. Practical tools to move from AI-unaware to AI-literate within 90 days.",
-    price: "£19",
+    price: "£49",
+    originalPrice: "£69",
     icon: Brain,
   },
   {
@@ -394,7 +395,14 @@ export default function Resources() {
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2 flex-wrap">
                           <h3 className="text-xl font-bold text-background leading-tight">{item.title}</h3>
-                          <span className="text-sm font-bold text-background bg-background/20 px-3 py-1" data-testid={`text-price-${item.id}`}>{item.price}</span>
+                          <div className="flex items-center gap-2" data-testid={`text-price-${item.id}`}>
+                            {item.originalPrice && (
+                              <span className="text-sm text-background/40 line-through">{item.originalPrice}</span>
+                            )}
+                            <span className="text-sm font-bold text-background bg-background/20 px-3 py-1">
+                              {item.price}{item.originalPrice ? " Sale" : ""}
+                            </span>
+                          </div>
                         </div>
                         <p className="text-sm text-background/60 mb-3">{item.subtitle}</p>
                         <p className="text-background/70 text-sm leading-relaxed">{item.description}</p>
