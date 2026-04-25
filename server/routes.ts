@@ -156,7 +156,7 @@ const PAID_RESOURCES: Record<string, {
     pricePence: 29900,
     currency: "gbp",
     stripePriceId: "price_1TQ4lmK9tUD9PbV85EPzwcvi",
-    filename: null,
+    filename: "BuildMoat_GRC_Career_Course.pdf",
   },
   "grc-career-playbook": {
     title: "AI-Proof Your GRC Career Playbook",
@@ -165,7 +165,7 @@ const PAID_RESOURCES: Record<string, {
     pricePence: 3900,
     currency: "gbp",
     stripePriceId: "price_1TQ4lpK9tUD9PbV8bZCKjnWE",
-    filename: null,
+    filename: "BuildMoat_GRC_Career_Playbook.pdf",
   },
   "ai-literacy-toolkit": {
     title: "AI Literacy Toolkit",
@@ -174,7 +174,7 @@ const PAID_RESOURCES: Record<string, {
     pricePence: 1900,
     currency: "gbp",
     stripePriceId: "price_1TQ4lrK9tUD9PbV807uGyPIv",
-    filename: null,
+    filename: "BuildMoat_AI_Literacy_Toolkit.pdf",
   },
 };
 
@@ -2582,7 +2582,7 @@ Founder, BuildMoat`,
                   { name: "purchased_resource", value: resourceId },
                   { name: "purchased_product_name", value: resource.title },
                 ],
-                tags: [`purchased-${resourceId}`, "paid-resource-buyer"],
+                tags: [`purchased-${resourceId}`, "paid-resource"],
               }),
             }
           );
