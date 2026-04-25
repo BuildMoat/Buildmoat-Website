@@ -113,26 +113,6 @@ const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; 
     subtitle: "37 control points mapped to FCA, PRA, and SM&CR requirements",
     filename: "BuildMoat_AI_Governance_Checklist_UK_FS.pdf"
   },
-  "smf16-smf17-playbook": {
-    title: "The SMF16/SMF17 Regulatory Change Playbook",
-    subtitle: "From FCA publication to closed action item, with an evidence trail",
-    filename: "BuildMoat_SMF16_SMF17_Regulatory_Change_Playbook.pdf"
-  },
-  "reasonable-steps-evidence-pack": {
-    title: "The Reasonable Steps Evidence Pack",
-    subtitle: "Five templates for SMF16/SMF17 leaders",
-    filename: "BuildMoat_Reasonable_Steps_Evidence_Pack.pdf"
-  },
-  "sar-aml-quality-pack": {
-    title: "The SAR & AML Case File Quality Pack",
-    subtitle: "Narrative quality standards, evidence referencing, and internal scorecard for MLROs",
-    filename: "BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf"
-  },
-  "smf-mlro-pain-point-library": {
-    title: "The SMF16, SMF17 & MLRO Pain Point Library",
-    subtitle: "Ten structural challenges facing senior compliance and financial crime leaders",
-    filename: "BuildMoat_SMF16_SMF17_MLRO_Pain_Point_Library.pdf"
-  }
 };
 
 // Paid resources sold via Stripe.
@@ -175,6 +155,42 @@ const PAID_RESOURCES: Record<string, {
     currency: "gbp",
     stripePriceId: "price_1TQAizK9tUD9PbV8j4WizVcC",
     filename: "BuildMoat_AI_Literacy_Toolkit.pdf",
+  },
+  "smf16-smf17-playbook": {
+    title: "The SMF16/SMF17 Regulatory Change Playbook",
+    subtitle: "From FCA Publication to Closed Action Item",
+    displayPrice: "£19.99",
+    pricePence: 1999,
+    currency: "gbp",
+    stripePriceId: "price_1TQBGHK9tUD9PbV812j7YY6D",
+    filename: "BuildMoat_SMF16_SMF17_Regulatory_Change_Playbook.pdf",
+  },
+  "reasonable-steps-evidence-pack": {
+    title: "The Reasonable Steps Evidence Pack",
+    subtitle: "Five Templates for SMF16/SMF17 Leaders",
+    displayPrice: "£19.99",
+    pricePence: 1999,
+    currency: "gbp",
+    stripePriceId: "price_1TQBGHK9tUD9PbV8syIkcPgB",
+    filename: "BuildMoat_Reasonable_Steps_Evidence_Pack.pdf",
+  },
+  "sar-aml-quality-pack": {
+    title: "The SAR & AML Case File Quality Pack",
+    subtitle: "Narrative Quality Standards for MLROs",
+    displayPrice: "£19.99",
+    pricePence: 1999,
+    currency: "gbp",
+    stripePriceId: "price_1TQBGHK9tUD9PbV8J7W0GExy",
+    filename: "BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf",
+  },
+  "smf-mlro-pain-point-library": {
+    title: "The SMF16, SMF17 & MLRO Pain Point Library",
+    subtitle: "Ten Structural Challenges for Senior Compliance Leaders",
+    displayPrice: "£19.99",
+    pricePence: 1999,
+    currency: "gbp",
+    stripePriceId: "price_1TQBGLK9tUD9PbV8c2fXgnCX",
+    filename: "BuildMoat_SMF16_SMF17_MLRO_Pain_Point_Library.pdf",
   },
 };
 
@@ -1487,10 +1503,6 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
           "persona-risk-compliance": "attached_assets/BuildMoat_Persona_Risk_Compliance_Lead.pdf",
           "agent-governance-checklist": "attached_assets/agent-governance-checklist.pdf",
           "ai-governance-checklist-uk-fs": "attached_assets/BuildMoat_AI_Governance_Checklist_UK_FS.pdf",
-          "smf16-smf17-playbook": "attached_assets/BuildMoat_SMF16_SMF17_Regulatory_Change_Playbook.pdf",
-          "reasonable-steps-evidence-pack": "attached_assets/BuildMoat_Reasonable_Steps_Evidence_Pack.pdf",
-          "sar-aml-quality-pack": "attached_assets/BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf",
-          "smf-mlro-pain-point-library": "attached_assets/BuildMoat_SMF16_SMF17_MLRO_Pain_Point_Library.pdf"
         };
         
         const pdfPath = path.resolve(process.cwd(), pdfPaths[resourceId]);

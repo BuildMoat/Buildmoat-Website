@@ -87,34 +87,6 @@ const downloadables = [
     description: "Mapped to Consumer Duty, SM&CR, SYSC, and PRA SS1/23. Use it as a gap analysis tool, a board reporting artefact, or a supervisory preparation document.",
     icon: Scale
   },
-  {
-    id: "smf16-smf17-playbook",
-    title: "The SMF16/SMF17 Regulatory Change Playbook",
-    subtitle: "From FCA Publication to Closed Action Item",
-    description: "Six stages with clear ownership and an evidence trail your supervisor can follow. Built for the compliance officer who needs to prove accountability, not just intent.",
-    icon: BookOpen
-  },
-  {
-    id: "reasonable-steps-evidence-pack",
-    title: "The Reasonable Steps Evidence Pack",
-    subtitle: "Five Templates for SMF16/SMF17 Leaders",
-    description: "Capture decisions, challenge, approvals, exceptions, and follow-up actions before the regulator asks. Decision logs, escalation records, approval trackers, and a regulatory-ready summary sheet.",
-    icon: Briefcase
-  },
-  {
-    id: "sar-aml-quality-pack",
-    title: "The SAR & AML Case File Quality Pack",
-    subtitle: "Narrative Quality Standards for MLROs",
-    description: "What a strong SAR case file actually looks like. Narrative quality standards, evidence referencing, deadline tracking, and an internal quality scorecard. Built for law enforcement readiness, not defensive filing.",
-    icon: Search
-  },
-  {
-    id: "smf-mlro-pain-point-library",
-    title: "The SMF16, SMF17 & MLRO Pain Point Library",
-    subtitle: "Ten Structural Challenges for Senior Compliance Leaders",
-    description: "A frank breakdown of the ten recurring pain points that define the SMF16, SMF17, and MLRO roles - personal liability, documentation burden, SAR volume, regulatory change overload, and more. Written for regulated firms and the advisers who serve them.",
-    icon: UserCog
-  }
 ];
 
 // Paid resources — mirror entries in server/routes.ts PAID_RESOURCES
@@ -145,6 +117,38 @@ const paidDownloadables = [
     price: "£299",
     icon: TrendingUp,
     comingSoon: true,
+  },
+  {
+    id: "smf16-smf17-playbook",
+    title: "The SMF16/SMF17 Regulatory Change Playbook",
+    subtitle: "From FCA Publication to Closed Action Item",
+    description: "Six stages with clear ownership and an evidence trail your supervisor can follow. Built for the compliance officer who needs to prove accountability, not just intent.",
+    price: "£19.99",
+    icon: BookOpen,
+  },
+  {
+    id: "reasonable-steps-evidence-pack",
+    title: "The Reasonable Steps Evidence Pack",
+    subtitle: "Five Templates for SMF16/SMF17 Leaders",
+    description: "Capture decisions, challenge, approvals, exceptions, and follow-up actions before the regulator asks. Decision logs, escalation records, approval trackers, and a regulatory-ready summary sheet.",
+    price: "£19.99",
+    icon: Briefcase,
+  },
+  {
+    id: "sar-aml-quality-pack",
+    title: "The SAR & AML Case File Quality Pack",
+    subtitle: "Narrative Quality Standards for MLROs",
+    description: "What a strong SAR case file actually looks like. Narrative quality standards, evidence referencing, deadline tracking, and an internal quality scorecard. Built for law enforcement readiness, not defensive filing.",
+    price: "£19.99",
+    icon: Search,
+  },
+  {
+    id: "smf-mlro-pain-point-library",
+    title: "The SMF16, SMF17 & MLRO Pain Point Library",
+    subtitle: "Ten Structural Challenges for Senior Compliance Leaders",
+    description: "A frank breakdown of the ten recurring pain points that define the SMF16, SMF17, and MLRO roles — personal liability, documentation burden, SAR volume, regulatory change overload, and more.",
+    price: "£19.99",
+    icon: UserCog,
   },
 ];
 

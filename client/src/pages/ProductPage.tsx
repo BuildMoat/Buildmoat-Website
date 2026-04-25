@@ -3,7 +3,7 @@ import { useParams, Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, ShoppingCart, Loader2, Check, Brain, BookOpen, TrendingUp, FileText, Users, Target, Zap, Shield, Clock, Bell } from "lucide-react";
+import { ArrowLeft, ArrowRight, ShoppingCart, Loader2, Check, Brain, BookOpen, TrendingUp, FileText, Users, Target, Zap, Shield, Clock, Bell, Briefcase, Search, UserCog, Scale } from "lucide-react";
 import NotFound from "@/pages/not-found";
 import WaitlistModal from "@/components/WaitlistModal";
 
@@ -234,6 +234,212 @@ const products: Record<string, Product> = {
     format: "Self-paced online course",
     length: "Approx. 200 pages with templates, frameworks, and worksheets",
     comingSoon: true,
+  },
+
+  "smf16-smf17-playbook": {
+    id: "smf16-smf17-playbook",
+    title: "The SMF16/SMF17 Regulatory Change Playbook",
+    subtitle: "From FCA Publication to Closed Action Item",
+    price: "£19.99",
+    eyebrow: "COMPLIANCE TOOLKIT",
+    tagline: "Prove accountability, not just intent — with a six-stage process and a supervisor-ready evidence trail.",
+    description:
+      "Every FCA publication creates an obligation. This playbook gives SMF16 and SMF17 holders a structured six-stage process — from reading the document to closing the action item — with clear ownership at each step and an evidence trail your supervisor or regulator can follow. Built for the compliance officer who needs to show they acted, not just that they were aware.",
+    icon: Scale,
+    audience: [
+      "SMF16 (Compliance Oversight) and SMF17 (Money Laundering Reporting) function holders",
+      "Chief Compliance Officers managing regulatory change programmes",
+      "Compliance managers who report to an SMF16 or SMF17 holder",
+      "Legal and risk teams responsible for regulatory horizon scanning",
+      "Firms preparing for FCA supervisory visits or attestation requests",
+    ],
+    whatsInside: [
+      {
+        heading: "The Six-Stage Regulatory Change Process",
+        items: [
+          "Stage 1: Initial publication triage — what to read, what to escalate, and when",
+          "Stage 2: Impact assessment — mapping the change to your firm's activities and obligations",
+          "Stage 3: Ownership allocation — who is accountable for each action item",
+          "Stage 4: Implementation planning — timelines, milestones, and sign-off gates",
+          "Stage 5: Evidence capture — what to document and in what format",
+          "Stage 6: Closure and attestation — confirming completion with a regulatory-ready record",
+        ],
+      },
+      {
+        heading: "Supporting Templates and Tools",
+        items: [
+          "Regulatory change log template with ownership and status tracking",
+          "Impact assessment framework mapped to SM&CR responsibilities",
+          "Evidence checklist for each stage of the process",
+          "Supervisor sign-off template for escalated changes",
+          "Closure memo template suitable for board or audit committee reporting",
+        ],
+      },
+    ],
+    outcomes: [
+      "A repeatable process for handling every FCA, PRA, or ICO publication",
+      "Clear documentation that demonstrates personal accountability under SM&CR",
+      "Reduced risk of supervisory findings related to regulatory change management",
+      "Confidence in your evidence trail if you face a regulatory enquiry or attestation",
+      "A framework you can embed into your team's operating rhythm immediately",
+    ],
+    format: "PDF, immediate download after purchase",
+    length: "Concise reference format — designed to be used, not filed",
+  },
+
+  "reasonable-steps-evidence-pack": {
+    id: "reasonable-steps-evidence-pack",
+    title: "The Reasonable Steps Evidence Pack",
+    subtitle: "Five Templates for SMF16/SMF17 Leaders",
+    price: "£19.99",
+    eyebrow: "EVIDENCE TEMPLATES",
+    tagline: "Capture the decisions, challenge, and approvals that prove you took reasonable steps — before the regulator asks.",
+    description:
+      "Under SM&CR, 'reasonable steps' is not a vague standard — it requires documented evidence of what you knew, what you decided, and why. This pack gives SMF16 and SMF17 holders five ready-to-use templates that capture the substance of their oversight activity: decisions, escalations, approvals, exceptions, and regulatory follow-up. Built for the moments when documentation matters most.",
+    icon: Briefcase,
+    audience: [
+      "SMF16 (Compliance Oversight) and SMF17 (MLRO) function holders",
+      "Senior compliance managers building their personal evidence files",
+      "Firms implementing or strengthening their SM&CR documentation framework",
+      "Legal and risk teams advising SMF holders on personal liability exposure",
+      "Internal audit functions reviewing SM&CR governance quality",
+    ],
+    whatsInside: [
+      {
+        heading: "The Five Templates",
+        items: [
+          "Decision Log — record material decisions with context, rationale, and approval",
+          "Escalation Record — document issues raised, to whom, and the outcome",
+          "Approval Tracker — log sign-offs with dates, authority level, and conditions",
+          "Exception Register — capture policy exceptions with justification and review dates",
+          "Regulatory Readiness Summary — a one-page overview suitable for supervisory visits",
+        ],
+      },
+      {
+        heading: "Usage Guidance",
+        items: [
+          "When to use each template and what level of detail is appropriate",
+          "How to integrate the templates into existing committee and reporting structures",
+          "Common mistakes in SM&CR documentation and how to avoid them",
+          "What regulators look for when reviewing reasonable steps evidence",
+          "How to structure your personal evidence file for supervisory readiness",
+        ],
+      },
+    ],
+    outcomes: [
+      "A structured personal evidence file that demonstrates ongoing oversight",
+      "Reduced personal liability exposure through consistent documentation practice",
+      "Templates your team can adopt immediately without legal or consulting input",
+      "Confidence that your records will hold up to regulatory or legal scrutiny",
+      "A documentation habit that becomes part of your operating rhythm, not an afterthought",
+    ],
+    format: "PDF, immediate download after purchase",
+    length: "Five templates with usage guidance — practical and immediately deployable",
+  },
+
+  "sar-aml-quality-pack": {
+    id: "sar-aml-quality-pack",
+    title: "The SAR & AML Case File Quality Pack",
+    subtitle: "Narrative Quality Standards for MLROs",
+    price: "£19.99",
+    eyebrow: "AML TOOLKIT",
+    tagline: "Build SAR case files that hold up to law enforcement scrutiny — not just internal review.",
+    description:
+      "A poorly constructed SAR or AML case file is a liability — to your firm, to your personal accountability as MLRO, and to the law enforcement agencies that depend on quality intelligence. This pack sets out what a strong case file looks like, with narrative quality standards, evidence referencing guidelines, deadline tracking, and an internal scorecard. Built for law enforcement readiness, not defensive filing.",
+    icon: Search,
+    audience: [
+      "MLROs and Deputy MLROs responsible for SAR quality and AML case management",
+      "AML analysts and investigators building or reviewing case files",
+      "SMF17 holders accountable for financial crime risk management",
+      "Compliance teams preparing for NCA, FCA, or internal audit review",
+      "Firms implementing or upgrading their AML quality assurance framework",
+    ],
+    whatsInside: [
+      {
+        heading: "Narrative Quality Standards",
+        items: [
+          "What a well-written SAR narrative includes — and what undermines it",
+          "How to structure the grounds for suspicion clearly and credibly",
+          "Evidence referencing standards: what to cite, how to link it, and what counts",
+          "Common narrative failures and how to identify them in your team's output",
+          "The difference between a defensive SAR and an intelligence-grade SAR",
+        ],
+      },
+      {
+        heading: "Case File Management Tools",
+        items: [
+          "Deadline tracking framework for SAR submission windows and internal review stages",
+          "Internal quality scorecard for MLRO or supervisor review of completed files",
+          "Evidence checklist — what a complete case file contains before submission",
+          "Escalation decision log — recording the rationale when a SAR is or is not filed",
+          "Quality improvement tracker — monitoring trends in case file quality over time",
+        ],
+      },
+    ],
+    outcomes: [
+      "SAR narratives that communicate clearly and withstand law enforcement scrutiny",
+      "A consistent case file standard across your AML function",
+      "A quality scorecard that enables structured MLRO oversight of filing decisions",
+      "Reduced risk of supervisory findings related to SAR quality or process gaps",
+      "Confidence that your case files reflect genuine analysis, not defensive compliance",
+    ],
+    format: "PDF, immediate download after purchase",
+    length: "Practical reference format — standards, tools, and scorecards in one document",
+  },
+
+  "smf-mlro-pain-point-library": {
+    id: "smf-mlro-pain-point-library",
+    title: "The SMF16, SMF17 & MLRO Pain Point Library",
+    subtitle: "Ten Structural Challenges for Senior Compliance Leaders",
+    price: "£19.99",
+    eyebrow: "LEADERSHIP REFERENCE",
+    tagline: "A frank breakdown of the ten recurring pain points that define the SMF16, SMF17, and MLRO roles — and what actually addresses each one.",
+    description:
+      "This is not a guide to compliance theory. It is an honest account of the structural problems that make the SMF16, SMF17, and MLRO roles genuinely difficult: personal liability without control, documentation burden that never ends, SAR volume that overwhelms capacity, regulatory change that arrives faster than implementation can follow. Written for regulated firms and the advisers who serve them.",
+    icon: UserCog,
+    audience: [
+      "SMF16 and SMF17 holders navigating the structural pressures of their roles",
+      "MLROs managing the operational and regulatory demands of financial crime oversight",
+      "NEDs and board members who want to understand what these roles actually face",
+      "Advisers, consultants, and law firms supporting senior compliance leaders",
+      "Firms reviewing the support structures around their senior compliance function",
+    ],
+    whatsInside: [
+      {
+        heading: "The Ten Pain Points",
+        items: [
+          "Personal liability without operational control — carrying accountability for decisions you didn't make",
+          "Documentation burden — the gap between what is required and what is realistic",
+          "SAR volume and quality — managing output without enough time or resource",
+          "Regulatory change overload — staying current when the pace of change is constant",
+          "Board and executive engagement — getting the right attention on compliance risk",
+          "Resource constraints — doing more with teams that haven't grown with the obligation",
+          "Evidence gaps — the discovery that records don't support the story you'd need to tell",
+          "Horizon scanning — knowing what's coming before it becomes an urgent problem",
+          "Adviser dependency — relying on external support for functions that should be internal",
+          "Role isolation — the challenge of leading functions that others don't fully understand",
+        ],
+      },
+      {
+        heading: "For Each Pain Point",
+        items: [
+          "A clear description of the structural root cause",
+          "Why conventional responses tend to under-deliver",
+          "What actually helps — practical, implementable approaches",
+          "Indicators that the pain point is getting worse, not better",
+          "How to raise the issue with the board or executive team effectively",
+        ],
+      },
+    ],
+    outcomes: [
+      "A clear-eyed picture of where the structural pressure points actually sit in your role",
+      "Language and frameworks to articulate these challenges to boards and executives",
+      "Practical approaches to each pain point that go beyond standard compliance advice",
+      "A reference document for advisers, consultants, and firms who work with senior compliance leaders",
+      "A starting point for building the support infrastructure these roles actually require",
+    ],
+    format: "PDF, immediate download after purchase",
+    length: "Structured reference format — one pain point per section, designed for dip-in use",
   },
 };
 
