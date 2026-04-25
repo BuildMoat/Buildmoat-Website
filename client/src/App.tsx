@@ -26,6 +26,7 @@ import AdminInbox from "@/pages/AdminInbox";
 import Platform from "@/pages/Platform";
 import Solutions from "@/pages/Solutions";
 import Assessment from "@/pages/Assessment";
+import PurchaseSuccess from "@/pages/PurchaseSuccess";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
@@ -72,6 +73,7 @@ function Router() {
       <Route path="/ai-skills-mapper" component={AISkillsMapper} />
       <Route path="/admin/inbox" component={AdminInbox} />
       <Route path="/assessment" component={Assessment} />
+      <Route path="/resources/success" component={PurchaseSuccess} />
       <Route component={NotFound} />
     </Switch>
   );

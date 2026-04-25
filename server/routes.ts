@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
 import { getUncachableSendGridClient } from "./sendgrid";
+import { getStripeClient } from "./stripe";
+import Stripe from "stripe";
 import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema } from "@shared/schema";
 import nodemailer from "nodemailer";
 import { appendToWaitlistSheet } from "./googleSheets";
@@ -130,6 +132,41 @@ const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; 
     subtitle: "Ten structural challenges facing senior compliance and financial crime leaders",
     filename: "BuildMoat_SMF16_SMF17_MLRO_Pain_Point_Library.pdf"
   }
+};
+
+// Paid resources sold via Stripe.
+// To add a new paid resource:
+//   1. Drop the PDF into attached_assets/
+//   2. Add an entry here with the Stripe Price ID from your dashboard
+//   3. Add a matching card to client/src/pages/Resources.tsx paidDownloadables array
+const PAID_RESOURCES: Record<string, {
+  title: string;
+  subtitle: string;
+  displayPrice: string;
+  stripePriceId: string;
+  filename: string | null;
+}> = {
+  "grc-career-course": {
+    title: "AI-Proof Your GRC Career Course",
+    subtitle: "Formalise Your AI Expertise and Build Market Authority",
+    displayPrice: "£299",
+    stripePriceId: "price_1TQ4lmK9tUD9PbV85EPzwcvi",
+    filename: null,
+  },
+  "grc-career-playbook": {
+    title: "AI-Proof Your GRC Career Playbook",
+    subtitle: "Your 12-Month Plan to Close the AI Gap",
+    displayPrice: "£39",
+    stripePriceId: "price_1TQ4lpK9tUD9PbV8bZCKjnWE",
+    filename: null,
+  },
+  "ai-literacy-toolkit": {
+    title: "AI Literacy Toolkit",
+    subtitle: "Essential AI Knowledge for GRC Professionals in UK Financial Services",
+    displayPrice: "£19",
+    stripePriceId: "price_1TQ4lrK9tUD9PbV807uGyPIv",
+    filename: null,
+  },
 };
 
 function escapeHtml(text: string): string {
@@ -2343,6 +2380,194 @@ Founder, BuildMoat`,
       console.error("Failed to fetch skills mapper leads:", error);
       return res.status(500).json({ error: "Failed to fetch data" });
     }
+  });
+
+  // Stripe: create a checkout session for a paid resource
+  app.post("/api/stripe/checkout-session", async (req, res) => {
+    const { resourceId } = req.body;
+    if (!resourceId) {
+      return res.status(400).json({ error: "resourceId is required" });
+    }
+
+    const resource = PAID_RESOURCES[resourceId];
+    if (!resource) {
+      return res.status(400).json({ error: "Unknown resource" });
+    }
+
+    try {
+      const stripe = getStripeClient();
+      const host = req.headers.host || "localhost:5000";
+      const protocol = req.headers["x-forwarded-proto"] || "https";
+      const baseUrl = `${protocol}://${host}`;
+
+      const session = await stripe.checkout.sessions.create({
+        payment_method_types: ["card"],
+        mode: "payment",
+        line_items: [{ price: resource.stripePriceId, quantity: 1 }],
+        metadata: { resourceId },
+        customer_email: undefined,
+        billing_address_collection: "auto",
+        success_url: `${baseUrl}/resources/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${baseUrl}/resources`,
+      });
+
+      return res.json({ url: session.url });
+    } catch (err: any) {
+      console.error("Stripe checkout session error:", err.message);
+      if (err.message?.includes("STRIPE_SECRET_KEY")) {
+        return res.status(503).json({ error: "Payment system not yet configured. Please contact us directly." });
+      }
+      return res.status(500).json({ error: "Failed to create checkout session" });
+    }
+  });
+
+  // Stripe: webhook — fires after successful payment
+  // Sends PDF by email + subscribes buyer to Beehiiv
+  app.post("/api/stripe/webhook", async (req, res) => {
+    const sig = req.headers["stripe-signature"];
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+
+    let event: Stripe.Event;
+
+    try {
+      const stripe = getStripeClient();
+      if (webhookSecret && sig) {
+        event = stripe.webhooks.constructEvent(
+          req.rawBody as Buffer,
+          sig as string,
+          webhookSecret
+        );
+      } else {
+        console.warn("STRIPE_WEBHOOK_SECRET not set — skipping signature verification (set it for production)");
+        event = req.body as Stripe.Event;
+      }
+    } catch (err: any) {
+      console.error("Stripe webhook error:", err.message);
+      return res.status(400).send(`Webhook Error: ${err.message}`);
+    }
+
+    // Acknowledge Stripe immediately
+    res.json({ received: true });
+
+    if (event.type !== "checkout.session.completed") return;
+
+    (async () => {
+      const session = event.data.object as Stripe.Checkout.Session;
+      const email = session.customer_details?.email;
+      const customerName = session.customer_details?.name || "";
+      const resourceId = session.metadata?.resourceId;
+
+      if (!email || !resourceId) {
+        console.error("Stripe webhook: missing email or resourceId", { email, resourceId });
+        return;
+      }
+
+      const resource = PAID_RESOURCES[resourceId];
+      if (!resource) {
+        console.error("Stripe webhook: unknown resourceId", resourceId);
+        return;
+      }
+
+      console.log(`Stripe purchase confirmed: ${email} bought ${resource.title}`);
+
+      // 1. Send email with PDF (or confirmation if PDF not yet uploaded)
+      try {
+        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
+
+        const greeting = customerName ? `Hi ${customerName.split(" ")[0]},` : "Hi,";
+
+        let emailPayload: Record<string, any> = {
+          to: email,
+          from: { email: fromEmail, name: "BuildMoat" },
+          subject: `Your purchase: ${resource.title}`,
+        };
+
+        let pdfAttached = false;
+
+        if (resource.filename) {
+          try {
+            const fs = await import("fs");
+            const path = await import("path");
+            const pdfPath = path.resolve(process.cwd(), "attached_assets", resource.filename);
+            if (fs.existsSync(pdfPath)) {
+              const pdfContent = fs.readFileSync(pdfPath).toString("base64");
+              emailPayload.attachments = [{
+                content: pdfContent,
+                filename: resource.filename.split("/").pop() || resource.filename,
+                type: "application/pdf",
+                disposition: "attachment",
+              }];
+              pdfAttached = true;
+            }
+          } catch (fileErr) {
+            console.error("Could not read PDF for attachment:", fileErr);
+          }
+        }
+
+        const bodyText = pdfAttached
+          ? `Your copy of ${resource.title} is attached to this email. Thank you for your purchase.`
+          : `Thank you for purchasing ${resource.title}. We will deliver your download within 24 hours. If you have any questions, reply to this email.`;
+
+        emailPayload.html = `
+<html><body style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;padding:40px 20px;">
+  <div style="background:#081B2F;padding:32px;border-radius:8px;margin-bottom:24px;">
+    <p style="margin:0;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(196,204,216,0.6);">BuildMoat</p>
+    <h1 style="margin:12px 0 0;font-size:22px;font-weight:700;color:white;">${resource.title}</h1>
+  </div>
+  <p style="color:#081B2F;font-size:15px;">${greeting}</p>
+  <p style="color:#6B7280;font-size:14px;line-height:1.7;">${bodyText}</p>
+  ${pdfAttached ? "" : `<p style="color:#6B7280;font-size:13px;">Order reference: ${session.id}</p>`}
+  <hr style="border:none;border-top:1px solid #F3F4F7;margin:32px 0;">
+  <p style="color:#C4CCD8;font-size:12px;text-align:center;">BuildMoat &mdash; buildmoat.co.uk</p>
+</body></html>`;
+
+        emailPayload.text = bodyText;
+
+        await (sgMail as any).send(emailPayload);
+        console.log(`Purchase email sent to ${email} (PDF attached: ${pdfAttached})`);
+      } catch (emailErr) {
+        console.error("Failed to send purchase email:", emailErr);
+      }
+
+      // 2. Subscribe to Beehiiv newsletter
+      try {
+        const apiKey = process.env.BEEHIIV_API_KEY;
+        const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
+        if (apiKey && publicationId) {
+          const beehiivRes = await fetch(
+            `https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`,
+            {
+              method: "POST",
+              headers: {
+                "Authorization": `Bearer ${apiKey}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                email,
+                reactivate_existing: true,
+                send_welcome_email: false,
+                utm_source: "paid-resource-purchase",
+                custom_fields: [
+                  { name: "purchased_resource", value: resourceId },
+                  { name: "purchased_product_name", value: resource.title },
+                ],
+                tags: [`purchased-${resourceId}`, "paid-resource-buyer"],
+              }),
+            }
+          );
+          if (beehiivRes.ok) {
+            console.log(`Beehiiv subscription added after purchase: ${email}`);
+          } else {
+            const err = await beehiivRes.json();
+            console.error("Beehiiv error after purchase:", JSON.stringify(err));
+          }
+        } else {
+          console.warn("Beehiiv not configured — skipping newsletter subscription after purchase");
+        }
+      } catch (beehiivErr) {
+        console.error("Failed to subscribe buyer to Beehiiv:", beehiivErr);
+      }
+    })();
   });
 
   // AI Readiness Assessment submission

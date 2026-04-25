@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap, Scale, BookOpen, Briefcase, Search } from "lucide-react";
+import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap, Scale, BookOpen, Briefcase, Search, ShoppingCart, Loader2 } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
@@ -116,6 +116,35 @@ const downloadables = [
   }
 ];
 
+// Paid resources — mirror entries in server/routes.ts PAID_RESOURCES
+// To add a new paid product: add an entry here and a matching entry in PAID_RESOURCES on the server
+const paidDownloadables = [
+  {
+    id: "ai-literacy-toolkit",
+    title: "AI Literacy Toolkit",
+    subtitle: "Essential AI Knowledge for GRC Professionals in UK Financial Services",
+    description: "Build your foundational understanding of LLMs, hallucination risks, and prompt engineering. Practical tools to move from AI-unaware to AI-literate within 90 days.",
+    price: "£19",
+    icon: Brain,
+  },
+  {
+    id: "grc-career-playbook",
+    title: "AI-Proof Your GRC Career Playbook",
+    subtitle: "Your 12-Month Plan to Close the AI Gap",
+    description: "The structured 12-month plan and practical tools to close your AI gaps and move into the AI-Ready tier. Frameworks, templates, and a career positioning strategy.",
+    price: "£39",
+    icon: BookOpen,
+  },
+  {
+    id: "grc-career-course",
+    title: "AI-Proof Your GRC Career Course",
+    subtitle: "Formalise Your AI Expertise and Build Market Authority",
+    description: "Comprehensive course for GRC professionals who want to lead AI governance, build market authority, and position themselves for the roles that are emerging in AI-era financial services.",
+    price: "£299",
+    icon: TrendingUp,
+  },
+];
+
 const personaGuides = [
   {
     id: "persona-head-of-ai",
@@ -157,10 +186,34 @@ const personaGuides = [
 export default function Resources() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedResource, setSelectedResource] = useState<{ id: string; title: string } | null>(null);
+  const [buyingResourceId, setBuyingResourceId] = useState<string | null>(null);
 
   const handleDownloadClick = (resourceId: string, resourceTitle: string) => {
     setSelectedResource({ id: resourceId, title: resourceTitle });
     setModalOpen(true);
+  };
+
+  const handleBuyClick = async (resourceId: string) => {
+    setBuyingResourceId(resourceId);
+    try {
+      const res = await fetch("/api/stripe/checkout-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ resourceId }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || "Unable to start checkout. Please try again.");
+        return;
+      }
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    } catch (err) {
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setBuyingResourceId(null);
+    }
   };
 
   return (
@@ -333,6 +386,70 @@ export default function Resources() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Premium Resources Section */}
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <p className="text-sm font-medium tracking-[0.2em] text-background/50 mb-6">
+              PREMIUM RESOURCES
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-background mb-4">
+              Paid Downloads
+            </h2>
+            <p className="text-lg text-background/70 leading-relaxed max-w-2xl">
+              In-depth tools and frameworks for GRC professionals who want to lead in the AI era. PDF delivered to your inbox immediately after purchase.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {paidDownloadables.map((item, index) => {
+              const IconComponent = item.icon;
+              const isBuying = buyingResourceId === item.id;
+
+              return (
+                <div key={item.id} className="bg-background/10 p-8 flex flex-col" data-testid={`card-paid-resource-${index}`}>
+                  <div className="flex items-start gap-4 mb-6 flex-1">
+                    <div className="bg-background text-foreground p-3 flex-shrink-0">
+                      <IconComponent className="w-6 h-6" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-2 flex-wrap">
+                        <h3 className="text-xl font-bold text-background leading-tight">{item.title}</h3>
+                        <span className="text-sm font-bold text-background bg-background/20 px-3 py-1" data-testid={`text-price-${item.id}`}>{item.price}</span>
+                      </div>
+                      <p className="text-sm text-background/60 mb-3">{item.subtitle}</p>
+                      <p className="text-background/70 text-sm leading-relaxed">{item.description}</p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleBuyClick(item.id)}
+                    disabled={isBuying}
+                    className="flex items-center justify-center gap-2 w-full bg-background text-foreground font-medium py-3 px-6 transition-opacity hover-elevate disabled:opacity-60"
+                    data-testid={`button-buy-${item.id}`}
+                  >
+                    {isBuying ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Redirecting...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingCart className="w-4 h-4" />
+                        <span>Buy — {item.price}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-8 text-center text-background/50 text-sm">
+            Secure payment via Stripe. PDF delivered by email within minutes of purchase.
+          </p>
         </div>
       </section>
 
