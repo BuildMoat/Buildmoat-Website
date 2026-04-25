@@ -2516,7 +2516,7 @@ Founder, BuildMoat`,
       return res.json({ url: session.url });
     } catch (err: any) {
       console.error("Stripe checkout session error:", err.message);
-      if (err.message?.includes("STRIPE_SECRET_KEY")) {
+      if (err.message?.includes("STRIPE_SECRET_KEY_PROD")) {
         return res.status(503).json({ error: "Payment system not yet configured. Please contact us directly." });
       }
       return res.status(500).json({ error: "Failed to create checkout session" });
