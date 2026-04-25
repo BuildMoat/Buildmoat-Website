@@ -61,7 +61,7 @@ const firmSizes = [
 ];
 
 export default function Platform() {
-  const [formData, setFormData] = useState({ name: "", firm: "", size: "", pain: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", firm: "", size: "", pain: "" });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -224,6 +224,19 @@ export default function Platform() {
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full border border-border rounded-md px-4 py-2.5 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-foreground/20"
                   data-testid="input-assessment-name"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2" htmlFor="email">Your email</label>
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  placeholder="jane@acmecapital.com"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full border border-border rounded-md px-4 py-2.5 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-foreground/20"
+                  data-testid="input-assessment-email"
                 />
               </div>
               <div>

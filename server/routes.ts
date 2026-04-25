@@ -958,8 +958,8 @@ hello@buildmoat.co.uk
   // Platform inquiry form — sends form data to hello@buildmoat.co.uk
   app.post("/api/platform-inquiry", async (req, res) => {
     try {
-      const { name, firm, size, pain } = req.body;
-      if (!name || !firm || !size || !pain) {
+      const { name, email, firm, size, pain } = req.body;
+      if (!name || !email || !firm || !size || !pain) {
         return res.status(400).json({ error: "All fields are required." });
       }
 
@@ -968,11 +968,13 @@ hello@buildmoat.co.uk
       const emailContent = {
         to: "hello@buildmoat.co.uk",
         from: fromEmail,
+        replyTo: email,
         subject: `[Platform Inquiry] ${name} — ${firm}`,
         text: `
 New SM&CR assessment enquiry from the Platform page:
 
 Name: ${name}
+Email: ${email}
 Firm: ${firm}
 Firm size: ${size}
 Primary pain point: ${pain}
@@ -982,6 +984,7 @@ Primary pain point: ${pain}
   <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Platform Enquiry</h2>
   <div style="margin: 20px 0;">
     <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+    <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
     <p><strong>Firm:</strong> ${escapeHtml(firm)}</p>
     <p><strong>Firm size:</strong> ${escapeHtml(size)}</p>
     <p><strong>Primary pain point:</strong> ${escapeHtml(pain)}</p>
