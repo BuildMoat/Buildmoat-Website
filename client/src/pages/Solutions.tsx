@@ -9,6 +9,7 @@ const tabs = [
   { id: "reg-change", label: "Regulatory Change" },
   { id: "sar", label: "SAR Operations" },
   { id: "smcr", label: "SM&CR Evidence" },
+  { id: "kyc-aml", label: "KYC / AML" },
 ];
 
 const tabContent: Record<string, {
@@ -67,6 +68,23 @@ const tabContent: Record<string, {
       "FCA audit response assembled in hours, not weeks",
     ],
     result: "100% evidence completeness across SM&CR obligations in pilots.",
+    cta: "See how it works",
+  },
+  "kyc-aml": {
+    tagline: "From periodic reviews and false-positive floods to perpetual, real-time risk intelligence.",
+    before: [
+      "Manual KYC takes up to 14 days — analysts request, authenticate, and cross-reference documents across multiple databases before sign-off",
+      "Legacy rule-based systems produce a 95–99% false positive rate — hundreds of dead-end alerts overwhelm teams and crowd out genuine risk signals daily",
+      "KYC reviews at fixed 1, 3, or 5-year intervals leave dangerous gaps where PEP status or sanctions designations go undetected between cycles",
+      "Up to 15% of bank headcount dedicated to KYC/AML — analysts spend most time chasing data and clearing low-level alerts rather than investigating real financial crime",
+    ],
+    after: [
+      "AI agents validate documents, confirm identity, and assess risk in seconds — reducing verification to ~1 minute with a 99% forgery detection rate",
+      "AI agents cut alert volume by 94% and resolve 83% of L1/L2 alerts instantly by screening against sanctions lists, adverse media, and PEP databases",
+      "Perpetual KYC monitors customer risk profiles in real time — detecting PEP designations, ownership changes, and risk triggers as they happen, not years later",
+      "AI agents compile consolidated KYC files with full audit trails and draft SAR narratives in seconds — freeing analysts for strategic risk analysis and complex investigations",
+    ],
+    result: "94% reduction in AML alert volume. KYC cycle cut from 14 days to minutes.",
     cta: "See how it works",
   },
 };
