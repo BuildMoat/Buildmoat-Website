@@ -141,11 +141,11 @@ const PAID_RESOURCES: Record<string, {
   "grc-career-playbook": {
     title: "AI-Proof Your GRC Career Playbook",
     subtitle: "Your 12-Month Plan to Close the AI Gap",
-    displayPrice: "£39",
-    pricePence: 3900,
+    displayPrice: "£29",
+    pricePence: 2900,
     currency: "gbp",
-    stripePriceId: "price_1TQ4lpK9tUD9PbV8bZCKjnWE",
-    filename: "BuildMoat_GRC_Career_Playbook.pdf",
+    stripePriceId: "price_1TQEQ3K9tUD9PbV8pXlWmeZ9",
+    filename: "BuildMoat-AI-Proof-Your-GRC-Career-Playbook_1777154807674.pdf",
   },
   "ai-literacy-toolkit": {
     title: "AI Literacy Toolkit",
@@ -898,7 +898,7 @@ Hi ${name},
 Thank you for reaching out to Build Moat. We've received your message and will get back to you within 24 hours.
 
 In the meantime, feel free to explore our resources:
-- Take the AI Defensibility Assessment: https://buildmoat.co.uk/assessment
+- Take the AI Defensibility Assessment: https://buildmoat.co.uk/self-assessment
 - Subscribe to The BuildMoat Newsletter: https://buildmoat.beehiiv.com
 
 Best regards,
@@ -920,7 +920,7 @@ hello@buildmoat.co.uk
   
   <p>In the meantime, feel free to explore our resources:</p>
   <ul>
-    <li><a href="https://buildmoat.co.uk/assessment" style="color: #000;">Take the AI Defensibility Assessment</a></li>
+    <li><a href="https://buildmoat.co.uk/self-assessment" style="color: #000;">Take the AI Defensibility Assessment</a></li>
     <li><a href="https://buildmoat.beehiiv.com" style="color: #000;">Subscribe to The BuildMoat Newsletter</a></li>
   </ul>
   
@@ -2881,7 +2881,7 @@ Founder, BuildMoat`,
           to: email,
           from: { email: fromEmail, name: "BuildMoat" },
           subject,
-          text: `Your AI Readiness Score: ${totalScore}/100 (${tier}). View your full results at buildmoat.co.uk/assessment.`,
+          text: `Your AI Readiness Score: ${totalScore}/100 (${tier}). View your full results at buildmoat.co.uk/self-assessment.`,
           html,
         });
 

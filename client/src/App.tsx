@@ -74,6 +74,7 @@ function Router() {
       <Route path="/ai-skills-mapper" component={AISkillsMapper} />
       <Route path="/admin/inbox" component={AdminInbox} />
       <Route path="/assessment" component={Assessment} />
+      <Route path="/self-assessment" component={Assessment} />
       <Route path="/resources/success" component={PurchaseSuccess} />
       <Route path="/resources/products/:id" component={ProductPage} />
       <Route component={NotFound} />

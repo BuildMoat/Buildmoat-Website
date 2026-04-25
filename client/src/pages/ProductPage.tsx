@@ -91,7 +91,8 @@ const products: Record<string, Product> = {
     id: "grc-career-playbook",
     title: "AI-Proof Your GRC Career Playbook",
     subtitle: "Your 12-Month Plan to Close the AI Gap",
-    price: "£39",
+    price: "£29",
+    originalPrice: "£49",
     eyebrow: "PREMIUM RESOURCE",
     tagline: "The structured plan for GRC professionals who don't want to be left behind.",
     description:

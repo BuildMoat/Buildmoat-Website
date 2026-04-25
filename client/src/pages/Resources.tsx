@@ -106,7 +106,8 @@ const paidDownloadables = [
     title: "AI-Proof Your GRC Career Playbook",
     subtitle: "Your 12-Month Plan to Close the AI Gap",
     description: "The structured 12-month plan and practical tools to close your AI gaps and move into the AI-Ready tier. Frameworks, templates, and a career positioning strategy.",
-    price: "£39",
+    price: "£29",
+    originalPrice: "£49",
     icon: BookOpen,
   },
   {
