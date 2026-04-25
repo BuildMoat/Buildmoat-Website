@@ -3,8 +3,9 @@ import { useParams, Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, ShoppingCart, Loader2, Check, Brain, BookOpen, TrendingUp, FileText, Users, Target, Zap, Shield, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, ShoppingCart, Loader2, Check, Brain, BookOpen, TrendingUp, FileText, Users, Target, Zap, Shield, Clock, Bell } from "lucide-react";
 import NotFound from "@/pages/not-found";
+import WaitlistModal from "@/components/WaitlistModal";
 
 interface ProductSection {
   heading: string;
@@ -17,6 +18,7 @@ interface Product {
   subtitle: string;
   price: string;
   originalPrice?: string;
+  comingSoon?: boolean;
   eyebrow: string;
   tagline: string;
   description: string;
@@ -229,14 +231,16 @@ const products: Record<string, Product> = {
       "Confidence in board-level and regulatory conversations about AI risk",
       "The positioning to compete for Director and above roles in AI-era financial services",
     ],
-    format: "PDF, immediate download after purchase",
+    format: "Self-paced online course",
     length: "Approx. 200 pages with templates, frameworks, and worksheets",
+    comingSoon: true,
   },
 };
 
 export default function ProductPage() {
   const { id } = useParams<{ id: string }>();
   const [isBuying, setIsBuying] = useState(false);
+  const [waitlistOpen, setWaitlistOpen] = useState(false);
 
   const product = id ? products[id] : null;
 
@@ -273,6 +277,13 @@ export default function ProductPage() {
     <div className="min-h-screen bg-background">
       <Navigation />
 
+      <WaitlistModal
+        open={waitlistOpen}
+        onOpenChange={setWaitlistOpen}
+        productTitle={product.title}
+        productId={product.id}
+      />
+
       {/* Hero */}
       <section className="bg-foreground text-background pt-32 pb-20 px-8 md:px-16 lg:px-20">
         <div className="max-w-5xl mx-auto">
@@ -307,17 +318,26 @@ export default function ProductPage() {
                   <div className="bg-background text-foreground p-3">
                     <IconComponent className="w-6 h-6" />
                   </div>
-                  <div className="flex flex-col" data-testid="text-product-price">
-                    {product.originalPrice && (
-                      <span className="text-sm text-background/40 line-through">{product.originalPrice}</span>
-                    )}
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-3xl font-bold text-background">{product.price}</span>
-                      {product.originalPrice && (
-                        <span className="text-xs font-semibold bg-background text-foreground px-2 py-0.5 uppercase tracking-wide">Sale</span>
-                      )}
+                  {product.comingSoon ? (
+                    <div className="flex flex-col" data-testid="text-product-price">
+                      <span className="text-sm font-semibold bg-background/20 text-background px-2 py-0.5 uppercase tracking-wide inline-flex items-center gap-1 self-start mb-1">
+                        <Clock className="w-3 h-3" /> Coming Soon
+                      </span>
+                      <span className="text-2xl font-bold text-background">{product.price}</span>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="flex flex-col" data-testid="text-product-price">
+                      {product.originalPrice && (
+                        <span className="text-sm text-background/40 line-through">{product.originalPrice}</span>
+                      )}
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-3xl font-bold text-background">{product.price}</span>
+                        {product.originalPrice && (
+                          <span className="text-xs font-semibold bg-background text-foreground px-2 py-0.5 uppercase tracking-wide">Sale</span>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-2 mb-6">
@@ -331,25 +351,41 @@ export default function ProductPage() {
                   </div>
                 </div>
 
-                <button
-                  onClick={handleBuy}
-                  disabled={isBuying}
-                  className="flex items-center justify-center gap-2 w-full bg-background text-foreground font-semibold py-4 px-6 transition-opacity hover-elevate disabled:opacity-60 mb-3"
-                  data-testid="button-buy-hero"
-                >
-                  {isBuying ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Redirecting...</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingCart className="w-4 h-4" />
-                      <span>Buy for {product.price}</span>
-                    </>
-                  )}
-                </button>
-                <p className="text-xs text-background/40 text-center">Secure payment via Stripe</p>
+                {product.comingSoon ? (
+                  <>
+                    <button
+                      onClick={() => setWaitlistOpen(true)}
+                      className="flex items-center justify-center gap-2 w-full bg-background text-foreground font-semibold py-4 px-6 transition-opacity hover-elevate mb-3"
+                      data-testid="button-buy-hero"
+                    >
+                      <Bell className="w-4 h-4" />
+                      <span>Join Waiting List</span>
+                    </button>
+                    <p className="text-xs text-background/40 text-center">Be first to know when it launches</p>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={handleBuy}
+                      disabled={isBuying}
+                      className="flex items-center justify-center gap-2 w-full bg-background text-foreground font-semibold py-4 px-6 transition-opacity hover-elevate disabled:opacity-60 mb-3"
+                      data-testid="button-buy-hero"
+                    >
+                      {isBuying ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Redirecting...</span>
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingCart className="w-4 h-4" />
+                          <span>Buy for {product.price}</span>
+                        </>
+                      )}
+                    </button>
+                    <p className="text-xs text-background/40 text-center">Secure payment via Stripe</p>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -441,32 +477,51 @@ export default function ProductPage() {
           <h2 className="text-4xl md:text-5xl font-bold mb-6">{product.title}</h2>
           <p className="text-xl text-background/70 mb-10">{product.subtitle}</p>
 
-          {product.originalPrice && (
+          {!product.comingSoon && product.originalPrice && (
             <div className="flex items-center justify-center gap-3 mb-4">
               <span className="text-background/40 line-through text-lg">{product.originalPrice}</span>
               <span className="text-background text-2xl font-bold">{product.price}</span>
               <span className="text-xs font-semibold bg-background text-foreground px-2 py-0.5 uppercase tracking-wide">Sale</span>
             </div>
           )}
+          {product.comingSoon && (
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <span className="text-xs font-semibold bg-background/20 text-background px-3 py-1 uppercase tracking-wide inline-flex items-center gap-1">
+                <Clock className="w-3 h-3" /> Coming Soon
+              </span>
+              <span className="text-background text-xl font-bold">{product.price} when launched</span>
+            </div>
+          )}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap">
-            <button
-              onClick={handleBuy}
-              disabled={isBuying}
-              className="flex items-center justify-center gap-2 bg-background text-foreground font-semibold py-4 px-10 transition-opacity hover-elevate disabled:opacity-60"
-              data-testid="button-buy-bottom"
-            >
-              {isBuying ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Redirecting...</span>
-                </>
-              ) : (
-                <>
-                  <ShoppingCart className="w-4 h-4" />
-                  <span>Buy for {product.price}</span>
-                </>
-              )}
-            </button>
+            {product.comingSoon ? (
+              <button
+                onClick={() => setWaitlistOpen(true)}
+                className="flex items-center justify-center gap-2 bg-background text-foreground font-semibold py-4 px-10 transition-opacity hover-elevate"
+                data-testid="button-buy-bottom"
+              >
+                <Bell className="w-4 h-4" />
+                <span>Join Waiting List</span>
+              </button>
+            ) : (
+              <button
+                onClick={handleBuy}
+                disabled={isBuying}
+                className="flex items-center justify-center gap-2 bg-background text-foreground font-semibold py-4 px-10 transition-opacity hover-elevate disabled:opacity-60"
+                data-testid="button-buy-bottom"
+              >
+                {isBuying ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Redirecting...</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart className="w-4 h-4" />
+                    <span>Buy for {product.price}</span>
+                  </>
+                )}
+              </button>
+            )}
             <Link
               href="/resources"
               className="flex items-center gap-2 text-background/60 hover:text-background transition-colors font-medium"

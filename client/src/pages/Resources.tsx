@@ -3,8 +3,9 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap, Scale, BookOpen, Briefcase, Search } from "lucide-react";
+import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap, Scale, BookOpen, Briefcase, Search, Clock } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
+import WaitlistModal from "@/components/WaitlistModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 const resources = [
@@ -143,6 +144,7 @@ const paidDownloadables = [
     description: "Comprehensive course for GRC professionals who want to lead AI governance, build market authority, and position themselves for the roles that are emerging in AI-era financial services.",
     price: "£299",
     icon: TrendingUp,
+    comingSoon: true,
   },
 ];
 
@@ -187,10 +189,17 @@ const personaGuides = [
 export default function Resources() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedResource, setSelectedResource] = useState<{ id: string; title: string } | null>(null);
+  const [waitlistOpen, setWaitlistOpen] = useState(false);
+  const [waitlistProduct, setWaitlistProduct] = useState<{ id: string; title: string } | null>(null);
 
   const handleDownloadClick = (resourceId: string, resourceTitle: string) => {
     setSelectedResource({ id: resourceId, title: resourceTitle });
     setModalOpen(true);
+  };
+
+  const handleWaitlistClick = (productId: string, productTitle: string) => {
+    setWaitlistProduct({ id: productId, title: productTitle });
+    setWaitlistOpen(true);
   };
 
   return (
@@ -202,6 +211,13 @@ export default function Resources() {
         onClose={() => setModalOpen(false)}
         resourceTitle={selectedResource?.title || ""}
         resourceId={selectedResource?.id || ""}
+      />
+
+      <WaitlistModal
+        open={waitlistOpen}
+        onOpenChange={setWaitlistOpen}
+        productTitle={waitlistProduct?.title || ""}
+        productId={waitlistProduct?.id || ""}
       />
       
       {/* Hero Section */}
@@ -384,6 +400,36 @@ export default function Resources() {
           <div className="grid md:grid-cols-3 gap-8">
             {paidDownloadables.map((item, index) => {
               const IconComponent = item.icon;
+
+              if (item.comingSoon) {
+                return (
+                  <div key={item.id} className="bg-background/10 p-8 flex flex-col h-full opacity-90" data-testid={`card-paid-resource-${index}`}>
+                    <div className="flex items-start gap-4 mb-6 flex-1">
+                      <div className="bg-background/40 text-foreground p-3 flex-shrink-0">
+                        <IconComponent className="w-6 h-6" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2 flex-wrap">
+                          <h3 className="text-xl font-bold text-background leading-tight">{item.title}</h3>
+                          <span className="flex items-center gap-1 text-xs font-semibold text-background bg-background/20 px-2 py-1 uppercase tracking-wide">
+                            <Clock className="w-3 h-3" /> Coming Soon
+                          </span>
+                        </div>
+                        <p className="text-sm text-background/60 mb-3">{item.subtitle}</p>
+                        <p className="text-background/60 text-sm leading-relaxed">{item.description}</p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => handleWaitlistClick(item.id, item.title)}
+                      className="flex items-center gap-2 font-medium text-background hover:text-background/70 transition-colors text-left"
+                      data-testid={`button-waitlist-${item.id}`}
+                    >
+                      <span>Join Waiting List</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                );
+              }
 
               return (
                 <Link key={item.id} href={`/resources/products/${item.id}`} data-testid={`link-paid-resource-${index}`}>

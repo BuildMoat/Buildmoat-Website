@@ -2066,12 +2066,18 @@ Style the HTML with:
         console.error("Google Sheets append failed:", err);
       });
 
+      // Subscribe to Beehiiv newsletter (non-blocking)
+      subscribeToNewsletter(email, source).catch(err => {
+        console.error("Beehiiv subscription failed:", err);
+      });
+
       // Send confirmation email via SendGrid
       try {
         const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
         
         const isPilot = source.includes("30-day-pilot");
         const isSprint = source.includes("ai-adoption-sprint");
+        const isCourse = source.includes("grc-career-course");
         
         // Pilot-specific email content
         const pilotConfirmationEmail = {
@@ -2266,9 +2272,76 @@ Founder, BuildMoat`,
           `.trim()
         };
 
+        // Course-specific confirmation email
+        const courseGreeting = name ? `Hi ${escapeHtml(name)},` : "Hi,";
+        const courseConfirmationEmail = {
+          to: email,
+          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          subject: "You're on the Waiting List - AI-Proof Your GRC Career Course",
+          text: `${name ? `Hi ${name},` : "Hi,"}
+
+Thanks for joining the waiting list for the AI-Proof Your GRC Career Course.
+
+This is the comprehensive programme for experienced GRC professionals who want to move beyond AI literacy into genuine market authority - covering AI governance frameworks, the UK regulatory landscape, and how to build the kind of external credibility that creates real options in your career.
+
+You'll be among the first to know when the course opens for enrolment.
+
+In the meantime:
+- Subscribe to the MOAT Newsletter at buildmoat.beehiiv.com
+- Visit buildmoat.co.uk to learn more about our resources
+
+Speak soon.
+
+Emeka
+Founder, BuildMoat`,
+          html: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #0A1628; color: #E2E8F0;">
+  <div style="border-bottom: 2px solid #C9A227; padding-bottom: 15px; margin-bottom: 25px;">
+    <span style="font-size: 24px; color: #F8F6F1;">Build<span style="color: #C9A227;">Moat</span></span>
+  </div>
+
+  <h1 style="color: #F8F6F1; font-size: 28px; margin-bottom: 20px;">
+    You're on the Waiting List
+  </h1>
+
+  <p style="font-size: 16px; line-height: 1.6; color: #E2E8F0;">${courseGreeting}</p>
+
+  <p style="font-size: 16px; line-height: 1.6; color: #E2E8F0;">
+    Thanks for joining the waiting list for the <strong style="color: #C9A227;">AI-Proof Your GRC Career Course</strong>.
+  </p>
+
+  <p style="font-size: 16px; line-height: 1.6; color: #9CA3AF;">
+    This is the comprehensive programme for experienced GRC professionals who want to move beyond AI literacy into genuine market authority — covering AI governance frameworks, the UK regulatory landscape, and how to build the credibility that creates real options in your career.
+  </p>
+
+  <p style="font-size: 16px; line-height: 1.6; color: #E2E8F0;">
+    You'll be among the first to know when the course opens for enrolment.
+  </p>
+
+  <h3 style="color: #C9A227; margin-top: 30px;">In the meantime:</h3>
+  <ul style="font-size: 15px; line-height: 1.8; color: #E2E8F0;">
+    <li>Subscribe to <a href="https://buildmoat.beehiiv.com" style="color: #C9A227; font-weight: bold;">the MOAT Newsletter</a></li>
+    <li>Visit <a href="https://buildmoat.co.uk" style="color: #C9A227; font-weight: bold;">buildmoat.co.uk</a> to explore our other resources</li>
+  </ul>
+
+  <p style="font-size: 16px; line-height: 1.6; margin-top: 30px; color: #E2E8F0;">
+    Speak soon.
+  </p>
+
+  <hr style="margin: 40px 0; border: none; border-top: 1px solid #1A2F4A;">
+
+  <p style="color: #9CA3AF; font-size: 14px;">
+    <strong style="color: #F8F6F1;">Emeka</strong><br>
+    Founder, BuildMoat<br>
+    <a href="https://buildmoat.co.uk" style="color: #C9A227;">buildmoat.co.uk</a>
+  </p>
+</div>
+          `.trim()
+        };
+
         // Determine email type label for notification
-        const emailTypeLabel = isSprint ? "AI Adoption Sprint" : (isPilot ? "30-Day Pilot" : "Workshop");
-        const emailSubjectPrefix = isSprint ? "[AI Sprint]" : (isPilot ? "[30-Day Pilot]" : "[Workshop Waitlist]");
+        const emailTypeLabel = isCourse ? "GRC Career Course Waitlist" : (isSprint ? "AI Adoption Sprint" : (isPilot ? "30-Day Pilot" : "Workshop"));
+        const emailSubjectPrefix = isCourse ? "[Course Waitlist]" : (isSprint ? "[AI Sprint]" : (isPilot ? "[30-Day Pilot]" : "[Workshop Waitlist]"));
 
         // Notification email to admin
         const adminNotificationEmail = {
@@ -2289,7 +2362,7 @@ Founder, BuildMoat`,
         };
 
         // Select the right confirmation email based on source
-        const confirmationEmail = isSprint ? sprintConfirmationEmail : (isPilot ? pilotConfirmationEmail : workshopConfirmationEmail);
+        const confirmationEmail = isCourse ? courseConfirmationEmail : (isSprint ? sprintConfirmationEmail : (isPilot ? pilotConfirmationEmail : workshopConfirmationEmail));
         
         // Send both confirmation and admin notification
         await sgMail.send([confirmationEmail, adminNotificationEmail]);
