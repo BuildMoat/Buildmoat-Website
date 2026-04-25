@@ -2433,6 +2433,10 @@ Founder, BuildMoat`,
     }
   });
 
+  // In-memory set of processed Stripe event IDs to prevent duplicate delivery on replay.
+  // Resets on server restart (acceptable for a low-volume paid-resource flow).
+  const processedStripeEventIds = new Set<string>();
+
   // Stripe: webhook — fires after successful payment
   // Sends PDF by email + subscribes buyer to Beehiiv
   app.post("/api/stripe/webhook", async (req, res) => {
@@ -2468,8 +2472,22 @@ Founder, BuildMoat`,
 
     if (event.type !== "checkout.session.completed") return;
 
+    // Idempotency guard: skip if we've already processed this Stripe event
+    if (processedStripeEventIds.has(event.id)) {
+      console.log(`Stripe webhook: duplicate event ${event.id} — skipping`);
+      return;
+    }
+    processedStripeEventIds.add(event.id);
+
     (async () => {
       const session = event.data.object as Stripe.Checkout.Session;
+
+      // Only process fully paid sessions
+      if (session.payment_status !== "paid") {
+        console.log(`Stripe webhook: session ${session.id} has payment_status="${session.payment_status}" — skipping delivery`);
+        return;
+      }
+
       const email = session.customer_details?.email;
       const customerName = session.customer_details?.name || "";
       const resourceId = session.metadata?.resourceId;
