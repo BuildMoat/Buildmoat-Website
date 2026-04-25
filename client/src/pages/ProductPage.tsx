@@ -34,9 +34,9 @@ const products: Record<string, Product> = {
     subtitle: "Essential AI Knowledge for GRC Professionals in UK Financial Services",
     price: "£19",
     eyebrow: "PREMIUM RESOURCE",
-    tagline: "Move from AI-unaware to AI-literate — and stay there.",
+    tagline: "Move from AI-unaware to AI-literate, and stay there.",
     description:
-      "You're being asked to govern, audit, and advise on AI systems. That's difficult if you're still unsure how they actually work. This toolkit gives you the foundational knowledge you need — explained in the language of compliance and risk, not computer science.",
+      "You're being asked to govern, audit, and advise on AI systems. That's difficult if you're still unsure how they actually work. This toolkit gives you the foundational knowledge you need, explained in the language of compliance and risk, not computer science.",
     icon: Brain,
     audience: [
       "Compliance officers reviewing AI-related policies for the first time",
@@ -47,16 +47,16 @@ const products: Record<string, Product> = {
     ],
     whatsInside: [
       {
-        heading: "Module 1 — How LLMs Actually Work",
+        heading: "Module 1: How LLMs Actually Work",
         items: [
           "Plain-English explanation of large language models",
-          "Why AI systems hallucinate — and what that means for your firm",
+          "Why AI systems hallucinate, and what that means for your firm",
           "The difference between deterministic and probabilistic systems",
           "Why you cannot test AI the same way you test traditional software",
         ],
       },
       {
-        heading: "Module 2 — Prompt Engineering for GRC",
+        heading: "Module 2: Prompt Engineering for GRC",
         items: [
           "How to write prompts that produce reliable, auditable outputs",
           "Common prompt failure modes and how to catch them",
@@ -65,7 +65,7 @@ const products: Record<string, Product> = {
         ],
       },
       {
-        heading: "Module 3 — AI Risk in a Regulatory Context",
+        heading: "Module 3: AI Risk in a Regulatory Context",
         items: [
           "The FCA and PRA's current position on AI governance",
           "Consumer Duty implications of AI-driven decisions",
@@ -74,7 +74,7 @@ const products: Record<string, Product> = {
         ],
       },
       {
-        heading: "Module 4 — Your 90-Day AI Literacy Plan",
+        heading: "Module 4: Your 90-Day AI Literacy Plan",
         items: [
           "Self-assessment: where you sit on the AI literacy spectrum today",
           "A prioritised reading and learning list by role",
@@ -84,13 +84,13 @@ const products: Record<string, Product> = {
       },
     ],
     outcomes: [
-      "Understand what AI systems are doing under the hood — without needing a technical background",
+      "Understand what AI systems are doing under the hood, without needing a technical background",
       "Speak confidently in AI governance committees and regulatory conversations",
       "Identify the right questions to ask when reviewing AI vendor proposals",
       "Know where hallucination risk creates compliance exposure",
       "Build a personal AI literacy plan that fits your role and time",
     ],
-    format: "PDF — immediate download after purchase",
+    format: "PDF, immediate download after purchase",
     length: "Approx. 60 pages",
   },
 
@@ -102,7 +102,7 @@ const products: Record<string, Product> = {
     eyebrow: "PREMIUM RESOURCE",
     tagline: "The structured plan for GRC professionals who don't want to be left behind.",
     description:
-      "The AI gap in GRC is widening fast. Professionals who close it in the next 12 months will define the next generation of senior roles. Those who don't will spend the next decade defending why they didn't. This playbook is a concrete, week-by-week plan for closing that gap — built around your current role, not a generic career guide.",
+      "The AI gap in GRC is widening fast. Professionals who close it in the next 12 months will define the next generation of senior roles. Those who don't will spend the next decade defending why they didn't. This playbook is a concrete, week-by-week plan for closing that gap, built around your current role, not a generic career guide.",
     icon: BookOpen,
     audience: [
       "Mid-senior GRC professionals who know AI is changing their field but aren't sure where to start",
@@ -112,16 +112,16 @@ const products: Record<string, Product> = {
     ],
     whatsInside: [
       {
-        heading: "Part 1 — Where You Are Now",
+        heading: "Part 1: Where You Are Now",
         items: [
           "The AI Readiness Spectrum for GRC professionals",
           "Self-assessment: your current AI knowledge, exposure, and positioning",
           "The four roles that are emerging in AI-era financial services compliance",
-          "What the AI-Ready tier actually looks like — with real role examples",
+          "What the AI-Ready tier actually looks like, with real role examples",
         ],
       },
       {
-        heading: "Part 2 — The 12-Month Plan",
+        heading: "Part 2: The 12-Month Plan",
         items: [
           "Months 1–3: Build the foundation (literacy, vocabulary, internal visibility)",
           "Months 4–6: Develop the skills (governance frameworks, vendor assessment, evidence creation)",
@@ -130,21 +130,21 @@ const products: Record<string, Product> = {
         ],
       },
       {
-        heading: "Part 3 — Tools and Templates",
+        heading: "Part 3: Tools and Templates",
         items: [
-          "AI Skills Gap tracker — map your current state against role requirements",
-          "Portfolio project ideas — AI governance work you can do inside your current firm",
-          "LinkedIn positioning guide — how to signal AI expertise without overclaiming",
-          "Learning resource library — curated by role and time commitment",
-          "Monthly review template — keep the plan live and adjusted to real progress",
+          "AI Skills Gap tracker, map your current state against role requirements",
+          "Portfolio project ideas, AI governance work you can do inside your current firm",
+          "LinkedIn positioning guide, how to signal AI expertise without overclaiming",
+          "Learning resource library, curated by role and time commitment",
+          "Monthly review template, keep the plan live and adjusted to real progress",
         ],
       },
       {
-        heading: "Part 4 — The Career Positioning Strategy",
+        heading: "Part 4: The Career Positioning Strategy",
         items: [
           "How to make your AI work visible to senior leadership",
           "Building credibility with technical teams when you're not technical",
-          "The credentials worth pursuing — and the ones that won't move the needle",
+          "The credentials worth pursuing, and the ones that won't move the needle",
           "How to use regulatory change as a career opportunity",
         ],
       },
@@ -154,9 +154,9 @@ const products: Record<string, Product> = {
       "A skills gap assessment tied to real AI governance roles",
       "A portfolio of work that demonstrates AI expertise to future employers",
       "A positioning strategy that works on LinkedIn, in job applications, and in interviews",
-      "Confidence that you're moving toward the right roles — not just staying busy",
+      "Confidence that you're moving toward the right roles, not just staying busy",
     ],
-    format: "PDF — immediate download after purchase",
+    format: "PDF, immediate download after purchase",
     length: "Approx. 90 pages with embedded worksheets",
   },
 
@@ -166,7 +166,7 @@ const products: Record<string, Product> = {
     subtitle: "Formalise Your AI Expertise and Build Market Authority",
     price: "£299",
     eyebrow: "PREMIUM COURSE",
-    tagline: "For GRC professionals who want to lead in the AI era — not just survive it.",
+    tagline: "For GRC professionals who want to lead in the AI era, not just survive it.",
     description:
       "This is the comprehensive programme for experienced GRC professionals who want to move beyond literacy into genuine market authority. It covers AI governance frameworks, the regulatory landscape, senior-level positioning, and how to build the kind of external credibility that creates options: better roles, advisory work, speaking opportunities, and consulting mandates.",
     icon: TrendingUp,
@@ -179,17 +179,17 @@ const products: Record<string, Product> = {
     ],
     whatsInside: [
       {
-        heading: "Part 1 — The AI Governance Landscape",
+        heading: "Part 1: The AI Governance Landscape",
         items: [
           "The current UK regulatory position on AI: FCA, PRA, ICO, and the emerging AI Act alignment",
-          "How global AI regulation compares — and why the UK divergence matters for your firm",
+          "How global AI regulation compares, and why the UK divergence matters for your firm",
           "The model risk management framework and how it applies to LLMs",
           "Building an AI governance function from scratch: structure, mandate, and reporting lines",
-          "What good AI governance looks like at board level — and how to get there",
+          "What good AI governance looks like at board level, and how to get there",
         ],
       },
       {
-        heading: "Part 2 — Technical Depth for Non-Technical Leaders",
+        heading: "Part 2: Technical Depth for Non-Technical Leaders",
         items: [
           "LLM architecture for governance professionals: what you need to know and what you don't",
           "Bias, fairness, and proxy discrimination in AI-driven decisions",
@@ -199,7 +199,7 @@ const products: Record<string, Product> = {
         ],
       },
       {
-        heading: "Part 3 — Building Your AI Governance Practice",
+        heading: "Part 3: Building Your AI Governance Practice",
         items: [
           "How to lead an AI governance programme without a technical background",
           "Designing an AI risk register that holds up to regulatory scrutiny",
@@ -209,17 +209,17 @@ const products: Record<string, Product> = {
         ],
       },
       {
-        heading: "Part 4 — Market Authority and Career Strategy",
+        heading: "Part 4: Market Authority and Career Strategy",
         items: [
           "How to build external credibility as an AI governance leader",
-          "Speaking, writing, and thought leadership — a practical framework for busy professionals",
+          "Speaking, writing, and thought leadership, a practical framework for busy professionals",
           "Building a consulting practice around AI governance: clients, pricing, and positioning",
-          "The AI governance roles being created now — and how to position for them",
+          "The AI governance roles being created now, and how to position for them",
           "Personal brand strategy for senior GRC professionals in the AI era",
         ],
       },
       {
-        heading: "Part 5 — Tools, Templates, and Frameworks",
+        heading: "Part 5: Tools, Templates, and Frameworks",
         items: [
           "AI Governance Framework template (board-ready)",
           "AI Risk Register template with scoring methodology",
@@ -238,7 +238,7 @@ const products: Record<string, Product> = {
       "Confidence in board-level and regulatory conversations about AI risk",
       "The positioning to compete for Director and above roles in AI-era financial services",
     ],
-    format: "PDF — immediate download after purchase",
+    format: "PDF, immediate download after purchase",
     length: "Approx. 200 pages with templates, frameworks, and worksheets",
   },
 };
@@ -344,7 +344,7 @@ export default function ProductPage() {
                   ) : (
                     <>
                       <ShoppingCart className="w-4 h-4" />
-                      <span>Buy — {product.price}</span>
+                      <span>Buy for {product.price}</span>
                     </>
                   )}
                 </button>
@@ -455,7 +455,7 @@ export default function ProductPage() {
               ) : (
                 <>
                   <ShoppingCart className="w-4 h-4" />
-                  <span>Buy — {product.price}</span>
+                  <span>Buy for {product.price}</span>
                 </>
               )}
             </button>
