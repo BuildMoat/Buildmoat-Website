@@ -2392,11 +2392,16 @@ Founder, BuildMoat`,
   });
 
   // Stripe: create a checkout session for a paid resource
+  const checkoutSessionSchema = z.object({
+    resourceId: z.string().min(1, "resourceId is required"),
+  });
+
   app.post("/api/stripe/checkout-session", async (req, res) => {
-    const { resourceId } = req.body;
-    if (!resourceId) {
-      return res.status(400).json({ error: "resourceId is required" });
+    const parsed = checkoutSessionSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: parsed.error.errors[0]?.message ?? "Invalid request" });
     }
+    const { resourceId } = parsed.data;
 
     const resource = PAID_RESOURCES[resourceId];
     if (!resource) {
