@@ -2405,9 +2405,12 @@ Founder, BuildMoat`,
 
     try {
       const stripe = getStripeClient();
-      const host = req.headers.host || "localhost:5000";
-      const protocol = req.headers["x-forwarded-proto"] || "https";
-      const baseUrl = `${protocol}://${host}`;
+      const baseUrl = process.env.APP_BASE_URL ||
+        (() => {
+          const host = req.headers.host || "localhost:5000";
+          const protocol = req.headers["x-forwarded-proto"] || "https";
+          return `${protocol}://${host}`;
+        })();
 
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],
@@ -2507,10 +2510,22 @@ Founder, BuildMoat`,
                 disposition: "attachment",
               });
               pdfAttached = true;
+            } else {
+              console.error(
+                `[ALERT] PDF file not found for paid resource "${resourceId}" — file expected at: ${pdfPath}. ` +
+                `Customer ${email} will receive a manual follow-up email instead of immediate delivery. ` +
+                `Action required: add the PDF file to attached_assets/${resource.filename} and set filename in PAID_RESOURCES.`
+              );
             }
           } catch (fileErr) {
-            console.error("Could not read PDF for attachment:", fileErr);
+            console.error(`[ALERT] Could not read PDF for paid resource "${resourceId}":`, fileErr);
           }
+        } else {
+          console.warn(
+            `[OPERATIONAL] Paid resource "${resourceId}" has no filename set in PAID_RESOURCES. ` +
+            `Customer ${email} will receive a manual follow-up email. ` +
+            `Action required: create the PDF, place it in attached_assets/, and set filename in PAID_RESOURCES.`
+          );
         }
 
         const bodyText = pdfAttached
