@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap, Scale, BookOpen, Briefcase, Search, ShoppingCart, Loader2 } from "lucide-react";
+import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap, Scale, BookOpen, Briefcase, Search } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
@@ -186,34 +186,10 @@ const personaGuides = [
 export default function Resources() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedResource, setSelectedResource] = useState<{ id: string; title: string } | null>(null);
-  const [buyingResourceId, setBuyingResourceId] = useState<string | null>(null);
 
   const handleDownloadClick = (resourceId: string, resourceTitle: string) => {
     setSelectedResource({ id: resourceId, title: resourceTitle });
     setModalOpen(true);
-  };
-
-  const handleBuyClick = async (resourceId: string) => {
-    setBuyingResourceId(resourceId);
-    try {
-      const res = await fetch("/api/stripe/checkout-session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ resourceId }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        alert(data.error || "Unable to start checkout. Please try again.");
-        return;
-      }
-      if (data.url) {
-        window.location.href = data.url;
-      }
-    } catch (err) {
-      alert("Something went wrong. Please try again.");
-    } finally {
-      setBuyingResourceId(null);
-    }
   };
 
   return (
@@ -407,42 +383,29 @@ export default function Resources() {
           <div className="grid md:grid-cols-3 gap-8">
             {paidDownloadables.map((item, index) => {
               const IconComponent = item.icon;
-              const isBuying = buyingResourceId === item.id;
 
               return (
-                <div key={item.id} className="bg-background/10 p-8 flex flex-col" data-testid={`card-paid-resource-${index}`}>
-                  <div className="flex items-start gap-4 mb-6 flex-1">
-                    <div className="bg-background text-foreground p-3 flex-shrink-0">
-                      <IconComponent className="w-6 h-6" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2 flex-wrap">
-                        <h3 className="text-xl font-bold text-background leading-tight">{item.title}</h3>
-                        <span className="text-sm font-bold text-background bg-background/20 px-3 py-1" data-testid={`text-price-${item.id}`}>{item.price}</span>
+                <Link key={item.id} href={`/resources/products/${item.id}`} data-testid={`link-paid-resource-${index}`}>
+                  <div className="bg-background/10 p-8 flex flex-col h-full hover-elevate cursor-pointer" data-testid={`card-paid-resource-${index}`}>
+                    <div className="flex items-start gap-4 mb-6 flex-1">
+                      <div className="bg-background text-foreground p-3 flex-shrink-0">
+                        <IconComponent className="w-6 h-6" />
                       </div>
-                      <p className="text-sm text-background/60 mb-3">{item.subtitle}</p>
-                      <p className="text-background/70 text-sm leading-relaxed">{item.description}</p>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2 flex-wrap">
+                          <h3 className="text-xl font-bold text-background leading-tight">{item.title}</h3>
+                          <span className="text-sm font-bold text-background bg-background/20 px-3 py-1" data-testid={`text-price-${item.id}`}>{item.price}</span>
+                        </div>
+                        <p className="text-sm text-background/60 mb-3">{item.subtitle}</p>
+                        <p className="text-background/70 text-sm leading-relaxed">{item.description}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 font-medium text-background group">
+                      <span>View &amp; Buy</span>
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
-                  <button
-                    onClick={() => handleBuyClick(item.id)}
-                    disabled={isBuying}
-                    className="flex items-center justify-center gap-2 w-full bg-background text-foreground font-medium py-3 px-6 transition-opacity hover-elevate disabled:opacity-60"
-                    data-testid={`button-buy-${item.id}`}
-                  >
-                    {isBuying ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Redirecting...</span>
-                      </>
-                    ) : (
-                      <>
-                        <ShoppingCart className="w-4 h-4" />
-                        <span>Buy — {item.price}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
+                </Link>
               );
             })}
           </div>

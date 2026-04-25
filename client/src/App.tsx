@@ -27,6 +27,7 @@ import Platform from "@/pages/Platform";
 import Solutions from "@/pages/Solutions";
 import Assessment from "@/pages/Assessment";
 import PurchaseSuccess from "@/pages/PurchaseSuccess";
+import ProductPage from "@/pages/ProductPage";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
@@ -74,6 +75,7 @@ function Router() {
       <Route path="/admin/inbox" component={AdminInbox} />
       <Route path="/assessment" component={Assessment} />
       <Route path="/resources/success" component={PurchaseSuccess} />
+      <Route path="/resources/products/:id" component={ProductPage} />
       <Route component={NotFound} />
     </Switch>
   );
