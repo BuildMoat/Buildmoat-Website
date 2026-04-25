@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
 import { getUncachableSendGridClient } from "./sendgrid";
+import type { MailDataRequired } from "@sendgrid/helpers/classes/mail";
 import { getStripeClient } from "./stripe";
 import Stripe from "stripe";
 import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema } from "@shared/schema";
@@ -143,6 +144,8 @@ const PAID_RESOURCES: Record<string, {
   title: string;
   subtitle: string;
   displayPrice: string;
+  pricePence: number;
+  currency: string;
   stripePriceId: string;
   filename: string | null;
 }> = {
@@ -150,6 +153,8 @@ const PAID_RESOURCES: Record<string, {
     title: "AI-Proof Your GRC Career Course",
     subtitle: "Formalise Your AI Expertise and Build Market Authority",
     displayPrice: "£299",
+    pricePence: 29900,
+    currency: "gbp",
     stripePriceId: "price_1TQ4lmK9tUD9PbV85EPzwcvi",
     filename: null,
   },
@@ -157,6 +162,8 @@ const PAID_RESOURCES: Record<string, {
     title: "AI-Proof Your GRC Career Playbook",
     subtitle: "Your 12-Month Plan to Close the AI Gap",
     displayPrice: "£39",
+    pricePence: 3900,
+    currency: "gbp",
     stripePriceId: "price_1TQ4lpK9tUD9PbV8bZCKjnWE",
     filename: null,
   },
@@ -164,6 +171,8 @@ const PAID_RESOURCES: Record<string, {
     title: "AI Literacy Toolkit",
     subtitle: "Essential AI Knowledge for GRC Professionals in UK Financial Services",
     displayPrice: "£19",
+    pricePence: 1900,
+    currency: "gbp",
     stripePriceId: "price_1TQ4lrK9tUD9PbV807uGyPIv",
     filename: null,
   },
@@ -2429,20 +2438,25 @@ Founder, BuildMoat`,
 
     let event: Stripe.Event;
 
+    if (!webhookSecret) {
+      console.error("STRIPE_WEBHOOK_SECRET is not set — rejecting webhook request");
+      return res.status(400).send("Webhook Error: STRIPE_WEBHOOK_SECRET is not configured");
+    }
+
+    if (!sig) {
+      console.error("Stripe webhook: missing stripe-signature header");
+      return res.status(400).send("Webhook Error: Missing stripe-signature header");
+    }
+
     try {
       const stripe = getStripeClient();
-      if (webhookSecret && sig) {
-        event = stripe.webhooks.constructEvent(
-          req.rawBody as Buffer,
-          sig as string,
-          webhookSecret
-        );
-      } else {
-        console.warn("STRIPE_WEBHOOK_SECRET not set — skipping signature verification (set it for production)");
-        event = req.body as Stripe.Event;
-      }
+      event = stripe.webhooks.constructEvent(
+        req.rawBody as Buffer,
+        sig as string,
+        webhookSecret
+      );
     } catch (err: any) {
-      console.error("Stripe webhook error:", err.message);
+      console.error("Stripe webhook signature verification failed:", err.message);
       return res.status(400).send(`Webhook Error: ${err.message}`);
     }
 
@@ -2472,17 +2486,12 @@ Founder, BuildMoat`,
 
       // 1. Send email with PDF (or confirmation if PDF not yet uploaded)
       try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
+        const { client: sgClient, fromEmail } = await getUncachableSendGridClient();
 
         const greeting = customerName ? `Hi ${customerName.split(" ")[0]},` : "Hi,";
 
-        let emailPayload: Record<string, any> = {
-          to: email,
-          from: { email: fromEmail, name: "BuildMoat" },
-          subject: `Your purchase: ${resource.title}`,
-        };
-
         let pdfAttached = false;
+        const attachments: MailDataRequired["attachments"] = [];
 
         if (resource.filename) {
           try {
@@ -2491,12 +2500,12 @@ Founder, BuildMoat`,
             const pdfPath = path.resolve(process.cwd(), "attached_assets", resource.filename);
             if (fs.existsSync(pdfPath)) {
               const pdfContent = fs.readFileSync(pdfPath).toString("base64");
-              emailPayload.attachments = [{
+              attachments.push({
                 content: pdfContent,
                 filename: resource.filename.split("/").pop() || resource.filename,
                 type: "application/pdf",
                 disposition: "attachment",
-              }];
+              });
               pdfAttached = true;
             }
           } catch (fileErr) {
@@ -2506,9 +2515,9 @@ Founder, BuildMoat`,
 
         const bodyText = pdfAttached
           ? `Your copy of ${resource.title} is attached to this email. Thank you for your purchase.`
-          : `Thank you for purchasing ${resource.title}. We will deliver your download within 24 hours. If you have any questions, reply to this email.`;
+          : `Thank you for purchasing ${resource.title}. We will be in touch within 24 hours with your download link. If you have any questions, reply to this email.`;
 
-        emailPayload.html = `
+        const htmlBody = `
 <html><body style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;padding:40px 20px;">
   <div style="background:#081B2F;padding:32px;border-radius:8px;margin-bottom:24px;">
     <p style="margin:0;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(196,204,216,0.6);">BuildMoat</p>
@@ -2521,9 +2530,16 @@ Founder, BuildMoat`,
   <p style="color:#C4CCD8;font-size:12px;text-align:center;">BuildMoat &mdash; buildmoat.co.uk</p>
 </body></html>`;
 
-        emailPayload.text = bodyText;
+        const emailPayload: MailDataRequired = {
+          to: email,
+          from: { email: fromEmail, name: "BuildMoat" },
+          subject: `Your purchase: ${resource.title}`,
+          html: htmlBody,
+          text: bodyText,
+          ...(attachments.length > 0 ? { attachments } : {}),
+        };
 
-        await (sgMail as any).send(emailPayload);
+        await sgClient.send(emailPayload);
         console.log(`Purchase email sent to ${email} (PDF attached: ${pdfAttached})`);
       } catch (emailErr) {
         console.error("Failed to send purchase email:", emailErr);
