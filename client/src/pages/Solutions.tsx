@@ -204,7 +204,7 @@ export default function Solutions() {
             <h3 className="text-xl font-bold mb-1">Download the Evidence Playbook</h3>
             <p className="text-sm text-muted-foreground">How UK financial services firms build defensible SM&CR evidence trails.</p>
           </div>
-          <a href="/resources" data-testid="button-download-playbook">
+          <a href="/resources/products/reasonable-steps-evidence-pack" data-testid="button-download-playbook">
             <Button variant="outline" className="rounded-full px-6 shrink-0">
               <Download className="w-4 h-4 mr-2" /> Get the Playbook
             </Button>
