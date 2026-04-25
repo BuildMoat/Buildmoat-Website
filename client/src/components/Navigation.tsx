@@ -13,7 +13,6 @@ export default function Navigation() {
     { label: "About", href: "/about", testId: "link-about" },
     { label: "Platform", href: "/platform", testId: "link-platform" },
     { label: "Solutions", href: "/solutions", testId: "link-solutions" },
-    { label: "Resources", href: "/resources", testId: "link-resources" },
     { label: "Contact", href: "/contact", testId: "link-contact" },
   ];
 

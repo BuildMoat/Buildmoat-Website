@@ -160,6 +160,10 @@ export default function Footer() {
           <div>
             <p className="text-sm uppercase tracking-widest mb-6 font-medium">Resources</p>
             <div className="space-y-3">
+              <Link href="/resources" data-testid="link-footer-resources">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Resources</p>
+              </Link>
+              <br />
               <Link href="/guides/ai-adoption-office" data-testid="link-footer-adoption-office">
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">AI Adoption Office</p>
               </Link>
