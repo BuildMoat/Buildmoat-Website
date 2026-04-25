@@ -9,11 +9,6 @@ import Contact from "@/pages/Contact";
 import Resources from "@/pages/Resources";
 import FAQ from "@/pages/FAQ";
 import MoatFramework from "@/pages/MoatFramework";
-import Admin from "@/pages/Admin";
-import ProductAdmin from "@/pages/ProductAdmin";
-import Login from "@/pages/Login";
-import ForgotPassword from "@/pages/ForgotPassword";
-import ResetPassword from "@/pages/ResetPassword";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import AIAdoptionSprint from "@/pages/AIAdoptionSprint";
@@ -22,7 +17,6 @@ import AgentProductionization from "@/pages/AgentProductionization";
 import NewEconomicMoats from "@/pages/NewEconomicMoats";
 import AccountabilityGap from "@/pages/AccountabilityGap";
 import AISkillsMapper from "@/pages/AISkillsMapper";
-import AdminInbox from "@/pages/AdminInbox";
 import Platform from "@/pages/Platform";
 import Solutions from "@/pages/Solutions";
 import Assessment from "@/pages/Assessment";
@@ -59,11 +53,6 @@ function Router() {
       <Route path="/moat-framework" component={MoatFramework} />
       <Route path="/platform" component={Platform} />
       <Route path="/solutions" component={Solutions} />
-      <Route path="/admin" component={Admin} />
-      <Route path="/admin/product" component={ProductAdmin} />
-      <Route path="/login" component={Login} />
-      <Route path="/forgot-password" component={ForgotPassword} />
-      <Route path="/reset-password" component={ResetPassword} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
       <Route path="/ai-adoption-sprint" component={AIAdoptionSprint} />
@@ -72,7 +61,6 @@ function Router() {
       <Route path="/guides/new-economic-moats" component={NewEconomicMoats} />
       <Route path="/guides/accountability-gap" component={AccountabilityGap} />
       <Route path="/ai-skills-mapper" component={AISkillsMapper} />
-      <Route path="/admin/inbox" component={AdminInbox} />
       <Route path="/assessment" component={Assessment} />
       <Route path="/self-assessment" component={Assessment} />
       <Route path="/resources/success" component={PurchaseSuccess} />

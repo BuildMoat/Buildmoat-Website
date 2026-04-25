@@ -55,16 +55,6 @@ export default function Navigation() {
             </Button>
           </a>
 
-          <Link href="/login">
-            <Button
-              variant="outline"
-              className="hidden xl:block px-6 py-3 text-sm rounded-full ml-2"
-              data-testid="button-login"
-            >
-              Login
-            </Button>
-          </Link>
-
           <button
             className="xl:hidden text-foreground"
             data-testid="button-mobile-menu"
@@ -101,15 +91,6 @@ export default function Navigation() {
                     Book Accountability Review
                   </Button>
                 </a>
-                <Link href="/login" onClick={closeMenu}>
-                  <Button
-                    variant="outline"
-                    className="w-full px-6 py-3 text-sm rounded-full"
-                    data-testid="button-login-mobile"
-                  >
-                    Login
-                  </Button>
-                </Link>
               </div>
             </div>
           </div>
