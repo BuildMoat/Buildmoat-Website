@@ -955,6 +955,54 @@ hello@buildmoat.co.uk
     }
   });
 
+  // Platform inquiry form — sends form data to hello@buildmoat.co.uk
+  app.post("/api/platform-inquiry", async (req, res) => {
+    try {
+      const { name, firm, size, pain } = req.body;
+      if (!name || !firm || !size || !pain) {
+        return res.status(400).json({ error: "All fields are required." });
+      }
+
+      const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
+
+      const emailContent = {
+        to: "hello@buildmoat.co.uk",
+        from: fromEmail,
+        subject: `[Platform Inquiry] ${name} — ${firm}`,
+        text: `
+New SM&CR assessment enquiry from the Platform page:
+
+Name: ${name}
+Firm: ${firm}
+Firm size: ${size}
+Primary pain point: ${pain}
+        `.trim(),
+        html: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Platform Enquiry</h2>
+  <div style="margin: 20px 0;">
+    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+    <p><strong>Firm:</strong> ${escapeHtml(firm)}</p>
+    <p><strong>Firm size:</strong> ${escapeHtml(size)}</p>
+    <p><strong>Primary pain point:</strong> ${escapeHtml(pain)}</p>
+  </div>
+  <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
+  <p style="color: #666; font-size: 12px;">Submitted via the BuildMoat Platform page assessment form.</p>
+</div>
+        `.trim()
+      };
+
+      await sgMail.send(emailContent);
+      return res.json({ success: true });
+    } catch (error: any) {
+      console.error("Platform inquiry email error:", error);
+      if (error.response) {
+        console.error("SendGrid error:", error.response.body);
+      }
+      return res.status(500).json({ error: "Failed to send enquiry. Please try again." });
+    }
+  });
+
   // Assessment submission endpoint (two-part assessment)
   app.post("/api/assessments", async (req, res) => {
     try {

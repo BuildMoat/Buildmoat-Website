@@ -63,11 +63,30 @@ const firmSizes = [
 export default function Platform() {
   const [formData, setFormData] = useState({ name: "", firm: "", size: "", pain: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    window.open("https://calendly.com/emekaogb/ai-compliance-co-pilot", "_blank");
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const res = await fetch("/api/platform-inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || "Submission failed");
+      }
+      window.open("https://calendly.com/emekaogb/ai-compliance-co-pilot", "_blank");
+      setSubmitted(true);
+    } catch (err: any) {
+      setSubmitError(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -248,8 +267,11 @@ export default function Platform() {
                   {painPoints.map((p) => <option key={p} value={p}>{p}</option>)}
                 </select>
               </div>
-              <Button type="submit" className="w-full rounded-full" size="lg" data-testid="button-assessment-submit">
-                Schedule SM&CR Assessment <ArrowRight className="ml-2 w-4 h-4" />
+              {submitError && (
+                <p className="text-sm text-red-600 text-center" data-testid="text-assessment-error">{submitError}</p>
+              )}
+              <Button type="submit" className="w-full rounded-full" size="lg" disabled={submitting} data-testid="button-assessment-submit">
+                {submitting ? "Sending…" : <><span>Schedule SM&CR Assessment</span><ArrowRight className="ml-2 w-4 h-4" /></>}
               </Button>
               <p className="text-xs text-muted-foreground text-center">No pitch. Just a clear assessment of where you stand.</p>
             </form>
