@@ -129,7 +129,7 @@ export default function MoatFramework() {
                 className="bg-white text-black font-medium px-8 group"
                 data-testid="button-hero-book"
               >
-                Book Accountability Review
+                Book a Meeting
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </a>
@@ -420,7 +420,7 @@ export default function MoatFramework() {
               className="bg-background text-foreground font-medium px-10 group"
               data-testid="button-framework-book"
             >
-              Book Accountability Review
+              Book a Meeting
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </a>

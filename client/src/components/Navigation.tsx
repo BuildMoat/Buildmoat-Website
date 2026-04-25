@@ -51,7 +51,7 @@ export default function Navigation() {
               className="hidden xl:block px-6 py-3 text-sm rounded-full"
               data-testid="button-book-assessment"
             >
-              Book Accountability Review
+              Book a Meeting
             </Button>
           </a>
 
@@ -88,7 +88,7 @@ export default function Navigation() {
                     className="w-full px-6 py-3 text-sm"
                     data-testid="button-book-assessment-mobile"
                   >
-                    Book Accountability Review
+                    Book a Meeting
                   </Button>
                 </a>
               </div>

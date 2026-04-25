@@ -97,7 +97,7 @@ export default function Platform() {
             </a>
             <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
               <Button size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white bg-white/10 backdrop-blur-sm">
-                Book Accountability Review
+                Book a Meeting
               </Button>
             </a>
           </div>
