@@ -135,7 +135,7 @@ const PAID_RESOURCES: Record<string, {
     displayPrice: "£299",
     pricePence: 29900,
     currency: "gbp",
-    stripePriceId: "price_1TQ4lmK9tUD9PbV85EPzwcvi",
+    stripePriceId: "price_1TQEe2Gb3kIK2PzmKB30RZVf",
     filename: "BuildMoat_GRC_Career_Course.pdf",
   },
   "grc-career-playbook": {
@@ -144,7 +144,7 @@ const PAID_RESOURCES: Record<string, {
     displayPrice: "£29",
     pricePence: 2900,
     currency: "gbp",
-    stripePriceId: "price_1TQEQ3K9tUD9PbV8pXlWmeZ9",
+    stripePriceId: "price_1TQEe0Gb3kIK2PzmY4WUUsVC",
     filename: "BuildMoat-AI-Proof-Your-GRC-Career-Playbook_1777154807674.pdf",
   },
   "ai-literacy-toolkit": {
@@ -153,7 +153,7 @@ const PAID_RESOURCES: Record<string, {
     displayPrice: "£49",
     pricePence: 4900,
     currency: "gbp",
-    stripePriceId: "price_1TQAizK9tUD9PbV8j4WizVcC",
+    stripePriceId: "price_1TQEe0Gb3kIK2PzmGvfvcBMA",
     filename: "BuildMoat_AI_Literacy_Toolkit.pdf",
   },
   "smf16-smf17-playbook": {
@@ -162,7 +162,7 @@ const PAID_RESOURCES: Record<string, {
     displayPrice: "£19.99",
     pricePence: 1999,
     currency: "gbp",
-    stripePriceId: "price_1TQBGHK9tUD9PbV812j7YY6D",
+    stripePriceId: "price_1TQEe2Gb3kIK2PzmNbRfdxQ8",
     filename: "BuildMoat_SMF16_SMF17_Regulatory_Change_Playbook.pdf",
   },
   "reasonable-steps-evidence-pack": {
@@ -171,7 +171,7 @@ const PAID_RESOURCES: Record<string, {
     displayPrice: "£19.99",
     pricePence: 1999,
     currency: "gbp",
-    stripePriceId: "price_1TQBGHK9tUD9PbV8syIkcPgB",
+    stripePriceId: "price_1TQEe0Gb3kIK2PzmiLiUJQOF",
     filename: "BuildMoat_Reasonable_Steps_Evidence_Pack.pdf",
   },
   "sar-aml-quality-pack": {
@@ -180,7 +180,7 @@ const PAID_RESOURCES: Record<string, {
     displayPrice: "£19.99",
     pricePence: 1999,
     currency: "gbp",
-    stripePriceId: "price_1TQBGHK9tUD9PbV8J7W0GExy",
+    stripePriceId: "price_1TQEe0Gb3kIK2PzmGWrGiOtZ",
     filename: "BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf",
   },
   "smf-mlro-pain-point-library": {
@@ -189,7 +189,7 @@ const PAID_RESOURCES: Record<string, {
     displayPrice: "£19.99",
     pricePence: 1999,
     currency: "gbp",
-    stripePriceId: "price_1TQBGLK9tUD9PbV8c2fXgnCX",
+    stripePriceId: "price_1TQEe0Gb3kIK2PzmsMQ07d7X",
     filename: "BuildMoat_SMF16_SMF17_MLRO_Pain_Point_Library.pdf",
   },
 };
