@@ -1948,8 +1948,21 @@ Create a comprehensive, actionable HTML report with these sections. Use clean HT
 3. Role-Specific AI Opportunities (5 specific AI use cases directly mapped to their job title, tasks, and tools — each with: the use case name, how it applies to their workflow, expected compliance impact, and any regulatory considerations to manage)
 4. Skills Gap Analysis (4-5 skills they need to develop as a GRC professional adopting AI — label each Critical/High/Medium and explain why it matters in a regulated context)
 5. 30-Day Quick Start Plan (week-by-week, written for a compliance function: practical actions that respect governance processes, include stakeholder engagement steps, and produce defensible evidence of responsible AI adoption)
-6. Recommended Tools and Resources (3-4 specific resources — include at least one relevant to UK regulatory guidance on AI, and at least one BuildMoat resource where relevant e.g. the AI Literacy Toolkit at buildmoat.co.uk/resources)
-7. Managing AI Risk in a Regulated Environment (short section on the key risks of AI adoption specific to their role — model risk, explainability, data governance — and how to manage them within FCA expectations)
+6. Recommended Tools and Resources (4-5 specific resources — include at least one relevant to UK regulatory guidance on AI, and recommend the most relevant BuildMoat products by name with direct links. Available BuildMoat resources at https://buildmoat.co.uk/resources:
+   - AI Literacy Toolkit (https://buildmoat.co.uk/resources/products/ai-literacy-toolkit) — foundational AI knowledge for GRC professionals
+   - AI-Proof Your GRC Career Playbook (https://buildmoat.co.uk/resources/products/grc-career-playbook) — 12-month plan to close AI gaps and advance career
+   - AI-Proof Your GRC Career Course (https://buildmoat.co.uk/resources/products/grc-career-course) — structured course to formalise AI expertise and build market authority
+   - SMF16/SMF17 Regulatory Change Playbook (https://buildmoat.co.uk/resources/products/smf16-smf17-playbook) — for compliance leaders managing regulatory change
+   - Reasonable Steps Evidence Pack (https://buildmoat.co.uk/resources/products/reasonable-steps-evidence-pack) — templates for SMF accountability evidence
+   - SAR & AML Case File Quality Pack (https://buildmoat.co.uk/resources/products/sar-aml-quality-pack) — for MLROs and financial crime teams
+   - SMF16, SMF17 & MLRO Pain Point Library (https://buildmoat.co.uk/resources/products/smf-mlro-pain-point-library) — structural challenges and fixes for senior compliance leaders
+   Recommend the 2-3 most relevant to their specific role and challenge.)
+7. Your Next Steps — Personal Development Action Plan (a structured plan covering all four tracks below. Be specific and actionable for a GRC professional:
+   a) AI Training: Which AI tools and concepts to learn first, in what order, linked to their role. Reference the most relevant BuildMoat training (AI Literacy Toolkit or GRC Career Course/Playbook) as the starting point. Include 1-2 external AI learning resources appropriate for regulated professionals.
+   b) Playbooking Your Workflows: Identify 2-3 of their current compliance workflows (from their tasks description) that should be documented as AI-assisted playbooks — explain what to capture, why it builds defensible evidence, and how to structure it for FCA scrutiny.
+   c) Updating Your CV and Professional Profile: Specific guidance on how to reflect AI skills on a compliance CV and LinkedIn — what terminology to use (e.g. "AI-assisted regulatory change monitoring", "prompt engineering for compliance use cases"), which skills to add, and how to position this for the market without overstating capability.
+   d) Professional and Regulatory Development: Suggest 1-2 relevant professional qualifications or CPD activities (e.g. ICA, CISI, relevant FCA guidance reviews) alongside the AI training, so the development plan is balanced across technical AI skills and regulatory depth.)
+8. Managing AI Risk in a Regulated Environment (short section on the key risks of AI adoption specific to their role — model risk, explainability, data governance — and how to manage them within FCA expectations)
 
 Style the HTML with:
 - Black and white color scheme
@@ -1965,7 +1978,7 @@ Style the HTML with:
             { role: "system", content: "You are a specialist AI adoption advisor for UK financial services GRC professionals. You have deep knowledge of FCA regulations, SMCR, MLRO obligations, AML/financial crime, and how AI applies within compliance functions. Generate professional, precise, regulation-aware HTML reports tailored to compliance leaders. Output ONLY HTML content, no markdown code fences." },
             { role: "user", content: prompt }
           ],
-          max_tokens: 4500,
+          max_tokens: 5500,
           temperature: 0.7,
         });
 
