@@ -1918,9 +1918,9 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
           baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
         });
 
-        const prompt = `You are an AI adoption strategist at BuildMoat, specializing in helping enterprise teams close the AI skills gap.
+        const prompt = `You are a specialist AI adoption advisor at BuildMoat, focused exclusively on UK financial services GRC (Governance, Risk and Compliance) professionals. Your expertise covers FCA regulatory frameworks, SMCR accountability, AML/financial crime compliance, operational resilience, and the practical application of AI within regulated financial institutions.
 
-Generate a personalized AI Skills Development Report for:
+Generate a personalized AI Skills Development Report for the following GRC professional:
 
 Name: ${data.fullName}
 Job Title: ${data.jobTitle}
@@ -1932,31 +1932,40 @@ Key Tasks & Tools: ${data.tasksAndTools}
 Biggest AI Challenge: ${data.aiChallenge}
 Urgency: ${data.urgency}
 
-Create a comprehensive, actionable HTML report with these sections. Use clean HTML with inline styles. Do NOT include <html>, <head>, or <body> tags - just the content divs.
+IMPORTANT CONTEXT — write every section through a GRC lens:
+- Reference real FCA regulatory obligations where relevant (SMCR, Consumer Duty, PS7/24, operational resilience, AML/CTF, SYSC rules)
+- For SMF16/CCO or SMF17/MLRO roles, call out personal accountability obligations explicitly
+- AI opportunities must be grounded in actual GRC workflows: regulatory change tracking, policy drafting, SAR narrative quality, KYC/CDD automation, horizon scanning, board reporting, evidence pack creation, thematic review preparation
+- Skills gaps must reflect what a GRC professional in UK financial services actually needs — not generic AI literacy
+- Flag where AI introduces new regulatory risk (model risk, explainability obligations, FCA scrutiny of automated decisions) alongside the opportunity
+- Recommended tools and resources must be appropriate for a regulated environment (not just general productivity AI)
+- 30-day plan must be practical within a compliance function — account for governance approval cycles, senior stakeholder sign-off, and regulatory sensitivity
 
-1. AI Readiness Score (estimate 1-100 based on their inputs, with a visual bar)
-2. Current State Assessment (2-3 paragraphs analyzing their AI maturity based on usage level, team size, and challenges)
-3. Role-Specific AI Opportunities (5 specific AI use cases tailored to their job title and tasks/tools, each with a brief description of the tool or technique and expected impact)
-4. Skills Gap Analysis (identify 4-5 key skills they need to develop, with priority level: Critical/High/Medium)
-5. 30-Day Quick Start Plan (week-by-week breakdown of specific actions they can take)
-6. Recommended Resources (3-4 specific learning resources, tools, or frameworks relevant to their role)
-7. Team Adoption Strategy (if team size > 1, include advice on rolling AI adoption across their team)
+Create a comprehensive, actionable HTML report with these sections. Use clean HTML with inline styles. Do NOT include <html>, <head>, or <body> tags — just the content divs.
+
+1. AI Readiness Score (0-100 based on their inputs, with a visual progress bar styled in black; include a one-line interpretation of the score)
+2. GRC Context Assessment (2-3 paragraphs analyzing their AI maturity specifically within a compliance function — reference their role type, team size, and the regulatory environment they operate in)
+3. Role-Specific AI Opportunities (5 specific AI use cases directly mapped to their job title, tasks, and tools — each with: the use case name, how it applies to their workflow, expected compliance impact, and any regulatory considerations to manage)
+4. Skills Gap Analysis (4-5 skills they need to develop as a GRC professional adopting AI — label each Critical/High/Medium and explain why it matters in a regulated context)
+5. 30-Day Quick Start Plan (week-by-week, written for a compliance function: practical actions that respect governance processes, include stakeholder engagement steps, and produce defensible evidence of responsible AI adoption)
+6. Recommended Tools and Resources (3-4 specific resources — include at least one relevant to UK regulatory guidance on AI, and at least one BuildMoat resource where relevant e.g. the AI Literacy Toolkit at buildmoat.co.uk/resources)
+7. Managing AI Risk in a Regulated Environment (short section on the key risks of AI adoption specific to their role — model risk, explainability, data governance — and how to manage them within FCA expectations)
 
 Style the HTML with:
-- Black and white color scheme (brand colors)
-- Clean, professional typography
-- Use <h2> for section headers with border-bottom: 2px solid #000
-- Use tables with clean borders for structured data
+- Black and white color scheme
+- Clean, professional typography suitable for a compliance professional
+- Use <h2> for section headers with border-bottom: 2px solid #000 and padding-bottom: 8px
+- Use tables with clean borders for structured data (skills gap, opportunities)
 - Add padding and spacing for readability
-- Make it look like a premium consulting deliverable`;
+- Make it look like a premium regulatory consulting deliverable`;
 
         const completion = await openai.chat.completions.create({
           model: "gpt-4o-mini",
           messages: [
-            { role: "system", content: "You are an expert AI adoption consultant. Generate professional, actionable HTML reports. Output ONLY HTML content, no markdown code fences." },
+            { role: "system", content: "You are a specialist AI adoption advisor for UK financial services GRC professionals. You have deep knowledge of FCA regulations, SMCR, MLRO obligations, AML/financial crime, and how AI applies within compliance functions. Generate professional, precise, regulation-aware HTML reports tailored to compliance leaders. Output ONLY HTML content, no markdown code fences." },
             { role: "user", content: prompt }
           ],
-          max_tokens: 4000,
+          max_tokens: 4500,
           temperature: 0.7,
         });
 
