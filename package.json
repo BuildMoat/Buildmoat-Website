@@ -46,6 +46,7 @@
     "@types/bcryptjs": "^2.4.6",
     "@types/nodemailer": "^7.0.11",
     "@types/sanitize-html": "^2.16.0",
+    "axios": "^1.16.1",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -78,7 +79,7 @@
     "react-resizable-panels": "^2.1.7",
     "recharts": "^2.15.2",
     "rollup": "^4.59.0",
-    "sanitize-html": "^2.17.1",
+    "sanitize-html": "^2.17.4",
     "stripe": "^22.1.0",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
@@ -118,6 +119,9 @@
     "bufferutil": "^4.0.8"
   },
   "overrides": {
-    "esbuild": "^0.25.12"
+    "esbuild": "^0.25.12",
+    "axios": "^1.15.1",
+    "basic-ftp": "^5.3.1",
+    "sanitize-html": "^2.17.4"
   }
 }
