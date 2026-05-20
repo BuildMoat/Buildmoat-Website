@@ -15,6 +15,7 @@ import { randomUUID } from "crypto";
 import "./types";
 import OpenAI from "openai";
 import sanitizeHtml from "sanitize-html";
+import { authLimiter, publicFormLimiter } from "./rateLimiter";
 
 const subscribeSchema = z.object({
   email: z.string().email("Invalid email address")
@@ -639,7 +640,7 @@ function requireAuth(req: Request, res: Response, next: NextFunction) {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Login endpoint
-  app.post("/api/auth/login", async (req, res) => {
+  app.post("/api/auth/login", authLimiter, async (req, res) => {
     try {
       const result = loginSchema.safeParse(req.body);
       if (!result.success) {
@@ -704,7 +705,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Forgot password endpoint
-  app.post("/api/auth/forgot-password", async (req, res) => {
+  app.post("/api/auth/forgot-password", authLimiter, async (req, res) => {
     try {
       const result = forgotPasswordSchema.safeParse(req.body);
       if (!result.success) {
@@ -760,7 +761,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Reset password endpoint
-  app.post("/api/auth/reset-password", async (req, res) => {
+  app.post("/api/auth/reset-password", authLimiter, async (req, res) => {
     try {
       const result = resetPasswordSchema.safeParse(req.body);
       if (!result.success) {
@@ -789,7 +790,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Newsletter subscription endpoint
-  app.post("/api/newsletter/subscribe", async (req, res) => {
+  app.post("/api/newsletter/subscribe", publicFormLimiter, async (req, res) => {
     try {
       const result = subscribeSchema.safeParse(req.body);
       
@@ -823,7 +824,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Contact form endpoint
-  app.post("/api/contact", async (req, res) => {
+  app.post("/api/contact", publicFormLimiter, async (req, res) => {
     try {
       const result = contactSchema.safeParse(req.body);
       
@@ -956,7 +957,7 @@ hello@buildmoat.co.uk
   });
 
   // Platform inquiry form — sends form data to hello@buildmoat.co.uk
-  app.post("/api/platform-inquiry", async (req, res) => {
+  app.post("/api/platform-inquiry", publicFormLimiter, async (req, res) => {
     try {
       const { name, email, firm, size, pain } = req.body;
       if (!name || !email || !firm || !size || !pain) {
@@ -1503,7 +1504,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
   });
 
   // Gated resource download endpoint
-  app.post("/api/download-resource", async (req, res) => {
+  app.post("/api/download-resource", publicFormLimiter, async (req, res) => {
     try {
       const result = downloadResourceSchema.safeParse(req.body);
       
@@ -2130,7 +2131,7 @@ Style the HTML with:
   });
 
   // Workshop waitlist signup endpoint
-  app.post("/api/waitlist", async (req, res) => {
+  app.post("/api/waitlist", publicFormLimiter, async (req, res) => {
     try {
       const result = waitlistSchema.safeParse(req.body);
       
@@ -2482,7 +2483,7 @@ Founder, BuildMoat`,
   });
 
   // AI Compliance Co-Pilot waitlist signup
-  app.post("/api/compliance-waitlist", async (req, res) => {
+  app.post("/api/compliance-waitlist", publicFormLimiter, async (req, res) => {
     try {
       const result = insertComplianceWaitlistSchema.safeParse(req.body);
       if (!result.success) {
