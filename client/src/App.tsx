@@ -17,8 +17,6 @@ import AgentProductionization from "@/pages/AgentProductionization";
 import NewEconomicMoats from "@/pages/NewEconomicMoats";
 import AccountabilityGap from "@/pages/AccountabilityGap";
 import AISkillsMapper from "@/pages/AISkillsMapper";
-import Platform from "@/pages/Platform";
-import Solutions from "@/pages/Solutions";
 import Assessment from "@/pages/Assessment";
 import PurchaseSuccess from "@/pages/PurchaseSuccess";
 import ProductPage from "@/pages/ProductPage";
@@ -57,8 +55,6 @@ function Router() {
       <Route path="/resources" component={Resources} />
       <Route path="/faq" component={FAQ} />
       <Route path="/moat-framework" component={MoatFramework} />
-      <Route path="/platform" component={Platform} />
-      <Route path="/solutions" component={Solutions} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
       <Route path="/ai-adoption-sprint" component={AIAdoptionSprint} />

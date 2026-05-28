@@ -151,8 +151,8 @@ export default function Footer() {
                 <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">FAQ</p>
               </Link>
               <br />
-              <Link href="/solutions" data-testid="link-footer-solutions">
-                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Solutions</p>
+              <Link href="/contact" data-testid="link-footer-contact">
+                <p className="cursor-pointer hover-elevate text-muted-foreground hover:text-foreground transition-colors inline-block">Contact</p>
               </Link>
             </div>
           </div>
