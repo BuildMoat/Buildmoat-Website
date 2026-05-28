@@ -1,33 +1,79 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
+const faqs = [
+  {
+    q: "What is the AI Accountability Mapping Review?",
+    a: "A fixed-fee engagement that identifies every material AI workflow operating across your firm, maps accountability against existing SM&CR structures, and highlights governance gaps before regulators do.",
+  },
+  {
+    q: "What does BuildMoat actually produce?",
+    a: "A live accountability infrastructure layer: AI Activity Register, named ownership mapping, governance evidence trails, oversight workflows, reconciliation monitoring, and audit-ready documentation.",
+  },
+  {
+    q: "How is this different from governance consulting?",
+    a: "Consulting produces recommendations. BuildMoat operationalises accountability continuously.",
+  },
+  {
+    q: "What makes the model defensible?",
+    a: "Human review. Named oversight. Immutable evidence trails. Clear attribution of governance decisions.",
+  },
+  {
+    q: "How long does onboarding take?",
+    a: "Typically four weeks from initial mapping to live operation.",
+  },
+  {
+    q: "Does BuildMoat replace compliance accountability?",
+    a: "No. Accountability remains with the firm and its Senior Managers. BuildMoat provides the infrastructure required to evidence oversight properly.",
+  },
+];
+
 export default function FinalCTA() {
   return (
-    <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8" data-testid="text-finalcta-headline">
-          Know who's accountable before the regulator asks.
-        </h2>
-        <div className="space-y-4 text-xl text-background/70 leading-relaxed mb-12 max-w-2xl" data-testid="text-finalcta-description">
-          <p>When the FCA reviews your AI-driven decisions, the question will not be what tool you used.</p>
-          <p>It will be:</p>
-          <p className="text-background font-bold text-2xl">Who reviewed this, and can they justify it?</p>
-          <p>We make sure that answer exists, is documented, and holds up under scrutiny.</p>
+    <>
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
+            FAQ
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold leading-[1.1] tracking-tight mb-16">
+            Common questions.
+          </h2>
+          <div className="grid md:grid-cols-2 gap-px bg-foreground/10">
+            {faqs.map((faq, i) => (
+              <div key={i} className="bg-background p-8 space-y-3" data-testid={`faq-item-${i}`}>
+                <h3 className="text-base font-bold leading-snug">{faq.q}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <div className="flex flex-col sm:flex-row gap-4">
-          <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
-            <Button
-              size="lg"
-              className="bg-background text-foreground font-medium px-8 py-6 text-base group"
-              data-testid="button-book-assessment"
-            >
-              Book a Meeting
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </a>
+      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8" data-testid="text-finalcta-headline">
+            The regulatory question is no longer whether your firm uses AI.
+          </h2>
+          <div className="space-y-4 text-xl text-background/70 leading-relaxed mb-12 max-w-2xl" data-testid="text-finalcta-description">
+            <p>It is whether your Senior Managers can evidence control over it.</p>
+            <p className="text-background font-bold text-2xl">BuildMoat makes sure they can.</p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
+              <Button
+                size="lg"
+                className="bg-background text-foreground font-medium px-8 py-6 text-base group"
+                data-testid="button-book-assessment"
+              >
+                Book a Mapping Review
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

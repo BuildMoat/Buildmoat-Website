@@ -1,11 +1,9 @@
-import { CheckCircle2 } from "lucide-react";
-
 export default function WhoWeWorkWith() {
   const fitCriteria = [
-    "AI is in use but ownership of decisions is unclear",
-    "Your compliance team is carrying informal decision risk",
-    "You need an audit trail that holds under FCA review",
-    "Your AI initiatives are slowing because nobody wants to own the risk",
+    "AI adoption outpaced governance",
+    "accountability sits across multiple senior managers",
+    "compliance teams lack visibility into operational AI usage",
+    "oversight evidence is fragmented or manual",
   ];
 
   return (
@@ -14,17 +12,17 @@ export default function WhoWeWorkWith() {
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
           <div>
             <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6" data-testid="text-whoweworkwith-label">
-              WHO IT'S FOR
+              WHO THIS IS FOR
             </p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight" data-testid="text-whoweworkwith-headline">
-              For firms already using AI, but without defined accountability.
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6" data-testid="text-whoweworkwith-headline">
+              Regulated firms already using AI in live operations.
             </h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Especially firms where:
+            </p>
           </div>
 
-          <div className="lg:pt-8">
-            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6" data-testid="text-whoweworkwith-fit">
-              YOU ARE A FIT IF:
-            </p>
+          <div className="lg:pt-8 space-y-8">
             <div className="space-y-5">
               {fitCriteria.map((item, index) => (
                 <div
@@ -32,10 +30,16 @@ export default function WhoWeWorkWith() {
                   className="flex items-start gap-4 pb-5 border-b border-foreground/8 last:border-0 last:pb-0"
                   data-testid={`whoweworkwith-criteria-${index}`}
                 >
-                  <CheckCircle2 className="w-5 h-5 text-foreground mt-0.5 flex-shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-3 flex-shrink-0" />
                   <p className="text-lg leading-snug">{item}</p>
                 </div>
               ))}
+            </div>
+            <div className="bg-muted/40 p-6 border-l-2 border-foreground/20">
+              <p className="text-base text-muted-foreground leading-relaxed italic">
+                If the FCA asked tomorrow for evidence of oversight across every AI-enabled decision under your remit, could you produce it confidently.
+              </p>
+              <p className="text-foreground font-bold mt-3">Most firms cannot.</p>
             </div>
           </div>
         </div>
