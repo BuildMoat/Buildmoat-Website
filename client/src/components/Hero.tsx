@@ -26,6 +26,9 @@ export default function Hero() {
 
       {/* Centred headline content */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-8 md:px-16 lg:px-20 text-center">
+        <p className="text-xs font-semibold tracking-[0.25em] uppercase text-white/50 mb-6">
+          Accountability infrastructure for AI
+        </p>
         <h1 className="font-playfair text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] text-white mb-8" data-testid="text-hero-headline">
           Accountability for every<br /><em>AI decision.</em>
         </h1>
