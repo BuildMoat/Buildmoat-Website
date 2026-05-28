@@ -21,10 +21,10 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/65"></div>
       </div>
 
-      <div className="relative z-10 flex-1 flex items-center w-full px-8 md:px-16 lg:px-20 pt-20 pb-8">
+      <div className="relative z-10 flex-1 flex items-center w-full px-8 md:px-16 lg:px-20 py-8">
         <div className="max-w-4xl mx-auto text-center w-full">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-8" data-testid="text-hero-headline">
-            Accountability for every AI decision.
+          <h1 className="font-playfair text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] text-white mb-8" data-testid="text-hero-headline">
+            Accountability for every<br /><em>AI decision.</em>
           </h1>
           <p className="text-lg md:text-xl text-white/75 leading-relaxed mb-12 max-w-2xl mx-auto" data-testid="text-hero-description">
             Leading financial services firms use BuildMoat to evidence human oversight, governance, and regulatory accountability across AI operations.
