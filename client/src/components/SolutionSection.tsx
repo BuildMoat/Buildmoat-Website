@@ -1,13 +1,12 @@
-import { Check } from "lucide-react";
-
-const deliverables = [
-  "Assessed in context",
-  "Mapped to your obligations",
-  "Signed off by a qualified individual",
-  "Documented in a defensible audit trail",
-];
-
 export default function SolutionSection() {
+  const infrastructure = [
+    "AI activity",
+    "Named ownership",
+    "Human oversight",
+    "Governance decisions",
+    "Evidential audit trails",
+  ];
+
   return (
     <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
       <div className="max-w-6xl mx-auto">
@@ -17,26 +16,29 @@ export default function SolutionSection() {
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           <div>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight" data-testid="text-solution-headline">
-              We operate your AI compliance workflow, with accountability assigned at every step.
+              BuildMoat was created to solve that problem.
             </h2>
           </div>
           <div className="lg:pt-4 space-y-8">
             <p className="text-xl text-muted-foreground leading-relaxed">
-              BuildMoat is not a tool you install. It is a managed compliance operation.
+              We are building the accountability infrastructure layer for AI in regulated firms.
             </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              We combine continuous AI monitoring with named human reviewers to ensure every decision is:
-            </p>
-            <div className="space-y-4">
-              {deliverables.map((item, index) => (
-                <div key={index} className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-foreground mt-0.5 flex-shrink-0" />
-                  <span className="text-lg">{item}</span>
-                </div>
-              ))}
+            <div className="space-y-2 text-lg text-muted-foreground">
+              <p>Not another monitoring dashboard.</p>
+              <p>Not another regulatory update platform.</p>
+            </div>
+            <div>
+              <p className="text-lg font-semibold text-foreground mb-4">Infrastructure that connects:</p>
+              <div className="space-y-3">
+                {infrastructure.map((item, index) => (
+                  <div key={index} className="flex items-center gap-3 pl-4 border-l border-foreground/20">
+                    <span className="text-lg text-foreground/80">{item}</span>
+                  </div>
+                ))}
+              </div>
             </div>
             <p className="text-lg font-bold text-foreground">
-              No gaps. No informal decisions. No missing ownership.
+              Into a system firms can actually defend.
             </p>
           </div>
         </div>
