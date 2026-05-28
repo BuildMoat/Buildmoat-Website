@@ -14,8 +14,9 @@ import heroImage from '@assets/pexels-vlada-karpovich-8367814_1768697629859.jpg'
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
+    firm: "",
+    role: "",
     email: "",
-    phone: "",
     subject: "",
     message: "",
     honeypot: ""
@@ -25,7 +26,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (formData.honeypot) {
       return;
     }
@@ -35,15 +36,12 @@ export default function Contact() {
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          phone: formData.phone,
           subject: formData.subject,
-          message: formData.message
+          message: `Firm: ${formData.firm}\nRole: ${formData.role}\n\n${formData.message}`
         }),
         credentials: "include"
       });
@@ -52,17 +50,10 @@ export default function Contact() {
 
       if (response.ok) {
         toast({
-          title: "Message sent!",
-          description: "Thank you for reaching out. We'll get back to you within 24 hours."
+          title: "Message sent",
+          description: "We will be in touch shortly."
         });
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          subject: "",
-          message: "",
-          honeypot: ""
-        });
+        setFormData({ name: "", firm: "", role: "", email: "", subject: "", message: "", honeypot: "" });
       } else {
         toast({
           variant: "destructive",
@@ -70,11 +61,11 @@ export default function Contact() {
           description: data.error || "Something went wrong. Please try again or email us directly."
         });
       }
-    } catch (error) {
+    } catch {
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Failed to send message. Please try again or email us at hello@buildmoat.co.uk"
+        description: "Failed to send message. Please email us at hello@buildmoat.co.uk"
       });
     } finally {
       setIsSubmitting(false);
@@ -82,26 +73,20 @@ export default function Contact() {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubjectChange = (value: string) => {
-    setFormData(prev => ({
-      ...prev,
-      subject: value
-    }));
+    setFormData(prev => ({ ...prev, subject: value }));
   };
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
+
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-end">
-        <div 
+      <section className="relative min-h-[50vh] flex items-end">
+        <div
           className="absolute inset-0 bg-cover bg-center grayscale"
           style={{ backgroundImage: `url(${heroImage})` }}
         >
@@ -109,8 +94,8 @@ export default function Contact() {
         </div>
         <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 pb-16 md:pb-24">
           <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white" data-testid="text-contact-headline">
-              Get in touch
+            <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] text-white" data-testid="text-contact-headline">
+              You already know the problem.<br />Let's talk about closing it.
             </h1>
           </div>
         </div>
@@ -120,24 +105,21 @@ export default function Contact() {
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+
             {/* Left Column - Info */}
             <div>
-              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
-                LET'S TALK
+              <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6 uppercase">
+                Let's talk
               </p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.1] tracking-tight mb-8">
-                Start with a conversation
-              </h2>
               <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-                Whether you're exploring options or ready to move, we're here to help you understand what's possible.
+                We work with a small number of mid-tier UK financial services firms at a time. If your name is on a Statement of Responsibilities and your AI activity is not documented against it, this is the right conversation to start.
               </p>
 
-              {/* Contact Info */}
               <div className="space-y-8 pt-8 border-t border-foreground/10">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground">EMAIL</p>
-                  <a 
-                    href="mailto:hello@buildmoat.co.uk" 
+                  <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground uppercase">Email</p>
+                  <a
+                    href="mailto:hello@buildmoat.co.uk"
                     className="text-xl font-medium hover:underline"
                     data-testid="link-email"
                   >
@@ -146,21 +128,20 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground">LOCATION</p>
-                  <p className="text-xl font-medium">
-                    Hertfordshire, UK
-                  </p>
+                  <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground uppercase">Location</p>
+                  <p className="text-xl font-medium">London, UK</p>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground">PREFER A CALL?</p>
-                  <a 
-                    href="https://calendly.com/emekaogb/ai-adoption-assessment" 
-                    target="_blank" 
+                  <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground uppercase">Prefer a call?</p>
+                  <a
+                    href="https://calendly.com/emekaogb/ai-compliance-co-pilot"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center text-xl font-medium group"
+                    data-testid="link-book-call"
                   >
-                    Book a 30-minute assessment
+                    Book a mapping review
                     <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
                   </a>
                 </div>
@@ -171,17 +152,18 @@ export default function Contact() {
             <div>
               <Card className="bg-muted/30">
                 <CardContent className="p-8 md:p-10">
-                  <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground mb-6">SEND A MESSAGE</p>
+                  <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground mb-8 uppercase">
+                    Tell us about your situation
+                  </p>
                   <form onSubmit={handleSubmit} className="space-y-6">
+
                     <div>
-                      <Label htmlFor="name" className="text-sm font-medium mb-2 block">
-                        Name
-                      </Label>
+                      <Label htmlFor="name" className="text-sm font-medium mb-2 block">Name</Label>
                       <Input
                         type="text"
                         id="name"
                         name="name"
-                        placeholder="Your name"
+                        placeholder="Your full name"
                         value={formData.name}
                         onChange={handleChange}
                         className="bg-background border-border"
@@ -189,16 +171,43 @@ export default function Contact() {
                         required
                       />
                     </div>
-                    
+
                     <div>
-                      <Label htmlFor="email" className="text-sm font-medium mb-2 block">
-                        Email
-                      </Label>
+                      <Label htmlFor="firm" className="text-sm font-medium mb-2 block">Firm</Label>
+                      <Input
+                        type="text"
+                        id="firm"
+                        name="firm"
+                        placeholder="Your firm name"
+                        value={formData.firm}
+                        onChange={handleChange}
+                        className="bg-background border-border"
+                        data-testid="input-firm"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="role" className="text-sm font-medium mb-2 block">Your role</Label>
+                      <Input
+                        type="text"
+                        id="role"
+                        name="role"
+                        placeholder="e.g. SMF16, Head of Compliance, Chief Risk Officer"
+                        value={formData.role}
+                        onChange={handleChange}
+                        className="bg-background border-border"
+                        data-testid="input-role"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="email" className="text-sm font-medium mb-2 block">Email</Label>
                       <Input
                         type="email"
                         id="email"
                         name="email"
-                        placeholder="your@email.com"
+                        placeholder="your@firm.com"
                         value={formData.email}
                         onChange={handleChange}
                         className="bg-background border-border"
@@ -206,51 +215,30 @@ export default function Contact() {
                         required
                       />
                     </div>
-                    
+
                     <div>
-                      <Label htmlFor="phone" className="text-sm font-medium mb-2 block">
-                        Phone (optional)
-                      </Label>
-                      <Input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="Your phone number"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        className="bg-background border-border"
-                        data-testid="input-phone"
-                      />
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="subject" className="text-sm font-medium mb-2 block">
-                        I'm interested in...
-                      </Label>
+                      <Label htmlFor="subject" className="text-sm font-medium mb-2 block">I'm interested in...</Label>
                       <Select onValueChange={handleSubjectChange} value={formData.subject}>
                         <SelectTrigger className="bg-background border-border" data-testid="select-subject">
                           <SelectValue placeholder="Select a topic" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="assessment">AI Adoption Assessment</SelectItem>
-                          <SelectItem value="compliance">AI-Native Compliance Managed Service</SelectItem>
-                          <SelectItem value="workshop">Agent Readiness Workshop</SelectItem>
-                          <SelectItem value="pilot">30-Day Behavioral Pilot</SelectItem>
-                          <SelectItem value="office">AI Adoption Office Setup</SelectItem>
-                          <SelectItem value="transformation">Transformation Program</SelectItem>
-                          <SelectItem value="general">General Inquiry</SelectItem>
+                          <SelectItem value="mapping-review">AI Accountability Mapping Review (fixed fee, entry point)</SelectItem>
+                          <SelectItem value="managed-service">BuildMoat managed service</SelectItem>
+                          <SelectItem value="investor-partnership">Investor or partnership enquiry</SelectItem>
+                          <SelectItem value="other">Something else</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
-                    
+
                     <div>
                       <Label htmlFor="message" className="text-sm font-medium mb-2 block">
-                        Message
+                        How would you describe your current situation?
                       </Label>
                       <Textarea
                         id="message"
                         name="message"
-                        placeholder="Tell us about your situation..."
+                        placeholder="e.g. We have AI running but no accountability documentation. We have a regulatory review coming. We are preparing for FCA scrutiny."
                         value={formData.message}
                         onChange={handleChange}
                         rows={5}
@@ -269,24 +257,26 @@ export default function Contact() {
                       tabIndex={-1}
                       autoComplete="off"
                     />
-                    
-                    <Button 
-                      type="submit" 
+
+                    <Button
+                      type="submit"
                       className="w-full bg-foreground text-background font-medium py-6 group"
                       data-testid="button-submit-contact"
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? "Sending..." : "Send Message"}
+                      {isSubmitting ? "Sending..." : "Send message"}
                       {!isSubmitting && <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />}
                     </Button>
+
                   </form>
                 </CardContent>
               </Card>
             </div>
+
           </div>
         </div>
       </section>
-      
+
       <Footer />
     </div>
   );
