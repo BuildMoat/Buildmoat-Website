@@ -22,6 +22,12 @@ import Solutions from "@/pages/Solutions";
 import Assessment from "@/pages/Assessment";
 import PurchaseSuccess from "@/pages/PurchaseSuccess";
 import ProductPage from "@/pages/ProductPage";
+import Login from "@/pages/Login";
+import ForgotPassword from "@/pages/ForgotPassword";
+import ResetPassword from "@/pages/ResetPassword";
+import Admin from "@/pages/Admin";
+import AdminInbox from "@/pages/AdminInbox";
+import ProductAdmin from "@/pages/ProductAdmin";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
@@ -65,6 +71,12 @@ function Router() {
       <Route path="/self-assessment" component={Assessment} />
       <Route path="/resources/success" component={PurchaseSuccess} />
       <Route path="/resources/products/:id" component={ProductPage} />
+      <Route path="/login" component={Login} />
+      <Route path="/forgot-password" component={ForgotPassword} />
+      <Route path="/reset-password" component={ResetPassword} />
+      <Route path="/admin" component={Admin} />
+      <Route path="/admin/inbox" component={AdminInbox} />
+      <Route path="/admin/product" component={ProductAdmin} />
       <Route component={NotFound} />
     </Switch>
   );
