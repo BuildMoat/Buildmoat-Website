@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, ArrowLeft, CheckCircle, XCircle } from "lucide-react";
@@ -8,6 +9,11 @@ import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 export default function AIAdoptionOffice() {
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="AI Adoption Office Guide — Enterprise AI Accountability"
+        description="A practical guide to establishing an AI Adoption Office inside regulated financial services firms. Roles, governance structures, and accountability frameworks explained."
+        canonical="/guides/ai-adoption-office"
+      />
       <Navigation />
       
       {/* Hero Section */}

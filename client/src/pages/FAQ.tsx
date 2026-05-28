@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
@@ -92,6 +93,11 @@ export default function FAQ() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="FAQs — AI Accountability, SM&CR & FCA Compliance"
+        description="Answers to common questions about AI accountability in regulated financial services, SM&CR obligations, named individual responsibilities, human oversight requirements, and how BuildMoat works."
+        canonical="/faq"
+      />
       <Navigation />
       
       <main className="pt-32 pb-20 px-6 lg:px-12">

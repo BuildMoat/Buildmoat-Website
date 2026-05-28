@@ -1,4 +1,5 @@
 import Navigation from "@/components/Navigation";
+import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -9,6 +10,11 @@ export default function About() {
   const [, navigate] = useLocation();
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="About BuildMoat — Accountability Infrastructure for AI"
+        description="AI accountability is becoming a board-level obligation. BuildMoat connects AI activity to named ownership, human oversight, governance decisions, and evidential audit trails for regulated UK financial services firms."
+        canonical="/about"
+      />
       <Navigation />
 
       {/* Main editorial content */}

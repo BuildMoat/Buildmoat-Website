@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -209,6 +210,11 @@ function ResolutionTag({ label }: { label: string }) {
 export default function AccountabilityGap() {
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="The AI Accountability Gap — SM&CR, FCA & Regulated AI"
+        description="The accountability gap between AI activity and regulatory obligation is growing. Understand what SM&CR requires, where most firms fall short, and how to close it before regulators ask."
+        canonical="/guides/accountability-gap"
+      />
       <Navigation />
 
       {/* Hero */}

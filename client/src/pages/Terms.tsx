@@ -1,7 +1,17 @@
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+
 export default function Terms() {
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-6 lg:px-12 py-20">
+      <SEO
+        title="Terms and Conditions"
+        description="BuildMoat's Terms and Conditions governing use of our website and services."
+        canonical="/terms"
+      />
+      <Navigation />
+      <div className="max-w-4xl mx-auto px-6 lg:px-12 py-32">
         <h1 className="text-4xl md:text-5xl font-bold mb-8" data-testid="heading-terms">Terms and Conditions</h1>
         
         <div className="space-y-8 text-muted-foreground">
@@ -236,6 +246,7 @@ export default function Terms() {
           </p>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

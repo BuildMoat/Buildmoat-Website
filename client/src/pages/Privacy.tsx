@@ -1,7 +1,17 @@
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+
 export default function Privacy() {
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-6 lg:px-12 py-20">
+      <SEO
+        title="Privacy Policy"
+        description="BuildMoat's Privacy Policy — how we collect, use, and protect your personal data in compliance with UK GDPR and data protection law."
+        canonical="/privacy"
+      />
+      <Navigation />
+      <div className="max-w-4xl mx-auto px-6 lg:px-12 py-32">
         <h1 className="text-4xl md:text-5xl font-bold mb-8" data-testid="heading-privacy-policy">Privacy Policy</h1>
         
         <div className="space-y-8 text-muted-foreground">
@@ -208,6 +218,7 @@ export default function Privacy() {
           </p>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

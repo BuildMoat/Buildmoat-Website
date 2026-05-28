@@ -1,4 +1,5 @@
 import Navigation from "@/components/Navigation";
+import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -82,6 +83,11 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Contact BuildMoat — Book an AI Accountability Mapping Review"
+        description="We work with a small number of mid-tier UK financial services firms at a time. If your name is on a Statement of Responsibilities and your AI activity is not documented against it, start here."
+        canonical="/contact"
+      />
       <Navigation />
 
       {/* Hero Section */}

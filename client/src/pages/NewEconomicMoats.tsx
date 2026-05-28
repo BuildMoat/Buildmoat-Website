@@ -1,13 +1,20 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 export default function NewEconomicMoats() {
+
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="The New Economic Moats — AI Strategy for Regulated Firms"
+        description="How AI is reshaping competitive advantage in regulated industries. A guide to building durable strategic positions as AI commoditises traditional advantages in financial services."
+        canonical="/guides/new-economic-moats"
+      />
       <Navigation />
 
       {/* Hero */}

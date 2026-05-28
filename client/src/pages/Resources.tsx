@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Navigation from "@/components/Navigation";
+import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -209,6 +210,11 @@ export default function Resources() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Resources — AI Accountability Guides & Tools"
+        description="Free AI accountability resources for regulated financial services professionals. AI Skills Mapper, accountability gap guides, compliance tools, and practical frameworks for SM&CR-governed AI."
+        canonical="/resources"
+      />
       <Navigation />
       
       <DownloadGateModal

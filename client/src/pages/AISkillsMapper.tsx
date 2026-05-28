@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import Navigation from "@/components/Navigation";
+import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -103,6 +104,11 @@ export default function AISkillsMapper() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO
+        title="AI Skills Mapper — Free AI Readiness Assessment for Financial Services"
+        description="Get your personalised AI Skills Development Report in 60 seconds. AI-powered readiness assessment, skills gap analysis, and a 30-day action plan for regulated financial services professionals."
+        canonical="/ai-skills-mapper"
+      />
       <Navigation />
 
       <section className="relative min-h-[70vh] flex items-center justify-center bg-black text-white overflow-hidden">

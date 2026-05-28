@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import SEO from "@/components/SEO";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -108,6 +109,11 @@ export default function AIAdoptionSprint() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
+      <SEO
+        title="AI Adoption Sprint — Structured AI Accountability Programme"
+        description="A structured sprint to establish AI accountability, ownership, and oversight in regulated financial services firms. Documented, defensible, and FCA-ready in 30 days."
+        canonical="/ai-adoption-sprint"
+      />
       {/* Header */}
       <header className="py-6 px-6 lg:px-12 flex justify-between items-center border-b border-gray-100">
         <Link href="/" data-testid="link-home">

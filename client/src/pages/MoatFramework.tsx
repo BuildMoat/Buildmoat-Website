@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, X, Check } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { useEffect } from "react";
 import heroImage from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
 
@@ -102,6 +103,11 @@ export default function MoatFramework() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="The MOAT Framework — AI Accountability Methodology"
+        description="The MOAT Framework is BuildMoat's methodology for connecting AI decisions to named ownership, human oversight, audit trails, and regulatory evidence. Designed for UK regulated financial services firms."
+        canonical="/moat-framework"
+      />
       <Navigation />
 
       {/* Hero */}

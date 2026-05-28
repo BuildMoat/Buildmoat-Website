@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, ArrowLeft, AlertTriangle, CheckCircle } from "lucide-react";
@@ -8,6 +9,11 @@ import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 export default function AgentProductionization() {
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Agent Productionization Guide — AI Governance in Production"
+        description="How to move AI agents from prototype to production safely in regulated financial services. Governance, human oversight, and accountability requirements for FCA-regulated firms."
+        canonical="/guides/agent-productionization"
+      />
       <Navigation />
       
       {/* Hero Section */}

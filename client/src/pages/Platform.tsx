@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle, Shield, Clock, Lock, Zap, Users, FileCheck } from "lucide-react";
 import { useState } from "react";
@@ -91,6 +92,11 @@ export default function Platform() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Platform — AI Accountability Infrastructure"
+        description="BuildMoat's accountability infrastructure platform for regulated AI decisions. AI Activity Register, named ownership mapping, governance evidence trails, and oversight workflows for FCA-regulated firms."
+        canonical="/platform"
+      />
       <Navigation />
 
       {/* Hero */}

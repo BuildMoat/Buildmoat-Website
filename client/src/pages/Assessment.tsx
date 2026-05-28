@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import Navigation from "@/components/Navigation";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Brain, Settings, Shield, TrendingUp, ArrowRight, ArrowLeft, CheckCircle } from "lucide-react";
 
@@ -423,6 +424,11 @@ export default function Assessment() {
   if (phase === 0) {
     return (
       <div className="min-h-screen" style={{ background: CHARCOAL }}>
+        <SEO
+          title="AI Accountability Self-Assessment"
+          description="Assess your firm's AI accountability posture against SM&CR and FCA obligations. Free self-assessment to identify gaps in your AI governance, oversight, and evidence trails."
+          canonical="/assessment"
+        />
         <Navigation />
         <div className="max-w-2xl mx-auto px-6 pt-32 pb-20 text-center">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase mb-5" style={{ color: STEEL }}>AI Readiness Assessment</p>

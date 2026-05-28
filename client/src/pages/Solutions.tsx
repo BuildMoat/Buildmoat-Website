@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
 import { useState } from "react";
@@ -113,6 +114,11 @@ export default function Solutions() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Solutions — AI Governance for Regulated Financial Services"
+        description="AI accountability solutions for SM&CR, Consumer Duty, EU AI Act, and DORA. BuildMoat connects AI activity to named individuals, evidential audit trails, and audit-ready governance for UK regulated firms."
+        canonical="/solutions"
+      />
       <Navigation />
 
       {/* Hero */}
