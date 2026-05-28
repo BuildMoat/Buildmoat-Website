@@ -7,232 +7,210 @@ export default function Terms() {
     <div className="min-h-screen bg-background">
       <SEO
         title="Terms and Conditions"
-        description="BuildMoat's Terms and Conditions governing use of our website and services."
+        description="BuildMoat's Terms and Conditions governing use of our website and services. Effective June 2026."
         canonical="/terms"
       />
       <Navigation />
       <div className="max-w-4xl mx-auto px-6 lg:px-12 py-32">
-        <h1 className="text-4xl md:text-5xl font-bold mb-8" data-testid="heading-terms">Terms and Conditions</h1>
-        
-        <div className="space-y-8 text-muted-foreground">
+        <h1 className="text-4xl md:text-5xl font-bold mb-3" data-testid="heading-terms">Terms and Conditions</h1>
+        <p className="text-sm text-muted-foreground mb-2">Effective date: June 2026</p>
+        <p className="text-sm text-muted-foreground mb-12">BuildMoat Ltd · hello@buildmoat.co.uk · buildmoat.co.uk</p>
+
+        <div className="space-y-10 text-muted-foreground">
+
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-agreement">Agreement to Terms</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-agreement">1. Agreement to Terms</h2>
             <p>
-              By accessing and using the BuildMoat website and services, you agree to be bound 
-              by these Terms and Conditions. If you do not agree with any part of these terms, 
-              you may not use our services.
+              By accessing and using the BuildMoat website and services, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you may not use our services.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-services-description">Services Description</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-about">2. About BuildMoat</h2>
+            <p className="mb-4">
+              BuildMoat Ltd provides accountability infrastructure for AI in regulated financial services. Our services include the AI Accountability Mapping Review, the BuildMoat managed service platform, and associated workflow infrastructure, analytical tools, and governance documentation support.
+            </p>
             <p>
-              BuildMoat provides strategic consultancy services focused on helping founder-led 
-              businesses build defensible competitive advantages through community design. Our 
-              services include The MOAT Framework<sup>™</sup> methodology, assessments, and consulting.
+              BuildMoat is not a regulated firm under the Financial Services and Markets Act 2000. We do not provide legal advice, regulatory advice, compliance advice, or any form of regulated activity as defined by the FCA. All regulatory interpretation, compliance decision-making, and accountability under SM&CR and applicable regulatory frameworks remain solely with the client organisation and its authorised personnel.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-use-of-services">Use of Services</h2>
-            <p className="mb-4">You agree to use our services only for lawful purposes. You agree not to:</p>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-services">3. Services</h2>
+            <p className="mb-4">
+              BuildMoat services are delivered under separate Master Services Agreements and Data Processing Agreements executed between BuildMoat Ltd and the client organisation. These agreements govern the specific scope, fees, timelines, data handling obligations, and performance standards applicable to each engagement.
+            </p>
+            <p>
+              These Terms and Conditions apply to use of the BuildMoat website and to any pre-contractual engagement including assessment completions, contact form submissions, and mapping review sessions. They do not replace or supersede the terms of any executed Master Services Agreement.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-mapping-review">4. AI Accountability Mapping Review</h2>
+            <p className="mb-4">
+              The AI Accountability Mapping Review is a fixed-fee analytical engagement. It produces a structured gap report mapping the client's AI workflows to their existing SM&CR frameworks. The output is informational and supportive in nature. It does not constitute compliance advice, legal advice, or a regulatory opinion.
+            </p>
+            <p>
+              The client's compliance team or external advisers remain responsible for reviewing all findings, determining applicability to their specific circumstances, and making all compliance decisions.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-assessment-tools">5. Website and Assessment Tools</h2>
+            <p className="mb-4">
+              BuildMoat operates an SM&CR AI Accountability Assessment on its website and associated properties. Assessment results are provided for informational purposes only. They do not constitute compliance advice, regulatory advice, or a professional opinion on the client's regulatory position.
+            </p>
+            <p>
+              Results are generated based on self-reported inputs. BuildMoat accepts no liability for decisions made on the basis of assessment results without independent professional verification.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-use-of-services">6. Use of Services</h2>
+            <p className="mb-4">You agree to use BuildMoat services only for lawful purposes. You agree not to:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>Violate any applicable laws or regulations</li>
-              <li>Infringe on intellectual property rights</li>
+              <li>Infringe on BuildMoat's intellectual property rights</li>
               <li>Transmit malicious code or harmful materials</li>
-              <li>Interfere with the proper functioning of our services</li>
-              <li>Attempt to gain unauthorized access to our systems</li>
+              <li>Misrepresent your identity, firm, or regulatory status when engaging with BuildMoat</li>
+              <li>Attempt to gain unauthorised access to BuildMoat systems or client data</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-consulting-engagements">Consulting Services and Engagements</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-intellectual-property">7. Intellectual Property</h2>
             <p className="mb-4">
-              For consulting engagements, specific terms will be outlined in separate service 
-              agreements. These agreements will typically cover:
+              All content on this website, including text, graphics, design, software, and documentation, is the property of BuildMoat Ltd or its licensors and is protected by applicable intellectual property laws.
             </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Scope of Work:</strong> Detailed description of deliverables and timelines</li>
-              <li><strong>Fees and Payment:</strong> Professional fees, payment schedules, and accepted payment methods</li>
-              <li><strong>Expenses:</strong> Reimbursable expenses and approval processes</li>
-              <li><strong>Changes to Scope:</strong> Process for handling scope changes and additional work</li>
-              <li><strong>Project Timeline:</strong> Start date, milestones, and completion expectations</li>
-            </ul>
-            <p className="mt-4">
-              All consulting engagements are subject to availability and mutual agreement on terms.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-fees-payment">Fees and Payment Terms</h2>
-            <p className="mb-4">For consulting services:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>Fees will be agreed upon in writing before commencement of work</li>
-              <li>Payment terms are typically net 14 days from invoice date unless otherwise agreed</li>
-              <li>Late payments may incur interest charges as permitted by law</li>
-              <li>Refund policies, if applicable, will be specified in individual service agreements</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-confidentiality">Confidentiality and Non-Disclosure</h2>
             <p className="mb-4">
-              BuildMoat recognizes that consulting engagements may involve sharing confidential 
-              business information. We commit to:
+              The AI Activity Register methodology, the BuildMoat accountability infrastructure framework, and associated governance documentation templates are proprietary to BuildMoat Ltd.
             </p>
-            <ul className="list-disc pl-6 space-y-2">
+            <p>
+              Ownership of client-specific work product, including completed AI Activity Registers, gap reports, and evidence packs, will be specified in the relevant Master Services Agreement. Where not specified, work product produced specifically for a client is owned by that client upon full payment of applicable fees.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-data-confidentiality">8. Data and Confidentiality</h2>
+            <p className="mb-4">
+              BuildMoat handles client data in accordance with the Data Processing Agreement executed at the commencement of each engagement. All client data, including obligation registers, AI workflow records, and compliance documentation, is stored on UK-resident infrastructure.
+            </p>
+            <p className="mb-4">BuildMoat commits to:</p>
+            <ul className="list-disc pl-6 space-y-2 mb-4">
               <li>Maintaining strict confidentiality of all client information</li>
               <li>Not disclosing client information to third parties without written consent</li>
               <li>Using client information solely for the purpose of providing agreed services</li>
-              <li>Implementing appropriate security measures to protect confidential data</li>
             </ul>
-            <p className="mt-4">
-              Separate non-disclosure agreements may be executed for specific engagements requiring 
-              additional confidentiality protections.
+            <p>
+              Where BuildMoat processes personal data on behalf of a client, it does so as a data processor under UK GDPR. The client remains the data controller.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-client-responsibilities">Client Responsibilities</h2>
-            <p className="mb-4">To ensure successful consulting engagements, clients agree to:</p>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-fees-payment">9. Fees and Payment</h2>
+            <p className="mb-4">
+              For the AI Accountability Mapping Review and other fixed-fee engagements, fees are agreed in writing before commencement. Payment terms are net 14 days from invoice date unless otherwise agreed in writing.
+            </p>
+            <p className="mb-4">
+              For ongoing managed service engagements, fees, payment schedules, and renewal terms are governed by the relevant Master Services Agreement.
+            </p>
+            <p>
+              Late payments may incur interest at the statutory rate as permitted by the Late Payment of Commercial Debts (Interest) Act 1998.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-limitation-liability">10. Limitation of Liability</h2>
+            <p className="mb-4">
+              BuildMoat's services are provided as workflow infrastructure and analytical support. They are not a substitute for professional compliance, legal, or regulatory advice.
+            </p>
+            <p className="mb-4">
+              To the fullest extent permitted by law, BuildMoat shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from use of our services, reliance on our outputs without independent professional verification, or any regulatory finding, enforcement action, or compliance failure at the client organisation.
+            </p>
+            <p className="mb-4">
+              Our total liability for any claims related to our services shall not exceed the total fees paid by the client in the 12 months preceding the claim.
+            </p>
+            <p>
+              Nothing in these terms limits BuildMoat's liability for death or personal injury caused by negligence, fraud or fraudulent misrepresentation, or any other liability that cannot be excluded by law.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-warranties">11. Disclaimer of Warranties</h2>
+            <p className="mb-4">
+              BuildMoat services are provided on an as-is basis. We do not warrant that our services will be uninterrupted, error-free, or that outputs will be accurate, complete, or current in all circumstances.
+            </p>
+            <p>
+              Regulatory requirements change continuously. BuildMoat makes reasonable efforts to reflect current FCA, PRA, and applicable regulatory requirements in its services but does not guarantee that outputs reflect the most current regulatory position at all times. Clients are responsible for independent verification of all regulatory matters.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-client-responsibilities">12. Client Responsibilities</h2>
+            <p className="mb-4">Clients agree to:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Provide timely access to necessary information, personnel, and resources</li>
-              <li>Respond promptly to requests for feedback and approvals</li>
-              <li>Communicate any concerns or issues in a timely manner</li>
+              <li>Provide timely access to necessary information, personnel, and resources required for BuildMoat to deliver services</li>
+              <li>Respond promptly to requests for review and approval</li>
+              <li>Apply independent professional judgment to all BuildMoat outputs before acting on them</li>
               <li>Make payment according to agreed terms</li>
-              <li>Comply with all applicable laws and regulations in their use of our services</li>
+              <li>Comply with all applicable laws and regulations in their use of BuildMoat services</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-intellectual-property">Intellectual Property</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-termination">13. Termination</h2>
             <p className="mb-4">
-              All content on this website, including text, graphics, logos, and software, is the 
-              property of BuildMoat or its content suppliers and is protected by intellectual 
-              property laws.
+              For website use and pre-contractual engagements, either party may cease engagement at any time.
             </p>
+            <p>
+              For managed service and advisory engagements, termination terms are governed by the relevant Master Services Agreement, which includes provisions for termination by agreement, termination for convenience with notice, and termination for material breach.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-indemnification">14. Indemnification</h2>
+            <p>
+              You agree to indemnify and hold harmless BuildMoat Ltd from any claims, damages, losses, or expenses including reasonable legal fees arising from your misuse of our services, your violation of these terms, or your violation of any rights of a third party.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-dispute-resolution">15. Dispute Resolution</h2>
             <p className="mb-4">
-              The MOAT Framework<sup>™</sup> and related methodologies are proprietary to BuildMoat. 
-              Client deliverables and ownership of work product will be specified in individual 
-              service agreements.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-assessment">Assessment Results</h2>
-            <p>
-              The MOAT Assessment and its results are provided for informational purposes only. 
-              While we strive for accuracy, the assessment does not constitute professional advice 
-              and should not be relied upon as the sole basis for business decisions.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-termination">Termination</h2>
-            <p className="mb-4">
-              Either party may terminate a consulting engagement under the following conditions:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li><strong>By Agreement:</strong> Mutual written agreement to terminate</li>
-              <li><strong>For Convenience:</strong> Either party may terminate with 14 days written notice</li>
-              <li><strong>For Cause:</strong> Immediate termination for material breach of agreement</li>
-            </ul>
-            <p className="mt-4">
-              Upon termination, client remains responsible for payment of all work completed up to 
-              the termination date plus any reimbursable expenses incurred.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-indemnification">Indemnification</h2>
-            <p>
-              You agree to indemnify and hold harmless BuildMoat from any claims, damages, losses, 
-              or expenses (including reasonable legal fees) arising from your use of our services, 
-              your violation of these terms, or your violation of any rights of another party.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-limitation-liability">Limitation of Liability</h2>
-            <p className="mb-4">
-              To the fullest extent permitted by law, BuildMoat shall not be liable for any 
-              indirect, incidental, special, consequential, or punitive damages arising from 
-              your use of our services or inability to use our services.
+              In the event of any dispute arising from these terms or our services, parties agree to first attempt resolution through good faith negotiation. If negotiation fails within 30 days, parties may pursue mediation before litigation.
             </p>
             <p>
-              Our total liability for any claims related to our services shall not exceed the 
-              amount paid by you for the specific services giving rise to the claim in the 
-              12 months preceding the claim.
+              Any legal proceedings shall be governed by the laws of England and Wales. Parties consent to the exclusive jurisdiction of the courts of England and Wales.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-warranties">Disclaimer of Warranties</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-modifications">16. Modifications</h2>
             <p>
-              Our services are provided "as is" without warranties of any kind, either express 
-              or implied. We do not guarantee that our services will be uninterrupted, secure, 
-              or error-free. We make no warranties regarding the accuracy, completeness, or 
-              timeliness of information provided.
+              BuildMoat reserves the right to modify these Terms and Conditions at any time. Material changes will be communicated by email to registered clients where possible. Continued use of our services after changes constitutes acceptance of the modified terms. The current effective date is displayed at the top of this document.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-dispute-resolution">Dispute Resolution</h2>
-            <p className="mb-4">
-              In the event of any dispute arising from these Terms or our services:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>Parties agree to first attempt resolution through good faith negotiation</li>
-              <li>If negotiation fails, parties may pursue mediation before litigation</li>
-              <li>Any legal proceedings shall be governed by the laws of England and Wales</li>
-              <li>Parties consent to the exclusive jurisdiction of the courts of England and Wales</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-third-party">Third-Party Links and Services</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-severability">17. Severability</h2>
             <p>
-              Our website may contain links to third-party websites or integrate third-party 
-              services. We are not responsible for the content, privacy policies, or practices 
-              of third-party websites or services. Your use of third-party services is at your 
-              own risk.
+              If any provision of these terms is found to be unenforceable or invalid, that provision will be limited or eliminated to the minimum extent necessary so that these terms otherwise remain in full force and effect.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-modifications">Modifications to Terms</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-governing-law">18. Governing Law</h2>
             <p>
-              We reserve the right to modify these Terms and Conditions at any time. Changes 
-              will be effective immediately upon posting to our website. Material changes will 
-              be communicated via email where possible. Your continued use of our services after 
-              changes constitutes acceptance of the modified terms.
+              These Terms and Conditions are governed by and construed in accordance with the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-severability">Severability</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-contact">19. Contact</h2>
             <p>
-              If any provision of these Terms is found to be unenforceable or invalid, that 
-              provision will be limited or eliminated to the minimum extent necessary so that 
-              these Terms otherwise remain in full force and effect.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-governing-law">Governing Law</h2>
-            <p>
-              These Terms and Conditions are governed by and construed in accordance with the 
-              laws of England and Wales. Any disputes shall be subject to the exclusive 
-              jurisdiction of the courts of England and Wales.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4" data-testid="heading-contact">Contact Information</h2>
-            <p>
-              For questions about these Terms and Conditions, please contact us at:{" "}
-              <a 
-                href="mailto:hello@buildmoat.co.uk" 
+              For questions about these Terms and Conditions:{" "}
+              <a
+                href="mailto:hello@buildmoat.co.uk"
                 className="text-foreground hover:underline"
                 data-testid="link-contact-terms-email"
               >
@@ -241,8 +219,8 @@ export default function Terms() {
             </p>
           </section>
 
-          <p className="text-sm pt-8" data-testid="text-effective-date">
-            <strong>Effective Date:</strong> November 2025
+          <p className="text-sm pt-8 border-t border-foreground/10" data-testid="text-effective-date">
+            <strong>Effective Date:</strong> June 2026
           </p>
         </div>
       </div>
