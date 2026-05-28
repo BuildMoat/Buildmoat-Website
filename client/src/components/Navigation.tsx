@@ -10,7 +10,8 @@ export default function Navigation() {
   const closeMenu = () => setIsMenuOpen(false);
 
   const navLinks = [
-    { label: "About", href: "/about", testId: "link-about" },
+    { label: "Platform", href: "/platform", testId: "link-platform" },
+    { label: "Solutions", href: "/solutions", testId: "link-solutions" },
     { label: "Contact", href: "/contact", testId: "link-contact" },
   ];
 
@@ -22,7 +23,7 @@ export default function Navigation() {
             <div className="flex items-center gap-3 cursor-pointer">
               <img
                 src={logoImage}
-                alt="BuildMoat"
+                alt="The Moat"
                 className="h-8 w-auto"
                 data-testid="image-logo"
               />
@@ -50,7 +51,7 @@ export default function Navigation() {
               className="hidden xl:block px-6 py-3 text-sm rounded-full"
               data-testid="button-book-assessment"
             >
-              Book a mapping review
+              Book a Meeting
             </Button>
           </a>
 
@@ -67,6 +68,7 @@ export default function Navigation() {
           </button>
         </div>
 
+        {/* Mobile Menu */}
         {isMenuOpen && (
           <div className="xl:hidden border-t border-foreground/10 bg-background/95 backdrop-blur-md" data-testid="mobile-menu">
             <div className="px-6 py-4 space-y-3">
@@ -79,14 +81,14 @@ export default function Navigation() {
                   </div>
                 </Link>
               ))}
-              <div className="pt-4 border-t border-foreground/10">
+              <div className="pt-4 border-t border-foreground/10 space-y-3">
                 <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
                   <Button
                     variant="default"
                     className="w-full px-6 py-3 text-sm"
                     data-testid="button-book-assessment-mobile"
                   >
-                    Book a mapping review
+                    Book a Meeting
                   </Button>
                 </a>
               </div>
