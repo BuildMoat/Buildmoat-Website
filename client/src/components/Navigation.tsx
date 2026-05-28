@@ -1,21 +1,37 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 
 export default function Navigation() {
   const [location] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const navLinks = [
     { label: "About", href: "/about", testId: "link-about" },
     { label: "Contact", href: "/contact", testId: "link-contact" },
   ];
 
+  const transparent = !scrolled && !isMenuOpen;
+
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-md border-b border-foreground/10 z-50">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        transparent
+          ? "bg-transparent border-b border-transparent"
+          : "bg-background/95 backdrop-blur-md border-b border-foreground/10"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-20">
           <Link href="/" data-testid="link-home">
@@ -23,10 +39,10 @@ export default function Navigation() {
               <img
                 src={logoImage}
                 alt="BuildMoat"
-                className="h-8 w-auto"
+                className={`h-8 w-auto transition-all duration-300 ${transparent ? "invert" : ""}`}
                 data-testid="image-logo"
               />
-              <span className="text-2xl font-bold tracking-tight">
+              <span className={`text-2xl font-bold tracking-tight transition-colors duration-300 ${transparent ? "text-white" : "text-foreground"}`}>
                 BuildMoat
               </span>
             </div>
@@ -35,8 +51,10 @@ export default function Navigation() {
           <div className="hidden xl:flex items-center gap-2 ml-auto mr-4">
             {navLinks.map((item) => (
               <Link key={item.href} href={item.href} data-testid={item.testId}>
-                <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 ${
-                  location === item.href ? "opacity-100" : "opacity-70"
+                <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 transition-colors duration-300 ${
+                  transparent
+                    ? location === item.href ? "text-white opacity-100" : "text-white/70"
+                    : location === item.href ? "opacity-100" : "opacity-70"
                 }`}>
                   {item.label}
                 </span>
@@ -46,8 +64,10 @@ export default function Navigation() {
 
           <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
             <Button
-              variant="default"
-              className="hidden xl:block px-6 py-3 text-sm rounded-full"
+              variant={transparent ? "outline" : "default"}
+              className={`hidden xl:block px-6 py-3 text-sm rounded-full transition-all duration-300 ${
+                transparent ? "border-white/60 text-white bg-white/10 backdrop-blur-sm hover:bg-white/20" : ""
+              }`}
               data-testid="button-book-assessment"
             >
               Book a Mapping Review
@@ -55,7 +75,7 @@ export default function Navigation() {
           </a>
 
           <button
-            className="xl:hidden text-foreground"
+            className={`xl:hidden transition-colors duration-300 ${transparent ? "text-white" : "text-foreground"}`}
             data-testid="button-mobile-menu"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
