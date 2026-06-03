@@ -41,7 +41,7 @@ export default function Hero() {
             className="bg-white text-black font-medium px-8 group"
             data-testid="button-hero-book"
           >
-            Book a Mapping Review
+            Book a Demo
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </a>

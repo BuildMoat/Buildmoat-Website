@@ -67,7 +67,7 @@ export default function FinalCTA() {
                 className="bg-background text-foreground font-medium px-8 py-6 text-base group"
                 data-testid="button-book-assessment"
               >
-                Book a Mapping Review
+                Book a Demo
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </a>

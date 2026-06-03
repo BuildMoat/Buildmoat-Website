@@ -184,7 +184,7 @@ export default function About() {
             className="bg-foreground text-background font-medium px-10 group"
             data-testid="button-about-book"
           >
-            Book a Mapping Review
+            Book a Demo
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </a>

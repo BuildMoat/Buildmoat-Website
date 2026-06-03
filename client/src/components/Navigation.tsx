@@ -70,7 +70,7 @@ export default function Navigation() {
               }`}
               data-testid="button-book-assessment"
             >
-              Book a Mapping Review
+              Book a Demo
             </Button>
           </a>
 
@@ -106,7 +106,7 @@ export default function Navigation() {
                     className="w-full px-6 py-3 text-sm"
                     data-testid="button-book-assessment-mobile"
                   >
-                    Book a Mapping Review
+                    Book a Demo
                   </Button>
                 </a>
               </div>
