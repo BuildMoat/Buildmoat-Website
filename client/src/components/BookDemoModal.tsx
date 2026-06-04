@@ -14,7 +14,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { useDemoModal } from "@/contexts/DemoModalContext";
@@ -323,21 +322,25 @@ export default function BookDemoModal() {
             {/* Challenges */}
             <div className="space-y-3">
               <Label>Key challenges <span className="text-muted-foreground text-xs">(select all that apply) *</span></Label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {CHALLENGES.map((c) => (
-                  <label
-                    key={c}
-                    className="flex items-start gap-2.5 cursor-pointer group"
-                    data-testid={`checkbox-challenge-${c.replace(/\s+/g, "-").toLowerCase()}`}
-                  >
-                    <Checkbox
-                      checked={watchedChallenges.includes(c)}
-                      onCheckedChange={() => toggleChallenge(c)}
-                      className="mt-0.5 flex-shrink-0"
-                    />
-                    <span className="text-sm leading-tight">{c}</span>
-                  </label>
-                ))}
+              <div className="flex flex-wrap gap-2">
+                {CHALLENGES.map((c) => {
+                  const selected = watchedChallenges.includes(c);
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => toggleChallenge(c)}
+                      data-testid={`toggle-challenge-${c.replace(/\s+/g, "-").toLowerCase()}`}
+                      className={`px-3 py-1.5 text-sm border transition-colors ${
+                        selected
+                          ? "bg-foreground text-background border-foreground"
+                          : "bg-background text-foreground border-foreground/30 hover:border-foreground/60"
+                      }`}
+                    >
+                      {c}
+                    </button>
+                  );
+                })}
               </div>
               {form.formState.errors.challenges && (
                 <p className="text-xs text-destructive">{form.formState.errors.challenges.message}</p>
