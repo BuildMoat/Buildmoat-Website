@@ -1,0 +1,1 @@
+- [Demo modal pattern](demo-modal-pattern.md) — global modal via React context (DemoModalContext) rendered once in App.tsx; all CTAs call openDemoModal() instead of linking to Calendly.
