@@ -1,8 +1,8 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { X, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -72,7 +72,6 @@ const formSchema = z.object({
   challenges: z.array(z.string()).min(1, "Please select at least one challenge"),
   companySize: z.string().min(1, "Please select company size"),
   howFound: z.string().optional(),
-  captchaAnswer: z.string().min(1, "Please answer the security question"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -81,21 +80,6 @@ export default function BookDemoModal() {
   const { isOpen, closeDemoModal } = useDemoModal();
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
-  const [captchaError, setCaptchaError] = useState("");
-  const [captchaToken, setCaptchaToken] = useState<string>("");
-  const [captchaQuestion, setCaptchaQuestion] = useState<string>("");
-
-  const fetchCaptcha = useCallback(async () => {
-    try {
-      const res = await fetch("/api/captcha");
-      const data = await res.json();
-      setCaptchaQuestion(data.question);
-      setCaptchaToken(data.token);
-      setCaptchaError("");
-    } catch {
-      setCaptchaQuestion("3 + 4");
-    }
-  }, []);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -110,7 +94,6 @@ export default function BookDemoModal() {
       challenges: [],
       companySize: "",
       howFound: "",
-      captchaAnswer: "",
     },
   });
 
@@ -118,10 +101,8 @@ export default function BookDemoModal() {
     if (isOpen) {
       form.reset();
       setSubmitted(false);
-      setCaptchaError("");
-      fetchCaptcha();
     }
-  }, [isOpen, form, fetchCaptcha]);
+  }, [isOpen, form]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -133,31 +114,19 @@ export default function BookDemoModal() {
   }, [isOpen, closeDemoModal]);
 
   const mutation = useMutation({
-    mutationFn: (payload: Record<string, unknown>) =>
+    mutationFn: (payload: FormValues) =>
       apiRequest("POST", "/api/demo-request", payload),
     onSuccess: () => {
       setSubmitted(true);
     },
-    onError: (err: any) => {
-      const message = err?.message || "Please try again or email hello@buildmoat.co.uk";
-      if (message.toLowerCase().includes("security") || message.toLowerCase().includes("incorrect")) {
-        setCaptchaError(message);
-        fetchCaptcha();
-        form.setValue("captchaAnswer", "");
-      } else {
-        toast({
-          title: "Something went wrong",
-          description: message,
-          variant: "destructive",
-        });
-      }
+    onError: () => {
+      toast({
+        title: "Something went wrong",
+        description: "Please try again or email hello@buildmoat.co.uk",
+        variant: "destructive",
+      });
     },
   });
-
-  const onSubmit = (values: FormValues) => {
-    const { captchaAnswer, ...rest } = values;
-    mutation.mutate({ ...rest, captchaToken, captchaAnswer: parseInt(captchaAnswer, 10) });
-  };
 
   const watchedChallenges = form.watch("challenges");
 
@@ -168,12 +137,6 @@ export default function BookDemoModal() {
     } else {
       form.setValue("challenges", [...current, value], { shouldValidate: true });
     }
-  };
-
-  const refreshCaptcha = () => {
-    fetchCaptcha();
-    form.setValue("captchaAnswer", "");
-    setCaptchaError("");
   };
 
   if (!isOpen) return null;
@@ -231,7 +194,7 @@ export default function BookDemoModal() {
             </Button>
           </div>
         ) : (
-          <form onSubmit={form.handleSubmit(onSubmit)} className="p-8 space-y-6">
+          <form onSubmit={form.handleSubmit((v) => mutation.mutate(v))} className="p-8 space-y-6">
             {/* Name row */}
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
@@ -397,37 +360,6 @@ export default function BookDemoModal() {
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-
-            {/* Math CAPTCHA (server-issued token) */}
-            <div className="space-y-1.5 pt-2 border-t border-foreground/10">
-              <Label htmlFor="demo-captcha">
-                Security check — what is <strong>{captchaQuestion}</strong>? *
-              </Label>
-              <div className="flex items-center gap-2">
-                <Input
-                  id="demo-captcha"
-                  type="number"
-                  inputMode="numeric"
-                  placeholder="Your answer"
-                  className="max-w-[160px]"
-                  data-testid="input-demo-captcha"
-                  {...form.register("captchaAnswer")}
-                />
-                <button
-                  type="button"
-                  onClick={refreshCaptcha}
-                  className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground transition-colors"
-                  data-testid="button-refresh-captcha"
-                >
-                  New question
-                </button>
-              </div>
-              {(captchaError || form.formState.errors.captchaAnswer) && (
-                <p className="text-xs text-destructive">
-                  {captchaError || form.formState.errors.captchaAnswer?.message}
-                </p>
-              )}
             </div>
 
             {/* Submit */}

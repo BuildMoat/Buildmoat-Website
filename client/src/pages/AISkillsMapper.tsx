@@ -3,7 +3,6 @@ import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { useDemoModal } from "@/contexts/DemoModalContext";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -427,12 +426,18 @@ export default function AISkillsMapper() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
+                  asChild
                   variant="outline"
                   className="border-white text-white bg-white/10 backdrop-blur-sm"
-                  data-testid="link-book-call"
-                  onClick={openDemoModal}
                 >
-                  <Calendar className="mr-2 h-4 w-4" /> Book a Discovery Call
+                  <a
+                    href="https://calendly.com/emekaogb/ai-skills-mapper"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="link-book-call"
+                  >
+                    <Calendar className="mr-2 h-4 w-4" /> Book a Discovery Call
+                  </a>
                 </Button>
                 <Button
                   variant="outline"

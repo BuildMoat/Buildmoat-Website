@@ -3,7 +3,6 @@ import { ArrowRight, X, Check } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import { useDemoModal } from "@/contexts/DemoModalContext";
 import { useEffect } from "react";
 import heroImage from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
 
@@ -130,15 +129,16 @@ export default function MoatFramework() {
             <p className="text-xl md:text-2xl text-white/75 leading-relaxed max-w-3xl mx-auto mb-12">
               Most compliance services monitor and report. The MOAT Framework installs the internal system that assigns, tracks, and proves accountability across every AI decision, so your firm owns it long after we leave.
             </p>
-            <Button
-              size="lg"
-              className="bg-white text-black font-medium px-8 group"
-              data-testid="button-hero-book"
-              onClick={openDemoModal}
-            >
-              Book a Meeting
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Button>
+            <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
+              <Button
+                size="lg"
+                className="bg-white text-black font-medium px-8 group"
+                data-testid="button-hero-book"
+              >
+                Book a Meeting
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </a>
           </div>
         </div>
       </section>
@@ -420,15 +420,16 @@ export default function MoatFramework() {
           <p className="text-xl text-background/70 leading-relaxed mb-12 max-w-2xl">
             We will map your current AI governance setup, identify where accountability breaks down, and show you exactly where SM&CR exposure sits today. Then show you what it would take to make that system hold without us.
           </p>
-          <Button
-            size="lg"
-            className="bg-background text-foreground font-medium px-10 group"
-            data-testid="button-framework-book"
-            onClick={openDemoModal}
-          >
-            Book a Meeting
-            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Button>
+          <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
+            <Button
+              size="lg"
+              className="bg-background text-foreground font-medium px-10 group"
+              data-testid="button-framework-book"
+            >
+              Book a Meeting
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </a>
         </div>
       </section>
 

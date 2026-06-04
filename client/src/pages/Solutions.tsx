@@ -3,7 +3,6 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
-import { useDemoModal } from "@/contexts/DemoModalContext";
 import { useState } from "react";
 import heroImage from "@assets/pexels-divinetechygirl-1181264_1768697629858.jpg";
 
@@ -110,7 +109,6 @@ const comparisonRows = [
 ];
 
 export default function Solutions() {
-  const { openDemoModal } = useDemoModal();
   const [activeTab, setActiveTab] = useState("reg-change");
   const content = tabContent[activeTab];
 
@@ -135,9 +133,11 @@ export default function Solutions() {
           <p className="text-lg text-white/70 leading-relaxed mb-10 max-w-xl mx-auto">
             BuildMoat tackles the specific workflows that create risk, cost, and delays for UK financial services firms.
           </p>
-          <Button size="lg" className="rounded-full px-8 bg-white text-foreground hover:bg-white/90" data-testid="button-hero-demo" onClick={openDemoModal}>
-            See Demo <ArrowRight className="ml-2 w-4 h-4" />
-          </Button>
+          <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
+            <Button size="lg" className="rounded-full px-8 bg-white text-foreground hover:bg-white/90" data-testid="button-hero-demo">
+              See Demo <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </a>
         </div>
       </section>
 
@@ -254,9 +254,11 @@ export default function Solutions() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-            <Button size="lg" className="rounded-full px-8 bg-white text-foreground hover:bg-white/90 whitespace-nowrap" data-testid="button-talk-pilot" onClick={openDemoModal}>
-              Talk to a Pilot User <ArrowRight className="ml-2 w-4 h-4" />
-            </Button>
+            <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" className="rounded-full px-8 bg-white text-foreground hover:bg-white/90 whitespace-nowrap" data-testid="button-talk-pilot">
+                Talk to a Pilot User <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </a>
             <a href="/platform#assessment">
               <Button size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white bg-white/10 whitespace-nowrap" data-testid="button-book-review-bottom">
                 Book a Review

@@ -4,11 +4,9 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, ArrowLeft, CheckCircle, XCircle } from "lucide-react";
-import { useDemoModal } from "@/contexts/DemoModalContext";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 export default function AIAdoptionOffice() {
-  const { openDemoModal } = useDemoModal();
   return (
     <div className="min-h-screen bg-background">
       <SEO
@@ -363,10 +361,12 @@ export default function AIAdoptionOffice() {
             <div className="text-center">
               <p className="text-xl font-bold mb-6">Ready to build your AI Adoption Office?</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="default" className="px-8" data-testid="button-book-assessment" onClick={openDemoModal}>
-                  Book Free Assessment
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
+                <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" target="_blank" rel="noopener noreferrer">
+                  <Button variant="default" className="px-8" data-testid="button-book-assessment">
+                    Book Free Assessment
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </a>
                 <Link href="/solutions">
                   <Button variant="outline" className="px-8" data-testid="button-view-services">
                     View Our Services
