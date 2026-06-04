@@ -102,6 +102,20 @@ export async function appendToDemoRequestSheet(data: {
 
     const timestamp = new Date().toISOString();
 
+    // Ensure "Demo Requests" sheet tab exists
+    const meta = await sheets.spreadsheets.get({ spreadsheetId });
+    const tabExists = meta.data.sheets?.some(
+      (s: any) => s.properties?.title === 'Demo Requests'
+    );
+    if (!tabExists) {
+      await sheets.spreadsheets.batchUpdate({
+        spreadsheetId,
+        requestBody: {
+          requests: [{ addSheet: { properties: { title: 'Demo Requests' } } }]
+        }
+      });
+    }
+
     await sheets.spreadsheets.values.append({
       spreadsheetId,
       range: 'Demo Requests!A:K',

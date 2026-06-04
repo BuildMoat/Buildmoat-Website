@@ -287,6 +287,14 @@ export class DatabaseStorage implements IStorage {
 
   async createDemoRequest(request: InsertDemoRequest): Promise<DemoRequest> {
     const result = await db.insert(demoRequests).values(request).returning();
+    if (!result[0]) {
+      // Neon serverless driver sometimes returns empty array from .returning() —
+      // fall back to fetching the just-inserted row by email
+      const rows = await db.select().from(demoRequests).where(eq(demoRequests.email, request.email));
+      const latest = rows[rows.length - 1];
+      if (latest) return latest;
+      throw new Error("Demo request insert failed");
+    }
     return result[0];
   }
 
