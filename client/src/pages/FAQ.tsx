@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 import { ArrowRight } from "lucide-react";
 import {
   Accordion,
@@ -136,16 +137,15 @@ export default function FAQ() {
             <p className="text-xl font-bold mb-4">Still have questions?</p>
             <p className="text-muted-foreground mb-6">Email: hello@buildmoat.co.uk</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" target="_blank" rel="noopener noreferrer">
-                <Button 
-                  variant="default" 
-                  className="px-8"
-                  data-testid="button-book-assessment"
-                >
-                  Book Free Assessment
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </a>
+              <Button 
+                variant="default" 
+                className="px-8"
+                data-testid="button-book-assessment"
+                onClick={openDemoModal}
+              >
+                Book Free Assessment
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
               <Link href="/contact">
                 <Button 
                   variant="outline" 

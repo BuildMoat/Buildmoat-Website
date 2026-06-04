@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle, Shield, Clock, Lock, Zap, Users, FileCheck } from "lucide-react";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 import { useState } from "react";
 import heroImage from "@assets/pexels-tima-miroshnichenko-6914042_1768697629858.jpg";
 
@@ -62,6 +63,7 @@ const firmSizes = [
 ];
 
 export default function Platform() {
+  const { openDemoModal } = useDemoModal();
   const [formData, setFormData] = useState({ name: "", email: "", firm: "", size: "", pain: "" });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -81,7 +83,6 @@ export default function Platform() {
         const data = await res.json();
         throw new Error(data.error || "Submission failed");
       }
-      window.open("https://calendly.com/emekaogb/ai-compliance-co-pilot", "_blank");
       setSubmitted(true);
     } catch (err: any) {
       setSubmitError(err.message || "Something went wrong. Please try again.");
@@ -120,11 +121,9 @@ export default function Platform() {
                 Request Live Demo <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </a>
-            <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
-              <Button size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white bg-white/10 backdrop-blur-sm">
-                Book a Meeting
-              </Button>
-            </a>
+            <Button size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white bg-white/10 backdrop-blur-sm" onClick={openDemoModal}>
+              Book a Meeting
+            </Button>
           </div>
         </div>
       </section>
@@ -215,7 +214,7 @@ export default function Platform() {
             <div className="border border-border rounded-md p-10 text-center">
               <CheckCircle className="w-10 h-10 mx-auto mb-4 text-green-600" />
               <p className="text-base font-semibold mb-2">You're all set</p>
-              <p className="text-sm text-muted-foreground">Opening your booking link now. If it didn't open, <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer" className="underline">click here</a>.</p>
+              <p className="text-sm text-muted-foreground">Your request has been submitted. We'll be in touch within one business day.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="border border-border rounded-md p-8 space-y-5">

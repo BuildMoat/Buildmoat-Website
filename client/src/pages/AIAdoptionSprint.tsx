@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import SEO from "@/components/SEO";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -10,6 +11,7 @@ import { Link } from "wouter";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 
 export default function AIAdoptionSprint() {
+  const { openDemoModal } = useDemoModal();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -160,16 +162,15 @@ export default function AIAdoptionSprint() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
-                <Button 
-                  size="lg"
-                  variant="outline"
-                  className="px-8 py-6 text-base font-semibold border-white text-white hover:bg-white hover:text-black"
-                  data-testid="button-discovery-call"
-                >
-                  Book a Call
-                </Button>
-              </a>
+              <Button 
+                size="lg"
+                variant="outline"
+                className="px-8 py-6 text-base font-semibold border-white text-white hover:bg-white hover:text-black"
+                data-testid="button-discovery-call"
+                onClick={openDemoModal}
+              >
+                Book a Call
+              </Button>
               <Button 
                 onClick={scrollToWaitlist}
                 size="lg"

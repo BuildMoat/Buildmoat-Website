@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart, TrendingUp, UserCog, RefreshCcw, Settings, Lightbulb, Shield, Brain, Zap, Scale, BookOpen, Briefcase, Search, Clock } from "lucide-react";
 import DownloadGateModal from "@/components/DownloadGateModal";
 import WaitlistModal from "@/components/WaitlistModal";
@@ -590,16 +591,15 @@ export default function Resources() {
             Book a 30-minute assessment to diagnose your AI adoption gaps and get personalized recommendations.
           </p>
           
-          <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
-            <Button 
-              size="lg"
-              className="bg-background text-foreground font-medium px-8 py-6 text-base group hover:bg-background/90"
-              data-testid="button-resources-book"
-            >
-              Book Your Assessment
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </a>
+          <Button 
+            size="lg"
+            className="bg-background text-foreground font-medium px-8 py-6 text-base group hover:bg-background/90"
+            data-testid="button-resources-book"
+            onClick={openDemoModal}
+          >
+            Book Your Assessment
+            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Button>
         </div>
       </section>
       

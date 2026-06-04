@@ -3,6 +3,7 @@ import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -24,6 +25,7 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const { openDemoModal } = useDemoModal();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -140,16 +142,14 @@ export default function Contact() {
 
                 <div className="space-y-2">
                   <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground uppercase">Prefer a call?</p>
-                  <a
-                    href="https://calendly.com/emekaogb/ai-compliance-co-pilot"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={openDemoModal}
                     className="inline-flex items-center text-xl font-medium group"
                     data-testid="link-book-call"
                   >
                     Book a mapping review
                     <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
