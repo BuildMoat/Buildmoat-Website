@@ -2575,35 +2575,6 @@ Founder, BuildMoat`,
         `:calendar: *New Demo Request*\n*Name:* ${entry.firstName} ${entry.lastName}\n*Role:* ${entry.jobRole}\n*Company:* ${entry.company} (${entry.subSector})\n*Email:* ${entry.email}\n*Size:* ${entry.companySize}\n*Challenges:* ${challengesList}\n*How found:* ${entry.howFound || "—"}`
       ).catch((err) => console.error("Slack notification failed:", err));
 
-      // Admin email notification
-      try {
-        const transporter = nodemailer.createTransport({
-          host: "smtp.sendgrid.net",
-          port: 587,
-          auth: { user: "apikey", pass: process.env.SENDGRID_API_KEY },
-        });
-        await transporter.sendMail({
-          from: "hello@buildmoat.co.uk",
-          to: "hello@buildmoat.co.uk",
-          subject: `New Demo Request — ${entry.firstName} ${entry.lastName}, ${entry.company}`,
-          html: `
-            <h2>New Demo Request</h2>
-            <p><strong>Name:</strong> ${entry.firstName} ${entry.lastName}</p>
-            <p><strong>Job Role:</strong> ${entry.jobRole}</p>
-            <p><strong>Email:</strong> ${entry.email}</p>
-            <p><strong>Phone:</strong> ${entry.phone || "—"}</p>
-            <p><strong>Company:</strong> ${entry.company}</p>
-            <p><strong>Sector:</strong> ${entry.subSector}</p>
-            <p><strong>Company Size:</strong> ${entry.companySize}</p>
-            <p><strong>Challenges:</strong> ${(entry.challenges as string[]).join(", ")}</p>
-            <p><strong>How found:</strong> ${entry.howFound || "—"}</p>
-            <p><strong>Date:</strong> ${new Date().toLocaleString("en-GB")}</p>
-          `,
-        });
-      } catch (emailErr) {
-        console.error("Failed to send demo request notification email:", emailErr);
-      }
-
       return res.json({ success: true });
     } catch (error) {
       console.error("Demo request error:", error);
