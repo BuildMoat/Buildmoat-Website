@@ -87,7 +87,6 @@ export async function appendToDemoRequestSheet(data: {
   phone?: string | null;
   company: string;
   subSector: string;
-  challenges: string[];
   companySize: string;
   howFound?: string | null;
 }): Promise<void> {
@@ -118,7 +117,7 @@ export async function appendToDemoRequestSheet(data: {
 
     await sheets.spreadsheets.values.append({
       spreadsheetId,
-      range: 'Demo Requests!A:K',
+      range: 'Demo Requests!A:J',
       valueInputOption: 'USER_ENTERED',
       requestBody: {
         values: [[
@@ -127,7 +126,6 @@ export async function appendToDemoRequestSheet(data: {
           data.jobRole,
           data.company,
           data.subSector,
-          data.challenges.join(', '),
           data.companySize,
           data.phone || '',
           data.howFound || '',

@@ -2551,9 +2551,6 @@ Founder, BuildMoat`,
       const entry = await storage.createDemoRequest(result.data);
 
       // Google Sheets (fire-and-forget)
-      const challengesArr = Array.isArray(entry.challenges)
-        ? (entry.challenges as string[])
-        : String(entry.challenges ?? "").replace(/^{|}$/g, "").split(",").filter(Boolean);
       appendToDemoRequestSheet({
         firstName: entry.firstName,
         lastName: entry.lastName,
@@ -2562,17 +2559,13 @@ Founder, BuildMoat`,
         phone: entry.phone,
         company: entry.company,
         subSector: entry.subSector,
-        challenges: challengesArr,
         companySize: entry.companySize,
         howFound: entry.howFound,
       }).catch((err) => console.error("Google Sheets append failed:", err));
 
       // Slack notification (fire-and-forget)
-      const challengesList = Array.isArray(entry.challenges)
-        ? (entry.challenges as string[]).join(", ")
-        : String(entry.challenges ?? "");
       postToSlack(
-        `:calendar: *New Demo Request*\n*Name:* ${entry.firstName} ${entry.lastName}\n*Role:* ${entry.jobRole}\n*Company:* ${entry.company} (${entry.subSector})\n*Email:* ${entry.email}\n*Size:* ${entry.companySize}\n*Challenges:* ${challengesList}\n*How found:* ${entry.howFound || "—"}`
+        `:calendar: *New Demo Request*\n*Name:* ${entry.firstName} ${entry.lastName}\n*Role:* ${entry.jobRole}\n*Company:* ${entry.company} (${entry.subSector})\n*Email:* ${entry.email}\n*Size:* ${entry.companySize}\n*How found:* ${entry.howFound || "—"}`
       ).catch((err) => console.error("Slack notification failed:", err));
 
       return res.json({ success: true });

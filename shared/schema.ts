@@ -219,7 +219,7 @@ export const insertDemoRequestSchema = createInsertSchema(demoRequests).omit({
 }).extend({
   phone: z.string().optional(),
   howFound: z.string().optional(),
-  challenges: z.array(z.string()).min(1, "Please select at least one challenge"),
+  challenges: z.array(z.string()).optional().default([]),
 });
 
 export type InsertDemoRequest = z.infer<typeof insertDemoRequestSchema>;

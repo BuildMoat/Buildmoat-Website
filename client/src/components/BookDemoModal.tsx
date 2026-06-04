@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
-import { X, CheckCircle, ArrowLeft } from "lucide-react";
+import { X, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,20 +27,12 @@ const SUB_SECTORS = [
 
 const COMPANY_SIZES = ["1–50", "51–200", "201–500", "501–1,000", "1,000+"];
 
-const CHALLENGES = [
-  "SM&CR accountability",
-  "Consumer Duty compliance",
-  "EU AI Act readiness",
-  "AI Inventory and governance",
-  "Other",
-];
-
 const HOW_FOUND = [
   "LinkedIn", "Referral from a colleague", "Search",
   "The Adoption Gap newsletter", "Event or conference", "Other",
 ];
 
-const step1Schema = z.object({
+const formSchema = z.object({
   firstName: z.string().min(1, "Required"),
   lastName: z.string().min(1, "Required"),
   email: z.string().email("Please enter a valid work email"),
@@ -49,41 +41,28 @@ const step1Schema = z.object({
   subSector: z.string().min(1, "Please select a sector"),
   companySize: z.string().min(1, "Please select company size"),
   phone: z.string().optional(),
-});
-
-const step2Schema = z.object({
-  challenges: z.array(z.string()).min(1, "Please select at least one challenge"),
   howFound: z.string().optional(),
 });
 
-const fullSchema = step1Schema.merge(step2Schema);
-type FormValues = z.infer<typeof fullSchema>;
+type FormValues = z.infer<typeof formSchema>;
 
 export default function BookDemoModal() {
   const { isOpen, closeDemoModal } = useDemoModal();
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
-  const [step, setStep] = useState(1);
-  const [step1Data, setStep1Data] = useState<z.infer<typeof step1Schema> | null>(null);
-  const [selectedChallenges, setSelectedChallenges] = useState<string[]>([]);
-  const [challengeError, setChallengeError] = useState("");
 
-  const form = useForm<z.infer<typeof step1Schema>>({
-    resolver: zodResolver(step1Schema),
-    defaultValues: { firstName: "", lastName: "", email: "", jobRole: "", company: "", subSector: "", companySize: "", phone: "" },
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      firstName: "", lastName: "", email: "", jobRole: "",
+      company: "", subSector: "", companySize: "", phone: "", howFound: "",
+    },
   });
-
-  const [howFound, setHowFound] = useState("");
 
   useEffect(() => {
     if (isOpen) {
       form.reset();
       setSubmitted(false);
-      setStep(1);
-      setStep1Data(null);
-      setSelectedChallenges([]);
-      setChallengeError("");
-      setHowFound("");
     }
   }, [isOpen, form]);
 
@@ -97,36 +76,29 @@ export default function BookDemoModal() {
   const mutation = useMutation({
     mutationFn: (payload: FormValues) => apiRequest("POST", "/api/demo-request", payload),
     onSuccess: () => setSubmitted(true),
-    onError: () => toast({ title: "Something went wrong", description: "Please try again or email hello@buildmoat.co.uk", variant: "destructive" }),
+    onError: () => toast({
+      title: "Something went wrong",
+      description: "Please try again or email hello@buildmoat.co.uk",
+      variant: "destructive",
+    }),
   });
-
-  const onStep1Submit = (values: z.infer<typeof step1Schema>) => {
-    setStep1Data(values);
-    setStep(2);
-  };
-
-  const toggleChallenge = (c: string) => {
-    setSelectedChallenges((prev) =>
-      prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]
-    );
-    setChallengeError("");
-  };
-
-  const onStep2Submit = () => {
-    if (selectedChallenges.length === 0) {
-      setChallengeError("Please select at least one challenge");
-      return;
-    }
-    mutation.mutate({ ...step1Data!, challenges: selectedChallenges, howFound: howFound || undefined });
-  };
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Book a Demo">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeDemoModal} aria-hidden="true" />
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Book a Demo"
+    >
+      <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={closeDemoModal}
+        aria-hidden="true"
+      />
 
-      <div className="relative z-10 bg-background w-full max-w-lg max-h-[90vh] overflow-y-auto mx-4 shadow-2xl">
+      <div className="relative z-10 bg-background w-full max-w-lg mx-4 shadow-2xl">
 
         {/* Header */}
         <div className="flex items-start justify-between p-6 pb-4 border-b border-foreground/10">
@@ -134,11 +106,16 @@ export default function BookDemoModal() {
             <h2 className="text-xl font-bold tracking-tight">Book a Demo</h2>
             {!submitted && (
               <p className="text-xs text-muted-foreground mt-0.5">
-                {step === 1 ? "Step 1 of 2 — Your details" : "Step 2 of 2 — Your priorities"}
+                We'll confirm your session within one business day.
               </p>
             )}
           </div>
-          <button onClick={closeDemoModal} className="text-muted-foreground hover:text-foreground transition-colors ml-4 flex-shrink-0" aria-label="Close" data-testid="button-close-demo-modal">
+          <button
+            onClick={closeDemoModal}
+            className="text-muted-foreground hover:text-foreground transition-colors ml-4 flex-shrink-0"
+            aria-label="Close"
+            data-testid="button-close-demo-modal"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -156,9 +133,10 @@ export default function BookDemoModal() {
             <Button onClick={closeDemoModal} data-testid="button-demo-success-close">Close</Button>
           </div>
 
-        ) : step === 1 ? (
-          /* ── Step 1 ── */
-          <form onSubmit={form.handleSubmit(onStep1Submit)} className="p-6 space-y-4">
+        ) : (
+          <form onSubmit={form.handleSubmit((v) => mutation.mutate(v))} className="p-6 space-y-4">
+
+            {/* Row 1: Name */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <Label htmlFor="demo-firstName">First name *</Label>
@@ -172,6 +150,7 @@ export default function BookDemoModal() {
               </div>
             </div>
 
+            {/* Row 2: Email + Job role */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <Label htmlFor="demo-email">Work email *</Label>
@@ -185,6 +164,7 @@ export default function BookDemoModal() {
               </div>
             </div>
 
+            {/* Row 3: Company + Sector */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <Label htmlFor="demo-company">Company *</Label>
@@ -193,8 +173,13 @@ export default function BookDemoModal() {
               </div>
               <div className="space-y-1">
                 <Label>Sector *</Label>
-                <Select onValueChange={(v) => form.setValue("subSector", v, { shouldValidate: true })} value={form.watch("subSector")}>
-                  <SelectTrigger data-testid="select-demo-subSector"><SelectValue placeholder="Select sector" /></SelectTrigger>
+                <Select
+                  onValueChange={(v) => form.setValue("subSector", v, { shouldValidate: true })}
+                  value={form.watch("subSector")}
+                >
+                  <SelectTrigger data-testid="select-demo-subSector">
+                    <SelectValue placeholder="Select sector" />
+                  </SelectTrigger>
                   <SelectContent className="z-[200]">
                     {SUB_SECTORS.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
                   </SelectContent>
@@ -203,11 +188,17 @@ export default function BookDemoModal() {
               </div>
             </div>
 
+            {/* Row 4: Company size + Phone */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <Label>Company size *</Label>
-                <Select onValueChange={(v) => form.setValue("companySize", v, { shouldValidate: true })} value={form.watch("companySize")}>
-                  <SelectTrigger data-testid="select-demo-companySize"><SelectValue placeholder="Select size" /></SelectTrigger>
+                <Select
+                  onValueChange={(v) => form.setValue("companySize", v, { shouldValidate: true })}
+                  value={form.watch("companySize")}
+                >
+                  <SelectTrigger data-testid="select-demo-companySize">
+                    <SelectValue placeholder="Select size" />
+                  </SelectTrigger>
                   <SelectContent className="z-[200]">
                     {COMPANY_SIZES.map((s) => <SelectItem key={s} value={s}>{s} employees</SelectItem>)}
                   </SelectContent>
@@ -220,66 +211,35 @@ export default function BookDemoModal() {
               </div>
             </div>
 
-            <div className="pt-1">
-              <Button type="submit" className="w-full" data-testid="button-demo-next">Continue →</Button>
-            </div>
-          </form>
-
-        ) : (
-          /* ── Step 2 ── */
-          <div className="p-6 space-y-5">
-            {/* Challenges */}
-            <div className="space-y-3">
-              <Label className="text-base font-semibold">Key challenges *</Label>
-              <p className="text-xs text-muted-foreground -mt-1">Select all that apply</p>
-              <div className="flex flex-wrap gap-2">
-                {CHALLENGES.map((c) => {
-                  const selected = selectedChallenges.includes(c);
-                  return (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => toggleChallenge(c)}
-                      data-testid={`toggle-challenge-${c.replace(/\s+/g, "-").toLowerCase()}`}
-                      className={`px-4 py-2 text-sm border transition-colors ${
-                        selected
-                          ? "bg-foreground text-background border-foreground"
-                          : "bg-background text-foreground border-foreground/30 hover:border-foreground"
-                      }`}
-                    >
-                      {c}
-                    </button>
-                  );
-                })}
-              </div>
-              {challengeError && <p className="text-xs text-destructive">{challengeError}</p>}
-            </div>
-
             {/* How found */}
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <Label>How did you hear about us? <span className="text-muted-foreground">(optional)</span></Label>
-              <Select onValueChange={setHowFound} value={howFound}>
-                <SelectTrigger data-testid="select-demo-howFound"><SelectValue placeholder="Select an option" /></SelectTrigger>
+              <Select
+                onValueChange={(v) => form.setValue("howFound", v)}
+                value={form.watch("howFound")}
+              >
+                <SelectTrigger data-testid="select-demo-howFound">
+                  <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
                 <SelectContent className="z-[200]">
                   {HOW_FOUND.map((h) => <SelectItem key={h} value={h}>{h}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
 
-            {/* Actions */}
-            <div className="flex gap-3 pt-1">
-              <Button variant="outline" onClick={() => setStep(1)} className="flex items-center gap-1.5" data-testid="button-demo-back">
-                <ArrowLeft className="w-3.5 h-3.5" /> Back
-              </Button>
-              <Button onClick={onStep2Submit} className="flex-1" disabled={mutation.isPending} data-testid="button-demo-submit">
+            {/* Submit */}
+            <div className="pt-1">
+              <Button type="submit" className="w-full" disabled={mutation.isPending} data-testid="button-demo-submit">
                 {mutation.isPending ? "Sending…" : "Request Demo"}
               </Button>
+              <p className="text-xs text-muted-foreground text-center mt-3">
+                We never share your data. View our{" "}
+                <a href="/privacy" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+                  Privacy Policy
+                </a>.
+              </p>
             </div>
-            <p className="text-xs text-muted-foreground text-center">
-              We never share your data. View our{" "}
-              <a href="/privacy" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
-            </p>
-          </div>
+          </form>
         )}
       </div>
     </div>
