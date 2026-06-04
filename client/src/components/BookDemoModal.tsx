@@ -2,8 +2,8 @@ import { useState, useEffect, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useMutation } from "@tanstack/react-query";
-import { X } from "lucide-react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { X, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -45,14 +45,11 @@ const COMPANY_SIZES = [
 ];
 
 const CHALLENGES = [
-  "Evidencing human oversight of AI",
-  "SM&CR accountability mapping",
-  "Regulatory audit readiness",
-  "AI governance documentation",
+  "SM&CR accountability",
   "Consumer Duty compliance",
-  "DORA resilience requirements",
   "EU AI Act readiness",
-  "Board-level AI reporting",
+  "AI Inventory and governance",
+  "Other",
 ];
 
 const HOW_FOUND = [
@@ -80,28 +77,24 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-function generateChallenge() {
-  const a = Math.floor(Math.random() * 9) + 1;
-  const b = Math.floor(Math.random() * 9) + 1;
-  const ops = ["+", "-", "×"] as const;
-  const op = ops[Math.floor(Math.random() * ops.length)];
-  let answer: number;
-  if (op === "+") answer = a + b;
-  else if (op === "-") answer = a - b;
-  else answer = a * b;
-  return { question: `${a} ${op} ${b}`, answer };
-}
-
 export default function BookDemoModal() {
   const { isOpen, closeDemoModal } = useDemoModal();
   const { toast } = useToast();
-
-  const [challenge, setChallenge] = useState(() => generateChallenge());
+  const [submitted, setSubmitted] = useState(false);
   const [captchaError, setCaptchaError] = useState("");
+  const [captchaToken, setCaptchaToken] = useState<string>("");
+  const [captchaQuestion, setCaptchaQuestion] = useState<string>("");
 
-  const refreshChallenge = useCallback(() => {
-    setChallenge(generateChallenge());
-    setCaptchaError("");
+  const fetchCaptcha = useCallback(async () => {
+    try {
+      const res = await fetch("/api/captcha");
+      const data = await res.json();
+      setCaptchaQuestion(data.question);
+      setCaptchaToken(data.token);
+      setCaptchaError("");
+    } catch {
+      setCaptchaQuestion("3 + 4");
+    }
   }, []);
 
   const form = useForm<FormValues>({
@@ -124,10 +117,11 @@ export default function BookDemoModal() {
   useEffect(() => {
     if (isOpen) {
       form.reset();
-      setChallenge(generateChallenge());
+      setSubmitted(false);
       setCaptchaError("");
+      fetchCaptcha();
     }
-  }, [isOpen, form]);
+  }, [isOpen, form, fetchCaptcha]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -139,35 +133,30 @@ export default function BookDemoModal() {
   }, [isOpen, closeDemoModal]);
 
   const mutation = useMutation({
-    mutationFn: (data: Omit<FormValues, "captchaAnswer">) =>
-      apiRequest("POST", "/api/demo-request", data),
+    mutationFn: (payload: Record<string, unknown>) =>
+      apiRequest("POST", "/api/demo-request", payload),
     onSuccess: () => {
-      toast({
-        title: "Request received",
-        description: "We'll be in touch within one business day.",
-      });
-      closeDemoModal();
+      setSubmitted(true);
     },
-    onError: () => {
-      toast({
-        title: "Something went wrong",
-        description: "Please try again or email hello@buildmoat.co.uk",
-        variant: "destructive",
-      });
+    onError: (err: any) => {
+      const message = err?.message || "Please try again or email hello@buildmoat.co.uk";
+      if (message.toLowerCase().includes("security") || message.toLowerCase().includes("incorrect")) {
+        setCaptchaError(message);
+        fetchCaptcha();
+        form.setValue("captchaAnswer", "");
+      } else {
+        toast({
+          title: "Something went wrong",
+          description: message,
+          variant: "destructive",
+        });
+      }
     },
   });
 
   const onSubmit = (values: FormValues) => {
-    const userAnswer = parseInt(values.captchaAnswer.trim(), 10);
-    if (isNaN(userAnswer) || userAnswer !== challenge.answer) {
-      setCaptchaError("Incorrect answer — please try again.");
-      refreshChallenge();
-      form.setValue("captchaAnswer", "");
-      return;
-    }
-    setCaptchaError("");
-    const { captchaAnswer: _, ...payload } = values;
-    mutation.mutate(payload);
+    const { captchaAnswer, ...rest } = values;
+    mutation.mutate({ ...rest, captchaToken, captchaAnswer: parseInt(captchaAnswer, 10) });
   };
 
   const watchedChallenges = form.watch("challenges");
@@ -179,6 +168,12 @@ export default function BookDemoModal() {
     } else {
       form.setValue("challenges", [...current, value], { shouldValidate: true });
     }
+  };
+
+  const refreshCaptcha = () => {
+    fetchCaptcha();
+    form.setValue("captchaAnswer", "");
+    setCaptchaError("");
   };
 
   if (!isOpen) return null;
@@ -201,9 +196,11 @@ export default function BookDemoModal() {
         <div className="flex items-start justify-between p-8 pb-6 border-b border-foreground/10">
           <div>
             <h2 className="text-2xl font-bold tracking-tight">Book a Demo</h2>
-            <p className="text-sm text-muted-foreground mt-1">
-              We'll be in touch within one business day to confirm your session.
-            </p>
+            {!submitted && (
+              <p className="text-sm text-muted-foreground mt-1">
+                We'll be in touch within one business day to confirm your session.
+              </p>
+            )}
           </div>
           <button
             onClick={closeDemoModal}
@@ -215,224 +212,244 @@ export default function BookDemoModal() {
           </button>
         </div>
 
-        <form onSubmit={form.handleSubmit(onSubmit)} className="p-8 space-y-6">
-          {/* Name row */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="demo-firstName">First name *</Label>
-              <Input
-                id="demo-firstName"
-                placeholder="Jane"
-                data-testid="input-demo-firstName"
-                {...form.register("firstName")}
-              />
-              {form.formState.errors.firstName && (
-                <p className="text-xs text-destructive">{form.formState.errors.firstName.message}</p>
-              )}
+        {/* Success state */}
+        {submitted ? (
+          <div className="p-8 flex flex-col items-center text-center gap-6" data-testid="demo-success">
+            <CheckCircle className="w-14 h-14 text-foreground" strokeWidth={1.5} />
+            <div className="space-y-2">
+              <h3 className="text-xl font-bold">Request received</h3>
+              <p className="text-muted-foreground leading-relaxed max-w-sm">
+                Thank you. We'll be in touch within one business day to confirm your demo session.
+              </p>
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="demo-lastName">Last name *</Label>
-              <Input
-                id="demo-lastName"
-                placeholder="Smith"
-                data-testid="input-demo-lastName"
-                {...form.register("lastName")}
-              />
-              {form.formState.errors.lastName && (
-                <p className="text-xs text-destructive">{form.formState.errors.lastName.message}</p>
-              )}
-            </div>
+            <Button
+              onClick={closeDemoModal}
+              className="mt-2"
+              data-testid="button-demo-success-close"
+            >
+              Close
+            </Button>
           </div>
+        ) : (
+          <form onSubmit={form.handleSubmit(onSubmit)} className="p-8 space-y-6">
+            {/* Name row */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="demo-firstName">First name *</Label>
+                <Input
+                  id="demo-firstName"
+                  placeholder="Jane"
+                  data-testid="input-demo-firstName"
+                  {...form.register("firstName")}
+                />
+                {form.formState.errors.firstName && (
+                  <p className="text-xs text-destructive">{form.formState.errors.firstName.message}</p>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="demo-lastName">Last name *</Label>
+                <Input
+                  id="demo-lastName"
+                  placeholder="Smith"
+                  data-testid="input-demo-lastName"
+                  {...form.register("lastName")}
+                />
+                {form.formState.errors.lastName && (
+                  <p className="text-xs text-destructive">{form.formState.errors.lastName.message}</p>
+                )}
+              </div>
+            </div>
 
-          {/* Job role */}
-          <div className="space-y-1.5">
-            <Label htmlFor="demo-jobRole">Job role *</Label>
-            <Input
-              id="demo-jobRole"
-              placeholder="Chief Compliance Officer"
-              data-testid="input-demo-jobRole"
-              {...form.register("jobRole")}
-            />
-            {form.formState.errors.jobRole && (
-              <p className="text-xs text-destructive">{form.formState.errors.jobRole.message}</p>
-            )}
-          </div>
-
-          {/* Email + Phone */}
-          <div className="grid grid-cols-2 gap-4">
+            {/* Job role */}
             <div className="space-y-1.5">
-              <Label htmlFor="demo-email">Work email *</Label>
+              <Label htmlFor="demo-jobRole">Job role *</Label>
               <Input
-                id="demo-email"
-                type="email"
-                placeholder="jane@yourfirm.com"
-                data-testid="input-demo-email"
-                {...form.register("email")}
+                id="demo-jobRole"
+                placeholder="Chief Compliance Officer"
+                data-testid="input-demo-jobRole"
+                {...form.register("jobRole")}
               />
-              {form.formState.errors.email && (
-                <p className="text-xs text-destructive">{form.formState.errors.email.message}</p>
+              {form.formState.errors.jobRole && (
+                <p className="text-xs text-destructive">{form.formState.errors.jobRole.message}</p>
               )}
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="demo-phone">Phone <span className="text-muted-foreground">(optional)</span></Label>
-              <Input
-                id="demo-phone"
-                type="tel"
-                placeholder="+44 7700 900000"
-                data-testid="input-demo-phone"
-                {...form.register("phone")}
-              />
-            </div>
-          </div>
 
-          {/* Company + Sub-sector */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="demo-company">Company *</Label>
-              <Input
-                id="demo-company"
-                placeholder="Your firm"
-                data-testid="input-demo-company"
-                {...form.register("company")}
-              />
-              {form.formState.errors.company && (
-                <p className="text-xs text-destructive">{form.formState.errors.company.message}</p>
-              )}
+            {/* Email + Phone */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="demo-email">Work email *</Label>
+                <Input
+                  id="demo-email"
+                  type="email"
+                  placeholder="jane@yourfirm.com"
+                  data-testid="input-demo-email"
+                  {...form.register("email")}
+                />
+                {form.formState.errors.email && (
+                  <p className="text-xs text-destructive">{form.formState.errors.email.message}</p>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="demo-phone">Phone <span className="text-muted-foreground">(optional)</span></Label>
+                <Input
+                  id="demo-phone"
+                  type="tel"
+                  placeholder="+44 7700 900000"
+                  data-testid="input-demo-phone"
+                  {...form.register("phone")}
+                />
+              </div>
             </div>
+
+            {/* Company + Sub-sector */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="demo-company">Company *</Label>
+                <Input
+                  id="demo-company"
+                  placeholder="Your firm"
+                  data-testid="input-demo-company"
+                  {...form.register("company")}
+                />
+                {form.formState.errors.company && (
+                  <p className="text-xs text-destructive">{form.formState.errors.company.message}</p>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <Label>Sector *</Label>
+                <Select
+                  onValueChange={(v) => form.setValue("subSector", v, { shouldValidate: true })}
+                  value={form.watch("subSector")}
+                >
+                  <SelectTrigger data-testid="select-demo-subSector">
+                    <SelectValue placeholder="Select sector" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SUB_SECTORS.map((s) => (
+                      <SelectItem key={s} value={s}>{s}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {form.formState.errors.subSector && (
+                  <p className="text-xs text-destructive">{form.formState.errors.subSector.message}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Company size */}
             <div className="space-y-1.5">
-              <Label>Sector *</Label>
+              <Label>Company size *</Label>
               <Select
-                onValueChange={(v) => form.setValue("subSector", v, { shouldValidate: true })}
-                value={form.watch("subSector")}
+                onValueChange={(v) => form.setValue("companySize", v, { shouldValidate: true })}
+                value={form.watch("companySize")}
               >
-                <SelectTrigger data-testid="select-demo-subSector">
-                  <SelectValue placeholder="Select sector" />
+                <SelectTrigger data-testid="select-demo-companySize">
+                  <SelectValue placeholder="Select size" />
                 </SelectTrigger>
                 <SelectContent>
-                  {SUB_SECTORS.map((s) => (
-                    <SelectItem key={s} value={s}>{s}</SelectItem>
+                  {COMPANY_SIZES.map((s) => (
+                    <SelectItem key={s} value={s}>{s} employees</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
-              {form.formState.errors.subSector && (
-                <p className="text-xs text-destructive">{form.formState.errors.subSector.message}</p>
+              {form.formState.errors.companySize && (
+                <p className="text-xs text-destructive">{form.formState.errors.companySize.message}</p>
               )}
             </div>
-          </div>
 
-          {/* Company size */}
-          <div className="space-y-1.5">
-            <Label>Company size *</Label>
-            <Select
-              onValueChange={(v) => form.setValue("companySize", v, { shouldValidate: true })}
-              value={form.watch("companySize")}
-            >
-              <SelectTrigger data-testid="select-demo-companySize">
-                <SelectValue placeholder="Select size" />
-              </SelectTrigger>
-              <SelectContent>
-                {COMPANY_SIZES.map((s) => (
-                  <SelectItem key={s} value={s}>{s} employees</SelectItem>
+            {/* Challenges */}
+            <div className="space-y-3">
+              <Label>Key challenges <span className="text-muted-foreground text-xs">(select all that apply) *</span></Label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {CHALLENGES.map((c) => (
+                  <label
+                    key={c}
+                    className="flex items-start gap-2.5 cursor-pointer group"
+                    data-testid={`checkbox-challenge-${c.replace(/\s+/g, "-").toLowerCase()}`}
+                  >
+                    <Checkbox
+                      checked={watchedChallenges.includes(c)}
+                      onCheckedChange={() => toggleChallenge(c)}
+                      className="mt-0.5 flex-shrink-0"
+                    />
+                    <span className="text-sm leading-tight">{c}</span>
+                  </label>
                 ))}
-              </SelectContent>
-            </Select>
-            {form.formState.errors.companySize && (
-              <p className="text-xs text-destructive">{form.formState.errors.companySize.message}</p>
-            )}
-          </div>
-
-          {/* Challenges */}
-          <div className="space-y-3">
-            <Label>Key challenges <span className="text-muted-foreground text-xs">(select all that apply) *</span></Label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {CHALLENGES.map((c) => (
-                <label
-                  key={c}
-                  className="flex items-start gap-2.5 cursor-pointer group"
-                  data-testid={`checkbox-challenge-${c.replace(/\s+/g, "-").toLowerCase()}`}
-                >
-                  <Checkbox
-                    checked={watchedChallenges.includes(c)}
-                    onCheckedChange={() => toggleChallenge(c)}
-                    className="mt-0.5 flex-shrink-0"
-                  />
-                  <span className="text-sm leading-tight">{c}</span>
-                </label>
-              ))}
+              </div>
+              {form.formState.errors.challenges && (
+                <p className="text-xs text-destructive">{form.formState.errors.challenges.message}</p>
+              )}
             </div>
-            {form.formState.errors.challenges && (
-              <p className="text-xs text-destructive">{form.formState.errors.challenges.message}</p>
-            )}
-          </div>
 
-          {/* How found */}
-          <div className="space-y-1.5">
-            <Label>How did you hear about us? <span className="text-muted-foreground">(optional)</span></Label>
-            <Select
-              onValueChange={(v) => form.setValue("howFound", v)}
-              value={form.watch("howFound")}
-            >
-              <SelectTrigger data-testid="select-demo-howFound">
-                <SelectValue placeholder="Select an option" />
-              </SelectTrigger>
-              <SelectContent>
-                {HOW_FOUND.map((h) => (
-                  <SelectItem key={h} value={h}>{h}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Math CAPTCHA */}
-          <div className="space-y-1.5 pt-2 border-t border-foreground/10">
-            <Label htmlFor="demo-captcha">
-              Security check — what is <strong>{challenge.question}</strong>? *
-            </Label>
-            <div className="flex gap-2">
-              <Input
-                id="demo-captcha"
-                type="number"
-                inputMode="numeric"
-                placeholder="Your answer"
-                className="max-w-[160px]"
-                data-testid="input-demo-captcha"
-                {...form.register("captchaAnswer")}
-              />
-              <button
-                type="button"
-                onClick={refreshChallenge}
-                className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground transition-colors"
-                data-testid="button-refresh-captcha"
+            {/* How found */}
+            <div className="space-y-1.5">
+              <Label>How did you hear about us? <span className="text-muted-foreground">(optional)</span></Label>
+              <Select
+                onValueChange={(v) => form.setValue("howFound", v)}
+                value={form.watch("howFound")}
               >
-                New question
-              </button>
+                <SelectTrigger data-testid="select-demo-howFound">
+                  <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
+                <SelectContent>
+                  {HOW_FOUND.map((h) => (
+                    <SelectItem key={h} value={h}>{h}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
-            {(captchaError || form.formState.errors.captchaAnswer) && (
-              <p className="text-xs text-destructive">
-                {captchaError || form.formState.errors.captchaAnswer?.message}
-              </p>
-            )}
-          </div>
 
-          {/* Submit */}
-          <div className="pt-2">
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={mutation.isPending}
-              data-testid="button-demo-submit"
-            >
-              {mutation.isPending ? "Sending…" : "Request Demo"}
-            </Button>
-            <p className="text-xs text-muted-foreground text-center mt-3">
-              We never share your data. View our{" "}
-              <a href="/privacy" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
-                Privacy Policy
-              </a>
-              .
-            </p>
-          </div>
-        </form>
+            {/* Math CAPTCHA (server-issued token) */}
+            <div className="space-y-1.5 pt-2 border-t border-foreground/10">
+              <Label htmlFor="demo-captcha">
+                Security check — what is <strong>{captchaQuestion}</strong>? *
+              </Label>
+              <div className="flex items-center gap-2">
+                <Input
+                  id="demo-captcha"
+                  type="number"
+                  inputMode="numeric"
+                  placeholder="Your answer"
+                  className="max-w-[160px]"
+                  data-testid="input-demo-captcha"
+                  {...form.register("captchaAnswer")}
+                />
+                <button
+                  type="button"
+                  onClick={refreshCaptcha}
+                  className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground transition-colors"
+                  data-testid="button-refresh-captcha"
+                >
+                  New question
+                </button>
+              </div>
+              {(captchaError || form.formState.errors.captchaAnswer) && (
+                <p className="text-xs text-destructive">
+                  {captchaError || form.formState.errors.captchaAnswer?.message}
+                </p>
+              )}
+            </div>
+
+            {/* Submit */}
+            <div className="pt-2">
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={mutation.isPending}
+                data-testid="button-demo-submit"
+              >
+                {mutation.isPending ? "Sending…" : "Request Demo"}
+              </Button>
+              <p className="text-xs text-muted-foreground text-center mt-3">
+                We never share your data. View our{" "}
+                <a href="/privacy" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+                  Privacy Policy
+                </a>
+                .
+              </p>
+            </div>
+          </form>
+        )}
       </div>
     </div>
   );

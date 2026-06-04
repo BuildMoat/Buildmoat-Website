@@ -2540,10 +2540,56 @@ Founder, BuildMoat`,
     }
   });
 
+  // CAPTCHA: generate a signed math challenge token
+  app.get("/api/captcha", (req, res) => {
+    const a = Math.floor(Math.random() * 9) + 1;
+    const b = Math.floor(Math.random() * 9) + 1;
+    const ops = ["+", "-", "*"] as const;
+    const op = ops[Math.floor(Math.random() * ops.length)];
+    let answer: number;
+    if (op === "+") answer = a + b;
+    else if (op === "-") answer = a - b;
+    else answer = a * b;
+
+    const displayOp = op === "*" ? "×" : op;
+    const question = `${a} ${displayOp} ${b}`;
+    const secret = process.env.SESSION_SECRET || "buildmoat-captcha-secret";
+    const payload = `${question}:${answer}`;
+    const crypto = require("crypto");
+    const sig = crypto.createHmac("sha256", secret).update(payload).digest("hex");
+    const token = Buffer.from(JSON.stringify({ q: question, a: answer, sig })).toString("base64url");
+
+    return res.json({ question, token });
+  });
+
   // Book a Demo request
   app.post("/api/demo-request", publicFormLimiter, async (req, res) => {
     try {
-      const result = insertDemoRequestSchema.safeParse(req.body);
+      // Server-side CAPTCHA verification
+      const { captchaToken, captchaAnswer } = req.body;
+      if (!captchaToken || captchaAnswer === undefined) {
+        return res.status(400).json({ error: "Security check is required." });
+      }
+      try {
+        const crypto = require("crypto");
+        const secret = process.env.SESSION_SECRET || "buildmoat-captcha-secret";
+        const decoded = JSON.parse(Buffer.from(captchaToken, "base64url").toString("utf8"));
+        const { q, a, sig } = decoded;
+        const payload = `${q}:${a}`;
+        const expectedSig = crypto.createHmac("sha256", secret).update(payload).digest("hex");
+        if (sig !== expectedSig) {
+          return res.status(400).json({ error: "Invalid security token." });
+        }
+        if (parseInt(String(captchaAnswer), 10) !== a) {
+          return res.status(400).json({ error: "Incorrect answer to the security question." });
+        }
+      } catch {
+        return res.status(400).json({ error: "Invalid security token." });
+      }
+
+      // Strip CAPTCHA fields before schema validation
+      const { captchaToken: _t, captchaAnswer: _a, ...bodyWithoutCaptcha } = req.body;
+      const result = insertDemoRequestSchema.safeParse(bodyWithoutCaptcha);
       if (!result.success) {
         return res.status(400).json({ error: result.error.errors[0]?.message || "Invalid input" });
       }
