@@ -6,9 +6,10 @@ import { getUncachableSendGridClient } from "./sendgrid";
 import type { MailDataRequired } from "@sendgrid/helpers/classes/mail";
 import { getStripeClient } from "./stripe";
 import Stripe from "stripe";
-import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema } from "@shared/schema";
+import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema, insertDemoRequestSchema } from "@shared/schema";
 import nodemailer from "nodemailer";
-import { appendToWaitlistSheet } from "./googleSheets";
+import { appendToWaitlistSheet, appendToDemoRequestSheet } from "./googleSheets";
+import { postToSlack } from "./slack";
 import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
 import { randomUUID } from "crypto";
@@ -2535,6 +2536,82 @@ Founder, BuildMoat`,
       return res.json(entries);
     } catch (error) {
       console.error("Failed to fetch compliance waitlist:", error);
+      return res.status(500).json({ error: "Failed to fetch data" });
+    }
+  });
+
+  // Book a Demo request
+  app.post("/api/demo-request", publicFormLimiter, async (req, res) => {
+    try {
+      const result = insertDemoRequestSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: result.error.errors[0]?.message || "Invalid input" });
+      }
+
+      const entry = await storage.createDemoRequest(result.data);
+
+      // Google Sheets (fire-and-forget)
+      appendToDemoRequestSheet({
+        firstName: entry.firstName,
+        lastName: entry.lastName,
+        jobRole: entry.jobRole,
+        email: entry.email,
+        phone: entry.phone,
+        company: entry.company,
+        subSector: entry.subSector,
+        challenges: entry.challenges as string[],
+        companySize: entry.companySize,
+        howFound: entry.howFound,
+      }).catch((err) => console.error("Google Sheets append failed:", err));
+
+      // Slack notification (fire-and-forget)
+      postToSlack(
+        `:calendar: *New Demo Request*\n*Name:* ${entry.firstName} ${entry.lastName}\n*Role:* ${entry.jobRole}\n*Company:* ${entry.company} (${entry.subSector})\n*Email:* ${entry.email}\n*Size:* ${entry.companySize}\n*Challenges:* ${(entry.challenges as string[]).join(", ")}`
+      ).catch((err) => console.error("Slack notification failed:", err));
+
+      // Admin email notification
+      try {
+        const transporter = nodemailer.createTransport({
+          host: "smtp.sendgrid.net",
+          port: 587,
+          auth: { user: "apikey", pass: process.env.SENDGRID_API_KEY },
+        });
+        await transporter.sendMail({
+          from: "hello@buildmoat.co.uk",
+          to: "hello@buildmoat.co.uk",
+          subject: `New Demo Request — ${entry.firstName} ${entry.lastName}, ${entry.company}`,
+          html: `
+            <h2>New Demo Request</h2>
+            <p><strong>Name:</strong> ${entry.firstName} ${entry.lastName}</p>
+            <p><strong>Job Role:</strong> ${entry.jobRole}</p>
+            <p><strong>Email:</strong> ${entry.email}</p>
+            <p><strong>Phone:</strong> ${entry.phone || "—"}</p>
+            <p><strong>Company:</strong> ${entry.company}</p>
+            <p><strong>Sector:</strong> ${entry.subSector}</p>
+            <p><strong>Company Size:</strong> ${entry.companySize}</p>
+            <p><strong>Challenges:</strong> ${(entry.challenges as string[]).join(", ")}</p>
+            <p><strong>How found:</strong> ${entry.howFound || "—"}</p>
+            <p><strong>Date:</strong> ${new Date().toLocaleString("en-GB")}</p>
+          `,
+        });
+      } catch (emailErr) {
+        console.error("Failed to send demo request notification email:", emailErr);
+      }
+
+      return res.json({ success: true });
+    } catch (error) {
+      console.error("Demo request error:", error);
+      return res.status(500).json({ error: "Failed to submit request. Please try again." });
+    }
+  });
+
+  // Admin: demo requests
+  app.get("/api/admin/demo-requests", requireAuth, async (req, res) => {
+    try {
+      const requests = await storage.getDemoRequests();
+      return res.json(requests);
+    } catch (error) {
+      console.error("Failed to fetch demo requests:", error);
       return res.status(500).json({ error: "Failed to fetch data" });
     }
   });

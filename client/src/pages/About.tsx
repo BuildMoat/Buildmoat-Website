@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLocation } from "wouter";
 import founderImage from '@assets/Emeka.profile_1764187932394.png';
+import { useDemoModal } from "@/contexts/DemoModalContext";
 
 export default function About() {
   const [, navigate] = useLocation();
+  const { openDemoModal } = useDemoModal();
   return (
     <div className="min-h-screen bg-background">
       <SEO
@@ -178,16 +180,15 @@ export default function About() {
         </div>
 
         {/* CTA */}
-        <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
-          <Button
-            size="lg"
-            className="bg-foreground text-background font-medium px-10 group"
-            data-testid="button-about-book"
-          >
-            Book a Demo
-            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Button>
-        </a>
+        <Button
+          size="lg"
+          className="bg-foreground text-background font-medium px-10 group"
+          onClick={openDemoModal}
+          data-testid="button-about-book"
+        >
+          Book a Demo
+          <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+        </Button>
 
       </main>
 

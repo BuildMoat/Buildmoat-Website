@@ -14,7 +14,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useMutation } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 
-type SubmissionType = "all" | "moat" | "product" | "waitlist" | "skills-mapper" | "compliance";
+type SubmissionType = "all" | "moat" | "product" | "waitlist" | "skills-mapper" | "compliance" | "demo";
 
 interface UnifiedRow {
   id: string;
@@ -33,10 +33,12 @@ const TYPE_COLOURS: Record<string, string> = {
   waitlist: "bg-yellow-100 text-yellow-800",
   "skills-mapper": "bg-green-100 text-green-800",
   compliance: "bg-orange-100 text-orange-800",
+  demo: "bg-red-100 text-red-800",
 };
 
 const TABS: { key: SubmissionType; label: string }[] = [
   { key: "all", label: "All Submissions" },
+  { key: "demo", label: "Demo Requests" },
   { key: "moat", label: "MOAT Leads" },
   { key: "product", label: "Product Leads" },
   { key: "waitlist", label: "Waitlists" },
@@ -85,8 +87,22 @@ export default function AdminInbox() {
     queryKey: ["/api/admin/compliance-waitlist"],
     enabled: session?.authenticated === true,
   });
+  const { data: demoRequests = [] } = useQuery<any[]>({
+    queryKey: ["/api/admin/demo-requests"],
+    enabled: session?.authenticated === true,
+  });
 
   const allRows: UnifiedRow[] = [
+    ...demoRequests.map((d: any) => ({
+      id: d.id,
+      name: `${d.firstName} ${d.lastName}`,
+      email: d.email,
+      company: d.company || "",
+      type: "demo" as SubmissionType,
+      typeLabel: "Demo Request",
+      detail: `${d.jobRole} — ${d.subSector}`,
+      date: new Date(d.createdAt),
+    })),
     ...moatLeads.map((l: any) => ({
       id: l.id,
       name: `${l.firstName} ${l.lastName}`,
@@ -151,6 +167,7 @@ export default function AdminInbox() {
 
   const counts: Record<string, number> = {
     all: allRows.length,
+    demo: demoRequests.length,
     moat: moatLeads.length,
     product: productLeads.length,
     waitlist: waitlistEntries.length,

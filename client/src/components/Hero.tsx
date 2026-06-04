@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import heroImage from '@assets/hero-home-optimized.webp';
+import { useDemoModal } from "@/contexts/DemoModalContext";
 
 const trustItems = [
   "SM&CR",
@@ -12,6 +13,7 @@ const trustItems = [
 ];
 
 export default function Hero() {
+  const { openDemoModal } = useDemoModal();
   return (
     <section className="relative min-h-screen flex flex-col">
       <div
@@ -35,16 +37,15 @@ export default function Hero() {
         <p className="text-lg md:text-xl text-white/75 leading-relaxed mb-12 max-w-2xl" data-testid="text-hero-description">
           Leading financial services firms use BuildMoat to evidence human oversight, governance, and regulatory accountability across AI operations.
         </p>
-        <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
-          <Button
-            size="lg"
-            className="bg-white text-black font-medium px-8 group"
-            data-testid="button-hero-book"
-          >
-            Book a Demo
-            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Button>
-        </a>
+        <Button
+          size="lg"
+          className="bg-white text-black font-medium px-8 group"
+          onClick={openDemoModal}
+          data-testid="button-hero-book"
+        >
+          Book a Demo
+          <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+        </Button>
       </div>
 
       {/* Trust bar anchored to bottom */}

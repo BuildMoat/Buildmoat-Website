@@ -2,11 +2,13 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
+import { useDemoModal } from "@/contexts/DemoModalContext";
 
 export default function Navigation() {
   const [location] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { openDemoModal } = useDemoModal();
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -62,17 +64,16 @@ export default function Navigation() {
             ))}
           </div>
 
-          <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
-            <Button
-              variant={transparent ? "outline" : "default"}
-              className={`hidden xl:block px-6 py-3 text-sm rounded-full transition-all duration-300 ${
-                transparent ? "border-white/60 text-white bg-white/10 backdrop-blur-sm hover:bg-white/20" : ""
-              }`}
-              data-testid="button-book-assessment"
-            >
-              Book a Demo
-            </Button>
-          </a>
+          <Button
+            variant={transparent ? "outline" : "default"}
+            className={`hidden xl:block px-6 py-3 text-sm rounded-full transition-all duration-300 ${
+              transparent ? "border-white/60 text-white bg-white/10 backdrop-blur-sm hover:bg-white/20" : ""
+            }`}
+            onClick={openDemoModal}
+            data-testid="button-book-assessment"
+          >
+            Book a Demo
+          </Button>
 
           <button
             className={`xl:hidden transition-colors duration-300 ${transparent ? "text-white" : "text-foreground"}`}
@@ -100,15 +101,14 @@ export default function Navigation() {
                 </Link>
               ))}
               <div className="pt-4 border-t border-foreground/10">
-                <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
-                  <Button
-                    variant="default"
-                    className="w-full px-6 py-3 text-sm"
-                    data-testid="button-book-assessment-mobile"
-                  >
-                    Book a Demo
-                  </Button>
-                </a>
+                <Button
+                  variant="default"
+                  className="w-full px-6 py-3 text-sm"
+                  onClick={() => { closeMenu(); openDemoModal(); }}
+                  data-testid="button-book-assessment-mobile"
+                >
+                  Book a Demo
+                </Button>
               </div>
             </div>
           </div>

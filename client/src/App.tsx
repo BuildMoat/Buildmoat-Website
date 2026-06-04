@@ -33,6 +33,8 @@ import { useEffect } from "react";
 import { initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
 import { preloadImages } from "./lib/imagePreload";
+import { DemoModalProvider } from "@/contexts/DemoModalContext";
+import BookDemoModal from "@/components/BookDemoModal";
 
 import heroHome from '@assets/hero-home-optimized.webp';
 import heroAbout from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
@@ -98,8 +100,11 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <DemoModalProvider>
+          <Toaster />
+          <Router />
+          <BookDemoModal />
+        </DemoModalProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

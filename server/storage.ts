@@ -19,6 +19,8 @@ import {
   type InsertSkillsMapperLead,
   type ComplianceWaitlistEntry,
   type InsertComplianceWaitlist,
+  type DemoRequest,
+  type InsertDemoRequest,
   leads,
   assessments,
   assessmentAnswers,
@@ -28,7 +30,8 @@ import {
   users,
   waitlistEmails,
   skillsMapperLeads,
-  complianceWaitlist
+  complianceWaitlist,
+  demoRequests,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from "./db";
@@ -106,6 +109,9 @@ export interface IStorage {
 
   createComplianceWaitlistEntry(entry: InsertComplianceWaitlist): Promise<ComplianceWaitlistEntry>;
   getComplianceWaitlistEntries(): Promise<ComplianceWaitlistEntry[]>;
+
+  createDemoRequest(request: InsertDemoRequest): Promise<DemoRequest>;
+  getDemoRequests(): Promise<DemoRequest[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -278,6 +284,15 @@ export class DatabaseStorage implements IStorage {
   async getComplianceWaitlistEntries(): Promise<ComplianceWaitlistEntry[]> {
     return db.select().from(complianceWaitlist).orderBy(complianceWaitlist.createdAt);
   }
+
+  async createDemoRequest(request: InsertDemoRequest): Promise<DemoRequest> {
+    const result = await db.insert(demoRequests).values(request).returning();
+    return result[0];
+  }
+
+  async getDemoRequests(): Promise<DemoRequest[]> {
+    return db.select().from(demoRequests).orderBy(demoRequests.createdAt);
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -289,6 +304,7 @@ export class MemStorage implements IStorage {
   private productAssessments: Map<string, ProductAssessment>;
   private productAssessmentAnswers: Map<string, ProductAssessmentAnswer>;
   private waitlistEmailsMap: Map<string, WaitlistEmail>;
+  private demoRequestsMap: Map<string, DemoRequest>;
 
   constructor() {
     this.users = new Map();
@@ -299,6 +315,7 @@ export class MemStorage implements IStorage {
     this.productAssessments = new Map();
     this.productAssessmentAnswers = new Map();
     this.waitlistEmailsMap = new Map();
+    this.demoRequestsMap = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -539,6 +556,23 @@ export class MemStorage implements IStorage {
 
   async getComplianceWaitlistEntries(): Promise<ComplianceWaitlistEntry[]> {
     return db.select().from(complianceWaitlist).orderBy(complianceWaitlist.createdAt);
+  }
+
+  async createDemoRequest(request: InsertDemoRequest): Promise<DemoRequest> {
+    const id = randomUUID();
+    const dr: DemoRequest = {
+      ...request,
+      id,
+      phone: request.phone ?? null,
+      howFound: request.howFound ?? null,
+      createdAt: new Date(),
+    };
+    this.demoRequestsMap.set(id, dr);
+    return dr;
+  }
+
+  async getDemoRequests(): Promise<DemoRequest[]> {
+    return Array.from(this.demoRequestsMap.values()).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
   }
 }
 

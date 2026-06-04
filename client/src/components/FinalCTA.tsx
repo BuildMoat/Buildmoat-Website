@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 
 const faqs = [
   {
@@ -29,6 +30,7 @@ const faqs = [
 ];
 
 export default function FinalCTA() {
+  const { openDemoModal } = useDemoModal();
   return (
     <>
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
@@ -61,16 +63,15 @@ export default function FinalCTA() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
-              <Button
-                size="lg"
-                className="bg-background text-foreground font-medium px-8 py-6 text-base group"
-                data-testid="button-book-assessment"
-              >
-                Book a Demo
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </a>
+            <Button
+              size="lg"
+              className="bg-background text-foreground font-medium px-8 py-6 text-base group"
+              onClick={openDemoModal}
+              data-testid="button-book-assessment"
+            >
+              Book a Demo
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Button>
           </div>
         </div>
       </section>

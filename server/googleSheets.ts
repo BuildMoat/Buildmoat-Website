@@ -78,3 +78,53 @@ export async function appendToWaitlistSheet(
     console.error('Failed to append to Google Sheet:', error);
   }
 }
+
+export async function appendToDemoRequestSheet(data: {
+  firstName: string;
+  lastName: string;
+  jobRole: string;
+  email: string;
+  phone?: string | null;
+  company: string;
+  subSector: string;
+  challenges: string[];
+  companySize: string;
+  howFound?: string | null;
+}): Promise<void> {
+  try {
+    const sheets = await getUncachableGoogleSheetClient();
+    const spreadsheetId = process.env.GOOGLE_SHEET_ID;
+
+    if (!spreadsheetId) {
+      console.log('GOOGLE_SHEET_ID not configured, skipping sheet append');
+      return;
+    }
+
+    const timestamp = new Date().toISOString();
+
+    await sheets.spreadsheets.values.append({
+      spreadsheetId,
+      range: 'Demo Requests!A:K',
+      valueInputOption: 'USER_ENTERED',
+      requestBody: {
+        values: [[
+          `${data.firstName} ${data.lastName}`,
+          data.email,
+          data.jobRole,
+          data.company,
+          data.subSector,
+          data.challenges.join(', '),
+          data.companySize,
+          data.phone || '',
+          data.howFound || '',
+          'Book a Demo',
+          timestamp,
+        ]]
+      }
+    });
+
+    console.log(`Added demo request from ${data.email} to Google Sheet`);
+  } catch (error) {
+    console.error('Failed to append demo request to Google Sheet:', error);
+  }
+}

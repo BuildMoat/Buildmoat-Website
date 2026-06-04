@@ -51,7 +51,6 @@ export const assessments = pgTable("assessments", {
   moatScore: integer("moat_score").notNull(),
   totalScore: integer("total_score").notNull(),
   scoreBand: text("score_band").notNull(),
-  // MOAT Category Scores (each 0-50)
   missionAlignment: integer("mission_alignment").notNull(),
   organicLeadership: integer("organic_leadership").notNull(),
   authenticEngagement: integer("authentic_engagement").notNull(),
@@ -198,3 +197,30 @@ export const insertComplianceWaitlistSchema = createInsertSchema(complianceWaitl
 
 export type InsertComplianceWaitlist = z.infer<typeof insertComplianceWaitlistSchema>;
 export type ComplianceWaitlistEntry = typeof complianceWaitlist.$inferSelect;
+
+export const demoRequests = pgTable("demo_requests", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  jobRole: text("job_role").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone"),
+  company: text("company").notNull(),
+  subSector: text("sub_sector").notNull(),
+  challenges: text("challenges").array().notNull(),
+  companySize: text("company_size").notNull(),
+  howFound: text("how_found"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertDemoRequestSchema = createInsertSchema(demoRequests).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  phone: z.string().optional(),
+  howFound: z.string().optional(),
+  challenges: z.array(z.string()).min(1, "Please select at least one challenge"),
+});
+
+export type InsertDemoRequest = z.infer<typeof insertDemoRequestSchema>;
+export type DemoRequest = typeof demoRequests.$inferSelect;
