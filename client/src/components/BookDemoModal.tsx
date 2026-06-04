@@ -287,7 +287,7 @@ export default function BookDemoModal() {
                   <SelectTrigger data-testid="select-demo-subSector">
                     <SelectValue placeholder="Select sector" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="z-[200]">
                     {SUB_SECTORS.map((s) => (
                       <SelectItem key={s} value={s}>{s}</SelectItem>
                     ))}
@@ -309,7 +309,7 @@ export default function BookDemoModal() {
                 <SelectTrigger data-testid="select-demo-companySize">
                   <SelectValue placeholder="Select size" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="z-[200]">
                   {COMPANY_SIZES.map((s) => (
                     <SelectItem key={s} value={s}>{s} employees</SelectItem>
                   ))}
@@ -354,7 +354,7 @@ export default function BookDemoModal() {
                 <SelectTrigger data-testid="select-demo-howFound">
                   <SelectValue placeholder="Select an option" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="z-[200]">
                   {HOW_FOUND.map((h) => (
                     <SelectItem key={h} value={h}>{h}</SelectItem>
                   ))}
