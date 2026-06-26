@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="BuildMoat — Accountability Infrastructure for AI | UK Financial Services"
+        title="BuildMoat | Evidencing AI Accountability"
         description="BuildMoat is the accountability infrastructure layer for AI in regulated UK financial services. Named ownership, human oversight, and audit-ready evidence for SM&CR, Consumer Duty, FCA, and EU AI Act."
         canonical="/"
       />
