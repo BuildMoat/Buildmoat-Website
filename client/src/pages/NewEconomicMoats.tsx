@@ -13,7 +13,7 @@ export default function NewEconomicMoats() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="The New Economic Moats — AI Strategy for Regulated Firms"
+        title="New Economic Moats | Evidencing AI Accountability"
         description="How AI is reshaping competitive advantage in regulated industries. A guide to building durable strategic positions as AI commoditises traditional advantages in financial services."
         canonical="/guides/new-economic-moats"
       />

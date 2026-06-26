@@ -213,7 +213,7 @@ export default function AccountabilityGap() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="The AI Accountability Gap — SM&CR, FCA & Regulated AI"
+        title="Accountability Gap | Evidencing AI Accountability"
         description="The accountability gap between AI activity and regulatory obligation is growing. Understand what SM&CR requires, where most firms fall short, and how to close it before regulators ask."
         canonical="/guides/accountability-gap"
       />

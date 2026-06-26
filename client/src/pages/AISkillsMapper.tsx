@@ -107,7 +107,7 @@ export default function AISkillsMapper() {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="AI Skills Mapper — Free AI Readiness Assessment for Financial Services"
+        title="AI Skills Mapper | Evidencing AI Accountability"
         description="Get your personalised AI Skills Development Report in 60 seconds. AI-powered readiness assessment, skills gap analysis, and a 30-day action plan for regulated financial services professionals."
         canonical="/ai-skills-mapper"
       />

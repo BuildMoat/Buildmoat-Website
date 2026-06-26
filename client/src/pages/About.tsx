@@ -13,7 +13,7 @@ export default function About() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="About BuildMoat — Accountability Infrastructure for AI"
+        title="About | Evidencing AI Accountability"
         description="AI accountability is becoming a board-level obligation. BuildMoat connects AI activity to named ownership, human oversight, governance decisions, and evidential audit trails for regulated UK financial services firms."
         canonical="/about"
       />

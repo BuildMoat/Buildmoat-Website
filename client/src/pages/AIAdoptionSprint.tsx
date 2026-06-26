@@ -112,7 +112,7 @@ export default function AIAdoptionSprint() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <SEO
-        title="AI Adoption Sprint — Structured AI Accountability Programme"
+        title="AI Adoption Sprint | Evidencing AI Accountability"
         description="A structured sprint to establish AI accountability, ownership, and oversight in regulated financial services firms. Documented, defensible, and FCA-ready in 30 days."
         canonical="/ai-adoption-sprint"
       />

@@ -6,7 +6,7 @@ export default function Privacy() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Privacy Policy"
+        title="Privacy Policy | Evidencing AI Accountability"
         description="BuildMoat's Privacy Policy — how we collect, use, and protect your personal data in compliance with UK GDPR and data protection law. Effective June 2026."
         canonical="/privacy"
       />

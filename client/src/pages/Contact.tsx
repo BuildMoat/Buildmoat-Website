@@ -86,7 +86,7 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Contact BuildMoat — Book an AI Accountability Mapping Review"
+        title="Contact | Evidencing AI Accountability"
         description="We work with a small number of mid-tier UK financial services firms at a time. If your name is on a Statement of Responsibilities and your AI activity is not documented against it, start here."
         canonical="/contact"
       />

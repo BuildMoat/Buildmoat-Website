@@ -94,7 +94,7 @@ export default function Platform() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Platform — AI Accountability Infrastructure"
+        title="Platform | Evidencing AI Accountability"
         description="BuildMoat's accountability infrastructure platform for regulated AI decisions. AI Activity Register, named ownership mapping, governance evidence trails, and oversight workflows for FCA-regulated firms."
         canonical="/platform"
       />

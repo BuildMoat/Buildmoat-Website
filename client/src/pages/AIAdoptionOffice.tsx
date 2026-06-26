@@ -12,7 +12,7 @@ export default function AIAdoptionOffice() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="AI Adoption Office Guide — Enterprise AI Accountability"
+        title="AI Adoption Office | Evidencing AI Accountability"
         description="A practical guide to establishing an AI Adoption Office inside regulated financial services firms. Roles, governance structures, and accountability frameworks explained."
         canonical="/guides/ai-adoption-office"
       />

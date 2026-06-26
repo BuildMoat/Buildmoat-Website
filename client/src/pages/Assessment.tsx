@@ -427,7 +427,7 @@ export default function Assessment() {
     return (
       <div className="min-h-screen" style={{ background: CHARCOAL }}>
         <SEO
-          title="AI Accountability Self-Assessment"
+          title="Self-Assessment | Evidencing AI Accountability"
           description="Assess your firm's AI accountability posture against SM&CR and FCA obligations. Free self-assessment to identify gaps in your AI governance, oversight, and evidence trails."
           canonical="/assessment"
         />

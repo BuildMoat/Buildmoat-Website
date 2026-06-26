@@ -117,7 +117,7 @@ export default function Solutions() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Solutions — AI Governance for Regulated Financial Services"
+        title="Solutions | Evidencing AI Accountability"
         description="AI accountability solutions for SM&CR, Consumer Duty, EU AI Act, and DORA. BuildMoat connects AI activity to named individuals, evidential audit trails, and audit-ready governance for UK regulated firms."
         canonical="/solutions"
       />

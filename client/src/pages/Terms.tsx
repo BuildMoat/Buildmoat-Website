@@ -6,7 +6,7 @@ export default function Terms() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Terms and Conditions"
+        title="Terms and Conditions | Evidencing AI Accountability"
         description="BuildMoat's Terms and Conditions governing use of our website and services. Effective June 2026."
         canonical="/terms"
       />

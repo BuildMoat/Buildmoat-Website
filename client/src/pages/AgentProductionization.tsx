@@ -12,7 +12,7 @@ export default function AgentProductionization() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Agent Productionization Guide — AI Governance in Production"
+        title="Agent Productionization | Evidencing AI Accountability"
         description="How to move AI agents from prototype to production safely in regulated financial services. Governance, human oversight, and accountability requirements for FCA-regulated firms."
         canonical="/guides/agent-productionization"
       />

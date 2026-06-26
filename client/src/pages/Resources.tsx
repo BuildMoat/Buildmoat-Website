@@ -213,7 +213,7 @@ export default function Resources() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Resources — AI Accountability Guides & Tools"
+        title="Resources | Evidencing AI Accountability"
         description="Free AI accountability resources for regulated financial services professionals. AI Skills Mapper, accountability gap guides, compliance tools, and practical frameworks for SM&CR-governed AI."
         canonical="/resources"
       />
