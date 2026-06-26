@@ -2545,7 +2545,12 @@ Founder, BuildMoat`,
     try {
       // Turnstile verification
       const cfTurnstileToken = req.body?.cfTurnstileToken;
-      const turnstileSecret = process.env.TURNSTILE_SECRET_KEY || "1x0000000000000000000000000000000AA";
+      const turnstileSecret = process.env.TURNSTILE_SECRET_KEY ||
+        (process.env.NODE_ENV !== "production" ? "1x0000000000000000000000000000000AA" : null);
+      if (!turnstileSecret) {
+        console.error("[Turnstile] TURNSTILE_SECRET_KEY not configured in production");
+        return res.status(500).json({ error: "Form verification not configured. Please contact support." });
+      }
       const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -2578,7 +2583,7 @@ Founder, BuildMoat`,
 
       // Slack notification (fire-and-forget)
       postToSlack(
-        `:calendar: *New Demo Request*\n*Name:* ${entry.firstName} ${entry.lastName}\n*Role:* ${entry.jobRole}\n*Company:* ${entry.company} (${entry.subSector})\n*Email:* ${entry.email}\n*Phone:* ${entry.phone || "—"}\n*Size:* ${entry.companySize}\n*How found:* ${entry.howFound || "—"}`
+        `:calendar: *New Demo Request*\n*Name:* ${entry.firstName} ${entry.lastName}\n*Role:* ${entry.jobRole}\n*Company:* ${entry.company} (${entry.subSector})\n*Email:* ${entry.email}\n*Phone:* ${entry.phone || "—"}\n*Size:* ${entry.companySize}\n*Challenges:* ${(entry.challenges as string[] | null)?.join(", ") || "—"}\n*How found:* ${entry.howFound || "—"}`
       ).catch((err) => console.error("Slack notification failed:", err));
 
       return res.json({ success: true });

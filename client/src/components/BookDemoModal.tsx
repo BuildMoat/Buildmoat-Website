@@ -52,12 +52,16 @@ const formSchema = z.object({
   companySize: z.string().min(1, "Please select company size"),
   phone: z.string().optional(),
   howFound: z.string().optional(),
+  challenges: z.array(z.string()).min(1, "Please select at least one"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
+const CHALLENGE_OPTIONS = ["SM&CR", "Consumer Duty", "EU AI Act", "AI Inventory", "Other"];
+
 const TURNSTILE_SITE_KEY =
-  (import.meta.env.VITE_TURNSTILE_SITE_KEY as string) || "1x00000000000000000000AA";
+  (import.meta.env.VITE_TURNSTILE_SITE_KEY as string) ||
+  (import.meta.env.PROD ? "" : "1x00000000000000000000AA");
 
 export default function BookDemoModal() {
   const { isOpen, closeDemoModal } = useDemoModal();
@@ -71,7 +75,7 @@ export default function BookDemoModal() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       firstName: "", lastName: "", email: "", jobRole: "",
-      company: "", subSector: "", companySize: "", phone: "", howFound: "",
+      company: "", subSector: "", companySize: "", phone: "", howFound: "", challenges: [],
     },
   });
 
@@ -285,6 +289,44 @@ export default function BookDemoModal() {
                   {HOW_FOUND.map((h) => <SelectItem key={h} value={h}>{h}</SelectItem>)}
                 </SelectContent>
               </Select>
+            </div>
+
+            {/* Main challenges */}
+            <div className="space-y-2">
+              <Label>
+                Main challenges <span className="text-destructive">*</span>
+              </Label>
+              <div className="grid grid-cols-2 gap-2">
+                {CHALLENGE_OPTIONS.map((option) => {
+                  const current = form.watch("challenges");
+                  const checked = current.includes(option);
+                  return (
+                    <label
+                      key={option}
+                      className="flex items-center gap-2 text-sm cursor-pointer"
+                      data-testid={`checkbox-challenge-${option.replace(/[^a-z0-9]/gi, "-").toLowerCase()}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) => {
+                          const vals = form.getValues("challenges");
+                          form.setValue(
+                            "challenges",
+                            e.target.checked ? [...vals, option] : vals.filter((c) => c !== option),
+                            { shouldValidate: true }
+                          );
+                        }}
+                        className="rounded border-border"
+                      />
+                      {option}
+                    </label>
+                  );
+                })}
+              </div>
+              {form.formState.errors.challenges && (
+                <p className="text-xs text-destructive">{form.formState.errors.challenges.message}</p>
+              )}
             </div>
 
             {/* Cloudflare Turnstile */}
