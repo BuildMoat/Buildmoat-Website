@@ -7,7 +7,6 @@ import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import Resources from "@/pages/Resources";
-import FAQ from "@/pages/FAQ";
 import MoatFramework from "@/pages/MoatFramework";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
@@ -57,7 +56,6 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/resources" component={Resources} />
-      <Route path="/faq" component={FAQ} />
       <Route path="/moat-framework" component={MoatFramework} />
       <Route path="/platform" component={Platform} />
       <Route path="/solutions" component={Solutions} />
