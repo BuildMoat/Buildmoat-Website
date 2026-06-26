@@ -40,66 +40,31 @@ export default function About() {
         {/* Body copy */}
         <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
           <p>
-            AI is already influencing decisions inside regulated financial services firms.
-          </p>
-          <div className="space-y-2 pl-0">
-            <p>Customer outcomes.</p>
-            <p>Operational processes.</p>
-            <p>Risk assessments.</p>
-            <p>Internal workflows.</p>
-          </div>
-          <p>
-            The technology moved faster than the accountability structures around it.
+            AI is already influencing decisions inside regulated financial services firms. Customer outcomes. Risk assessments. Operational processes. Internal workflows.
           </p>
           <p>
-            Now regulators are closing the gap.
+            The technology moved faster than the accountability structures around it. Now regulators are closing the gap.
           </p>
           <p>
-            Their question is not whether firms use AI. It is whether a named individual can evidence oversight of it.
+            Their question is not whether firms use AI. It is whether the named individual responsible can prove they acted on their oversight obligations. In real time. Not reconstructed after the fact.
           </p>
           <p className="text-foreground font-medium">
-            That changes everything.
-          </p>
-          <p>
             Regulators do not hold systems accountable. They hold people accountable.
           </p>
           <p>
-            Under SM&CR, accountability is personal. A named Senior Manager carries responsibility for decisions made under their remit, including decisions influenced by AI systems they may not fully see, track, or govern today.
+            Under SM&CR, Consumer Duty, DORA, and the EU AI Act, accountability is personal. A named individual carries responsibility for decisions influenced by AI systems they may not fully see, track, or govern today. The evidence that they exercised oversight either exists or it does not. Most firms discover which one they are when the regulator asks.
           </p>
-          <p>
-            Most firms are not structurally prepared for that reality.
-          </p>
-          <div className="space-y-2">
-            <p>AI workflows exist across business units without clear ownership.</p>
-            <p>Oversight evidence is fragmented across systems.</p>
-            <p>Governance is retrospective, manual, and difficult to defend under scrutiny.</p>
-          </div>
           <p className="text-foreground font-medium">
-            BuildMoat was created to solve that problem.
+            BuildMoat was created to close that gap.
           </p>
           <p>
-            We are building the accountability infrastructure layer for AI in regulated firms.
-          </p>
-          <div className="space-y-2">
-            <p>Not another monitoring dashboard.</p>
-            <p>Not another regulatory update platform.</p>
-          </div>
-          <p>
-            Infrastructure that connects AI activity, named ownership, human oversight, governance decisions, and evidential audit trails into a system firms can actually defend.
+            We build the real-time evidence infrastructure that proves named individuals acted on their regulatory accountability, before, during, and after automated decisions are made. Not policy documents. Not monitoring dashboards. A continuously captured, human-reviewed evidence record that answers the regulatory question directly, without reconstruction.
           </p>
           <p>
-            We started with UK financial services because SM&CR is the clearest expression of where global regulation is heading.
-          </p>
-          <div className="space-y-2">
-            <p>Named accountability.</p>
-            <p>Documented oversight.</p>
-            <p>Personal liability.</p>
-          </div>
-          <p>
-            If accountability infrastructure works under FCA scrutiny, it works anywhere regulators expect human responsibility for automated systems.
+            We started in UK financial services because SM&CR is one of the clearest expressions of where global regulation is heading. Named accountability. Documented oversight. Personal liability. The same obligation exists under DORA and the EU AI Act. The terminology changes. The requirement does not.
           </p>
           <p>
-            BuildMoat is built for firms that already understand what is coming. The firms that know AI governance is no longer a future policy issue. It is an operational accountability issue now.
+            BuildMoat is built for firms that know AI governance is no longer a future policy issue. It is a personal accountability obligation now. And the evidence that supports it has to be built before scrutiny arrives, not after it.
           </p>
         </div>
 
