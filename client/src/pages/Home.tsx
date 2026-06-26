@@ -22,8 +22,8 @@ export default function Home() {
       <ProblemSection />
       <SolutionSection />
       <HowItWorks />
-      <WhatYouGet />
       <WhoWeWorkWith />
+      <WhatYouGet />
       <FinalCTA />
       <Footer />
     </div>

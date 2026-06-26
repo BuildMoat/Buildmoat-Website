@@ -23,19 +23,18 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/65"></div>
       </div>
 
-      {/* Nav offset spacer */}
       <div className="h-20 flex-shrink-0" />
 
-      {/* Centred headline content */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-8 md:px-16 lg:px-20 text-center">
         <p className="text-xs font-semibold tracking-[0.25em] uppercase text-white/50 mb-6">
           Accountability infrastructure for AI
         </p>
-        <h1 className="font-playfair text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] text-white mb-8" data-testid="text-hero-headline">
-          Accountability for every<br /><em>AI decision.</em>
+        <h1 className="font-playfair text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.15] text-white mb-8" data-testid="text-hero-headline">
+          Accountability cannot be reconstructed.<br />
+          <em>It has to be captured.</em>
         </h1>
         <p className="text-lg md:text-xl text-white/75 leading-relaxed mb-12 max-w-2xl" data-testid="text-hero-description">
-          Leading financial services firms use BuildMoat to evidence human oversight, governance, and regulatory accountability across AI operations.
+          BuildMoat creates the real-time evidence that proves named individuals acted on their regulatory accountability — before, during, and after every AI-assisted decision.
         </p>
         <Button
           size="lg"
@@ -48,7 +47,6 @@ export default function Hero() {
         </Button>
       </div>
 
-      {/* Trust bar anchored to bottom */}
       <div className="relative z-10 px-8 md:px-16 lg:px-20 pb-4">
         <div className="flex flex-wrap gap-px bg-white/10 justify-center max-w-3xl mx-auto">
           {trustItems.map((item) => (

@@ -54,25 +54,27 @@ export default function FinalCTA() {
 
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
         <div className="max-w-4xl mx-auto">
+          <p className="text-sm font-medium tracking-[0.2em] text-background/40 mb-8">
+            ONE QUESTION
+          </p>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8" data-testid="text-finalcta-headline">
-            The regulatory question is no longer whether your firm uses AI.
+            If your regulator walked in tomorrow and asked for evidence of oversight across every AI-assisted decision made in the last ninety days — how long would it take your firm to produce that record?
           </h2>
           <div className="space-y-4 text-xl text-background/70 leading-relaxed mb-12 max-w-2xl" data-testid="text-finalcta-description">
-            <p>It is whether your Senior Managers can evidence control over it.</p>
-            <p className="text-background font-bold text-2xl">BuildMoat makes sure they can.</p>
+            <p className="text-background font-bold text-2xl">
+              Most firms cannot answer that confidently. BuildMoat makes sure yours can.
+            </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button
-              size="lg"
-              className="bg-background text-foreground font-medium px-8 py-6 text-base group"
-              onClick={openDemoModal}
-              data-testid="button-book-assessment"
-            >
-              Book a Demo
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </div>
+          <Button
+            size="lg"
+            className="bg-background text-foreground font-medium px-8 py-6 text-base group"
+            onClick={openDemoModal}
+            data-testid="button-book-assessment"
+          >
+            Book a Demo
+            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Button>
         </div>
       </section>
     </>
