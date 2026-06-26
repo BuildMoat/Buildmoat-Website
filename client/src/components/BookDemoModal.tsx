@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -17,6 +17,16 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { useDemoModal } from "@/contexts/DemoModalContext";
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+      reset: (widgetIdOrEl: string | HTMLElement) => void;
+      remove: (widgetId: string) => void;
+    };
+  }
+}
 
 const SUB_SECTORS = [
   "Bank", "Building Society", "Challenger Bank", "Consultancy",
@@ -46,10 +56,16 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+const TURNSTILE_SITE_KEY =
+  (import.meta.env.VITE_TURNSTILE_SITE_KEY as string) || "1x00000000000000000000AA";
+
 export default function BookDemoModal() {
   const { isOpen, closeDemoModal } = useDemoModal();
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+  const widgetRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -58,6 +74,49 @@ export default function BookDemoModal() {
       company: "", subSector: "", companySize: "", phone: "", howFound: "",
     },
   });
+
+  // Load Turnstile script once
+  useEffect(() => {
+    const scriptId = "cf-turnstile-script";
+    if (!document.getElementById(scriptId)) {
+      const s = document.createElement("script");
+      s.id = scriptId;
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  }, []);
+
+  // Render / remove widget when modal opens or closes
+  useEffect(() => {
+    if (!isOpen) {
+      if (widgetIdRef.current !== null && window.turnstile) {
+        try { window.turnstile.remove(widgetIdRef.current); } catch (_) {}
+        widgetIdRef.current = null;
+      }
+      setTurnstileToken("");
+      return;
+    }
+
+    const render = () => {
+      if (!window.turnstile || !widgetRef.current || widgetIdRef.current !== null) return;
+      widgetIdRef.current = window.turnstile.render(widgetRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: (token: string) => setTurnstileToken(token),
+        "expired-callback": () => setTurnstileToken(""),
+        "error-callback": () => setTurnstileToken(""),
+      });
+    };
+
+    if (window.turnstile) {
+      render();
+    } else {
+      const timer = setInterval(() => {
+        if (window.turnstile) { render(); clearInterval(timer); }
+      }, 150);
+      return () => clearInterval(timer);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -74,7 +133,8 @@ export default function BookDemoModal() {
   }, [isOpen, closeDemoModal]);
 
   const mutation = useMutation({
-    mutationFn: (payload: FormValues) => apiRequest("POST", "/api/demo-request", payload),
+    mutationFn: (payload: FormValues) =>
+      apiRequest("POST", "/api/demo-request", { ...payload, cfTurnstileToken: turnstileToken }),
     onSuccess: () => setSubmitted(true),
     onError: () => toast({
       title: "Something went wrong",
@@ -98,7 +158,7 @@ export default function BookDemoModal() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 bg-background w-full max-w-lg mx-4 shadow-2xl">
+      <div className="relative z-10 bg-background w-full max-w-lg mx-4 shadow-2xl max-h-[90vh] overflow-y-auto">
 
         {/* Header */}
         <div className="flex items-start justify-between p-6 pb-4 border-b border-foreground/10">
@@ -227,9 +287,19 @@ export default function BookDemoModal() {
               </Select>
             </div>
 
+            {/* Cloudflare Turnstile */}
+            <div className="flex justify-center pt-1">
+              <div ref={widgetRef} data-testid="turnstile-widget" />
+            </div>
+
             {/* Submit */}
             <div className="pt-1">
-              <Button type="submit" className="w-full" disabled={mutation.isPending} data-testid="button-demo-submit">
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={mutation.isPending || !turnstileToken}
+                data-testid="button-demo-submit"
+              >
                 {mutation.isPending ? "Sending…" : "Request Demo"}
               </Button>
               <p className="text-xs text-muted-foreground text-center mt-3">

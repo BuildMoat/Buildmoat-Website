@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
@@ -27,6 +28,7 @@ interface FormData {
 }
 
 export default function AISkillsMapper() {
+  const { openDemoModal } = useDemoModal();
   const { toast } = useToast();
   const resultsRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
@@ -426,18 +428,12 @@ export default function AISkillsMapper() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
-                  asChild
                   variant="outline"
                   className="border-white text-white bg-white/10 backdrop-blur-sm"
+                  data-testid="link-book-call"
+                  onClick={openDemoModal}
                 >
-                  <a
-                    href="https://calendly.com/emekaogb/ai-skills-mapper"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-testid="link-book-call"
-                  >
-                    <Calendar className="mr-2 h-4 w-4" /> Book a Discovery Call
-                  </a>
+                  <Calendar className="mr-2 h-4 w-4" /> Book a Discovery Call
                 </Button>
                 <Button
                   variant="outline"

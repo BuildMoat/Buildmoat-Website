@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -328,6 +329,7 @@ function RadarChart({ scores }: { scores: number[] }) {
 
 // ─── Main Component ───
 export default function Assessment() {
+  const { openDemoModal } = useDemoModal();
   const [phase, setPhase] = useState<Phase>(0);
   const [answers, setAnswers] = useState<number[]>(Array(16).fill(-1));
   const [currentQ, setCurrentQ] = useState(0);
@@ -717,24 +719,22 @@ export default function Assessment() {
             <h3 className="text-2xl font-bold text-white mb-3">{product.name}</h3>
             <p className="text-sm leading-relaxed mb-7 text-white/65">{product.cta}</p>
             <div className="flex flex-wrap gap-3">
-              <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
-                <button
-                  className="px-6 py-3 text-sm font-semibold rounded-md transition-opacity hover:opacity-90"
-                  style={{ background: "white", color: NAVY }}
-                  data-testid="button-get-product"
-                >
-                  Get the {product.name} - {product.price}
-                </button>
-              </a>
-              <a href="https://calendly.com/emekaogb/ai-compliance-co-pilot" target="_blank" rel="noopener noreferrer">
-                <button
-                  className="px-6 py-3 text-sm font-semibold rounded-md transition-opacity hover:opacity-80"
-                  style={{ background: "transparent", color: "white", border: `1px solid ${STEEL}` }}
-                  data-testid="button-book-review-results"
-                >
-                  Book accountability review (free)
-                </button>
-              </a>
+              <button
+                className="px-6 py-3 text-sm font-semibold rounded-md transition-opacity hover:opacity-90"
+                style={{ background: "white", color: NAVY }}
+                data-testid="button-get-product"
+                onClick={openDemoModal}
+              >
+                Get the {product.name} - {product.price}
+              </button>
+              <button
+                className="px-6 py-3 text-sm font-semibold rounded-md transition-opacity hover:opacity-80"
+                style={{ background: "transparent", color: "white", border: `1px solid ${STEEL}` }}
+                data-testid="button-book-review-results"
+                onClick={openDemoModal}
+              >
+                Book accountability review (free)
+              </button>
             </div>
           </div>
 

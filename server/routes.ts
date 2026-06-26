@@ -2543,6 +2543,19 @@ Founder, BuildMoat`,
   // Book a Demo request
   app.post("/api/demo-request", publicFormLimiter, async (req, res) => {
     try {
+      // Turnstile verification
+      const cfTurnstileToken = req.body?.cfTurnstileToken;
+      const turnstileSecret = process.env.TURNSTILE_SECRET_KEY || "1x0000000000000000000000000000000AA";
+      const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ secret: turnstileSecret, response: cfTurnstileToken || "" }),
+      });
+      const verifyData = await verifyRes.json() as { success: boolean };
+      if (!verifyData.success) {
+        return res.status(400).json({ error: "Human verification failed. Please try again." });
+      }
+
       const result = insertDemoRequestSchema.safeParse(req.body);
       if (!result.success) {
         return res.status(400).json({ error: result.error.errors[0]?.message || "Invalid input" });
@@ -2565,7 +2578,7 @@ Founder, BuildMoat`,
 
       // Slack notification (fire-and-forget)
       postToSlack(
-        `:calendar: *New Demo Request*\n*Name:* ${entry.firstName} ${entry.lastName}\n*Role:* ${entry.jobRole}\n*Company:* ${entry.company} (${entry.subSector})\n*Email:* ${entry.email}\n*Size:* ${entry.companySize}\n*How found:* ${entry.howFound || "—"}`
+        `:calendar: *New Demo Request*\n*Name:* ${entry.firstName} ${entry.lastName}\n*Role:* ${entry.jobRole}\n*Company:* ${entry.company} (${entry.subSector})\n*Email:* ${entry.email}\n*Phone:* ${entry.phone || "—"}\n*Size:* ${entry.companySize}\n*How found:* ${entry.howFound || "—"}`
       ).catch((err) => console.error("Slack notification failed:", err));
 
       return res.json({ success: true });

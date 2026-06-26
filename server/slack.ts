@@ -1,5 +1,5 @@
 export async function postToSlack(message: string): Promise<void> {
-  const webhookUrl = process.env.SLACK_WEBHOOK;
+  const webhookUrl = process.env.SLACK_WEBHOOK_URL;
   if (!webhookUrl) {
     console.log("SLACK_WEBHOOK_URL not configured, skipping Slack notification");
     return;

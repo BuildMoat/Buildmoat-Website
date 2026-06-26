@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 
 const painPoints = [
   {
@@ -208,6 +209,7 @@ function ResolutionTag({ label }: { label: string }) {
 }
 
 export default function AccountabilityGap() {
+  const { openDemoModal } = useDemoModal();
   return (
     <div className="min-h-screen bg-background">
       <SEO
@@ -397,12 +399,10 @@ export default function AccountabilityGap() {
           BuildMoat turns compliance evidence from a retrospective exercise into a continuous, auditable system. Regulatory intelligence. Accountability mapping. Evidence trails. Built for the SMF holder who refuses to be caught without proof.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
-            <Button size="lg" className="bg-background text-foreground font-medium px-8 group" data-testid="button-ag-cta-primary">
-              Book a Conversation
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </a>
+          <Button size="lg" className="bg-background text-foreground font-medium px-8 group" data-testid="button-ag-cta-primary" onClick={openDemoModal}>
+            Book a Conversation
+            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Button>
           <Link href="/resources">
             <Button size="lg" variant="outline" className="border-background/30 text-background font-medium px-8 bg-transparent" data-testid="button-ag-cta-resources">
               Download free resources

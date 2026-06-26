@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useDemoModal } from "@/contexts/DemoModalContext";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
@@ -193,6 +194,7 @@ const personaGuides = [
 ];
 
 export default function Resources() {
+  const { openDemoModal } = useDemoModal();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedResource, setSelectedResource] = useState<{ id: string; title: string } | null>(null);
   const [waitlistOpen, setWaitlistOpen] = useState(false);
@@ -590,16 +592,15 @@ export default function Resources() {
             Book a 30-minute assessment to diagnose your AI adoption gaps and get personalized recommendations.
           </p>
           
-          <a href="https://calendly.com/emekaogb/30min" target="_blank" rel="noopener noreferrer">
-            <Button 
-              size="lg"
-              className="bg-background text-foreground font-medium px-8 py-6 text-base group hover:bg-background/90"
-              data-testid="button-resources-book"
-            >
-              Book Your Assessment
+          <Button 
+            size="lg"
+            className="bg-background text-foreground font-medium px-8 py-6 text-base group hover:bg-background/90"
+            data-testid="button-resources-book"
+            onClick={openDemoModal}
+          >
+            Book Your Assessment
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Button>
-          </a>
         </div>
       </section>
       
