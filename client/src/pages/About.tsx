@@ -127,19 +127,16 @@ export default function About() {
           </p>
           <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
             <p>
-              AI has changed what is possible inside regulated financial services.
-            </p>
-            <p>
-              It has not changed who is accountable when something goes wrong.
+              AI has changed what is possible inside regulated financial services. It has not changed who is accountable when something goes wrong.
             </p>
             <p>
               Under every regulatory regime that governs AI, accountability is personal. It falls on a named individual. Not the system. Not the vendor. The person whose name is on the record.
             </p>
             <p>
-              Our belief is simple. AI should make regulated firms stronger, not more exposed. The infrastructure that governs it should be as rigorous as the obligations it serves.
+              That person cannot discharge their obligations with policies, assurances, or narratives. Regulators require evidential oversight. Verifiable, contemporaneous records that prove a named individual exercised control, before the decision ran, while it was running, and at every point since. Not a reconstruction of what should have happened. Proof of what did.
             </p>
             <p className="text-foreground font-medium">
-              That belief is why BuildMoat exists. And it guides how we build and work with every client.
+              That standard is what BuildMoat builds to. And it is the standard we hold ourselves to in every client engagement.
             </p>
           </div>
         </div>
