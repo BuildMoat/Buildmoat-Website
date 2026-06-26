@@ -2578,6 +2578,7 @@ Founder, BuildMoat`,
         company: entry.company,
         subSector: entry.subSector,
         companySize: entry.companySize,
+        challenges: entry.challenges as string[] | null,
         howFound: entry.howFound,
       }).catch((err) => console.error("Google Sheets append failed:", err));
 

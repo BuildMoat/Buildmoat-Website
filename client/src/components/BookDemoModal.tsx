@@ -52,7 +52,7 @@ const formSchema = z.object({
   companySize: z.string().min(1, "Please select company size"),
   phone: z.string().optional(),
   howFound: z.string().optional(),
-  challenges: z.array(z.string()).min(1, "Please select at least one"),
+  challenges: z.array(z.string()).optional().default([]),
 });
 
 type FormValues = z.infer<typeof formSchema>;
