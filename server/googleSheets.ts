@@ -98,7 +98,7 @@ export async function appendToDemoRequestSheet(data: {
 
     const appendRes = await connectors.proxy(
       "google-sheet",
-      `/v4/spreadsheets/${SPREADSHEET_ID}/values/Demo%20Requests!A:K:append?valueInputOption=USER_ENTERED`,
+      `/v4/spreadsheets/${SPREADSHEET_ID}/values/Demo%20Requests!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
       {
         method: "POST",
         body: JSON.stringify({ values: [row] }),
