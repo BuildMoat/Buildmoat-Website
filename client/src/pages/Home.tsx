@@ -7,6 +7,7 @@ import HowItWorks from "@/components/HowItWorks";
 import WhatYouGet from "@/components/WhatYouGet";
 import WhoWeWorkWith from "@/components/WhoWeWorkWith";
 import FinalCTA from "@/components/FinalCTA";
+import DemoFormSection from "@/components/DemoFormSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
       <WhoWeWorkWith />
       <WhatYouGet />
       <FinalCTA />
+      <DemoFormSection />
       <Footer />
     </div>
   );

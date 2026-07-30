@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { useDemoModal } from "@/contexts/DemoModalContext";
 
 export default function FinalCTA() {
-  const { openDemoModal } = useDemoModal();
+  const scrollToForm = () => {
+    document.getElementById("demo-form")?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
     <>
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
@@ -23,7 +24,7 @@ export default function FinalCTA() {
           <Button
             size="lg"
             className="bg-background text-foreground font-medium px-8 py-6 text-base group"
-            onClick={openDemoModal}
+            onClick={scrollToForm}
             data-testid="button-book-assessment"
           >
             Book a Demo
