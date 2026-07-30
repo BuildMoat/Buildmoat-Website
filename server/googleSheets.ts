@@ -1,81 +1,40 @@
-import { google } from 'googleapis';
+import { ReplitConnectors } from "@replit/connectors-sdk";
 
-let connectionSettings: any;
+const SPREADSHEET_ID = process.env.GOOGLE_SHEET_ID;
 
-async function getAccessToken() {
-  if (connectionSettings && connectionSettings.settings.expires_at && new Date(connectionSettings.settings.expires_at).getTime() > Date.now()) {
-    return connectionSettings.settings.access_token;
-  }
-  
-  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
-  const xReplitToken = process.env.REPL_IDENTITY 
-    ? 'repl ' + process.env.REPL_IDENTITY 
-    : process.env.WEB_REPL_RENEWAL 
-    ? 'depl ' + process.env.WEB_REPL_RENEWAL 
-    : null;
-
-  if (!xReplitToken) {
-    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
-  }
-
-  connectionSettings = await fetch(
-    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=google-sheet',
-    {
-      headers: {
-        'Accept': 'application/json',
-        'X_REPLIT_TOKEN': xReplitToken
-      }
-    }
-  ).then(res => res.json()).then(data => data.items?.[0]);
-
-  const accessToken = connectionSettings?.settings?.access_token || connectionSettings.settings?.oauth?.credentials?.access_token;
-
-  if (!connectionSettings || !accessToken) {
-    throw new Error('Google Sheet not connected');
-  }
-  return accessToken;
-}
-
-async function getUncachableGoogleSheetClient() {
-  const accessToken = await getAccessToken();
-
-  const oauth2Client = new google.auth.OAuth2();
-  oauth2Client.setCredentials({
-    access_token: accessToken
-  });
-
-  return google.sheets({ version: 'v4', auth: oauth2Client });
+async function getConnector() {
+  return new ReplitConnectors();
 }
 
 export async function appendToWaitlistSheet(
-  email: string, 
-  source: string, 
-  name?: string, 
+  email: string,
+  source: string,
+  name?: string,
   company?: string
 ): Promise<void> {
+  if (!SPREADSHEET_ID) {
+    console.log("GOOGLE_SHEET_ID not configured, skipping sheet append");
+    return;
+  }
   try {
-    const sheets = await getUncachableGoogleSheetClient();
-    const spreadsheetId = process.env.GOOGLE_SHEET_ID;
-    
-    if (!spreadsheetId) {
-      console.log('GOOGLE_SHEET_ID not configured, skipping sheet append');
-      return;
-    }
-
+    const connectors = await getConnector();
     const timestamp = new Date().toISOString();
-    
-    await sheets.spreadsheets.values.append({
-      spreadsheetId,
-      range: 'Sheet1!A:E',
-      valueInputOption: 'USER_ENTERED',
-      requestBody: {
-        values: [[email, name || '', company || '', source, timestamp]]
+    const response = await connectors.proxy(
+      "google-sheet",
+      `/v4/spreadsheets/${SPREADSHEET_ID}/values/Sheet1!A:E:append?valueInputOption=USER_ENTERED`,
+      {
+        method: "POST",
+        body: JSON.stringify({ values: [[email, name || "", company || "", source, timestamp]] }),
+        headers: { "Content-Type": "application/json" },
       }
-    });
-
+    );
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(`Sheets API error ${response.status}: ${err}`);
+    }
     console.log(`Added ${email} to Google Sheet waitlist`);
   } catch (error) {
-    console.error('Failed to append to Google Sheet:', error);
+    console.error("Failed to append to Google Sheet:", error);
   }
 }
 
@@ -91,54 +50,67 @@ export async function appendToDemoRequestSheet(data: {
   challenges?: string[] | null;
   howFound?: string | null;
 }): Promise<void> {
+  if (!SPREADSHEET_ID) {
+    console.log("GOOGLE_SHEET_ID not configured, skipping sheet append");
+    return;
+  }
   try {
-    const sheets = await getUncachableGoogleSheetClient();
-    const spreadsheetId = process.env.GOOGLE_SHEET_ID;
-
-    if (!spreadsheetId) {
-      console.log('GOOGLE_SHEET_ID not configured, skipping sheet append');
-      return;
-    }
-
+    const connectors = await getConnector();
     const timestamp = new Date().toISOString();
 
-    // Ensure "Demo Requests" sheet tab exists
-    const meta = await sheets.spreadsheets.get({ spreadsheetId });
-    const tabExists = meta.data.sheets?.some(
-      (s: any) => s.properties?.title === 'Demo Requests'
+    // Ensure "Demo Requests" tab exists — get spreadsheet metadata first
+    const metaRes = await connectors.proxy(
+      "google-sheet",
+      `/v4/spreadsheets/${SPREADSHEET_ID}`,
+      { method: "GET" }
     );
+    if (!metaRes.ok) throw new Error(`Could not fetch spreadsheet metadata: ${metaRes.status}`);
+    const meta = await metaRes.json() as { sheets?: { properties?: { title?: string } }[] };
+
+    const tabExists = meta.sheets?.some((s) => s.properties?.title === "Demo Requests");
     if (!tabExists) {
-      await sheets.spreadsheets.batchUpdate({
-        spreadsheetId,
-        requestBody: {
-          requests: [{ addSheet: { properties: { title: 'Demo Requests' } } }]
+      const addRes = await connectors.proxy(
+        "google-sheet",
+        `/v4/spreadsheets/${SPREADSHEET_ID}:batchUpdate`,
+        {
+          method: "POST",
+          body: JSON.stringify({ requests: [{ addSheet: { properties: { title: "Demo Requests" } } }] }),
+          headers: { "Content-Type": "application/json" },
         }
-      });
+      );
+      if (!addRes.ok) throw new Error(`Could not create Demo Requests tab: ${addRes.status}`);
     }
 
-    await sheets.spreadsheets.values.append({
-      spreadsheetId,
-      range: 'Demo Requests!A:K',
-      valueInputOption: 'USER_ENTERED',
-      requestBody: {
-        values: [[
-          `${data.firstName} ${data.lastName}`,
-          data.email,
-          data.jobRole,
-          data.company,
-          data.subSector,
-          data.companySize,
-          data.phone || '',
-          data.challenges?.join(', ') || '',
-          data.howFound || '',
-          'Book a Demo',
-          timestamp,
-        ]]
-      }
-    });
+    // Append the row
+    const row = [
+      `${data.firstName} ${data.lastName}`,
+      data.email,
+      data.jobRole,
+      data.company,
+      data.subSector,
+      data.companySize,
+      data.phone || "",
+      data.challenges?.join(", ") || "",
+      data.howFound || "",
+      "Book a Demo",
+      timestamp,
+    ];
 
+    const appendRes = await connectors.proxy(
+      "google-sheet",
+      `/v4/spreadsheets/${SPREADSHEET_ID}/values/Demo%20Requests!A:K:append?valueInputOption=USER_ENTERED`,
+      {
+        method: "POST",
+        body: JSON.stringify({ values: [row] }),
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+    if (!appendRes.ok) {
+      const err = await appendRes.text();
+      throw new Error(`Sheets append error ${appendRes.status}: ${err}`);
+    }
     console.log(`Added demo request from ${data.email} to Google Sheet`);
   } catch (error) {
-    console.error('Failed to append demo request to Google Sheet:', error);
+    console.error("Failed to append demo request to Google Sheet:", error);
   }
 }
