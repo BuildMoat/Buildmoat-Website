@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import heroImage from '@assets/hero-home-optimized.webp';
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 const trustItems = [
   "SM&CR",
@@ -13,7 +13,6 @@ const trustItems = [
 ];
 
 export default function Hero() {
-  const { openDemoModal } = useDemoModal();
   return (
     <section className="relative min-h-screen flex flex-col">
       <div
@@ -36,7 +35,7 @@ export default function Hero() {
         <Button
           size="lg"
           className="bg-white text-black font-medium px-8 group"
-          onClick={openDemoModal}
+          onClick={scrollToDemo}
           data-testid="button-hero-book"
         >
           Book a Demo

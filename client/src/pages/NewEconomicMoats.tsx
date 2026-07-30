@@ -5,10 +5,9 @@ import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 export default function NewEconomicMoats() {
-  const { openDemoModal } = useDemoModal();
 
   return (
     <div className="min-h-screen bg-background">
@@ -257,7 +256,7 @@ export default function NewEconomicMoats() {
             BuildMoat helps regulated organisations embed AI into their compliance and accountability infrastructure, creating workflow depth that compounds over time.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="bg-background text-foreground font-medium px-8 group" data-testid="button-nem-cta" onClick={openDemoModal}>
+            <Button size="lg" className="bg-background text-foreground font-medium px-8 group" data-testid="button-nem-cta" onClick={scrollToDemo}>
               Book a Conversation
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Button>

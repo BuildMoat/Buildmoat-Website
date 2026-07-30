@@ -2,10 +2,9 @@ import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 export default function BlueprintSection() {
-  const { openDemoModal } = useDemoModal();
   const outcomes = [
     "Whether community can be your moat",
     "What shape that community should take",
@@ -49,7 +48,7 @@ export default function BlueprintSection() {
               variant="default" 
               className="rounded-full px-8 py-6 text-base group"
               data-testid="button-book-moat-call"
-              onClick={openDemoModal}
+              onClick={scrollToDemo}
             >
               <span>Book a Moat Fit Call</span>
               <ArrowRight className="w-5 h-5 ml-2" />

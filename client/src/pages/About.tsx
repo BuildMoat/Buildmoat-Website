@@ -5,11 +5,10 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLocation } from "wouter";
 import founderImage from '@assets/Emeka.profile_1764187932394.png';
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 export default function About() {
   const [, navigate] = useLocation();
-  const { openDemoModal } = useDemoModal();
   return (
     <div className="min-h-screen bg-background">
       <SEO
@@ -145,7 +144,7 @@ export default function About() {
         <Button
           size="lg"
           className="bg-foreground text-background font-medium px-10 group"
-          onClick={openDemoModal}
+          onClick={scrollToDemo}
           data-testid="button-about-book"
         >
           Book a Demo

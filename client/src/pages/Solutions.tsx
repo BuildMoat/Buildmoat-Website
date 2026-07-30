@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
 import { useState } from "react";
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 import heroImage from "@assets/pexels-divinetechygirl-1181264_1768697629858.jpg";
 
 const tabs = [
@@ -110,7 +110,6 @@ const comparisonRows = [
 ];
 
 export default function Solutions() {
-  const { openDemoModal } = useDemoModal();
   const [activeTab, setActiveTab] = useState("reg-change");
   const content = tabContent[activeTab];
 
@@ -135,7 +134,7 @@ export default function Solutions() {
           <p className="text-lg text-white/70 leading-relaxed mb-10 max-w-xl mx-auto">
             BuildMoat tackles the specific workflows that create risk, cost, and delays for UK financial services firms.
           </p>
-          <Button size="lg" className="rounded-full px-8 bg-white text-foreground hover:bg-white/90" data-testid="button-hero-demo" onClick={openDemoModal}>
+          <Button size="lg" className="rounded-full px-8 bg-white text-foreground hover:bg-white/90" data-testid="button-hero-demo" onClick={scrollToDemo}>
             See Demo <ArrowRight className="ml-2 w-4 h-4" />
           </Button>
         </div>
@@ -254,7 +253,7 @@ export default function Solutions() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-            <Button size="lg" className="rounded-full px-8 bg-white text-foreground hover:bg-white/90 whitespace-nowrap" data-testid="button-talk-pilot" onClick={openDemoModal}>
+            <Button size="lg" className="rounded-full px-8 bg-white text-foreground hover:bg-white/90 whitespace-nowrap" data-testid="button-talk-pilot" onClick={scrollToDemo}>
               Talk to a Pilot User <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
             <a href="/platform#assessment">

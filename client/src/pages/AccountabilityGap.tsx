@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 const painPoints = [
   {
@@ -209,7 +209,6 @@ function ResolutionTag({ label }: { label: string }) {
 }
 
 export default function AccountabilityGap() {
-  const { openDemoModal } = useDemoModal();
   return (
     <div className="min-h-screen bg-background">
       <SEO
@@ -399,7 +398,7 @@ export default function AccountabilityGap() {
           BuildMoat turns compliance evidence from a retrospective exercise into a continuous, auditable system. Regulatory intelligence. Accountability mapping. Evidence trails. Built for the SMF holder who refuses to be caught without proof.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Button size="lg" className="bg-background text-foreground font-medium px-8 group" data-testid="button-ag-cta-primary" onClick={openDemoModal}>
+          <Button size="lg" className="bg-background text-foreground font-medium px-8 group" data-testid="button-ag-cta-primary" onClick={scrollToDemo}>
             Book a Conversation
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Button>

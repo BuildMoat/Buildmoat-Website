@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { useEffect } from "react";
 import heroImage from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 const pillars = [
   {
@@ -91,7 +91,6 @@ const comparisonRows = [
 ];
 
 export default function MoatFramework() {
-  const { openDemoModal } = useDemoModal();
   useEffect(() => {
     document.title = "The MOAT Framework | BuildMoat";
     const metaDescription = document.querySelector('meta[name="description"]');
@@ -135,7 +134,7 @@ export default function MoatFramework() {
               size="lg"
               className="bg-white text-black font-medium px-8 group"
               data-testid="button-hero-book"
-              onClick={openDemoModal}
+              onClick={scrollToDemo}
             >
               Book a Meeting
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -425,7 +424,7 @@ export default function MoatFramework() {
             size="lg"
             className="bg-background text-foreground font-medium px-10 group"
             data-testid="button-framework-book"
-            onClick={openDemoModal}
+            onClick={scrollToDemo}
           >
             Book a Meeting
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />

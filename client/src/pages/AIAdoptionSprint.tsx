@@ -8,10 +8,9 @@ import { Input } from "@/components/ui/input";
 import { CheckCircle2, Loader2, Users, Clock, MessageSquare, Zap } from "lucide-react";
 import { Link } from "wouter";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 export default function AIAdoptionSprint() {
-  const { openDemoModal } = useDemoModal();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -167,7 +166,7 @@ export default function AIAdoptionSprint() {
                 variant="outline"
                 className="px-8 py-6 text-base font-semibold border-white text-white hover:bg-white hover:text-black"
                 data-testid="button-discovery-call"
-                onClick={openDemoModal}
+                onClick={scrollToDemo}
               >
                 Book a Call
               </Button>

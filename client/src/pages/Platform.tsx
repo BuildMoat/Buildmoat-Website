@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle, Shield, Clock, Lock, Zap, Users, FileCheck } from "lucide-react";
 import { useState } from "react";
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 import heroImage from "@assets/pexels-tima-miroshnichenko-6914042_1768697629858.jpg";
 
 const metrics = [
@@ -63,7 +63,6 @@ const firmSizes = [
 ];
 
 export default function Platform() {
-  const { openDemoModal } = useDemoModal();
   const [formData, setFormData] = useState({ name: "", email: "", firm: "", size: "", pain: "" });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -121,7 +120,7 @@ export default function Platform() {
                 Request Live Demo <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </a>
-            <Button size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white bg-white/10 backdrop-blur-sm" onClick={openDemoModal}>
+            <Button size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white bg-white/10 backdrop-blur-sm" onClick={scrollToDemo}>
               Book a Meeting
             </Button>
           </div>

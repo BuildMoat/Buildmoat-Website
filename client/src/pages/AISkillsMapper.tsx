@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
@@ -28,7 +28,6 @@ interface FormData {
 }
 
 export default function AISkillsMapper() {
-  const { openDemoModal } = useDemoModal();
   const { toast } = useToast();
   const resultsRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
@@ -431,7 +430,7 @@ export default function AISkillsMapper() {
                   variant="outline"
                   className="border-white text-white bg-white/10 backdrop-blur-sm"
                   data-testid="link-book-call"
-                  onClick={openDemoModal}
+                  onClick={scrollToDemo}
                 >
                   <Calendar className="mr-2 h-4 w-4" /> Book a Discovery Call
                 </Button>

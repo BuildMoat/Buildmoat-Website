@@ -2,13 +2,12 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 export default function Navigation() {
   const [location] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { openDemoModal } = useDemoModal();
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -69,7 +68,7 @@ export default function Navigation() {
             className={`hidden xl:block px-6 py-3 text-sm rounded-full transition-all duration-300 ${
               transparent ? "border-white/60 text-white bg-white/10 backdrop-blur-sm hover:bg-white/20" : ""
             }`}
-            onClick={openDemoModal}
+            onClick={scrollToDemo}
             data-testid="button-book-assessment"
           >
             Book a Demo
@@ -104,7 +103,7 @@ export default function Navigation() {
                 <Button
                   variant="default"
                   className="w-full px-6 py-3 text-sm"
-                  onClick={() => { closeMenu(); openDemoModal(); }}
+                  onClick={() => { closeMenu(); scrollToDemo(); }}
                   data-testid="button-book-assessment-mobile"
                 >
                   Book a Demo

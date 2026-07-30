@@ -5,10 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, ArrowLeft, CheckCircle, XCircle } from "lucide-react";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 export default function AIAdoptionOffice() {
-  const { openDemoModal } = useDemoModal();
   return (
     <div className="min-h-screen bg-background">
       <SEO
@@ -363,7 +362,7 @@ export default function AIAdoptionOffice() {
             <div className="text-center">
               <p className="text-xl font-bold mb-6">Ready to build your AI Adoption Office?</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="default" className="px-8" data-testid="button-book-assessment" onClick={openDemoModal}>
+                <Button variant="default" className="px-8" data-testid="button-book-assessment" onClick={scrollToDemo}>
                   Book Free Assessment
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>

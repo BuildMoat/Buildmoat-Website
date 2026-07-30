@@ -11,10 +11,9 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import heroImage from '@assets/pexels-vlada-karpovich-8367814_1768697629859.jpg';
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 export default function Contact() {
-  const { openDemoModal } = useDemoModal();
   const [formData, setFormData] = useState({
     name: "",
     firm: "",
@@ -143,7 +142,7 @@ export default function Contact() {
                 <div className="space-y-2">
                   <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground uppercase">Prefer a call?</p>
                   <button
-                    onClick={openDemoModal}
+                    onClick={scrollToDemo}
                     className="inline-flex items-center text-xl font-medium group"
                     data-testid="link-book-call"
                   >

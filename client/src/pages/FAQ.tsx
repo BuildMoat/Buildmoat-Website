@@ -10,10 +10,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useDemoModal } from "@/contexts/DemoModalContext";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 
 export default function FAQ() {
-  const { openDemoModal } = useDemoModal();
   const faqItems = [
     {
       question: "What problem does BuildMoat solve?",
@@ -142,7 +141,7 @@ export default function FAQ() {
                 variant="default" 
                 className="px-8"
                 data-testid="button-book-assessment"
-                onClick={openDemoModal}
+                onClick={scrollToDemo}
               >
                 Book Free Assessment
                 <ArrowRight className="w-4 h-4 ml-2" />
