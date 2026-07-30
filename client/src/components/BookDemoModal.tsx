@@ -63,6 +63,9 @@ const TURNSTILE_SITE_KEY =
   (import.meta.env.VITE_TURNSTILE_SITE_KEY as string) ||
   (import.meta.env.PROD ? "" : "1x00000000000000000000AA");
 
+// When no site key is configured (e.g. production without Turnstile keys), skip the widget
+const TURNSTILE_ENABLED = Boolean(TURNSTILE_SITE_KEY);
+
 export default function BookDemoModal() {
   const { isOpen, closeDemoModal } = useDemoModal();
   const { toast } = useToast();
@@ -79,8 +82,9 @@ export default function BookDemoModal() {
     },
   });
 
-  // Load Turnstile script once
+  // Load Turnstile script once (only when enabled)
   useEffect(() => {
+    if (!TURNSTILE_ENABLED) return;
     const scriptId = "cf-turnstile-script";
     if (!document.getElementById(scriptId)) {
       const s = document.createElement("script");
@@ -91,8 +95,9 @@ export default function BookDemoModal() {
     }
   }, []);
 
-  // Render / remove widget when modal opens or closes
+  // Render / remove widget when modal opens or closes (only when enabled)
   useEffect(() => {
+    if (!TURNSTILE_ENABLED) return;
     if (!isOpen) {
       if (widgetIdRef.current !== null && window.turnstile) {
         try { window.turnstile.remove(widgetIdRef.current); } catch (_) {}
@@ -329,17 +334,19 @@ export default function BookDemoModal() {
               )}
             </div>
 
-            {/* Cloudflare Turnstile */}
-            <div className="flex justify-center pt-1">
-              <div ref={widgetRef} data-testid="turnstile-widget" />
-            </div>
+            {/* Cloudflare Turnstile (only shown when configured) */}
+            {TURNSTILE_ENABLED && (
+              <div className="flex justify-center pt-1">
+                <div ref={widgetRef} data-testid="turnstile-widget" />
+              </div>
+            )}
 
             {/* Submit */}
             <div className="pt-1">
               <Button
                 type="submit"
                 className="w-full"
-                disabled={mutation.isPending || !turnstileToken}
+                disabled={mutation.isPending || (TURNSTILE_ENABLED && !turnstileToken)}
                 data-testid="button-demo-submit"
               >
                 {mutation.isPending ? "Sending…" : "Request Demo"}

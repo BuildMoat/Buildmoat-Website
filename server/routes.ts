@@ -2547,18 +2547,18 @@ Founder, BuildMoat`,
       const cfTurnstileToken = req.body?.cfTurnstileToken;
       const turnstileSecret = process.env.TURNSTILE_SECRET_KEY ||
         (process.env.NODE_ENV !== "production" ? "1x0000000000000000000000000000000AA" : null);
-      if (!turnstileSecret) {
-        console.error("[Turnstile] TURNSTILE_SECRET_KEY not configured in production");
-        return res.status(500).json({ error: "Form verification not configured. Please contact support." });
-      }
-      const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ secret: turnstileSecret, response: cfTurnstileToken || "" }),
-      });
-      const verifyData = await verifyRes.json() as { success: boolean };
-      if (!verifyData.success) {
-        return res.status(400).json({ error: "Human verification failed. Please try again." });
+      if (turnstileSecret) {
+        const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ secret: turnstileSecret, response: cfTurnstileToken || "" }),
+        });
+        const verifyData = await verifyRes.json() as { success: boolean };
+        if (!verifyData.success) {
+          return res.status(400).json({ error: "Human verification failed. Please try again." });
+        }
+      } else {
+        console.warn("[Turnstile] TURNSTILE_SECRET_KEY not configured — skipping verification");
       }
 
       const result = insertDemoRequestSchema.safeParse(req.body);
