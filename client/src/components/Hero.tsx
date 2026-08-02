@@ -16,7 +16,7 @@ export default function Hero() {
         className="absolute inset-0 bg-cover bg-center grayscale"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-black/72" />
+        <div className="absolute inset-0 bg-black/85" />
       </div>
 
       <div className="h-20 flex-shrink-0" />
