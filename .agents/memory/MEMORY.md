@@ -1,1 +1,2 @@
 - [Demo modal pattern](demo-modal-pattern.md) — global modal via React context (DemoModalContext) rendered once in App.tsx; all CTAs call openDemoModal() instead of linking to Calendly.
+- [Homepage section order](homepage-sections.md) — 10-section homepage structure after Aug 2026 copy + design refresh; which components map to which copy sections.

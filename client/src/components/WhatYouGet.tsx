@@ -1,53 +1,74 @@
 const frameworks = [
   {
     name: "SM&CR",
-    description:
-      "Named Senior Managers remain personally accountable for AI-assisted decisions. BuildMoat creates the evidence to demonstrate reasonable steps.",
+    description: "Evidence named accountability and reasonable steps.",
   },
   {
     name: "Consumer Duty",
-    description:
-      "Firms must evidence oversight of customer outcomes influenced by automated systems. BuildMoat captures who reviewed what, and when.",
+    description: "Support oversight of AI that can influence customer outcomes.",
+  },
+  {
+    name: "Model Risk",
+    description: "Capture evidence around controls, approvals and changes.",
+  },
+  {
+    name: "DORA",
+    description: "Support governance of AI and technology dependencies.",
   },
   {
     name: "EU AI Act",
     description:
-      "High-risk AI systems require documented human oversight and operating parameters. The two-layer architecture directly addresses Articles 9, 14, and 17.",
-  },
-  {
-    name: "DORA",
-    description:
-      "Firms must maintain governance and oversight of AI systems under ICT risk obligations. BuildMoat provides the contemporaneous record.",
+      "Support applicable requirements for human oversight, risk management and governance.",
   },
 ];
 
 export default function WhatYouGet() {
   return (
-    <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+    <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
       <div className="max-w-6xl mx-auto">
+        <p
+          className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase mb-12"
+          data-testid="text-whatyouget-label"
+        >
+          Regulatory Scope
+        </p>
+
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-end mb-16">
           <div>
-            <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6" data-testid="text-whatyouget-label">
-              REGULATORY SCOPE
-            </p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight" data-testid="text-whatyouget-headline">
-              The obligation changes by jurisdiction. The accountability gap does not.
+            <h2
+              className="text-4xl md:text-5xl font-bold leading-[1.05] tracking-tight"
+              data-testid="text-whatyouget-headline"
+            >
+              One accountability layer.<br />Multiple obligations.
             </h2>
           </div>
-          <div className="lg:pb-2">
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              BuildMoat's evidence architecture is regime-agnostic. The frameworks below are the current scope, not the ceiling.
+          <div>
+            <p className="text-foreground/50 text-lg leading-relaxed">
+              BuildMoat helps operationalise requirements across the regulatory
+              frameworks that already govern your business.
             </p>
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-foreground/10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-foreground/[0.08]">
           {frameworks.map((fw) => (
-            <div key={fw.name} className="bg-background p-8 space-y-3" data-testid={`framework-${fw.name}`}>
-              <h3 className="text-base font-bold">{fw.name}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{fw.description}</p>
+            <div
+              key={fw.name}
+              className="bg-background p-8 space-y-4"
+              data-testid={`framework-${fw.name}`}
+            >
+              <p className="font-bold text-base">{fw.name}</p>
+              <p className="text-foreground/55 text-sm leading-relaxed">
+                {fw.description}
+              </p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10 pt-8 border-t border-foreground/[0.08]">
+          <p className="font-mono text-xs text-foreground/35 tracking-[0.15em]">
+            The rules differ. The accountability problem is the same.
+          </p>
         </div>
       </div>
     </section>
