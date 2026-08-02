@@ -85,7 +85,7 @@ export default function Contact() {
               className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] text-white"
               data-testid="text-contact-headline"
             >
-              You already know the problem.<br />Let's talk about closing it.
+              You already know the risk.<br />Let's build the evidence layer.
             </h1>
           </div>
         </div>
@@ -99,17 +99,21 @@ export default function Contact() {
             {/* Left: info */}
             <div>
               <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase mb-8">
-                Let's Talk
+                Get in Touch
+              </p>
+              <p className="text-lg text-foreground/55 leading-relaxed mb-4">
+                Whether you hold a Statement of Responsibilities yourself or lead the risk and
+                governance functions protecting your firm's named executives, the challenge is
+                the same: proving continuous oversight before scrutiny arrives.
               </p>
               <p className="text-lg text-foreground/55 leading-relaxed mb-12">
-                We work with a small number of mid-tier UK financial services firms at a time.
-                If your name is on a Statement of Responsibilities and your AI activity is not
-                documented against it, this is the right conversation to start.
+                We partner with select UK financial institutions to deploy real-time AI
+                accountability and evidence infrastructure.
               </p>
 
               <div className="space-y-8 pt-8 border-t border-foreground/10">
                 <div className="space-y-1.5">
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase">Email</p>
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase">Direct Email</p>
                   <a
                     href="mailto:hello@buildmoat.co.uk"
                     className="text-lg font-medium hover:opacity-70 transition-opacity"
@@ -120,20 +124,15 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase">Location</p>
-                  <p className="text-lg font-medium">London, UK</p>
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase">Headquarters</p>
+                  <p className="text-lg font-medium">London, United Kingdom</p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase">Prefer a call?</p>
-                  <button
-                    onClick={scrollToDemo}
-                    className="inline-flex items-center text-lg font-medium group hover:opacity-70 transition-opacity"
-                    data-testid="link-book-call"
-                  >
-                    Request a demo
-                    <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </button>
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase">Direct Consultations</p>
+                  <p className="text-base text-foreground/55 leading-relaxed">
+                    Use the form to initiate an executive diagnostic or discuss a managed deployment.
+                  </p>
                 </div>
               </div>
             </div>
