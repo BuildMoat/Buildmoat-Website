@@ -48,8 +48,8 @@ const formSchema = z.object({
   email: z.string().email("Please enter a valid work email"),
   jobRole: z.string().min(1, "Required"),
   company: z.string().min(1, "Required"),
-  subSector: z.string().min(1, "Please select a sector"),
-  companySize: z.string().min(1, "Please select company size"),
+  subSector: z.string().optional(),
+  companySize: z.string().optional(),
   phone: z.string().optional(),
   howFound: z.string().optional(),
   challenges: z.array(z.string()).optional().default([]),
@@ -241,7 +241,7 @@ export default function BookDemoModal() {
                 {form.formState.errors.company && <p className="text-xs text-destructive">{form.formState.errors.company.message}</p>}
               </div>
               <div className="space-y-1">
-                <Label>Sector *</Label>
+                <Label>Sector <span className="text-muted-foreground">(optional)</span></Label>
                 <Select
                   onValueChange={(v) => form.setValue("subSector", v, { shouldValidate: true })}
                   value={form.watch("subSector")}
@@ -260,7 +260,7 @@ export default function BookDemoModal() {
             {/* Row 4: Company size + Phone */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label>Company size *</Label>
+                <Label>Company size <span className="text-muted-foreground">(optional)</span></Label>
                 <Select
                   onValueChange={(v) => form.setValue("companySize", v, { shouldValidate: true })}
                   value={form.watch("companySize")}
@@ -349,7 +349,7 @@ export default function BookDemoModal() {
                 disabled={mutation.isPending || (TURNSTILE_ENABLED && !turnstileToken)}
                 data-testid="button-demo-submit"
               >
-                {mutation.isPending ? "Sending…" : "Request Demo"}
+                {mutation.isPending ? "Sending…" : "Request an AI Accountability Diagnostic"}
               </Button>
               <p className="text-xs text-muted-foreground text-center mt-3">
                 We never share your data. View our{" "}

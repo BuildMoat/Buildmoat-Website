@@ -1,24 +1,23 @@
 const frameworks = [
   {
     name: "SM&CR",
-    description: "Evidence named accountability and reasonable steps.",
+    description:
+      'Proving "Reasonable Steps" for named Senior Managers when AI makes automated or assisted decisions.',
   },
   {
     name: "Consumer Duty",
-    description: "Support oversight of AI that can influence customer outcomes.",
+    description:
+      "Demonstrating ongoing human oversight in credit scoring, pricing, and vulnerability assessments.",
   },
   {
-    name: "Model Risk",
-    description: "Capture evidence around controls, approvals and changes.",
+    name: "EU AI Act & Model Risk",
+    description:
+      "Logging human-in-the-loop interventions, boundary breaches, and real-time model adjustments.",
   },
   {
     name: "DORA",
-    description: "Support governance of AI and technology dependencies.",
-  },
-  {
-    name: "EU AI Act",
     description:
-      "Support applicable requirements for human oversight, risk management and governance.",
+      "Verifying operational resilience and ICT control boundaries when third-party AI agents execute tasks.",
   },
 ];
 
@@ -50,7 +49,7 @@ export default function WhatYouGet() {
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-foreground/[0.08]">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-foreground/[0.08]">
           {frameworks.map((fw) => (
             <div
               key={fw.name}
