@@ -74,7 +74,7 @@ export default function Contact() {
           className="absolute inset-0 bg-cover bg-center grayscale"
           style={{ backgroundImage: `url(${heroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/65 to-black/40" />
         </div>
         <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 pb-16 md:pb-24">
           <div className="max-w-4xl">
