@@ -2582,6 +2582,43 @@ Founder, BuildMoat`,
         howFound: entry.howFound,
       }).catch((err) => console.error("Google Sheets append failed:", err));
 
+      // Email notification (fire-and-forget)
+      getUncachableSendGridClient().then(({ client, fromEmail }) => {
+        const challenges = (entry.challenges as string[] | null)?.join(", ") || "Not specified";
+        return client.send({
+          to: "hello@buildmoat.co.uk",
+          from: fromEmail,
+          subject: `New Demo Request: ${entry.firstName} ${entry.lastName} — ${entry.company}`,
+          text: [
+            `New demo request submitted via buildmoat.co.uk`,
+            ``,
+            `Name:       ${entry.firstName} ${entry.lastName}`,
+            `Role:       ${entry.jobRole}`,
+            `Company:    ${entry.company}`,
+            `Sector:     ${entry.subSector || "Not specified"}`,
+            `Size:       ${entry.companySize || "Not specified"}`,
+            `Email:      ${entry.email}`,
+            `Phone:      ${entry.phone || "Not provided"}`,
+            `Challenges: ${challenges}`,
+            `How found:  ${entry.howFound || "Not specified"}`,
+          ].join("\n"),
+          html: `
+            <h2>New Demo Request</h2>
+            <table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
+              <tr><td><strong>Name</strong></td><td>${entry.firstName} ${entry.lastName}</td></tr>
+              <tr><td><strong>Role</strong></td><td>${entry.jobRole}</td></tr>
+              <tr><td><strong>Company</strong></td><td>${entry.company}</td></tr>
+              <tr><td><strong>Sector</strong></td><td>${entry.subSector || "Not specified"}</td></tr>
+              <tr><td><strong>Size</strong></td><td>${entry.companySize || "Not specified"}</td></tr>
+              <tr><td><strong>Email</strong></td><td><a href="mailto:${entry.email}">${entry.email}</a></td></tr>
+              <tr><td><strong>Phone</strong></td><td>${entry.phone || "Not provided"}</td></tr>
+              <tr><td><strong>Challenges</strong></td><td>${challenges}</td></tr>
+              <tr><td><strong>How found</strong></td><td>${entry.howFound || "Not specified"}</td></tr>
+            </table>
+          `,
+        });
+      }).catch((err) => console.error("Demo request email failed:", err));
+
       // Slack notification (fire-and-forget)
       postToSlack(
         `:calendar: *New Demo Request*\n*Name:* ${entry.firstName} ${entry.lastName}\n*Role:* ${entry.jobRole}\n*Company:* ${entry.company} (${entry.subSector})\n*Email:* ${entry.email}\n*Phone:* ${entry.phone || "—"}\n*Size:* ${entry.companySize}\n*Challenges:* ${(entry.challenges as string[] | null)?.join(", ") || "—"}\n*How found:* ${entry.howFound || "—"}`
