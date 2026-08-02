@@ -5,11 +5,9 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLocation } from "wouter";
 import founderImage from '@assets/Emeka.profile_1764187932394.png';
-import { useDemoModal } from "@/contexts/DemoModalContext";
 
 export default function About() {
   const [, navigate] = useLocation();
-  const { openDemoModal } = useDemoModal();
 
   return (
     <div className="min-h-screen bg-background">
@@ -153,7 +151,7 @@ export default function About() {
           <Button
             size="lg"
             className="bg-foreground text-background font-medium px-10 group"
-            onClick={openDemoModal}
+            onClick={() => { navigate("/"); setTimeout(() => { document.getElementById("demo-form")?.scrollIntoView({ behavior: "smooth" }); }, 100); }}
             data-testid="button-about-cta"
           >
             Request a Demo
