@@ -18,7 +18,7 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <SEO
         title="BuildMoat | AI Accountability, Without the Paper Trail"
-        description="Continuously capture who approved, who acted and what happened — with evidence ready when you need it. AI accountability infrastructure for regulated UK financial services."
+        description="Continuously capture who approved, who acted and what happened, with evidence ready when you need it. AI accountability infrastructure for regulated UK financial services."
         canonical="/"
       />
       <Navigation />
