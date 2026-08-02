@@ -94,7 +94,7 @@ export default function Footer() {
               <span className="text-2xl font-bold">BuildMoat</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              AI accountability, operationalised.
+              AI Accountability, Without the Paper Trail.
             </p>
           </div>
 
