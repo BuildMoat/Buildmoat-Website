@@ -156,7 +156,7 @@ export default function About() {
             onClick={openDemoModal}
             data-testid="button-about-cta"
           >
-            Request an AI Accountability Diagnostic
+            Request a Demo
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </div>
