@@ -109,7 +109,7 @@ export default function About() {
           <div className="md:col-span-2">
             <blockquote className="text-lg text-muted-foreground leading-relaxed space-y-6 border-l-2 border-foreground/20 pl-8">
               <p>
-                "I spent 15 years inside heavily regulated environments — including the Bank of England, HSBC, Mastercard, BMO Capital Markets, and Accenture — where accountability matters long before regulators arrive.
+                "I spent 15 years inside heavily regulated environments — including the Bank of England, HSBC, Mastercard, and BMO Capital Markets — where accountability matters long before regulators arrive.
               </p>
               <p>
                 Across every institution, I saw the exact same failure mode: systems evolve faster than governance, responsibility becomes blurred, and evidence becomes impossible to reconstruct after the fact.
