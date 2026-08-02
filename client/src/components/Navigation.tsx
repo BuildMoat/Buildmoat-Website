@@ -71,7 +71,7 @@ export default function Navigation() {
             onClick={scrollToDemo}
             data-testid="button-book-assessment"
           >
-            Book a Demo
+            Request a Demo
           </Button>
 
           <button
@@ -106,7 +106,7 @@ export default function Navigation() {
                   onClick={() => { closeMenu(); scrollToDemo(); }}
                   data-testid="button-book-assessment-mobile"
                 >
-                  Book a Demo
+                  Request a Demo
                 </Button>
               </div>
             </div>

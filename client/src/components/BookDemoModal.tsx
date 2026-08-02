@@ -159,7 +159,7 @@ export default function BookDemoModal() {
       className="fixed inset-0 z-[100] flex items-center justify-center"
       role="dialog"
       aria-modal="true"
-      aria-label="Book a Demo"
+      aria-label="Request a Demo"
     >
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -172,7 +172,7 @@ export default function BookDemoModal() {
         {/* Header */}
         <div className="flex items-start justify-between p-6 pb-4 border-b border-foreground/10">
           <div>
-            <h2 className="text-xl font-bold tracking-tight">Book a Demo</h2>
+            <h2 className="text-xl font-bold tracking-tight">Request a Demo</h2>
             {!submitted && (
               <p className="text-xs text-muted-foreground mt-0.5">
                 We'll confirm your session within one business day.

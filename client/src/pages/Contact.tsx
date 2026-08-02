@@ -131,7 +131,7 @@ export default function Contact() {
                     className="inline-flex items-center text-lg font-medium group hover:opacity-70 transition-opacity"
                     data-testid="link-book-call"
                   >
-                    Book a demo
+                    Request a demo
                     <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </button>
                 </div>
@@ -212,7 +212,7 @@ export default function Contact() {
                       <SelectValue placeholder="Select a topic" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="demo">Book a demo</SelectItem>
+                      <SelectItem value="demo">Request a demo</SelectItem>
                       <SelectItem value="managed-service">BuildMoat managed service</SelectItem>
                       <SelectItem value="investor-partnership">Investor or partnership enquiry</SelectItem>
                       <SelectItem value="other">Something else</SelectItem>

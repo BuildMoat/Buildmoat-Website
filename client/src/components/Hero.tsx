@@ -56,7 +56,7 @@ export default function Hero() {
             onClick={scrollToDemo}
             data-testid="button-hero-book"
           >
-            Book a Demo
+            Request a Demo
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </div>
