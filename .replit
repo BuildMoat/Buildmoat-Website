@@ -50,7 +50,7 @@ integrations = ["sendgrid:1.0.0", "google-sheet:1.0.0", "javascript_openai_ai_in
 
 [userenv.shared]
 GOOGLE_SHEET_ID = "19MX95aqi_7yWgFbbd1rvKiU1vv5RBwwHcDYmHWUsauk"
-SLACK_CHANNEL_ID = "U0BNB92PGE4"
+SLACK_CHANNEL_ID = "U0B54RFQSUC"
 
 [postMerge]
 path = "scripts/post-merge.sh"
