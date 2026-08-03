@@ -293,6 +293,7 @@ export default function SMFDiagnostic() {
           canonical="/smf-diagnostic"
           ogTitle="SMF16 & SMF17 AI Accountability Diagnostic | BuildMoat"
           ogDescription="Is your firm's AI evidence record defensible under SM&CR? Take the free 6-pillar diagnostic built for SMF16, SMF17, MLROs and CROs. Instant score in under 5 minutes."
+          ogImage="/smf-diagnostic-og.png"
         />
         <Navigation />
         <div className="max-w-2xl mx-auto px-6 pt-32 pb-20 text-center">
