@@ -281,9 +281,11 @@ export default function SMFDiagnostic() {
     return (
       <div className="min-h-screen" style={{ background: CHARCOAL }}>
         <SEO
-          title="SMF Accountability & AI Exposure Diagnostic | BuildMoat"
-          description="Assess your firm's AI evidencing maturity against SM&CR obligations. Free 6-pillar diagnostic for compliance executives. Instant anonymised score, no identity required until you choose."
+          title="SMF16 & SMF17 AI Accountability Diagnostic — SM&CR Evidence Assessment | BuildMoat"
+          description="Free 6-pillar AI governance diagnostic for SMF16, SMF17, MLROs and CROs. Assess your firm's SM&CR AI evidence architecture in under 5 minutes. Instant anonymised score — no identity required until you choose to receive the full report."
           canonical="/smf-diagnostic"
+          ogTitle="SMF16 & SMF17 AI Accountability Diagnostic | BuildMoat"
+          ogDescription="Is your firm's AI evidence record defensible under SM&CR? Take the free 6-pillar diagnostic built for SMF16, SMF17, MLROs and CROs. Instant score in under 5 minutes."
         />
         <Navigation />
         <div className="max-w-2xl mx-auto px-6 pt-32 pb-20 text-center">

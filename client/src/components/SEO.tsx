@@ -5,6 +5,8 @@ interface SEOProps {
   description: string;
   canonical?: string;
   ogImage?: string;
+  ogTitle?: string;
+  ogDescription?: string;
   noIndex?: boolean;
 }
 
@@ -32,7 +34,7 @@ function setLink(rel: string, href: string) {
   el.setAttribute("href", href);
 }
 
-export default function SEO({ title, description, canonical, ogImage, noIndex = false }: SEOProps) {
+export default function SEO({ title, description, canonical, ogImage, ogTitle, ogDescription, noIndex = false }: SEOProps) {
   useEffect(() => {
     const fullTitle = title.includes("BuildMoat") ? title : `${title} | BuildMoat`;
     document.title = fullTitle;
@@ -44,18 +46,25 @@ export default function SEO({ title, description, canonical, ogImage, noIndex = 
     setLink("canonical", canonicalUrl);
 
     const image = ogImage || DEFAULT_IMAGE;
-    setMeta("og:title", fullTitle, true);
-    setMeta("og:description", description, true);
+    const resolvedOgTitle = ogTitle
+      ? (ogTitle.includes("BuildMoat") ? ogTitle : `${ogTitle}`)
+      : fullTitle;
+    const resolvedOgDescription = ogDescription || description;
+
+    setMeta("og:title", resolvedOgTitle, true);
+    setMeta("og:description", resolvedOgDescription, true);
     setMeta("og:url", canonicalUrl, true);
     setMeta("og:image", image, true);
+    setMeta("og:image:width", "1200", true);
+    setMeta("og:image:height", "627", true);
     setMeta("og:type", "website", true);
     setMeta("og:site_name", "BuildMoat", true);
 
     setMeta("twitter:card", "summary_large_image", true);
-    setMeta("twitter:title", fullTitle, true);
-    setMeta("twitter:description", description, true);
+    setMeta("twitter:title", resolvedOgTitle, true);
+    setMeta("twitter:description", resolvedOgDescription, true);
     setMeta("twitter:image", image, true);
-  }, [title, description, canonical, ogImage, noIndex]);
+  }, [title, description, canonical, ogImage, ogTitle, ogDescription, noIndex]);
 
   return null;
 }
