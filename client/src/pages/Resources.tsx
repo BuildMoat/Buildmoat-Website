@@ -12,6 +12,14 @@ import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 
 const resources = [
   {
+    title: "SMF Diagnostic",
+    description: "Find out where your SM&CR accountability gaps are in under 5 minutes. A free assessment for SMF16 and SMF17 holders navigating AI governance.",
+    link: "/smf-diagnostic",
+    isExternal: false,
+    icon: ClipboardCheck,
+    available: true
+  },
+  {
     title: "AI Skills Mapper",
     description: "Get a personalized AI Skills Development Report in 60 seconds. AI-powered assessment of your readiness, skills gaps, and a 30-day action plan.",
     link: "/ai-skills-mapper",

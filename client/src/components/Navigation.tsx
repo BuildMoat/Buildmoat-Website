@@ -19,6 +19,7 @@ export default function Navigation() {
   }, []);
 
   const navLinks = [
+    { label: "SMF Diagnostic", href: "/smf-diagnostic", testId: "link-smf-diagnostic" },
     { label: "About", href: "/about", testId: "link-about" },
     { label: "Contact", href: "/contact", testId: "link-contact" },
   ];

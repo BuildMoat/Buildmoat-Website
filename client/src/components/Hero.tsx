@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import heroImage from '@assets/hero-home-optimized.webp';
 import { scrollToDemo } from "@/lib/scrollToDemo";
+import { Link } from "wouter";
 
 const trustItems = ["SM&CR", "Consumer Duty", "EU AI Act", "DORA", "Model Risk", "AI Agents"];
 
@@ -59,6 +60,13 @@ export default function Hero() {
             Request a Demo
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Button>
+        </div>
+        <div className="mt-5">
+          <Link href="/smf-diagnostic">
+            <span className="text-white/50 text-sm hover:text-white/80 transition-colors cursor-pointer underline underline-offset-4 decoration-white/25 hover:decoration-white/60">
+              SMF16/17 holder? Take the free accountability diagnostic →
+            </span>
+          </Link>
         </div>
       </div>
 
