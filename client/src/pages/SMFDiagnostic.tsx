@@ -3,6 +3,7 @@ import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, CheckCircle, AlertTriangle, Shield } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 // ─── Brand colors ───
 const NAVY = "#081B2F";
@@ -181,6 +182,11 @@ export default function SMFDiagnostic() {
   const totalScore = answers.reduce((s, a) => s + a.points, 0);
   const tier = computeTier(totalScore);
 
+  // Fire once when the visitor lands on the page
+  useEffect(() => {
+    trackEvent("smf_diagnostic_started", "smf_diagnostic", "page_load");
+  }, []);
+
   function transition(fn: () => void) {
     setVisible(false);
     setTimeout(() => { fn(); setSelectedOption(null); setVisible(true); }, 250);
@@ -263,6 +269,7 @@ export default function SMFDiagnostic() {
         setSubmitting(false);
         return;
       }
+      trackEvent("smf_diagnostic_completed", "smf_diagnostic", tier.slug);
       setPhase(5);
     } catch {
       setSubmitError("Network error. Please check your connection and try again.");
