@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, timestamp, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -224,3 +224,61 @@ export const insertDemoRequestSchema = createInsertSchema(demoRequests).omit({
 
 export type InsertDemoRequest = z.infer<typeof insertDemoRequestSchema>;
 export type DemoRequest = typeof demoRequests.$inferSelect;
+
+// ─── SMF Diagnostic ───────────────────────────────────────────────────────────
+
+export const smfDiagnosticSessions = pgTable("smf_diagnostic_sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  smfRole: text("smf_role").notNull(),
+  targetPipeline: text("target_pipeline").notNull(),
+  q1Points: integer("q1_points").notNull(),
+  q1Label: text("q1_label").notNull(),
+  q2Points: integer("q2_points").notNull(),
+  q2Label: text("q2_label").notNull(),
+  q3Points: integer("q3_points").notNull(),
+  q3Label: text("q3_label").notNull(),
+  q4Points: integer("q4_points").notNull(),
+  q4Label: text("q4_label").notNull(),
+  q5Points: integer("q5_points").notNull(),
+  q5Label: text("q5_label").notNull(),
+  q6Points: integer("q6_points").notNull(),
+  q6Label: text("q6_label").notNull(),
+  totalScore: integer("total_score").notNull(),
+  exposureTier: text("exposure_tier").notNull(), // CRITICAL_EXPOSURE | MODERATE_EXPOSURE | DEFENSIBLE_STANDARD
+  identityLinked: boolean("identity_linked").notNull().default(false),
+  retentionExpiryAt: timestamp("retention_expiry_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertSmfDiagnosticSessionSchema = createInsertSchema(smfDiagnosticSessions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertSmfDiagnosticSession = z.infer<typeof insertSmfDiagnosticSessionSchema>;
+export type SmfDiagnosticSession = typeof smfDiagnosticSessions.$inferSelect;
+
+export const smfDiagnosticLeads = pgTable("smf_diagnostic_leads", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionId: varchar("session_id").notNull().references(() => smfDiagnosticSessions.id),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  workEmail: text("work_email").notNull(),
+  firmName: text("firm_name").notNull(),
+  jobTitle: text("job_title").notNull(),
+  phone: text("phone"),
+  consentAt: timestamp("consent_at").defaultNow().notNull(),
+  retentionExpiryAt: timestamp("retention_expiry_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertSmfDiagnosticLeadSchema = createInsertSchema(smfDiagnosticLeads).omit({
+  id: true,
+  createdAt: true,
+  consentAt: true,
+}).extend({
+  phone: z.string().optional(),
+});
+
+export type InsertSmfDiagnosticLead = z.infer<typeof insertSmfDiagnosticLeadSchema>;
+export type SmfDiagnosticLead = typeof smfDiagnosticLeads.$inferSelect;

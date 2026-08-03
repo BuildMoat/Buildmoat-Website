@@ -6,9 +6,11 @@ import { getUncachableSendGridClient } from "./sendgrid";
 import type { MailDataRequired } from "@sendgrid/helpers/classes/mail";
 import { getStripeClient } from "./stripe";
 import Stripe from "stripe";
-import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema, insertDemoRequestSchema } from "@shared/schema";
+import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema, insertDemoRequestSchema, smfDiagnosticSessions, smfDiagnosticLeads } from "@shared/schema";
 import nodemailer from "nodemailer";
-import { appendToWaitlistSheet, appendToDemoRequestSheet } from "./googleSheets";
+import { appendToWaitlistSheet, appendToDemoRequestSheet, appendToSMFDiagnosticSheet } from "./googleSheets";
+import { db } from "./db";
+import { eq, lt, and } from "drizzle-orm";
 import { postToSlack } from "./slack";
 import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
@@ -3067,6 +3069,341 @@ Founder, BuildMoat`,
         console.error("Assessment results email failed:", emailErr);
       }
     })();
+  });
+
+  // ── SMF Accountability & AI Exposure Diagnostic ──────────────────────────────
+
+  const PERSONAL_DOMAINS_SET = new Set([
+    "gmail.com","yahoo.com","yahoo.co.uk","outlook.com","hotmail.com",
+    "hotmail.co.uk","icloud.com","me.com","mac.com","proton.me","protonmail.com",
+    "protonmail.ch","aol.com","live.com","msn.com","googlemail.com","ymail.com",
+    "btinternet.com","sky.com","virginmedia.com","ntlworld.com","talktalk.net",
+    "live.co.uk","hotmail.fr","yahoo.fr","orange.fr",
+  ]);
+
+  const SMF_PILLAR_NAMES = [
+    "Pre-Commit Operating Boundaries",
+    "Execution & Decision Logging",
+    "Human Oversight & Escalation",
+    "Dynamic Horizon & Policy Updates",
+    "Third-Party & Vendor AI Accountability",
+    "Emergent Event Response",
+  ];
+
+  function smfTierName(slug: string) {
+    if (slug === "CRITICAL_EXPOSURE") return "Critical Exposure";
+    if (slug === "MODERATE_EXPOSURE") return "Moderate Exposure";
+    return "Defensible Standard";
+  }
+
+  function smfTierCtaText(slug: string) {
+    if (slug === "CRITICAL_EXPOSURE") return "Book 15-minute exposure review call";
+    if (slug === "MODERATE_EXPOSURE") return "Book a call OR download the Attribution Certificate template";
+    return "Download Attribution Certificate + join Reasonable Steps community (PERSONAL FOLLOW-UP REQUIRED)";
+  }
+
+  // POST /api/smf-diagnostic/session — create anonymous session (no identity yet)
+  app.post("/api/smf-diagnostic/session", publicFormLimiter, async (req, res) => {
+    const sessionSchema = z.object({
+      smfRole: z.string().min(1).max(200),
+      targetPipeline: z.string().min(1).max(300),
+      answers: z.array(z.object({
+        points: z.number().int().min(1).max(3),
+        label: z.string().min(1).max(200),
+      })).length(6),
+    });
+
+    const parsed = sessionSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: "Invalid payload", details: parsed.error.flatten() });
+    }
+    const { smfRole, targetPipeline, answers } = parsed.data;
+    const totalScore = answers.reduce((s, a) => s + a.points, 0);
+    const exposureTier = totalScore <= 9 ? "CRITICAL_EXPOSURE" : totalScore <= 14 ? "MODERATE_EXPOSURE" : "DEFENSIBLE_STANDARD";
+    const retentionExpiry = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+
+    try {
+      const [session] = await db.insert(smfDiagnosticSessions).values({
+        smfRole,
+        targetPipeline,
+        q1Points: answers[0].points, q1Label: answers[0].label,
+        q2Points: answers[1].points, q2Label: answers[1].label,
+        q3Points: answers[2].points, q3Label: answers[2].label,
+        q4Points: answers[3].points, q4Label: answers[3].label,
+        q5Points: answers[4].points, q5Label: answers[4].label,
+        q6Points: answers[5].points, q6Label: answers[5].label,
+        totalScore,
+        exposureTier,
+        identityLinked: false,
+        retentionExpiryAt: retentionExpiry,
+      }).returning();
+      return res.json({ success: true, sessionId: session.id });
+    } catch (err) {
+      console.error("SMF diagnostic session create error:", err);
+      return res.status(500).json({ error: "Failed to create session" });
+    }
+  });
+
+  // POST /api/smf-diagnostic/lead — capture identity, trigger notifications
+  app.post("/api/smf-diagnostic/lead", publicFormLimiter, async (req, res) => {
+    const leadSchema = z.object({
+      sessionId: z.string().optional(),
+      smfRole: z.string().min(1).max(200),
+      targetPipeline: z.string().min(1).max(300),
+      answers: z.array(z.object({
+        points: z.number().int().min(1).max(3),
+        label: z.string().min(1).max(200),
+      })).length(6),
+      firstName: z.string().min(1).max(100),
+      lastName: z.string().min(1).max(100),
+      workEmail: z.string().email().max(300),
+      firmName: z.string().min(1).max(200),
+      jobTitle: z.string().min(1).max(200),
+      phone: z.string().max(50).optional(),
+    });
+
+    const parsed = leadSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: "Invalid payload", details: parsed.error.flatten() });
+    }
+    const d = parsed.data;
+
+    // Block personal email domains
+    const emailDomain = d.workEmail.split("@")[1]?.toLowerCase();
+    if (!emailDomain || PERSONAL_DOMAINS_SET.has(emailDomain)) {
+      return res.status(422).json({ error: "Please use your work email address." });
+    }
+
+    const totalScore = d.answers.reduce((s, a) => s + a.points, 0);
+    const exposureTier = totalScore <= 9 ? "CRITICAL_EXPOSURE" : totalScore <= 14 ? "MODERATE_EXPOSURE" : "DEFENSIBLE_STANDARD";
+    const tierName = smfTierName(exposureTier);
+    const retentionExpiry = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+
+    try {
+      let sessionId = d.sessionId ?? null;
+
+      // Upsert session if needed
+      if (!sessionId) {
+        const [session] = await db.insert(smfDiagnosticSessions).values({
+          smfRole: d.smfRole,
+          targetPipeline: d.targetPipeline,
+          q1Points: d.answers[0].points, q1Label: d.answers[0].label,
+          q2Points: d.answers[1].points, q2Label: d.answers[1].label,
+          q3Points: d.answers[2].points, q3Label: d.answers[2].label,
+          q4Points: d.answers[3].points, q4Label: d.answers[3].label,
+          q5Points: d.answers[4].points, q5Label: d.answers[4].label,
+          q6Points: d.answers[5].points, q6Label: d.answers[5].label,
+          totalScore,
+          exposureTier,
+          identityLinked: true,
+          retentionExpiryAt: retentionExpiry,
+        }).returning();
+        sessionId = session.id;
+      } else {
+        // Mark existing session as identity-linked
+        await db.update(smfDiagnosticSessions)
+          .set({ identityLinked: true })
+          .where(eq(smfDiagnosticSessions.id, sessionId));
+      }
+
+      // Create lead record
+      await db.insert(smfDiagnosticLeads).values({
+        sessionId,
+        firstName: d.firstName,
+        lastName: d.lastName,
+        workEmail: d.workEmail,
+        firmName: d.firmName,
+        jobTitle: d.jobTitle,
+        phone: d.phone,
+        consentAt: new Date(),
+        retentionExpiryAt: retentionExpiry,
+      });
+
+      // Fire and forget all notifications
+      (async () => {
+        // ── Slack notification ──
+        try {
+          const slackLines = [
+            `*New Lead: ${d.smfRole} Diagnostic Submission — ${d.firmName}*`,
+            ``,
+            `*Prospect:* ${d.firstName} ${d.lastName} (${d.jobTitle})`,
+            `*Firm:* ${d.firmName}`,
+            `*Email:* ${d.workEmail}`,
+            `*Role Selected:* ${d.smfRole}`,
+            `*Target AI Pipeline:* ${d.targetPipeline}`,
+            ``,
+            `*Diagnostic Summary:*`,
+            `• Exposure Score: ${totalScore} / 18 (${tierName})`,
+            ...d.answers.map((a, i) => `• ${SMF_PILLAR_NAMES[i]}: ${a.label}`),
+            ``,
+            `*Recommended CTA:* ${smfTierCtaText(exposureTier)}`,
+            `_Action: View in CRM / Prepare pre-meeting diagnostic brief._`,
+          ].join("\n");
+          await postToSlack(slackLines);
+
+          if (exposureTier === "DEFENSIBLE_STANDARD") {
+            await postToSlack(
+              `🚩 *FLAG FOR PERSONAL FOLLOW-UP:* ${d.firstName} ${d.lastName} at ${d.firmName} scored *Defensible Standard (${totalScore}/18)* on the SMF AI Exposure Diagnostic. Route directly to Emeka — do not add to generic nurture sequence.`
+            );
+          }
+        } catch (slackErr) {
+          console.error("SMF diagnostic Slack notification failed:", slackErr);
+        }
+
+        // ── Google Sheets ──
+        try {
+          await appendToSMFDiagnosticSheet({
+            firstName: d.firstName, lastName: d.lastName,
+            workEmail: d.workEmail, firmName: d.firmName, jobTitle: d.jobTitle,
+            phone: d.phone,
+            smfRole: d.smfRole, targetPipeline: d.targetPipeline,
+            totalScore, exposureTier,
+            q1Label: d.answers[0].label, q2Label: d.answers[1].label,
+            q3Label: d.answers[2].label, q4Label: d.answers[3].label,
+            q5Label: d.answers[4].label, q6Label: d.answers[5].label,
+          });
+        } catch (sheetsErr) {
+          console.error("SMF diagnostic Google Sheets append failed:", sheetsErr);
+        }
+
+        // ── Beehiiv subscription ──
+        try {
+          const apiKey = process.env.BEEHIIV_API_KEY;
+          const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
+          if (apiKey && publicationId) {
+            const tierSlug = exposureTier.toLowerCase().replace(/_/g, "-");
+            const tags = ["accountability-record", `smf-diagnostic-${tierSlug}`];
+            if (exposureTier === "DEFENSIBLE_STANDARD") tags.push("smf-defensible-flag");
+
+            const beehiivRes = await fetch(
+              `https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+                body: JSON.stringify({
+                  email: d.workEmail,
+                  reactivate_existing: true,
+                  send_welcome_email: false,
+                  tags,
+                  custom_fields: [
+                    { name: "first_name", value: d.firstName },
+                    { name: "last_name", value: d.lastName },
+                    { name: "job_title", value: d.jobTitle },
+                    { name: "firm_name", value: d.firmName },
+                    { name: "smf_role", value: d.smfRole },
+                    { name: "exposure_tier", value: tierName },
+                    { name: "exposure_score", value: String(totalScore) },
+                  ],
+                }),
+              }
+            );
+            const beehiivData = await beehiivRes.json();
+            if (beehiivRes.ok) {
+              console.log(`Beehiiv subscription added for SMF diagnostic ${d.workEmail}`);
+            } else {
+              console.error(`Beehiiv SMF error (${beehiivRes.status}):`, JSON.stringify(beehiivData));
+            }
+          }
+        } catch (beehiivErr) {
+          console.error("SMF diagnostic Beehiiv subscription failed:", beehiivErr);
+        }
+
+        // ── SendGrid email ──
+        try {
+          const client = getUncachableSendGridClient();
+          if (client) {
+            const fromEmail = process.env.SENDGRID_FROM_EMAIL || "hello@buildmoat.co.uk";
+            const tierColor = exposureTier === "CRITICAL_EXPOSURE" ? "#dc2626" : exposureTier === "MODERATE_EXPOSURE" ? "#d97706" : "#16a34a";
+            const ctaHtml = exposureTier === "CRITICAL_EXPOSURE"
+              ? `<a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" style="display:inline-block;background:#dc2626;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">Book Your Exposure Review Call</a>`
+              : exposureTier === "MODERATE_EXPOSURE"
+              ? `<a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" style="display:inline-block;background:#081B2F;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;margin-right:12px;">Book a Call</a><a href="https://buildmoat.beehiiv.com/products/sm-cr-ai-attribution-certificate" style="display:inline-block;background:#d97706;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">Download Attribution Certificate</a>`
+              : `<a href="https://buildmoat.beehiiv.com/products/sm-cr-ai-attribution-certificate" style="display:inline-block;background:#16a34a;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">Download Attribution Certificate</a>`;
+
+            const pillarsHtml = d.answers.map((a, i) => {
+              const icon = a.points === 1 ? "🔴" : a.points === 2 ? "🟡" : "🟢";
+              return `<tr><td style="padding:10px 0;border-bottom:1px solid #F3F4F7;"><strong style="color:#081B2F;font-size:13px;">Pillar ${i + 1}: ${SMF_PILLAR_NAMES[i]}</strong><br><span style="font-size:13px;color:#374151;">${icon} ${a.label}</span></td></tr>`;
+            }).join("");
+
+            const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="font-family:'Segoe UI',sans-serif;background:#F3F4F7;margin:0;padding:24px;">
+<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;">
+  <div style="background:#081B2F;padding:32px 40px;">
+    <p style="color:#C4CCD8;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 8px;">SMF AI Accountability Diagnostic</p>
+    <h1 style="color:#fff;font-size:24px;margin:0;font-weight:700;">Your Exposure Diagnostic Report</h1>
+  </div>
+  <div style="padding:32px 40px;">
+    <p style="color:#374151;font-size:15px;margin:0 0 24px;">Hello ${d.firstName},</p>
+    <p style="color:#374151;font-size:15px;margin:0 0 24px;">Here is your full pillar-by-pillar breakdown for the <strong>${d.smfRole}</strong> role, assessed against the <strong>${d.targetPipeline}</strong> pipeline.</p>
+
+    <div style="background:#F3F4F7;border-radius:8px;padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;gap:16px;">
+      <div>
+        <p style="margin:0 0 4px;font-size:12px;color:#6B7280;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;">Exposure Score</p>
+        <p style="margin:0;font-size:36px;font-weight:800;color:#081B2F;">${totalScore}<span style="font-size:18px;color:#6B7280;font-weight:400;"> /18</span></p>
+      </div>
+      <div style="margin-left:auto;">
+        <span style="background:${tierColor}22;color:${tierColor};padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;">${tierName}</span>
+      </div>
+    </div>
+
+    <h2 style="color:#081B2F;font-size:17px;margin:0 0 16px;">Pillar Breakdown</h2>
+    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${pillarsHtml}</table>
+
+    <div style="margin-top:28px;padding:24px;background:#F9FAFB;border-radius:8px;text-align:center;">
+      <p style="font-weight:700;color:#081B2F;margin:0 0 16px;">Recommended Next Step</p>
+      ${ctaHtml}
+    </div>
+  </div>
+  <div style="padding:20px 40px;border-top:1px solid #F3F4F7;">
+    <p style="font-size:11px;color:#9CA3AF;margin:0;line-height:1.6;">This diagnostic is a self-assessment tool for directional guidance only. It does not constitute regulatory, compliance, or legal advice, and completing it does not evidence compliance with SM&CR or any other regulatory obligation. Your data is retained for 30 days per our privacy policy.</p>
+  </div>
+</div>
+</body></html>`;
+
+            await (client as any).send({
+              to: d.workEmail,
+              from: { email: fromEmail, name: "BuildMoat" },
+              subject: `Your SMF AI Exposure Diagnostic Report – ${tierName}`,
+              text: `Your SMF AI Exposure Diagnostic: Score ${totalScore}/18 — ${tierName}. Visit buildmoat.co.uk/smf-diagnostic for more.`,
+              html,
+            });
+            console.log(`SMF diagnostic report email sent to ${d.workEmail}`);
+          }
+        } catch (emailErr) {
+          console.error("SMF diagnostic email failed:", emailErr);
+        }
+      })();
+
+      return res.json({ success: true });
+    } catch (err) {
+      console.error("SMF diagnostic lead create error:", err);
+      return res.status(500).json({ error: "Failed to save diagnostic. Please try again." });
+    }
+  });
+
+  // POST /api/smf-diagnostic/purge-expired — TTL cleanup (gated by BUILDMOAT_API_KEY)
+  app.post("/api/smf-diagnostic/purge-expired", async (req, res) => {
+    const apiKey = process.env.BUILDMOAT_API_KEY;
+    const provided = req.headers["x-api-key"] || req.body?.apiKey;
+    if (!apiKey || provided !== apiKey) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+    try {
+      const now = new Date();
+      const deletedLeads = await db.delete(smfDiagnosticLeads)
+        .where(lt(smfDiagnosticLeads.retentionExpiryAt, now))
+        .returning({ id: smfDiagnosticLeads.id });
+      const deletedSessions = await db.delete(smfDiagnosticSessions)
+        .where(and(lt(smfDiagnosticSessions.retentionExpiryAt, now), eq(smfDiagnosticSessions.identityLinked, false)))
+        .returning({ id: smfDiagnosticSessions.id });
+      return res.json({
+        success: true,
+        purgedLeads: deletedLeads.length,
+        purgedAnonymousSessions: deletedSessions.length,
+      });
+    } catch (err) {
+      console.error("SMF diagnostic purge error:", err);
+      return res.status(500).json({ error: "Purge failed" });
+    }
   });
 
   const httpServer = createServer(app);

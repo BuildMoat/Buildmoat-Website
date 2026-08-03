@@ -1,9 +1,78 @@
 import { ReplitConnectors } from "@replit/connectors-sdk";
 
+type SMFDiagnosticSheetData = {
+  firstName: string;
+  lastName: string;
+  workEmail: string;
+  firmName: string;
+  jobTitle: string;
+  phone?: string;
+  smfRole: string;
+  targetPipeline: string;
+  totalScore: number;
+  exposureTier: string;
+  q1Label: string; q2Label: string; q3Label: string;
+  q4Label: string; q5Label: string; q6Label: string;
+};
+
 const SPREADSHEET_ID = process.env.GOOGLE_SHEET_ID;
 
 async function getConnector() {
   return new ReplitConnectors();
+}
+
+export async function appendToSMFDiagnosticSheet(data: SMFDiagnosticSheetData): Promise<void> {
+  if (!SPREADSHEET_ID) {
+    console.log("GOOGLE_SHEET_ID not configured, skipping SMF diagnostic sheet append");
+    return;
+  }
+  try {
+    const connectors = await getConnector();
+
+    const metaRes = await connectors.proxy("google-sheet", `/v4/spreadsheets/${SPREADSHEET_ID}`, { method: "GET" });
+    if (!metaRes.ok) throw new Error(`Could not fetch spreadsheet metadata: ${metaRes.status}`);
+    const meta = await metaRes.json() as { sheets?: { properties?: { title?: string } }[] };
+
+    const tabName = "SMF Diagnostic";
+    const tabExists = meta.sheets?.some((s) => s.properties?.title === tabName);
+    if (!tabExists) {
+      const addRes = await connectors.proxy("google-sheet", `/v4/spreadsheets/${SPREADSHEET_ID}:batchUpdate`, {
+        method: "POST",
+        body: JSON.stringify({ requests: [{ addSheet: { properties: { title: tabName } } }] }),
+        headers: { "Content-Type": "application/json" },
+      });
+      if (!addRes.ok) throw new Error(`Could not create ${tabName} tab: ${addRes.status}`);
+    }
+
+    const timestamp = new Date().toISOString();
+    const row = [
+      `${data.firstName} ${data.lastName}`,
+      data.workEmail,
+      data.firmName,
+      data.jobTitle,
+      data.phone || "",
+      data.smfRole,
+      data.targetPipeline,
+      data.totalScore,
+      data.exposureTier,
+      data.q1Label, data.q2Label, data.q3Label,
+      data.q4Label, data.q5Label, data.q6Label,
+      timestamp,
+    ];
+
+    const appendRes = await connectors.proxy(
+      "google-sheet",
+      `/v4/spreadsheets/${SPREADSHEET_ID}/values/SMF%20Diagnostic!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+      { method: "POST", body: JSON.stringify({ values: [row] }), headers: { "Content-Type": "application/json" } }
+    );
+    if (!appendRes.ok) {
+      const err = await appendRes.text();
+      throw new Error(`Sheets append error ${appendRes.status}: ${err}`);
+    }
+    console.log(`Added SMF diagnostic lead ${data.workEmail} to Google Sheet`);
+  } catch (error) {
+    console.error("Failed to append SMF diagnostic to Google Sheet:", error);
+  }
 }
 
 export async function appendToWaitlistSheet(
