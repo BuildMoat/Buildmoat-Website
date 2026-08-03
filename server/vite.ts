@@ -6,6 +6,94 @@ import { type Server } from "http";
 import viteConfig from "../vite.config";
 import { nanoid } from "nanoid";
 
+// ─── Route-specific meta tags injected server-side for reliable crawler indexing ───
+const BASE_URL = "https://buildmoat.co.uk";
+
+interface RouteMeta {
+  title: string;
+  description: string;
+  canonical: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string;
+  ogUrl: string;
+}
+
+const ROUTE_META: Record<string, RouteMeta> = {
+  "/smf-diagnostic": {
+    title: "SMF16 & SMF17 AI Accountability Diagnostic — SM&CR Evidence Assessment | BuildMoat",
+    description:
+      "Free 6-pillar AI governance diagnostic for SMF16, SMF17, MLROs and CROs. Assess your firm's SM&CR AI evidence architecture in under 5 minutes. Instant anonymised score — no identity required until you choose to receive the full report.",
+    canonical: `${BASE_URL}/smf-diagnostic`,
+    ogTitle: "SMF16 & SMF17 AI Accountability Diagnostic | BuildMoat",
+    ogDescription:
+      "Is your firm's AI evidence record defensible under SM&CR? Take the free 6-pillar diagnostic built for SMF16, SMF17, MLROs and CROs. Instant score in under 5 minutes.",
+    ogImage: `${BASE_URL}/smf-diagnostic-og.png`,
+    ogUrl: `${BASE_URL}/smf-diagnostic`,
+  },
+};
+
+/**
+ * Injects route-specific <title> and <meta> tags into the HTML string so that
+ * crawlers (Googlebot, LinkedIn, Slack) see correct values without executing JS.
+ */
+function injectRouteMeta(html: string, url: string): string {
+  // Strip query string / hash to match route map keys
+  const pathname = url.split("?")[0].split("#")[0].replace(/\/$/, "") || "/";
+  const meta = ROUTE_META[pathname];
+  if (!meta) return html;
+
+  // Replace <title>
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`);
+
+  // Replace <meta name="title"> if present
+  html = html.replace(
+    /<meta name="title"[^>]*>/,
+    `<meta name="title" content="${meta.title}">`,
+  );
+
+  // Replace <meta name="description">
+  html = html.replace(
+    /<meta name="description"[^>]*>/,
+    `<meta name="description" content="${meta.description}">`,
+  );
+
+  // Replace canonical <link>
+  html = html.replace(
+    /<link rel="canonical"[^>]*>/,
+    `<link rel="canonical" href="${meta.canonical}">`,
+  );
+
+  // Replace OG tags
+  const ogReplacements: Record<string, string> = {
+    "og:title": meta.ogTitle,
+    "og:description": meta.ogDescription,
+    "og:url": meta.ogUrl,
+    "og:image": meta.ogImage,
+  };
+  for (const [prop, content] of Object.entries(ogReplacements)) {
+    html = html.replace(
+      new RegExp(`<meta property="${prop}"[^>]*>`, "g"),
+      `<meta property="${prop}" content="${content}">`,
+    );
+  }
+
+  // Replace Twitter card tags
+  const twitterReplacements: Record<string, string> = {
+    "twitter:title": meta.ogTitle,
+    "twitter:description": meta.ogDescription,
+    "twitter:url": meta.ogUrl,
+  };
+  for (const [prop, content] of Object.entries(twitterReplacements)) {
+    html = html.replace(
+      new RegExp(`<meta property="${prop}"[^>]*>`, "g"),
+      `<meta property="${prop}" content="${content}">`,
+    );
+  }
+
+  return html;
+}
+
 const viteLogger = createLogger();
 
 export function log(message: string, source = "express") {
@@ -58,7 +146,8 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`,
       );
-      const page = await vite.transformIndexHtml(url, template);
+      let page = await vite.transformIndexHtml(url, template);
+      page = injectRouteMeta(page, url);
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
@@ -78,8 +167,15 @@ export function serveStatic(app: Express) {
 
   app.use(express.static(distPath));
 
-  // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+  // fall through to index.html if the file doesn't exist, injecting route-specific meta
+  const indexPath = path.resolve(distPath, "index.html");
+  app.use("*", (req, res) => {
+    try {
+      let html = fs.readFileSync(indexPath, "utf-8");
+      html = injectRouteMeta(html, req.originalUrl);
+      res.status(200).set({ "Content-Type": "text/html" }).end(html);
+    } catch {
+      res.sendFile(indexPath);
+    }
   });
 }
