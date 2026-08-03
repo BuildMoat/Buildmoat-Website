@@ -282,7 +282,7 @@ export default function SMFDiagnostic() {
       <div className="min-h-screen" style={{ background: CHARCOAL }}>
         <SEO
           title="SMF Accountability & AI Exposure Diagnostic | BuildMoat"
-          description="Assess your firm's AI evidencing maturity against SM&CR obligations. Free 6-pillar diagnostic for compliance executives — instant anonymised score, no identity required until you choose."
+          description="Assess your firm's AI evidencing maturity against SM&CR obligations. Free 6-pillar diagnostic for compliance executives. Instant anonymised score, no identity required until you choose."
           canonical="/smf-diagnostic"
         />
         <Navigation />
@@ -294,7 +294,7 @@ export default function SMFDiagnostic() {
             How exposed is your firm's AI evidence record?
           </h1>
           <p className="text-lg leading-relaxed mb-4" style={{ color: STEEL }}>
-            A 6-pillar self-assessment for SMFs, compliance heads, CROs, and MLROs. Takes under 5 minutes. You see your score immediately — before we ask for your name.
+            A 6-pillar self-assessment for SMFs, compliance heads, CROs, and MLROs. Takes under 5 minutes. You see your score immediately, before we ask for your name.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10 mt-10">
             {["6 Accountability Pillars", "Anonymised Score First", "No identity required until Step 4"].map((item) => (
@@ -415,7 +415,7 @@ export default function SMFDiagnostic() {
 
         <div className="max-w-2xl mx-auto px-6 pt-10 pb-20">
           <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(-8px)", transition: "opacity 0.25s ease, transform 0.25s ease" }}>
-            <p className="text-xs font-semibold tracking-[0.16em] uppercase mb-4" style={{ color: GREY }}>Step 2 of 5 — Pillar {currentQ + 1}</p>
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase mb-4" style={{ color: GREY }}>Step 2 of 5 · Pillar {currentQ + 1}</p>
             <h2 className="text-xl font-bold leading-snug mb-8" style={{ color: NAVY }}>{q.text}</h2>
 
             <div className="flex flex-col gap-3">
@@ -468,7 +468,7 @@ export default function SMFDiagnostic() {
           <div className="h-full" style={{ width: "75%", background: "white" }} />
         </div>
         <div className="max-w-2xl mx-auto px-6 pt-32 pb-20 text-center">
-          <p className="text-xs font-semibold tracking-[0.18em] uppercase mb-6" style={{ color: STEEL }}>Step 3 of 5 — Your Score</p>
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase mb-6" style={{ color: STEEL }}>Step 3 of 5 · Your Score</p>
 
           <div className="inline-flex items-baseline gap-2 mb-4">
             <span className="text-7xl font-bold text-white">{totalScore}</span>
