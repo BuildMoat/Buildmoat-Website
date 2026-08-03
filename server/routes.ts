@@ -3315,9 +3315,9 @@ Founder, BuildMoat`,
             const fromEmail = process.env.SENDGRID_FROM_EMAIL || "hello@buildmoat.co.uk";
             const tierColor = exposureTier === "CRITICAL_EXPOSURE" ? "#dc2626" : exposureTier === "MODERATE_EXPOSURE" ? "#d97706" : "#16a34a";
             const ctaHtml = exposureTier === "CRITICAL_EXPOSURE"
-              ? `<a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" style="display:inline-block;background:#dc2626;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">Book Your Exposure Review Call</a>`
+              ? `<a href="https://calendly.com/emekaogb/moat-audit-session" style="display:inline-block;background:#dc2626;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">Book Your Exposure Review Call</a>`
               : exposureTier === "MODERATE_EXPOSURE"
-              ? `<a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" style="display:inline-block;background:#081B2F;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;margin-right:12px;">Book a Call</a><a href="https://buildmoat.beehiiv.com/products/sm-cr-ai-attribution-certificate" style="display:inline-block;background:#d97706;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">Download Attribution Certificate</a>`
+              ? `<a href="https://calendly.com/emekaogb/moat-audit-session" style="display:inline-block;background:#081B2F;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;margin-right:12px;">Book a Call</a><a href="https://buildmoat.beehiiv.com/products/sm-cr-ai-attribution-certificate" style="display:inline-block;background:#d97706;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">Download Attribution Certificate</a>`
               : `<a href="https://buildmoat.beehiiv.com/products/sm-cr-ai-attribution-certificate" style="display:inline-block;background:#16a34a;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">Download Attribution Certificate</a>`;
 
             const pillarsHtml = d.answers.map((a, i) => {

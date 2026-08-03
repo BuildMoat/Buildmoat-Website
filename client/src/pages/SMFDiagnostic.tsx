@@ -13,7 +13,7 @@ const STEEL = "#C4CCD8";
 const GREY = "#6B7280";
 
 const ATTRIBUTION_CERT_URL = "https://buildmoat.beehiiv.com/products/sm-cr-ai-attribution-certificate";
-const BOOK_CALL_URL = "https://calendly.com/emekaogb/ai-defensibility-diagnostic";
+const BOOK_CALL_URL = "https://calendly.com/emekaogb/moat-audit-session";
 
 const PERSONAL_DOMAINS = new Set([
   "gmail.com","yahoo.com","yahoo.co.uk","outlook.com","hotmail.com",
