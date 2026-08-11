@@ -162,7 +162,7 @@ export default function Integrations() {
               What BuildMoat is built to integrate with
             </h2>
             <p className="text-base" style={{ color: GREY }}>
-              Six categories of system feed the Accountability Record and Evidence Vault. Each is configured to a client's actual estate during the onboarding engagement, not assumed off the shelf.
+              Seven categories of system feed the Accountability Record and Evidence Vault. Each is configured to a client's actual estate during the onboarding engagement, not assumed off the shelf.
             </p>
           </div>
 
