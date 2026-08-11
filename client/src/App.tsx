@@ -18,6 +18,7 @@ import AccountabilityGap from "@/pages/AccountabilityGap";
 import AISkillsMapper from "@/pages/AISkillsMapper";
 import Assessment from "@/pages/Assessment";
 import SMFDiagnostic from "@/pages/SMFDiagnostic";
+import Integrations from "@/pages/Integrations";
 import PurchaseSuccess from "@/pages/PurchaseSuccess";
 import ProductPage from "@/pages/ProductPage";
 import Login from "@/pages/Login";
@@ -67,6 +68,7 @@ function Router() {
       <Route path="/assessment" component={Assessment} />
       <Route path="/self-assessment" component={Assessment} />
       <Route path="/smf-diagnostic" component={SMFDiagnostic} />
+      <Route path="/integrations" component={Integrations} />
       <Route path="/resources/success" component={PurchaseSuccess} />
       <Route path="/resources/products/:id" component={ProductPage} />
       <Route path="/login" component={Login} />

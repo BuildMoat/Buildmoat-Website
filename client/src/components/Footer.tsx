@@ -109,6 +109,9 @@ export default function Footer() {
             <Link href="/resources" data-testid="link-footer-resources">
               <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">Resources</span>
             </Link>
+            <Link href="/integrations" data-testid="link-footer-integrations">
+              <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">Integrations</span>
+            </Link>
             <a
               href="https://buildmoat.beehiiv.com"
               target="_blank"

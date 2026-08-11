@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrations, BuildMoat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#081B2F;
+    --charcoal:#0F2438;
+    --white:#FFFFFF;
+    --concrete:#F3F4F7;
+    --steel:#C4CCD8;
+    --grey:#6B7280;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color:var(--navy);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px; border-bottom:1px solid var(--steel);
+    max-width:1100px; margin:0 auto;
+  }
+  .logo{font-weight:700; font-size:18px; letter-spacing:-0.02em;}
+  .navlinks{display:flex; gap:36px; font-size:14px; font-weight:500; color:var(--grey);}
+  .navlinks a:hover{color:var(--navy);}
+  .navlinks .active{color:var(--navy);}
+
+  /* HERO */
+  .hero{
+    padding:96px 32px 72px;
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:center;
+  }
+  .eyebrow{
+    font-size:13px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--grey); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:18px; height:1px; background:var(--grey);}
+  h1{
+    font-size:46px; font-weight:600; letter-spacing:-0.02em; line-height:1.12;
+    margin-bottom:22px;
+  }
+  .hero p.lede{font-size:18px; color:var(--grey); max-width:46ch;}
+
+  /* RING DIAGRAM, signature element */
+  .ring-diagram{position:relative; width:100%; aspect-ratio:1/1; max-width:340px; margin:0 auto;}
+  .ring{
+    position:absolute; border-radius:50%; border:1px solid var(--steel);
+    top:50%; left:50%; transform:translate(-50%,-50%);
+  }
+  .ring.r1{width:100%; height:100%;}
+  .ring.r2{width:74%; height:74%;}
+  .ring.r3{width:48%; height:48%; border-color:var(--navy); border-width:1.5px;}
+  .ring-core{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:30%; aspect-ratio:1/1; border-radius:50%;
+    background:var(--navy); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:600; text-align:center; letter-spacing:0.01em;
+    padding:8px;
+  }
+  .ring-label{
+    position:absolute; font-size:11px; font-weight:600; color:var(--grey);
+    background:var(--white); padding:2px 8px; white-space:nowrap;
+  }
+  .ring-label.top{top:-4px; left:50%; transform:translateX(-50%);}
+  .ring-label.right{top:50%; right:-8px; transform:translate(0,-50%);}
+  .ring-label.bottom{bottom:-4px; left:50%; transform:translateX(-50%);}
+  .ring-label.left{top:50%; left:-8px; transform:translate(0,-50%);}
+
+  /* STATUS STRIP */
+  .status-strip{
+    background:var(--concrete); border-top:1px solid var(--steel); border-bottom:1px solid var(--steel);
+    padding:20px 32px;
+  }
+  .status-strip .wrap{display:flex; align-items:center; gap:14px; font-size:14px; color:var(--navy);}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--navy); flex-shrink:0;}
+  .status-strip strong{font-weight:600;}
+  .status-strip span.grey{color:var(--grey);}
+
+  /* SECTIONS */
+  section{padding:80px 32px;}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  h2{font-size:32px; font-weight:600; letter-spacing:-0.02em; margin-bottom:14px;}
+  .section-head p{color:var(--grey); font-size:16px;}
+
+  /* CATEGORY GRID */
+  .cat-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--steel); border:1px solid var(--steel);}
+  .cat-card{background:var(--white); padding:32px;}
+  .cat-num{font-size:12px; font-weight:600; color:var(--grey); letter-spacing:0.04em; margin-bottom:16px;}
+  .cat-card h3{font-size:18px; font-weight:600; margin-bottom:10px;}
+  .cat-card p{font-size:14px; color:var(--grey); margin-bottom:16px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .tag{
+    font-size:12px; font-weight:500; color:var(--navy);
+    background:var(--concrete); border:1px solid var(--steel);
+    padding:5px 10px; border-radius:3px;
+  }
+
+  /* PATTERNS */
+  .patterns{background:var(--navy); color:var(--white);}
+  .patterns .section-head p{color:var(--steel);}
+  .patterns h2{color:var(--white);}
+  .pattern-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
+  .pattern-card{border-top:1px solid rgba(255,255,255,0.2); padding-top:22px;}
+  .pattern-tag{
+    display:inline-block; font-size:11px; font-weight:600; letter-spacing:0.04em;
+    text-transform:uppercase; color:var(--steel); margin-bottom:12px;
+  }
+  .pattern-card h3{font-size:18px; font-weight:600; margin-bottom:10px; color:var(--white);}
+  .pattern-card p{font-size:14px; color:var(--steel); line-height:1.6;}
+
+  /* HOW IT WORKS */
+  .how-list{display:flex; flex-direction:column;}
+  .how-row{
+    display:grid; grid-template-columns:64px 1fr; gap:24px;
+    padding:26px 0; border-top:1px solid var(--steel);
+    align-items:baseline;
+  }
+  .how-row:last-child{border-bottom:1px solid var(--steel);}
+  .how-week{font-size:13px; font-weight:600; color:var(--grey);}
+  .how-row h4{font-size:16px; font-weight:600; margin-bottom:4px;}
+  .how-row p{font-size:14px; color:var(--grey);}
+
+  /* CTA */
+  .cta{background:var(--concrete); text-align:left;}
+  .cta-inner{
+    display:flex; justify-content:space-between; align-items:center; gap:40px;
+    flex-wrap:wrap;
+  }
+  .cta h2{margin-bottom:8px;}
+  .cta p{color:var(--grey); font-size:16px; max-width:44ch;}
+  .btn{
+    background:var(--navy); color:var(--white); font-weight:600; font-size:14px;
+    padding:14px 28px; border-radius:4px; white-space:nowrap; display:inline-block;
+    border:1px solid var(--navy);
+  }
+  .btn-outline{
+    background:transparent; color:var(--navy); border:1px solid var(--navy);
+    font-weight:600; font-size:14px; padding:14px 28px; border-radius:4px; margin-left:12px;
+  }
+
+  footer{border-top:1px solid var(--steel); padding:40px 32px; font-size:13px; color:var(--grey);}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center;}
+
+  @media (max-width:1000px) and (min-width:841px){
+    .cat-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:840px){
+    .hero{grid-template-columns:1fr; gap:40px; padding-top:56px;}
+    .ring-diagram{max-width:260px;}
+    .cat-grid, .pattern-grid{grid-template-columns:1fr;}
+    h1{font-size:34px;}
+    .cta-inner{flex-direction:column; align-items:flex-start;}
+    .navlinks{gap:20px; font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">BuildMoat</div>
+  <div class="navlinks">
+    <a href="#">Product</a>
+    <a href="#" class="active">Integrations</a>
+    <a href="#">Framework</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Integrations</div>
+    <h1>Sits alongside the systems you already run</h1>
+    <p class="lede">BuildMoat doesn't replace your identity provider, your GRC stack, your workflow tools or your document repositories. Delivered as a managed service, our team configures the platform to read from your systems, write structured evidence back to them, and give named individuals a defensible regulatory record across all of it.</p>
+  </div>
+  <div class="ring-diagram">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <div class="ring-core">Evidence &amp; accountability layer</div>
+    <div class="ring-label top">Identity</div>
+    <div class="ring-label right">Workflow</div>
+    <div class="ring-label bottom">GRC</div>
+    <div class="ring-label left">Documents</div>
+  </div>
+</header>
+
+<div class="status-strip">
+  <div class="wrap">
+    <div class="dot"></div>
+    <div><strong>Where we are today:</strong> <span class="grey">connectors are configured per client during onboarding by our integration team, not shipped as a self-serve app marketplace. If a system below isn't listed, tell us on the call and we'll scope it.</span></div>
+  </div>
+</div>
+
+<section id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What BuildMoat is built to integrate with</h2>
+      <p>Six categories of system feed the Accountability Record and Evidence Vault. Each is configured to a client's actual estate during the onboarding engagement, not assumed off the shelf.</p>
+    </div>
+    <div class="cat-grid">
+
+      <div class="cat-card">
+        <div class="cat-num">01. Identity &amp; access</div>
+        <h3>Who and what acted</h3>
+        <p>AI identity and permission signals, so every action in the Evidence Vault is tied to a named human or a scoped agent identity.</p>
+        <div class="tag-row">
+          <span class="tag">Okta</span><span class="tag">Auth0</span><span class="tag">SailPoint</span><span class="tag">Azure AD</span>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-num">02. Regulatory intelligence</div>
+        <h3>Obligations, mapped</h3>
+        <p>BuildMoat doesn't scrape regulatory change itself. It sits on top of an existing feed provider and turns obligations into tracked, owned decisions.</p>
+        <div class="tag-row">
+          <span class="tag">Compliance.ai</span><span class="tag">Corlytics</span><span class="tag">Ascent</span><span class="tag">4CRisk</span><span class="tag">Regnology</span>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-num">03. Workflow &amp; case management</div>
+        <h3>Approvals and escalations</h3>
+        <p>Sign-offs, exception handling and the Emergent Event Protocol read and write into the case tools your teams already use daily.</p>
+        <div class="tag-row">
+          <span class="tag">ServiceNow</span><span class="tag">Jira</span><span class="tag">Custom case tools</span>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-num">04. Document &amp; evidence</div>
+        <h3>Signed artefacts</h3>
+        <p>Behavioural envelopes, sign-off certificates and quarterly oversight packs reference and store alongside the repositories you already govern.</p>
+        <div class="tag-row">
+          <span class="tag">SharePoint</span><span class="tag">Google Drive</span><span class="tag">Confluence</span>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-num">05. Agent &amp; model frameworks</div>
+        <h3>Activity telemetry</h3>
+        <p>The Agent Telemetry Monitor ingests activity events from wherever your models and agents actually run, model- and vendor-neutral by design.</p>
+        <div class="tag-row">
+          <span class="tag">LangChain</span><span class="tag">Custom orchestration</span><span class="tag">Vendor APIs</span>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-num">06. Agentic tooling &amp; MCP</div>
+        <h3>Where the agent takes action</h3>
+        <p>When an agent acts through a tool call or an MCP-connected server, that's the point telemetry is captured, not reconstructed afterward from logs.</p>
+        <div class="tag-row">
+          <span class="tag">MCP</span><span class="tag">Function calling</span><span class="tag">Custom tool connectors</span>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-num">07. Core business systems</div>
+        <h3>Where the regulated outcome happens</h3>
+        <p>For AI acting inside the actual process, not just the AI layer around it, telemetry connects into the systems of record themselves.</p>
+        <div class="tag-row">
+          <span class="tag">Core banking platforms</span><span class="tag">Portfolio &amp; wealth systems</span><span class="tag">Policy admin &amp; claims</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="hosting" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:24px;">
+      <h2 style="font-size:22px;">Bank-grade data isolation</h2>
+      <p>BuildMoat operates a strict zero data co-mingling model. Every client's Evidence Vault runs in its own dedicated, isolated environment, never shared infrastructure. For clients with strict cloud perimeter requirements, we scope a deployment inside your own boundary as part of onboarding.</p>
+    </div>
+    <div class="tag-row">
+      <span class="tag">Zero data co-mingling</span>
+      <span class="tag">Dedicated per-client environment</span>
+      <span class="tag">UK data residency</span>
+      <span class="tag">Sealed, tamper-evident audit trail</span>
+    </div>
+  </div>
+</section>
+
+<section class="patterns">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Three ways evidence gets in</h2>
+      <p>Not every integration should behave the same way. BuildMoat picks the pattern that matches the risk of the action, not a single one-size-fits-all connector.</p>
+    </div>
+    <div class="pattern-grid">
+      <div class="pattern-card">
+        <span class="pattern-tag">Default</span>
+        <h3>Async webhook</h3>
+        <p>Most activity: decisions, approvals, exceptions, arrives as structured events with no added latency to model or workflow processing.</p>
+      </div>
+      <div class="pattern-card">
+        <span class="pattern-tag">Irreversible actions</span>
+        <h3>Synchronous gate</h3>
+        <p>For actions that can't be undone, the Pre-Commit Gate holds the decision for a check, sub-200ms, before it proceeds.</p>
+      </div>
+      <div class="pattern-card">
+        <span class="pattern-tag">Legacy systems</span>
+        <h3>Batch upload</h3>
+        <p>Where a live connector isn't practical yet, structured batch upload keeps the Evidence Vault current without waiting on a build.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="onboarding">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How integration actually happens</h2>
+      <p>Every connector is scoped and built during the eight-week onboarding engagement, against your real environment, not a generic template.</p>
+    </div>
+    <div class="how-list">
+      <div class="how-row">
+        <div class="how-week">Wks 1–2</div>
+        <div><h4>Discovery</h4><p>Map the client's actual regulatory perimeter, workflows, team structure, existing tooling and any deployment boundary requirements.</p></div>
+      </div>
+      <div class="how-row">
+        <div class="how-week">Wks 3–5</div>
+        <div><h4>Configuration</h4><p>Build and configure connectors to the client's specific systems and regulatory feed of record.</p></div>
+      </div>
+      <div class="how-row">
+        <div class="how-week">Wk 6</div>
+        <div><h4>Shadow mode</h4><p>Live data flows through before any threshold goes live, so nothing is enforced on unproven signal.</p></div>
+      </div>
+      <div class="how-row">
+        <div class="how-week">Wk 7+</div>
+        <div><h4>Go-live</h4><p>Full service cadence, with quarterly governance packs and ongoing review.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>Running something we haven't listed?</h2>
+      <p>Tell us what's in your stack and our team will scope the connector as part of onboarding, not promise it in advance.</p>
+    </div>
+    <div>
+      <a href="#" class="btn">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 BuildMoat</div>
+    <div>Human infrastructure for AI adoption</div>
+  </div>
+</footer>
+
+</body>
+</html>
