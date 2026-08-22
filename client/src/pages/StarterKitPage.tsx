@@ -78,7 +78,6 @@ function PriceCard({ onBuy, isBuying }: { onBuy: () => void; isBuying: boolean }
         <p className="text-xs uppercase tracking-[0.16em] text-background/55 mb-3">Digital implementation toolkit</p>
         <div className="flex items-end gap-2 mb-5">
           <span className="text-4xl font-bold">£495</span>
-          <span className="text-background/60 mb-1">+ VAT</span>
         </div>
         <button
           onClick={onBuy}
@@ -87,7 +86,7 @@ function PriceCard({ onBuy, isBuying }: { onBuy: () => void; isBuying: boolean }
           data-testid="button-starter-kit-buy"
         >
           {isBuying ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShoppingCart className="w-4 h-4" />}
-          <span>{isBuying ? "Redirecting..." : "Get the Starter Kit — £495 + VAT"}</span>
+          <span>{isBuying ? "Redirecting..." : "Get the Starter Kit — £495"}</span>
         </button>
         <p className="text-xs text-background/45 text-center mt-3">Instant digital access after successful payment.</p>
       </div>
@@ -281,7 +280,7 @@ export default function StarterKitPage() {
           <p className="text-xl text-background/70 leading-relaxed mb-9">Give your team a practical way to define AI authority, accountability, evidence and intervention before the workflow gains greater operational influence.</p>
           <button onClick={startCheckout} disabled={isBuying} className="inline-flex items-center gap-2 bg-background text-foreground font-semibold py-4 px-8 hover-elevate disabled:opacity-60" data-testid="button-starter-kit-bottom-buy">
             {isBuying ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShoppingCart className="w-4 h-4" />}
-            Get the Starter Kit — £495 + VAT
+            Get the Starter Kit — £495
           </button>
           <p className="text-sm text-background/45 mt-5">Digital product. Instant access following successful payment.</p>
         </div>

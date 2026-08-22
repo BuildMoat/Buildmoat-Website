@@ -84,7 +84,7 @@ const paidDownloadables = [
     title: "AI Accountability Starter Kit",
     subtitle: "A practical governance pack for material AI-enabled workflows",
     description: "Establish a practical accountability baseline for one priority AI workflow in one working day. Define authority, ownership, evidence, change controls and intervention.",
-    price: "£495 + VAT",
+    price: "£495",
     icon: Shield,
     originalPrice: undefined,
     comingSoon: false,

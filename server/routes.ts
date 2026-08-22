@@ -4,13 +4,13 @@ import { storage } from "./storage";
 import { z } from "zod";
 import { getUncachableSendGridClient } from "./sendgrid";
 import type { MailDataRequired } from "@sendgrid/helpers/classes/mail";
-import { getStripeClient } from "./stripe";
+import { getStripeClient, getStripeWebhookSecret } from "./stripe";
 import Stripe from "stripe";
 import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema, insertDemoRequestSchema, paidResourceOrders, smfDiagnosticSessions, smfDiagnosticLeads } from "@shared/schema";
 import nodemailer from "nodemailer";
 import { appendToWaitlistSheet, appendToDemoRequestSheet, appendToSMFDiagnosticSheet } from "./googleSheets";
 import { db } from "./db";
-import { eq, lt, and } from "drizzle-orm";
+import { eq, lt, and, sql } from "drizzle-orm";
 import { postToSlack } from "./slack";
 import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
@@ -144,10 +144,14 @@ const PAID_RESOURCES: Record<string, {
   "ai-accountability-starter-kit": {
     title: "AI Accountability Starter Kit",
     subtitle: "A practical governance pack for material AI-enabled workflows",
-    displayPrice: "£495 + VAT",
+    displayPrice: "£495",
     pricePence: 49500,
     currency: "gbp",
-    stripePriceId: "price_1U74qKGb3kIK2PzmybOrB8Zh",
+    // Stripe uses different Price IDs in test and live mode. Keep the
+    // development checkout tied to the seeded test catalog.
+    stripePriceId: process.env.NODE_ENV === "production"
+      ? "price_1U74qKGb3kIK2PzmybOrB8Zh"
+      : "price_1U7Ai6K9tUD9PbV8Cj8xEYqk",
     filename: "BuildMoat_AI_Accountability_Starter_Kit.zip",
     filePath: "private/paid/ai-accountability-starter-kit",
     files: [
@@ -2768,10 +2772,9 @@ Founder, BuildMoat`,
         mode: "payment",
         line_items: [{ price: resource.stripePriceId, quantity: 1 }],
         metadata: { resourceId },
-        billing_address_collection: resourceId === "ai-accountability-starter-kit" ? "required" : "auto",
+         billing_address_collection: "auto",
         ...(resourceId === "ai-accountability-starter-kit" ? {
           customer_creation: "always" as const,
-          automatic_tax: { enabled: true },
           custom_fields: [
             {
               key: "organisation",
@@ -2886,13 +2889,13 @@ Founder, BuildMoat`,
   // Sends PDF by email + subscribes buyer to Beehiiv
   app.post("/api/stripe/webhook", async (req, res) => {
     const sig = req.headers["stripe-signature"];
-    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    const webhookSecret = getStripeWebhookSecret();
 
     let event: Stripe.Event;
 
     if (!webhookSecret) {
-      console.error("STRIPE_WEBHOOK_SECRET is not set — rejecting webhook request");
-      return res.status(400).send("Webhook Error: STRIPE_WEBHOOK_SECRET is not configured");
+      console.error("Stripe webhook signing secret is not set — rejecting webhook request");
+      return res.status(400).send("Webhook Error: Stripe webhook signing secret is not configured");
     }
 
     if (!sig) {
@@ -2947,6 +2950,8 @@ Founder, BuildMoat`,
         customerEmail: email,
         customerName,
         fulfillmentStatus: "pending",
+        createdAt: new Date(),
+        updatedAt: new Date(),
       }).onConflictDoNothing({ target: paidResourceOrders.stripeEventId }).returning({
         fulfillmentStatus: paidResourceOrders.fulfillmentStatus,
       });
@@ -3042,8 +3047,8 @@ Founder, BuildMoat`,
 
       await db.update(paidResourceOrders).set({
         fulfillmentStatus: "delivered",
-        fulfilledAt: new Date(),
-        updatedAt: new Date(),
+        fulfilledAt: sql`now()`,
+        updatedAt: sql`now()`,
       }).where(eq(paidResourceOrders.stripeEventId, event.id));
 
       // 2. Subscribe to Beehiiv newsletter
@@ -3090,7 +3095,7 @@ Founder, BuildMoat`,
       try {
         await db.update(paidResourceOrders).set({
           fulfillmentStatus: "failed",
-          updatedAt: new Date(),
+          updatedAt: sql`now()`,
         }).where(eq(paidResourceOrders.stripeEventId, event.id));
       } catch (orderError) {
         console.error("Unable to mark paid order as failed:", orderError);
