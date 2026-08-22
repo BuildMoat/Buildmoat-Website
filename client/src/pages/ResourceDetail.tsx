@@ -5,7 +5,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import DownloadGateModal from "@/components/DownloadGateModal";
-import { RESOURCE_DEFINITIONS, getResourceDefinition, type ResourceSection } from "@shared/resourceContent";
+import { getResourceDefinition, type ResourceSection } from "@shared/resourceContent";
 
 function Section({ section }: { section: ResourceSection }) {
   return (
@@ -76,6 +76,7 @@ export default function ResourceDetail() {
         onClose={() => setModalOpen(false)}
         resourceTitle={resource.title}
         resourceId={resource.id}
+        requireRole
       />
 
       <main>
@@ -142,8 +143,4 @@ export default function ResourceDetail() {
       <Footer />
     </div>
   );
-}
-
-export function resourcePaths() {
-  return RESOURCE_DEFINITIONS.map((resource) => resource.path);
 }

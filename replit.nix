@@ -1,5 +1,6 @@
 {pkgs}: {
   deps = [
+    pkgs.chromium
     pkgs.fontconfig
     pkgs.cairo
     pkgs.pango

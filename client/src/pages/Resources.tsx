@@ -317,7 +317,7 @@ export default function Resources() {
       </section>
 
       {/* Guides Section */}
-      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+      <section id="reference-materials" className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
             <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
@@ -352,7 +352,7 @@ export default function Resources() {
                           </>
                         ) : (
                           <>
-                            <span>Read Guide</span>
+                            <span>Read more</span>
                             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                           </>
                         )}

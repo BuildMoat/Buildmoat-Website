@@ -45,7 +45,7 @@ const downloadResourceSchema = z.object({
   email: z.string().email("Invalid email address"),
   name: z.string().min(2, "Name is required"),
   company: z.string().min(1, "Company is required"),
-  role: z.string().min(1, "Job title or role is required").optional(),
+  role: z.string().optional(),
   resourceId: z.string().min(1, "Resource ID is required")
 });
 
@@ -1530,12 +1530,16 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
       if (!resource) {
         return res.status(400).json({ error: "Invalid resource" });
       }
+       const isReferenceMaterial = RESOURCE_DEFINITIONS.some((resourceDefinition) => resourceDefinition.id === resourceId);
+       if (isReferenceMaterial && !role?.trim()) {
+         return res.status(400).json({ error: "Job title or role is required" });
+       }
 
       // Save to database (using waitlist table with resource-specific source)
       const waitlistEntry = await storage.createWaitlistEmail({ 
         email, 
         name, 
-        role: role || company, 
+        role: role || company,
         source: `download-${resourceId}` 
       });
       console.log(`Resource download request saved: ${email} for ${resourceId} (company: ${company}, role: ${role || "not provided"})`);
