@@ -1,3 +1,4 @@
 - [Demo modal pattern](demo-modal-pattern.md) — global modal via React context (DemoModalContext) rendered once in App.tsx; all CTAs call openDemoModal() instead of linking to Calendly.
 - [Homepage section order](homepage-sections.md) — 10-section homepage structure after Aug 2026 copy + design refresh; which components map to which copy sections.
 - [Paid download access](paid-download-access.md) — paid files are served only after Stripe verification through short-lived signed access tokens.
+- [Stripe launch verification](stripe-launch-verification.md) — end-to-end checkout tests require matching test credentials and active Tax registrations; never substitute live keys.
