@@ -19,6 +19,7 @@ import "./types";
 import OpenAI from "openai";
 import sanitizeHtml from "sanitize-html";
 import { authLimiter, publicFormLimiter } from "./rateLimiter";
+import { RESOURCE_DEFINITIONS } from "@shared/resourceContent";
 
 const subscribeSchema = z.object({
   email: z.string().email("Invalid email address")
@@ -44,6 +45,7 @@ const downloadResourceSchema = z.object({
   email: z.string().email("Invalid email address"),
   name: z.string().min(2, "Name is required"),
   company: z.string().min(1, "Company is required"),
+  role: z.string().min(1, "Job title or role is required").optional(),
   resourceId: z.string().min(1, "Resource ID is required")
 });
 
@@ -72,6 +74,10 @@ const calculatorReportSchema = z.object({
 });
 
 const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; filename: string }> = {
+  ...Object.fromEntries(RESOURCE_DEFINITIONS.map((resource) => [
+    resource.id,
+    { title: resource.title, subtitle: resource.subtitle, filename: resource.pdfFilename },
+  ])),
   "ai-anxiety-guide": {
     title: "Navigating AI Anxiety",
     subtitle: "A Practical Guide for Employees",
@@ -1517,7 +1523,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         });
       }
 
-      const { email, name, company, resourceId } = result.data;
+       const { email, name, company, role, resourceId } = result.data;
 
       // Validate resource exists
       const resource = DOWNLOADABLE_RESOURCES[resourceId];
@@ -1529,10 +1535,10 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
       const waitlistEntry = await storage.createWaitlistEmail({ 
         email, 
         name, 
-        role: company, 
+        role: role || company, 
         source: `download-${resourceId}` 
       });
-      console.log(`Resource download request saved: ${email} for ${resourceId} (company: ${company})`);
+      console.log(`Resource download request saved: ${email} for ${resourceId} (company: ${company}, role: ${role || "not provided"})`);
 
       // Add to Google Sheets (non-blocking)
       appendToWaitlistSheet(email, `download-${resourceId}`, name, company).catch(err => {
@@ -1558,6 +1564,10 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
           "persona-risk-compliance": "attached_assets/BuildMoat_Persona_Risk_Compliance_Lead.pdf",
           "agent-governance-checklist": "attached_assets/agent-governance-checklist.pdf",
           "ai-governance-checklist-uk-fs": "attached_assets/BuildMoat_AI_Governance_Checklist_UK_FS.pdf",
+          ...Object.fromEntries(RESOURCE_DEFINITIONS.map((resource) => [
+            resource.id,
+            `attached_assets/${resource.pdfFilename}`,
+          ])),
         };
         
         const pdfPath = path.resolve(process.cwd(), pdfPaths[resourceId]);
@@ -1626,7 +1636,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
           to: "hello@buildmoat.co.uk",
           from: fromEmail,
           subject: `[Resource Download] ${name} - ${resource.title}`,
-          text: `New resource download request:\n\nResource: ${resource.title}\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nTimestamp: ${new Date().toISOString()}`,
+           text: `New resource download request:\n\nResource: ${resource.title}\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nRole: ${role || "Not provided"}\nTimestamp: ${new Date().toISOString()}`,
           html: `
 <!DOCTYPE html>
 <html>
@@ -1639,6 +1649,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
   <p><strong>Name:</strong> ${escapeHtml(name)}</p>
   <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
   <p><strong>Company:</strong> ${escapeHtml(company)}</p>
+  <p><strong>Role:</strong> ${escapeHtml(role || "Not provided")}</p>
   <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
 </body>
 </html>`

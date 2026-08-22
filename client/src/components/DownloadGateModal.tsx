@@ -13,6 +13,7 @@ const downloadFormSchema = z.object({
   name: z.string().min(2, "Name is required"),
   email: z.string().email("Valid email is required"),
   company: z.string().min(1, "Company name is required"),
+  role: z.string().min(1, "Job title or role is required"),
 });
 
 type DownloadFormData = z.infer<typeof downloadFormSchema>;
@@ -43,6 +44,7 @@ export default function DownloadGateModal({
       name: "",
       email: "",
       company: "",
+      role: "",
     },
   });
 
@@ -142,6 +144,20 @@ export default function DownloadGateModal({
                 />
                 {errors.company && (
                   <p className="text-sm text-red-500 mt-1">{errors.company.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="role">Job Title or Role</Label>
+                <Input
+                  id="role"
+                  placeholder="Your job title or role"
+                  {...register("role")}
+                  className="mt-1"
+                  data-testid="input-download-role"
+                />
+                {errors.role && (
+                  <p className="text-sm text-red-500 mt-1">{errors.role.message}</p>
                 )}
               </div>
 

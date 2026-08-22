@@ -9,6 +9,7 @@ import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart,
 import DownloadGateModal from "@/components/DownloadGateModal";
 import WaitlistModal from "@/components/WaitlistModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
+import { RESOURCE_DEFINITIONS } from "@shared/resourceContent";
 
 const resources = [
   {
@@ -37,36 +38,13 @@ const resources = [
   },
 ];
 
-const guides = [
-  {
-    title: "The AI Adoption Office",
-    description: "A reference model for enterprise AI adoption. Learn how to build the permanent function that turns deployed AI into sustained behavior change.",
-    link: "/guides/ai-adoption-office",
-    icon: Building2,
-    isExternal: false
-  },
-  {
-    title: "Agent Productionization in the Enterprise",
-    description: "A board-level perspective on scaling AI agents safely, credibly, and at pace. Why agent productionization is a leadership challenge, not a software problem.",
-    link: "/guides/agent-productionization",
-    icon: ClipboardCheck,
-    isExternal: false
-  },
-  {
-    title: "The New Economic Moats",
-    description: "A field guide to the competitive advantages that hold up when AI can replicate your product overnight. The old moats are flooding - here's what replaces them.",
-    link: "/guides/new-economic-moats",
-    icon: Zap,
-    isExternal: false
-  },
-  {
-    title: "The Accountability Gap",
-    description: "Ten structural challenges facing SMF16 and SMF17 holders - personal liability, documentation gaps, SAR pressure, regulatory overload - and what actually closes each one.",
-    link: "/guides/accountability-gap",
-    icon: Scale,
-    isExternal: false
-  }
-];
+const guides = RESOURCE_DEFINITIONS.map((resource) => ({
+  title: resource.title,
+  description: resource.description,
+  link: resource.path,
+  icon: FileText,
+  isExternal: false,
+}));
 
 const downloadables = [
   {

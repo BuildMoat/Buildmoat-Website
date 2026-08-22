@@ -19,6 +19,7 @@ import AISkillsMapper from "@/pages/AISkillsMapper";
 import Assessment from "@/pages/Assessment";
 import SMFDiagnostic from "@/pages/SMFDiagnostic";
 import Integrations from "@/pages/Integrations";
+import ResourceDetail from "@/pages/ResourceDetail";
 import PurchaseSuccess from "@/pages/PurchaseSuccess";
 import ProductPage from "@/pages/ProductPage";
 import Login from "@/pages/Login";
@@ -56,6 +57,7 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/resources" component={Resources} />
+      <Route path="/resources/:id" component={ResourceDetail} />
       <Route path="/moat-framework" component={MoatFramework} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
