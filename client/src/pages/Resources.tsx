@@ -9,6 +9,7 @@ import { ArrowRight, FileText, Mail, ClipboardCheck, Building2, Download, Heart,
 import DownloadGateModal from "@/components/DownloadGateModal";
 import WaitlistModal from "@/components/WaitlistModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
+import { RESOURCE_DEFINITIONS } from "@shared/resourceContent";
 
 const resources = [
   {
@@ -37,36 +38,13 @@ const resources = [
   },
 ];
 
-const guides = [
-  {
-    title: "The AI Adoption Office",
-    description: "A reference model for enterprise AI adoption. Learn how to build the permanent function that turns deployed AI into sustained behavior change.",
-    link: "/guides/ai-adoption-office",
-    icon: Building2,
-    isExternal: false
-  },
-  {
-    title: "Agent Productionization in the Enterprise",
-    description: "A board-level perspective on scaling AI agents safely, credibly, and at pace. Why agent productionization is a leadership challenge, not a software problem.",
-    link: "/guides/agent-productionization",
-    icon: ClipboardCheck,
-    isExternal: false
-  },
-  {
-    title: "The New Economic Moats",
-    description: "A field guide to the competitive advantages that hold up when AI can replicate your product overnight. The old moats are flooding - here's what replaces them.",
-    link: "/guides/new-economic-moats",
-    icon: Zap,
-    isExternal: false
-  },
-  {
-    title: "The Accountability Gap",
-    description: "Ten structural challenges facing SMF16 and SMF17 holders - personal liability, documentation gaps, SAR pressure, regulatory overload - and what actually closes each one.",
-    link: "/guides/accountability-gap",
-    icon: Scale,
-    isExternal: false
-  }
-];
+const guides = RESOURCE_DEFINITIONS.map((resource) => ({
+  title: resource.title,
+  description: resource.description,
+  link: resource.path,
+  icon: FileText,
+  isExternal: false,
+}));
 
 const downloadables = [
   {
@@ -99,67 +77,17 @@ const downloadables = [
   },
 ];
 
-// Paid resources — mirror entries in server/routes.ts PAID_RESOURCES
-// To add a new paid product: add an entry here and a matching entry in PAID_RESOURCES on the server
+// The current paid-resource promotion is intentionally limited to one product.
 const paidDownloadables = [
   {
-    id: "ai-literacy-toolkit",
-    title: "AI Literacy Toolkit",
-    subtitle: "Essential AI Knowledge for GRC Professionals in UK Financial Services",
-    description: "Build your foundational understanding of LLMs, hallucination risks, and prompt engineering. Practical tools to move from AI-unaware to AI-literate within 90 days.",
-    price: "£49",
-    originalPrice: "£69",
-    icon: Brain,
-  },
-  {
-    id: "grc-career-playbook",
-    title: "AI-Proof Your GRC Career Playbook",
-    subtitle: "Your 12-Month Plan to Close the AI Gap",
-    description: "The structured 12-month plan and practical tools to close your AI gaps and move into the AI-Ready tier. Frameworks, templates, and a career positioning strategy.",
-    price: "£29",
-    originalPrice: "£49",
-    icon: BookOpen,
-  },
-  {
-    id: "grc-career-course",
-    title: "AI-Proof Your GRC Career Course",
-    subtitle: "Formalise Your AI Expertise and Build Market Authority",
-    description: "Comprehensive course for GRC professionals who want to lead AI governance, build market authority, and position themselves for the roles that are emerging in AI-era financial services.",
-    price: "£299",
-    icon: TrendingUp,
-    comingSoon: true,
-  },
-  {
-    id: "smf16-smf17-playbook",
-    title: "The SMF16/SMF17 Regulatory Change Playbook",
-    subtitle: "From FCA Publication to Closed Action Item",
-    description: "Six stages with clear ownership and an evidence trail your supervisor can follow. Built for the compliance officer who needs to prove accountability, not just intent.",
-    price: "£19.99",
-    icon: BookOpen,
-  },
-  {
-    id: "reasonable-steps-evidence-pack",
-    title: "The Reasonable Steps Evidence Pack",
-    subtitle: "Five Templates for SMF16/SMF17 Leaders",
-    description: "Capture decisions, challenge, approvals, exceptions, and follow-up actions before the regulator asks. Decision logs, escalation records, approval trackers, and a regulatory-ready summary sheet.",
-    price: "£19.99",
-    icon: Briefcase,
-  },
-  {
-    id: "sar-aml-quality-pack",
-    title: "The SAR & AML Case File Quality Pack",
-    subtitle: "Narrative Quality Standards for MLROs",
-    description: "What a strong SAR case file actually looks like. Narrative quality standards, evidence referencing, deadline tracking, and an internal quality scorecard. Built for law enforcement readiness, not defensive filing.",
-    price: "£19.99",
-    icon: Search,
-  },
-  {
-    id: "smf-mlro-pain-point-library",
-    title: "The SMF16, SMF17 & MLRO Pain Point Library",
-    subtitle: "Ten Structural Challenges for Senior Compliance Leaders",
-    description: "A frank breakdown of the ten recurring pain points that define the SMF16, SMF17, and MLRO roles — personal liability, documentation burden, SAR volume, regulatory change overload, and more.",
-    price: "£19.99",
-    icon: UserCog,
+    id: "ai-accountability-starter-kit",
+    title: "AI Accountability Starter Kit",
+    subtitle: "A practical governance pack for material AI-enabled workflows",
+    description: "Establish a practical accountability baseline for one priority AI workflow in one working day. Define authority, ownership, evidence, change controls and intervention.",
+    price: "£495",
+    icon: Shield,
+    originalPrice: undefined,
+    comingSoon: false,
   },
 ];
 
@@ -339,7 +267,7 @@ export default function Resources() {
       </section>
 
       {/* Guides Section */}
-      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
+      <section id="reference-materials" className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
             <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground mb-6">
@@ -374,7 +302,7 @@ export default function Resources() {
                           </>
                         ) : (
                           <>
-                            <span>Read Guide</span>
+                            <span>Read more</span>
                             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                           </>
                         )}
@@ -410,10 +338,10 @@ export default function Resources() {
               PREMIUM RESOURCES
             </p>
             <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-background mb-4">
-              Paid Downloads
+              Implementation tools
             </h2>
             <p className="text-lg text-background/70 leading-relaxed max-w-2xl">
-              In-depth tools and frameworks for GRC professionals who want to lead in the AI era. PDF delivered to your inbox immediately after purchase.
+              A practical implementation pack for financial-services teams that need to make one material AI-enabled workflow governable.
             </p>
           </div>
 
@@ -452,7 +380,7 @@ export default function Resources() {
               }
 
               return (
-                <Link key={item.id} href={`/resources/products/${item.id}`} data-testid={`link-paid-resource-${index}`}>
+                <Link key={item.id} href={`/resources/${item.id}`} data-testid={`link-paid-resource-${index}`}>
                   <div className="bg-background/10 p-8 flex flex-col h-full hover-elevate cursor-pointer" data-testid={`card-paid-resource-${index}`}>
                     <div className="flex items-start gap-4 mb-6 flex-1">
                       <div className="bg-background text-foreground p-3 flex-shrink-0">
@@ -485,7 +413,7 @@ export default function Resources() {
           </div>
 
           <p className="mt-8 text-center text-background/50 text-sm">
-            Secure payment via Stripe. PDF delivered by email within minutes of purchase.
+            Secure payment via Stripe. Editable files are released after successful purchase.
           </p>
         </div>
       </section>

@@ -1,2258 +1,3 @@
-import type { Express, Request, Response, NextFunction } from "express";
-import { createServer, type Server } from "http";
-import { storage } from "./storage";
-import { z } from "zod";
-import { getUncachableSendGridClient } from "./sendgrid";
-import type { MailDataRequired } from "@sendgrid/helpers/classes/mail";
-import { getStripeClient } from "./stripe";
-import Stripe from "stripe";
-import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema, insertDemoRequestSchema, smfDiagnosticSessions, smfDiagnosticLeads } from "@shared/schema";
-import nodemailer from "nodemailer";
-import { appendToWaitlistSheet, appendToDemoRequestSheet, appendToSMFDiagnosticSheet } from "./googleSheets";
-import { db } from "./db";
-import { eq, lt, and } from "drizzle-orm";
-import { postToSlack } from "./slack";
-import { getScoreBand } from "@shared/assessmentQuestions";
-import bcrypt from "bcryptjs";
-import { randomUUID } from "crypto";
-import "./types";
-import OpenAI from "openai";
-import sanitizeHtml from "sanitize-html";
-import { authLimiter, publicFormLimiter } from "./rateLimiter";
-
-const subscribeSchema = z.object({
-  email: z.string().email("Invalid email address")
-});
-
-const contactSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().optional(),
-  subject: z.string().min(1, "Subject is required"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-  honeypot: z.string().optional()
-});
-
-const waitlistSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  name: z.string().optional(),
-  role: z.string().optional(),
-  source: z.string().optional().default("workshop-jan-2026")
-});
-
-const downloadResourceSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  name: z.string().min(2, "Name is required"),
-  company: z.string().min(1, "Company is required"),
-  resourceId: z.string().min(1, "Resource ID is required")
-});
-
-const calculatorReportSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  formData: z.object({
-    companyName: z.string().min(2, "Company name is required"),
-    aiSpend: z.number().min(0, "AI spend must be positive"),
-    employeeCount: z.number().min(1, "Employee count is required"),
-    usageRate: z.number().min(5).max(95),
-    toolCount: z.number().min(1, "Tool count is required"),
-    industry: z.string().min(1, "Industry is required")
-  }),
-  results: z.object({
-    shelfwareCost: z.number(),
-    adoptionRate: z.number(),
-    costPerActiveUser: z.number(),
-    fragmentation: z.string(),
-    fragmentationColor: z.string(),
-    tier: z.number(),
-    tierLabel: z.string(),
-    tierTitle: z.string(),
-    tierDescription: z.string(),
-    tierActions: z.array(z.string())
-  })
-});
-
-const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; filename: string }> = {
-  "ai-anxiety-guide": {
-    title: "Navigating AI Anxiety",
-    subtitle: "A Practical Guide for Employees",
-    filename: "BuildMoat_Employee_AI_Anxiety_Guide.pdf"
-  },
-  "ai-transformation-gap": {
-    title: "The AI Transformation Gap",
-    subtitle: "Why 2026 Is the Year of Execution, Not Experiments",
-    filename: "BuildMoat_AI_Transformation_Gap_2026.pdf"
-  },
-  "persona-head-of-ai": {
-    title: "Head of AI Pain Points",
-    subtitle: "From Shelfware Shame to Strategic Success",
-    filename: "BuildMoat_Persona_Head_of_AI.pdf"
-  },
-  "persona-change-director": {
-    title: "Change Director Pain Points",
-    subtitle: "Breaking Through Culture Inertia",
-    filename: "BuildMoat_Persona_Change_Director.pdf"
-  },
-  "persona-vp-operations": {
-    title: "VP Operations Pain Points",
-    subtitle: "From Error Liability to Controlled Acceleration",
-    filename: "BuildMoat_Persona_VP_Operations.pdf"
-  },
-  "persona-head-of-innovation": {
-    title: "Head of Innovation Pain Points",
-    subtitle: "Escaping Pilot Purgatory",
-    filename: "BuildMoat_Persona_Head_of_Innovation.pdf"
-  },
-  "persona-risk-compliance": {
-    title: "Risk & Compliance Lead Pain Points",
-    subtitle: "From Prohibition to Participatory Governance",
-    filename: "BuildMoat_Persona_Risk_Compliance_Lead.pdf"
-  },
-  "agent-governance-checklist": {
-    title: "AI Agent Governance Checklist",
-    subtitle: "20-Point Audit for AI Agent Deployment Readiness",
-    filename: "agent-governance-checklist.pdf"
-  },
-  "ai-governance-checklist-uk-fs": {
-    title: "AI Governance Checklist for UK Financial Services",
-    subtitle: "37 control points mapped to FCA, PRA, and SM&CR requirements",
-    filename: "BuildMoat_AI_Governance_Checklist_UK_FS.pdf"
-  },
-};
-
-// Paid resources sold via Stripe.
-// To add a new paid resource:
-//   1. Drop the PDF into attached_assets/
-//   2. Add an entry here with the Stripe Price ID from your dashboard
-//   3. Add a matching card to client/src/pages/Resources.tsx paidDownloadables array
-const PAID_RESOURCES: Record<string, {
-  title: string;
-  subtitle: string;
-  displayPrice: string;
-  pricePence: number;
-  currency: string;
-  stripePriceId: string;
-  filename: string | null;
-}> = {
-  "grc-career-course": {
-    title: "AI-Proof Your GRC Career Course",
-    subtitle: "Formalise Your AI Expertise and Build Market Authority",
-    displayPrice: "£299",
-    pricePence: 29900,
-    currency: "gbp",
-    stripePriceId: "price_1TQEe2Gb3kIK2PzmKB30RZVf",
-    filename: "BuildMoat_GRC_Career_Course.pdf",
-  },
-  "grc-career-playbook": {
-    title: "AI-Proof Your GRC Career Playbook",
-    subtitle: "Your 12-Month Plan to Close the AI Gap",
-    displayPrice: "£29",
-    pricePence: 2900,
-    currency: "gbp",
-    stripePriceId: "price_1TQEe0Gb3kIK2PzmY4WUUsVC",
-    filename: "BuildMoat-AI-Proof-Your-GRC-Career-Playbook_1777154807674.pdf",
-  },
-  "ai-literacy-toolkit": {
-    title: "AI Literacy Toolkit",
-    subtitle: "Essential AI Knowledge for GRC Professionals in UK Financial Services",
-    displayPrice: "£49",
-    pricePence: 4900,
-    currency: "gbp",
-    stripePriceId: "price_1TQEe0Gb3kIK2PzmGvfvcBMA",
-    filename: "BuildMoat_AI_Literacy_Toolkit.pdf",
-  },
-  "smf16-smf17-playbook": {
-    title: "The SMF16/SMF17 Regulatory Change Playbook",
-    subtitle: "From FCA Publication to Closed Action Item",
-    displayPrice: "£19.99",
-    pricePence: 1999,
-    currency: "gbp",
-    stripePriceId: "price_1TQEe2Gb3kIK2PzmNbRfdxQ8",
-    filename: "BuildMoat_SMF16_SMF17_Regulatory_Change_Playbook.pdf",
-  },
-  "reasonable-steps-evidence-pack": {
-    title: "The Reasonable Steps Evidence Pack",
-    subtitle: "Five Templates for SMF16/SMF17 Leaders",
-    displayPrice: "£19.99",
-    pricePence: 1999,
-    currency: "gbp",
-    stripePriceId: "price_1TQEe0Gb3kIK2PzmiLiUJQOF",
-    filename: "BuildMoat_Reasonable_Steps_Evidence_Pack.pdf",
-  },
-  "sar-aml-quality-pack": {
-    title: "The SAR & AML Case File Quality Pack",
-    subtitle: "Narrative Quality Standards for MLROs",
-    displayPrice: "£19.99",
-    pricePence: 1999,
-    currency: "gbp",
-    stripePriceId: "price_1TQEe0Gb3kIK2PzmGWrGiOtZ",
-    filename: "BuildMoat_SAR_AML_Case_File_Quality_Pack.pdf",
-  },
-  "smf-mlro-pain-point-library": {
-    title: "The SMF16, SMF17 & MLRO Pain Point Library",
-    subtitle: "Ten Structural Challenges for Senior Compliance Leaders",
-    displayPrice: "£19.99",
-    pricePence: 1999,
-    currency: "gbp",
-    stripePriceId: "price_1TQEe0Gb3kIK2PzmsMQ07d7X",
-    filename: "BuildMoat_SMF16_SMF17_MLRO_Pain_Point_Library.pdf",
-  },
-};
-
-function escapeHtml(text: string): string {
-  const map: Record<string, string> = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;'
-  };
-  return text.replace(/[&<>"']/g, (char) => map[char] || char);
-}
-
-// Helper function to subscribe email to Beehiiv newsletter
-async function subscribeToNewsletter(email: string, source: string = "assessment"): Promise<{ success: boolean; error?: string }> {
-  try {
-    const apiKey = process.env.BEEHIIV_API_KEY;
-    const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
-
-    if (!apiKey || !publicationId) {
-      console.error("Beehiiv credentials not configured");
-      return { success: false, error: "Newsletter service not configured" };
-    }
-
-    const beehiivResponse = await fetch(
-      `https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`,
-      {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${apiKey}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          email,
-          reactivate_existing: false,
-          send_welcome_email: true,
-          utm_source: source,
-          double_opt_in_override: "not_set"
-        })
-      }
-    );
-
-    if (!beehiivResponse.ok) {
-      const errorData = await beehiivResponse.json();
-      console.error("Beehiiv API error:", errorData);
-      return { success: false, error: errorData.message || "Failed to subscribe" };
-    }
-
-    console.log(`Successfully subscribed ${email} to newsletter (source: ${source})`);
-    return { success: true };
-  } catch (error: any) {
-    console.error("Newsletter subscription error:", error);
-    return { success: false, error: error.message || "Unexpected error" };
-  }
-}
-
-function getAssessmentEmailTemplate(
-  firstName: string,
-  threatScore: number,
-  moatScore: number,
-  companyName: string
-): { subject: string; text: string; html: string } {
-  // Determine urgency level based on combination of threat and MOAT scores
-  const threatLevel = threatScore >= 76 ? "CRITICAL" : threatScore >= 51 ? "HIGH" : threatScore >= 26 ? "MODERATE" : "LOW";
-  const moatLevel = moatScore >= 151 ? "LEADER" : moatScore >= 101 ? "STRONG" : moatScore >= 51 ? "EMERGING" : "NO FOUNDATION";
-  
-  const subject = `Your Assessment Results: Threat ${threatScore}/100 | MOAT ${moatScore}/200`;
-
-  const text = `
-Hi ${firstName},
-
-Thank you for completing the AI Defensibility Assessment. Here are your results:
-
-═══════════════════════════════════════
-YOUR THREAT SCORE: ${threatScore}/100 (${threatLevel})
-YOUR MOAT SCORE: ${moatScore}/200 (${moatLevel})
-═══════════════════════════════════════
-
-WHAT THIS MEANS:
-
-Threat Score (${threatScore}/100):
-${threatScore >= 76 ? "CRITICAL THREAT - Your business faces existential crisis. Emergency response needed." : threatScore >= 51 ? "HIGH THREAT - Serious vulnerability to AI disruption. Urgent action required." : threatScore >= 26 ? "MODERATE THREAT - Warning signs appearing. Action needed soon." : "LOW THREAT - Stable position, but stay vigilant."}
-
-MOAT Score (${moatScore}/200):
-${moatScore >= 151 ? "CATEGORY LEADER - Exceptional community moat. You've built something rare." : moatScore >= 101 ? "STRONG FOUNDATION - Significant community capabilities exist." : moatScore >= 51 ? "EMERGING POTENTIAL - Some community elements exist to build on." : "NO FOUNDATION - Starting from scratch with community building."}
-
-YOUR 90-DAY ROADMAP:
-
-${threatScore >= 51 && moatScore < 100 ? 
-`1. EMERGENCY PRIORITY: You face high disruption threat with limited community defense.
-   - Immediate strategic assessment needed
-   - Begin identifying power users who could become advocates
-   - Audit your roadmap for community-building opportunities
-
-2. Consider booking a Defensibility Diagnostic to develop your emergency response plan.
-` : threatScore < 51 && moatScore >= 100 ? 
-`1. OPTIMIZE & EXPAND: You have good positioning - strengthen what works.
-   - Document your community playbook
-   - Expand leadership opportunities for power users
-   - Continue building authentic engagement
-
-2. Book a Defensibility Strategy Workshop to scale your advantages.
-` : 
-`1. BUILD YOUR FOUNDATION: Focus on creating systematic community advantages.
-   - Identify shared beliefs that unite your customers
-   - Create opportunities for customer-to-customer connection
-   - Build tribal identity markers
-
-2. Book a Defensibility Diagnostic to develop your strategic roadmap.
-`}
-
-BOOK YOUR DEFENSIBILITY DIAGNOSTIC:
-
-Ready to build your defensible competitive moat? Book a comprehensive Defensibility Diagnostic where we'll analyze your specific situation and create a custom 90-day roadmap.
-
-→ Book Your Defensibility Diagnostic: https://calendly.com/emekaogb/ai-defensibility-diagnostic
-
-We help founder-led businesses like ${companyName} build AI-proof competitive advantages through strategic community design.
-
-Best regards,
-The Build Moat Team
-https://buildmoat.co.uk
-  `.trim();
-
-  const html = `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-  <h1 style="color: #000; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 25px;">
-    Your Defensibility Assessment Results
-  </h1>
-  
-  <p style="font-size: 16px; line-height: 1.6;">Hi ${escapeHtml(firstName)},</p>
-  
-  <p style="font-size: 16px; line-height: 1.6;">
-    Thank you for completing the AI Defensibility Assessment. Here are your results:
-  </p>
-  
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0;">
-    <div style="background: ${threatScore >= 76 ? '#ffe6e6' : threatScore >= 51 ? '#fff3e6' : threatScore >= 26 ? '#fffbcc' : '#e6f7e6'}; border-left: 5px solid ${threatScore >= 76 ? '#dc3545' : threatScore >= 51 ? '#fd7e14' : threatScore >= 26 ? '#ffc107' : '#28a745'}; padding: 20px;">
-      <p style="text-transform: uppercase; font-size: 12px; margin: 0 0 5px 0; color: #666;">Threat Score</p>
-      <h2 style="color: #000; margin: 0; font-size: 36px;">${threatScore}/100</h2>
-      <p style="font-weight: bold; margin: 10px 0 0 0;">${threatLevel}</p>
-    </div>
-    <div style="background: ${moatScore >= 151 ? '#e6f7e6' : moatScore >= 101 ? '#e6f2ff' : moatScore >= 51 ? '#fffbcc' : '#ffe6e6'}; border-left: 5px solid ${moatScore >= 151 ? '#28a745' : moatScore >= 101 ? '#007bff' : moatScore >= 51 ? '#ffc107' : '#dc3545'}; padding: 20px;">
-      <p style="text-transform: uppercase; font-size: 12px; margin: 0 0 5px 0; color: #666;">MOAT Score</p>
-      <h2 style="color: #000; margin: 0; font-size: 36px;">${moatScore}/200</h2>
-      <p style="font-weight: bold; margin: 10px 0 0 0;">${moatLevel}</p>
-    </div>
-  </div>
-  
-  <h3 style="color: #000; margin-top: 30px;">What This Means:</h3>
-  
-  <h4 style="color: #000; margin-top: 20px;">Threat Score (${threatScore}/100):</h4>
-  <p style="font-size: 15px; line-height: 1.6;">
-    ${threatScore >= 76 ? "<strong>CRITICAL THREAT</strong> - Your business faces existential crisis. Emergency response needed." : threatScore >= 51 ? "<strong>HIGH THREAT</strong> - Serious vulnerability to AI disruption. Urgent action required." : threatScore >= 26 ? "<strong>MODERATE THREAT</strong> - Warning signs appearing. Action needed soon." : "<strong>LOW THREAT</strong> - Stable position, but stay vigilant."}
-  </p>
-  
-  <h4 style="color: #000; margin-top: 20px;">MOAT Score (${moatScore}/200):</h4>
-  <p style="font-size: 15px; line-height: 1.6;">
-    ${moatScore >= 151 ? "<strong>CATEGORY LEADER</strong> - Exceptional community moat. You've built something rare." : moatScore >= 101 ? "<strong>STRONG FOUNDATION</strong> - Significant community capabilities exist." : moatScore >= 51 ? "<strong>EMERGING POTENTIAL</strong> - Some community elements exist to build on." : "<strong>NO FOUNDATION</strong> - Starting from scratch with community building."}
-  </p>
-  
-  <h3 style="color: #000; margin-top: 30px;">Your 90-Day Roadmap:</h3>
-  <div style="background: #f5f5f5; padding: 20px; margin: 20px 0;">
-    ${threatScore >= 51 && moatScore < 100 ? 
-    `<p><strong>EMERGENCY PRIORITY:</strong> You face high disruption threat with limited community defense.</p>
-     <ul style="line-height: 1.8;">
-       <li>Immediate strategic assessment needed</li>
-       <li>Begin identifying power users who could become advocates</li>
-       <li>Audit your roadmap for community-building opportunities</li>
-     </ul>` : threatScore < 51 && moatScore >= 100 ? 
-    `<p><strong>OPTIMIZE & EXPAND:</strong> You have good positioning - strengthen what works.</p>
-     <ul style="line-height: 1.8;">
-       <li>Document your community playbook</li>
-       <li>Expand leadership opportunities for power users</li>
-       <li>Continue building authentic engagement</li>
-     </ul>` : 
-    `<p><strong>BUILD YOUR FOUNDATION:</strong> Focus on creating systematic community advantages.</p>
-     <ul style="line-height: 1.8;">
-       <li>Identify shared beliefs that unite your customers</li>
-       <li>Create opportunities for customer-to-customer connection</li>
-       <li>Build tribal identity markers</li>
-     </ul>`}
-  </div>
-  
-  <h3 style="color: #000; margin-top: 30px;">Ready to Build Your Moat?</h3>
-  <p style="font-size: 15px; line-height: 1.6;">
-    We help founder-led businesses like ${escapeHtml(companyName)} build AI-proof competitive advantages through strategic community design.
-  </p>
-  
-  <div style="text-align: center; margin: 30px 0;">
-    <a href="https://calendly.com/emekaogb/ai-defensibility-diagnostic" 
-       style="display: inline-block; background: #000; color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px;">
-      Book Your Defensibility Diagnostic
-    </a>
-  </div>
-
-  <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
-  
-  <p style="color: #666; font-size: 14px;">
-    Best regards,<br>
-    <strong>The Build Moat Team</strong><br>
-    <a href="https://buildmoat.co.uk" style="color: #000;">buildmoat.co.uk</a>
-  </p>
-</div>
-  `.trim();
-
-  return {
-    subject,
-    text,
-    html
-  };
-}
-
-function getProductAssessmentEmailTemplate(
-  firstName: string,
-  score: number,
-  scoreBand: string,
-  companyName: string,
-  productName: string
-): { subject: string; text: string; html: string } {
-  const templates = {
-    critical: {
-      subject: `Your Product AI Risk Score: ${score}/60 - CRITICAL RISK`,
-      intro: "Your product is almost entirely feature-based with minimal community infrastructure. AI will be able to replicate your core value proposition within months.",
-      whatThisMeans: "Users view your product as a tool, not a community. Switching costs are low, and you're likely competing primarily on price or feature checklists. Competitors can clone features rapidly using AI, and you have no defensible moat beyond temporary technical advantages.",
-      threats: [
-        "Competitors can clone features rapidly using AI",
-        "No defensible moat beyond temporary technical advantages",
-        "High vulnerability to price competition",
-        "User loyalty is transactional, not emotional",
-        "Churn risk is high when alternatives emerge"
-      ],
-      actions: [
-        "Stop the bleeding: Immediately audit Q3/Q4 roadmap - which features create user-to-user connections?",
-        "Create quick wins: Add community layers to existing features (sharing, templates, peer benchmarks)",
-        "Identify power users: Find your top 20 users and understand what makes them engaged",
-        "Start conversations: Begin collecting stories about how users help each other",
-        "Rethink metrics: Add community health metrics to your dashboard NOW"
-      ],
-      ctaText: "Book Your Defensibility Diagnostic",
-      ctaLink: "https://calendly.com/emekaogb/ai-defensibility-diagnostic",
-      urgency: "You need strategic intervention. The MOAT Framework™ implementation isn't optional-it's survival."
-    },
-    high: {
-      subject: `Your Product AI Risk Score: ${score}/60 - HIGH RISK`,
-      intro: "You have some collaborative features and perhaps early signs of community, but your core value proposition is still rooted in functionality.",
-      whatThisMeans: "Users appreciate the product but don't identify strongly with it. You're vulnerable to well-funded competitors who can match features and add community. Community features exist but aren't core to your value proposition.",
-      threats: [
-        "Community features exist but aren't core to value prop",
-        "Growth still depends heavily on paid acquisition",
-        "Users could switch if offered better features or lower price",
-        "Limited network effects - user growth doesn't compound value",
-        "Community is an add-on, not the foundation"
-      ],
-      actions: [
-        "Assess what's working: Identify which features drive user-to-user interaction - double down on these",
-        "Create leadership pathways: Enable power users to mentor, curate, and contribute",
-        "Build connection infrastructure: Make it easy for users to find similar users",
-        "Shift storytelling: Start positioning community value in marketing, not just features",
-        "Test MOAT sprints: Run 2-3 sprints using MOAT-enhanced user stories"
-      ],
-      ctaText: "Book Your Defensibility Diagnostic",
-      ctaLink: "https://calendly.com/emekaogb/ai-defensibility-diagnostic",
-      urgency: "You're at a turning point. Strategic focus on community now prevents crisis later."
-    },
-    moderate: {
-      subject: `Your Product AI Risk Score: ${score}/60 - MODERATE RISK`,
-      intro: "You've built meaningful community elements and users derive value from each other, not just features.",
-      whatThisMeans: "However, you're still vulnerable if a competitor builds similar community on top of better features. Your users have some tribal identity, but it's not yet the primary reason they stay.",
-      threats: [
-        "Community exists but competes with features for priority",
-        "Network effects are present but not maximized",
-        "User-generated value is growing but inconsistent",
-        "Some users are tribal, others are transactional",
-        "Roadmap still has too many commodity features"
-      ],
-      actions: [
-        "Accelerate what works: Find highest-engagement community features and scale them",
-        "Measure community health: Track connection rate, contribution rate, leadership emergence",
-        "Reduce feature parity focus: Cut 30% of competitor-matching from roadmap",
-        "Strengthen identity markers: Create more ways users signal belonging",
-        "Systematize MOAT thinking: Train entire product team on community-first development"
-      ],
-      ctaText: "Book Defensibility Strategy Workshop",
-      ctaLink: "https://calendly.com/emekaogb/defensibility-strategy-workshop",
-      urgency: "You're building right, but need to go deeper and faster. Competition is coming."
-    },
-    low: {
-      subject: `Your Product AI Risk Score: ${score}/60 - LOW RISK (Defensible)`,
-      intro: "Congratulations. Your product has transcended features and become a community-powered platform.",
-      whatThisMeans: "Users stay because of the relationships, reputation, and identity they've built-not because of your feature set. You have genuine network effects where each user makes the product more valuable for everyone.",
-      threats: [
-        "Community is core to value proposition",
-        "Strong network effects and organic growth",
-        "Users identify tribally with your product",
-        "Pricing power independent of features",
-        "High switching costs (emotional, not technical)",
-        "User-generated value compounds"
-      ],
-      actions: [
-        "Protect what matters: Ensure new features strengthen community, never isolate users",
-        "Expand the moat: Find adjacent use cases that deepen community bonds",
-        "Empower leaders: Give your power users more tools to mentor and contribute",
-        "Document patterns: Codify what makes your community work for future teams",
-        "Stay vigilant: Even strong communities need cultivation and care"
-      ],
-      ctaText: "Share Your Playbook",
-      ctaLink: "https://calendly.com/emekaogb/defensibility-strategy-workshop",
-      urgency: "You've built something rare. Consider sharing your approach to help others."
-    }
-  };
-
-  const bandKey = scoreBand === "Critical Risk" ? "critical" 
-    : scoreBand === "High Risk" ? "high"
-    : scoreBand === "Moderate Risk" ? "moderate"
-    : "low";
-
-  const template = templates[bandKey];
-
-  const text = `
-Hi ${firstName},
-
-Thank you for completing the AI Commoditization Risk Assessment for ${productName}. Here are your results:
-
-YOUR SCORE: ${score}/60
-RISK LEVEL: ${scoreBand.toUpperCase()}
-
-${template.intro}
-
-WHAT THIS MEANS:
-${template.whatThisMeans}
-
-${bandKey === "low" ? "YOUR STRENGTHS:" : "KEY VULNERABILITIES:"}
-${template.threats.map((t, i) => `${i + 1}. ${t}`).join('\n')}
-
-${bandKey === "low" ? "MAINTENANCE PRIORITIES:" : "CRITICAL ACTIONS NEEDED:"}
-${template.actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}
-
-${template.urgency}
-
-READY TO BUILD YOUR PRODUCT MOAT?
-We help product teams like yours at ${companyName} build AI-proof competitive advantages through strategic community design.
-
-→ ${template.ctaText}: ${template.ctaLink}
-
-Best regards,
-Emeka
-Founder, Build Moat
-buildmoat.co.uk
-  `.trim();
-
-  const html = `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-  <h1 style="color: #000; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 25px;">
-    Your Product AI Risk Assessment Results
-  </h1>
-  
-  <p style="font-size: 16px; line-height: 1.6;">Hi ${escapeHtml(firstName)},</p>
-  
-  <p style="font-size: 16px; line-height: 1.6;">
-    Thank you for completing the AI Commoditization Risk Assessment for <strong>${escapeHtml(productName)}</strong>. Here are your results:
-  </p>
-  
-  <div style="background: #f5f5f5; border-left: 5px solid #000; padding: 20px; margin: 25px 0;">
-    <h2 style="color: #000; margin-top: 0;">YOUR SCORE: ${score}/60</h2>
-    <p style="font-size: 18px; font-weight: bold; margin: 10px 0;">${scoreBand.toUpperCase()}</p>
-  </div>
-  
-  <p style="font-size: 16px; line-height: 1.6;">
-    ${template.intro}
-  </p>
-  
-  <h3 style="color: #000; margin-top: 30px;">What This Means:</h3>
-  <p style="font-size: 15px; line-height: 1.6;">
-    ${template.whatThisMeans}
-  </p>
-  
-  <h3 style="color: #000; margin-top: 30px;">${bandKey === "low" ? "Your Strengths:" : "Key Vulnerabilities:"}</h3>
-  <ul style="font-size: 15px; line-height: 1.8;">
-    ${template.threats.map(t => `<li>${t}</li>`).join('')}
-  </ul>
-  
-  <h3 style="color: #000; margin-top: 30px;">${bandKey === "low" ? "Maintenance Priorities:" : "Critical Actions Needed:"}</h3>
-  <ol style="font-size: 15px; line-height: 1.8;">
-    ${template.actions.map(a => `<li>${a}</li>`).join('')}
-  </ol>
-  
-  <div style="background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin: 25px 0;">
-    <p style="font-weight: bold; margin: 0;">${template.urgency}</p>
-  </div>
-  
-  <h3 style="color: #000; margin-top: 30px;">Ready to Build Your Product Moat?</h3>
-  <p style="font-size: 15px; line-height: 1.6;">
-    We help product teams like yours at ${escapeHtml(companyName)} build AI-proof competitive 
-    advantages through strategic community design.
-  </p>
-  
-  <div style="text-align: center; margin: 30px 0;">
-    <a href="${template.ctaLink}" 
-       style="display: inline-block; background: #000; color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px;">
-      ${template.ctaText}
-    </a>
-  </div>
-
-  <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
-  
-  <p style="color: #666; font-size: 14px;">
-    Best regards,<br>
-    <strong>Emeka</strong><br>
-    Founder, Build Moat<br>
-    <a href="https://buildmoat.co.uk" style="color: #000;">buildmoat.co.uk</a>
-  </p>
-</div>
-  `.trim();
-
-  return {
-    subject: template.subject,
-    text,
-    html
-  };
-}
-
-// Auth validation schemas
-const loginSchema = z.object({
-  username: z.string().min(1, "Username is required"),
-  password: z.string().min(1, "Password is required")
-});
-
-const forgotPasswordSchema = z.object({
-  username: z.string().min(1, "Username is required")
-});
-
-const resetPasswordSchema = z.object({
-  token: z.string().min(1, "Reset token is required"),
-  password: z.string().min(6, "Password must be at least 6 characters")
-});
-
-// Auth middleware
-function requireAuth(req: Request, res: Response, next: NextFunction) {
-  if (!req.session || !req.session.userId) {
-    return res.status(401).json({ error: "Unauthorized" });
-  }
-  next();
-}
-
-export async function registerRoutes(app: Express): Promise<Server> {
-  // Login endpoint
-  app.post("/api/auth/login", authLimiter, async (req, res) => {
-    try {
-      const result = loginSchema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid credentials" });
-      }
-
-      const { username, password } = result.data;
-      const user = await storage.getUserByUsername(username);
-
-      if (!user) {
-        return res.status(401).json({ error: "Invalid credentials" });
-      }
-
-      const isValidPassword = await bcrypt.compare(password, user.password);
-      if (!isValidPassword) {
-        return res.status(401).json({ error: "Invalid credentials" });
-      }
-
-      // Set session data
-      req.session.userId = user.id;
-      req.session.username = user.username;
-
-      // Save the session explicitly
-      req.session.save((saveErr) => {
-        if (saveErr) {
-          console.error("Session save error:", saveErr);
-          return res.status(500).json({ error: "Login failed" });
-        }
-        return res.json({ success: true, username: user.username });
-      });
-    } catch (error) {
-      console.error("Login error:", error);
-      return res.status(500).json({ error: "Login failed" });
-    }
-  });
-
-  // Logout endpoint
-  app.post("/api/auth/logout", (req, res) => {
-    req.session.destroy((err) => {
-      if (err) {
-        return res.status(500).json({ error: "Logout failed" });
-      }
-      res.clearCookie("connect.sid");
-      return res.json({ success: true });
-    });
-  });
-
-  // Check session endpoint
-  app.get("/api/auth/session", (req, res) => {
-    // Prevent caching of session status
-    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
-    res.setHeader('Pragma', 'no-cache');
-    res.setHeader('Expires', '0');
-    
-    if (req.session && req.session.userId) {
-      return res.json({ 
-        authenticated: true, 
-        username: req.session.username 
-      });
-    }
-    return res.json({ authenticated: false });
-  });
-
-  // Forgot password endpoint
-  app.post("/api/auth/forgot-password", authLimiter, async (req, res) => {
-    try {
-      const result = forgotPasswordSchema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Username is required" });
-      }
-
-      const { username } = result.data;
-      const user = await storage.getUserByUsername(username);
-
-      if (!user) {
-        // Don't reveal that user doesn't exist
-        return res.json({ success: true, message: "If the account exists, a reset email will be sent" });
-      }
-
-      const resetToken = randomUUID();
-      const expiry = new Date(Date.now() + 3600000); // 1 hour from now
-
-      await storage.updateUserResetToken(username, resetToken, expiry);
-
-      // Send password reset email
-      const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
-      const resetUrl = `${req.protocol}://${req.get('host')}/reset-password?token=${resetToken}`;
-
-      const emailContent = {
-        to: user.email,
-        from: fromEmail,
-        subject: "Password Reset - Build Moat Admin",
-        text: `You requested a password reset. Click this link to reset your password: ${resetUrl}\n\nThis link expires in 1 hour.\n\nIf you didn't request this, please ignore this email.`,
-        html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-            <h2>Password Reset Request</h2>
-            <p>You requested a password reset for your Build Moat admin account.</p>
-            <p>Click the button below to reset your password:</p>
-            <div style="text-align: center; margin: 30px 0;">
-              <a href="${resetUrl}" style="background: #000; color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; display: inline-block;">
-                Reset Password
-              </a>
-            </div>
-            <p style="color: #666; font-size: 14px;">This link expires in 1 hour.</p>
-            <p style="color: #666; font-size: 14px;">If you didn't request this, please ignore this email.</p>
-          </div>
-        `
-      };
-
-      await sgMail.send(emailContent);
-
-      return res.json({ success: true, message: "If the account exists, a reset email will be sent" });
-    } catch (error) {
-      console.error("Forgot password error:", error);
-      return res.status(500).json({ error: "Failed to process request" });
-    }
-  });
-
-  // Reset password endpoint
-  app.post("/api/auth/reset-password", authLimiter, async (req, res) => {
-    try {
-      const result = resetPasswordSchema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request" });
-      }
-
-      const { token, password } = result.data;
-      const user = await storage.getUserByResetToken(token);
-
-      if (!user || !user.resetTokenExpiry) {
-        return res.status(400).json({ error: "Invalid or expired reset token" });
-      }
-
-      if (new Date() > user.resetTokenExpiry) {
-        return res.status(400).json({ error: "Reset token has expired" });
-      }
-
-      const hashedPassword = await bcrypt.hash(password, 10);
-      await storage.updateUserPassword(user.username, hashedPassword);
-
-      return res.json({ success: true, message: "Password has been reset successfully" });
-    } catch (error) {
-      console.error("Reset password error:", error);
-      return res.status(500).json({ error: "Failed to reset password" });
-    }
-  });
-
-  // Newsletter subscription endpoint
-  app.post("/api/newsletter/subscribe", publicFormLimiter, async (req, res) => {
-    try {
-      const result = subscribeSchema.safeParse(req.body);
-      
-      if (!result.success) {
-        return res.status(400).json({ 
-          error: "Invalid email address" 
-        });
-      }
-
-      const { email } = result.data;
-      
-      // Use helper function to subscribe
-      const subscriptionResult = await subscribeToNewsletter(email, "website_footer");
-      
-      if (!subscriptionResult.success) {
-        return res.status(500).json({ 
-          error: subscriptionResult.error || "Failed to subscribe. Please try again." 
-        });
-      }
-
-      return res.json({ 
-        success: true,
-        message: "Successfully subscribed to The BuildMoat newsletter!" 
-      });
-    } catch (error) {
-      console.error("Newsletter subscription error:", error);
-      return res.status(500).json({ 
-        error: "An unexpected error occurred" 
-      });
-    }
-  });
-
-  // Contact form endpoint
-  app.post("/api/contact", publicFormLimiter, async (req, res) => {
-    try {
-      const result = contactSchema.safeParse(req.body);
-      
-      if (!result.success) {
-        return res.status(400).json({ 
-          error: "Please fill in all required fields correctly" 
-        });
-      }
-
-      const { name, email, phone, subject, message, honeypot } = result.data;
-      
-      // Honeypot spam protection - reject if filled
-      if (honeypot) {
-        console.log("Spam submission blocked via honeypot");
-        return res.status(400).json({ 
-          error: "Invalid submission" 
-        });
-      }
-      
-      // Get SendGrid client from Replit integration
-      const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
-      // Email 1: Notification to admin (hello@buildmoat.co.uk)
-      const adminEmail = {
-        to: "hello@buildmoat.co.uk",
-        from: fromEmail, // Verified sender from SendGrid integration
-        replyTo: email,
-        subject: `[Contact Form] ${subject}`,
-        text: `
-New contact form submission from Build Moat website:
-
-Name: ${name}
-Email: ${email}
-Phone: ${phone || "Not provided"}
-Subject: ${subject}
-
-Message:
-${message}
-        `.trim(),
-        html: `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Contact Form Submission</h2>
-  
-  <div style="margin: 20px 0;">
-    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-    <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
-    <p><strong>Phone:</strong> ${escapeHtml(phone || "Not provided")}</p>
-    <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
-  </div>
-  
-  <div style="margin: 20px 0;">
-    <strong>Message:</strong>
-    <div style="background: #f5f5f5; padding: 15px; border-left: 4px solid #000; margin-top: 10px;">
-      ${escapeHtml(message).replace(/\n/g, '<br>')}
-    </div>
-  </div>
-  
-  <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-  <p style="color: #666; font-size: 12px;">This email was sent from the Build Moat contact form.</p>
-</div>
-        `.trim()
-      };
-
-      // Email 2: Confirmation to submitter
-      const userConfirmationEmail = {
-        to: email,
-        from: fromEmail,
-        subject: "We've received your message - Build Moat",
-        text: `
-Hi ${name},
-
-Thank you for reaching out to Build Moat. We've received your message and will get back to you within 24 hours.
-
-In the meantime, feel free to explore our resources:
-- Take the AI Defensibility Assessment: https://buildmoat.co.uk/self-assessment
-- Subscribe to The BuildMoat Newsletter: https://buildmoat.beehiiv.com
-
-Best regards,
-The Build Moat Team
-hello@buildmoat.co.uk
-        `.trim(),
-        html: `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">Thank You for Contacting Us</h2>
-  
-  <p>Hi ${escapeHtml(name)},</p>
-  
-  <p>Thank you for reaching out to Build Moat. We've received your message and will get back to you within 24 hours.</p>
-  
-  <div style="background: #f5f5f5; padding: 15px; border-left: 4px solid #000; margin: 20px 0;">
-    <strong>Your message:</strong><br>
-    <em>${escapeHtml(subject)}</em>
-  </div>
-  
-  <p>In the meantime, feel free to explore our resources:</p>
-  <ul>
-    <li><a href="https://buildmoat.co.uk/self-assessment" style="color: #000;">Take the AI Defensibility Assessment</a></li>
-    <li><a href="https://buildmoat.beehiiv.com" style="color: #000;">Subscribe to The BuildMoat Newsletter</a></li>
-  </ul>
-  
-  <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-  <p><strong>Best regards,</strong><br>
-  The Build Moat Team<br>
-  <a href="mailto:hello@buildmoat.co.uk" style="color: #000;">hello@buildmoat.co.uk</a></p>
-</div>
-        `.trim()
-      };
-
-      // Send both emails via SendGrid
-      console.log("Sending contact form emails to admin and submitter...");
-      const sendResults = await sgMail.send([adminEmail, userConfirmationEmail]);
-      console.log("SendGrid response:", JSON.stringify(sendResults, null, 2));
-
-      return res.json({ 
-        success: true,
-        message: "Message sent successfully!" 
-      });
-    } catch (error: any) {
-      console.error("Contact form error:", error);
-      
-      // Log detailed SendGrid error if available
-      if (error.response) {
-        console.error("SendGrid error response:", error.response.body);
-      }
-      
-      return res.status(500).json({ 
-        error: "Failed to send message. Please try again or email us directly." 
-      });
-    }
-  });
-
-  // Platform inquiry form — sends form data to hello@buildmoat.co.uk
-  app.post("/api/platform-inquiry", publicFormLimiter, async (req, res) => {
-    try {
-      const { name, email, firm, size, pain } = req.body;
-      if (!name || !email || !firm || !size || !pain) {
-        return res.status(400).json({ error: "All fields are required." });
-      }
-
-      const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
-      const emailContent = {
-        to: "hello@buildmoat.co.uk",
-        from: fromEmail,
-        replyTo: email,
-        subject: `[Platform Inquiry] ${name} — ${firm}`,
-        text: `
-New SM&CR assessment enquiry from the Platform page:
-
-Name: ${name}
-Email: ${email}
-Firm: ${firm}
-Firm size: ${size}
-Primary pain point: ${pain}
-        `.trim(),
-        html: `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Platform Enquiry</h2>
-  <div style="margin: 20px 0;">
-    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-    <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
-    <p><strong>Firm:</strong> ${escapeHtml(firm)}</p>
-    <p><strong>Firm size:</strong> ${escapeHtml(size)}</p>
-    <p><strong>Primary pain point:</strong> ${escapeHtml(pain)}</p>
-  </div>
-  <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-  <p style="color: #666; font-size: 12px;">Submitted via the BuildMoat Platform page assessment form.</p>
-</div>
-        `.trim()
-      };
-
-      await sgMail.send(emailContent);
-      return res.json({ success: true });
-    } catch (error: any) {
-      console.error("Platform inquiry email error:", error);
-      if (error.response) {
-        console.error("SendGrid error:", error.response.body);
-      }
-      return res.status(500).json({ error: "Failed to send enquiry. Please try again." });
-    }
-  });
-
-  // Assessment submission endpoint (two-part assessment)
-  app.post("/api/assessments", async (req, res) => {
-    try {
-      const assessmentSchema = z.object({
-        lead: insertLeadSchema,
-        threatAnswers: z.array(z.object({
-          questionNumber: z.number().min(1).max(10),
-          selectedOptionIndex: z.number().min(0).max(4),
-          points: z.number().min(1).max(10)
-        })),
-        moatAnswers: z.array(z.object({
-          questionNumber: z.number().min(11).max(30),
-          sliderValue: z.number().min(1).max(10)
-        }))
-      });
-
-      const result = assessmentSchema.safeParse(req.body);
-      
-      if (!result.success) {
-        console.error("Assessment validation error:", result.error);
-        return res.status(400).json({ 
-          error: "Invalid assessment data" 
-        });
-      }
-
-      const { lead, threatAnswers, moatAnswers } = result.data;
-
-      // Verify all 10 threat questions are answered
-      if (threatAnswers.length !== 10) {
-        return res.status(400).json({ 
-          error: "All 10 threat questions must be answered" 
-        });
-      }
-
-      // Verify all 20 MOAT questions are answered
-      if (moatAnswers.length !== 20) {
-        return res.status(400).json({ 
-          error: "All 20 MOAT questions must be answered" 
-        });
-      }
-
-      // Import assessment questions for server-side validation
-      const { threatQuestions, moatQuestions, getScoreBand } = await import("@shared/assessmentQuestions");
-
-      // Validate threat answers
-      const validatedThreatAnswers = threatAnswers.map(answer => {
-        const question = threatQuestions.find(q => q.number === answer.questionNumber);
-        
-        if (!question || !question.options) {
-          throw new Error(`Invalid threat question number: ${answer.questionNumber}`);
-        }
-
-        if (answer.selectedOptionIndex < 0 || answer.selectedOptionIndex >= question.options.length) {
-          throw new Error(`Invalid option index for question ${answer.questionNumber}`);
-        }
-
-        const selectedOption = question.options[answer.selectedOptionIndex];
-        
-        return {
-          questionNumber: answer.questionNumber,
-          category: question.category,
-          selectedOption: selectedOption.text,
-          sliderValue: null,
-          points: selectedOption.points
-        };
-      });
-
-      // Validate MOAT answers
-      const validatedMoatAnswers = moatAnswers.map(answer => {
-        const question = moatQuestions.find(q => q.number === answer.questionNumber);
-        
-        if (!question) {
-          throw new Error(`Invalid MOAT question number: ${answer.questionNumber}`);
-        }
-
-        if (answer.sliderValue < 1 || answer.sliderValue > 10) {
-          throw new Error(`Invalid slider value for question ${answer.questionNumber}`);
-        }
-        
-        return {
-          questionNumber: answer.questionNumber,
-          category: question.category,
-          selectedOption: null,
-          sliderValue: answer.sliderValue,
-          points: answer.sliderValue
-        };
-      });
-
-      // Calculate scores
-      const threatScore = validatedThreatAnswers.reduce((sum, answer) => sum + answer.points, 0);
-      const moatScore = validatedMoatAnswers.reduce((sum, answer) => sum + answer.points, 0);
-      const totalScore = threatScore + moatScore; // Combined score out of 300
-      const scoreBand = getScoreBand(threatScore, moatScore);
-
-      // Calculate MOAT category scores
-      const missionAlignment = validatedMoatAnswers
-        .filter(a => a.category === "Mission Alignment")
-        .reduce((sum, answer) => sum + answer.points, 0);
-      
-      const organicLeadership = validatedMoatAnswers
-        .filter(a => a.category === "Organic Leadership")
-        .reduce((sum, answer) => sum + answer.points, 0);
-      
-      const authenticEngagement = validatedMoatAnswers
-        .filter(a => a.category === "Authentic Engagement")
-        .reduce((sum, answer) => sum + answer.points, 0);
-      
-      const tribalIdentity = validatedMoatAnswers
-        .filter(a => a.category === "Tribal Identity")
-        .reduce((sum, answer) => sum + answer.points, 0);
-
-      // Create lead in database
-      const createdLead = await storage.createLead(lead);
-
-      // Create assessment record with both scores and category breakdowns
-      const assessment = await storage.createAssessment({
-        leadId: createdLead.id,
-        threatScore,
-        moatScore,
-        totalScore,
-        scoreBand,
-        missionAlignment,
-        organicLeadership,
-        authenticEngagement,
-        tribalIdentity,
-        emailStatus: "pending"
-      });
-
-      // Combine all answers for storage
-      const allAnswers = [...validatedThreatAnswers, ...validatedMoatAnswers];
-      const answerRecords = allAnswers.map(answer => ({
-        assessmentId: assessment.id,
-        questionNumber: answer.questionNumber,
-        category: answer.category,
-        selectedOption: answer.selectedOption,
-        sliderValue: answer.sliderValue,
-        points: answer.points
-      }));
-
-      await storage.createAssessmentAnswers(answerRecords);
-
-      // Automatically subscribe to newsletter (non-blocking - don't fail assessment if this fails)
-      subscribeToNewsletter(lead.email, "moat_assessment").catch(error => {
-        console.error(`Failed to subscribe ${lead.email} to newsletter:`, error);
-        // Continue with assessment - don't block on newsletter subscription failure
-      });
-
-      // Send email via SendGrid
-      try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
-        const emailTemplate = getAssessmentEmailTemplate(
-          lead.firstName,
-          threatScore,
-          moatScore,
-          lead.companyName
-        );
-
-        // Email 1: Results to submitter
-        const userResultsEmail = {
-          to: lead.email,
-          from: fromEmail,
-          subject: emailTemplate.subject,
-          text: emailTemplate.text,
-          html: emailTemplate.html
-        };
-
-        // Email 2: Notification to admin (hello@buildmoat.co.uk) - CC functionality
-        const adminNotificationEmail = {
-          to: "hello@buildmoat.co.uk",
-          from: fromEmail,
-          subject: `[Defensibility Assessment] ${lead.firstName} ${lead.lastName} - Threat: ${threatScore}/100 | MOAT: ${moatScore}/200`,
-          text: `
-New Defensibility Assessment submission:
-
-Lead Information:
-- Name: ${lead.firstName} ${lead.lastName}
-- Email: ${lead.email}
-- Company: ${lead.companyName}
-- Role: ${lead.role}
-- Industry: ${lead.industry}
-- Company Size: ${lead.companySize}
-- Location: ${lead.location || "Not provided"}
-- Website: ${lead.website || "Not provided"}
-
-Assessment Results:
-- Threat Score: ${threatScore}/100
-- MOAT Score: ${moatScore}/200
-- Combined Score Band: ${scoreBand.toUpperCase()}
-- Email Status: sent
-
-Biggest Challenge:
-${lead.biggestChallenge}
-
-How did they hear about us:
-${lead.howDidYouHear || "Not provided"}
-
-View full details in the admin dashboard: https://buildmoat.co.uk/admin
-          `.trim(),
-          html: `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Defensibility Assessment Submission</h2>
-  
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
-    <div style="background: ${threatScore >= 76 ? '#ffe6e6' : threatScore >= 51 ? '#fff3e6' : '#fffbcc'}; padding: 15px; border-left: 4px solid ${threatScore >= 76 ? '#dc3545' : threatScore >= 51 ? '#fd7e14' : '#ffc107'};">
-      <p style="margin: 0; font-size: 12px; text-transform: uppercase; color: #666;">Threat Score</p>
-      <h3 style="margin: 5px 0 0 0;">${threatScore}/100</h3>
-    </div>
-    <div style="background: ${moatScore >= 151 ? '#e6f7e6' : moatScore >= 101 ? '#e6f2ff' : '#fffbcc'}; padding: 15px; border-left: 4px solid ${moatScore >= 151 ? '#28a745' : moatScore >= 101 ? '#007bff' : '#ffc107'};">
-      <p style="margin: 0; font-size: 12px; text-transform: uppercase; color: #666;">MOAT Score</p>
-      <h3 style="margin: 5px 0 0 0;">${moatScore}/200</h3>
-    </div>
-  </div>
-  
-  <div style="margin: 20px 0;">
-    <h3>Lead Information</h3>
-    <p><strong>Name:</strong> ${escapeHtml(lead.firstName)} ${escapeHtml(lead.lastName)}</p>
-    <p><strong>Email:</strong> <a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></p>
-    <p><strong>Company:</strong> ${escapeHtml(lead.companyName)}</p>
-    <p><strong>Role:</strong> ${escapeHtml(lead.role)}</p>
-    <p><strong>Industry:</strong> ${escapeHtml(lead.industry)}</p>
-    <p><strong>Company Size:</strong> ${escapeHtml(lead.companySize)}</p>
-    <p><strong>Location:</strong> ${escapeHtml(lead.location || "Not provided")}</p>
-    <p><strong>Website:</strong> ${lead.website ? `<a href="${escapeHtml(lead.website)}">${escapeHtml(lead.website)}</a>` : "Not provided"}</p>
-  </div>
-  
-  <div style="margin: 20px 0;">
-    <strong>Biggest Challenge:</strong>
-    <div style="background: #f5f5f5; padding: 15px; border-left: 4px solid #000; margin-top: 10px;">
-      ${escapeHtml(lead.biggestChallenge).replace(/\n/g, '<br>')}
-    </div>
-  </div>
-  
-  <div style="margin: 20px 0;">
-    <p><strong>How did they hear about us:</strong> ${escapeHtml(lead.howDidYouHear || "Not provided")}</p>
-  </div>
-  
-  <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-  <p><a href="https://buildmoat.co.uk/admin" style="color: #000; font-weight: bold;">View full details in admin dashboard →</a></p>
-</div>
-          `.trim()
-        };
-
-        // Send both emails
-        await sgMail.send([userResultsEmail, adminNotificationEmail]);
-        await storage.updateAssessmentEmailStatus(assessment.id, "sent");
-
-        console.log(`Assessment emails sent: results to ${lead.email}, notification to hello@buildmoat.co.uk - Threat: ${threatScore}, MOAT: ${moatScore}`);
-      } catch (emailError) {
-        console.error("Failed to send assessment emails:", emailError);
-        await storage.updateAssessmentEmailStatus(assessment.id, "failed");
-      }
-
-      return res.json({ 
-        success: true,
-        threatScore,
-        moatScore
-      });
-    } catch (error) {
-      console.error("Assessment submission error:", error);
-      return res.status(500).json({ 
-        error: "Failed to process assessment. Please try again." 
-      });
-    }
-  });
-
-  // Product Assessment submission endpoint
-  app.post("/api/product-assessments", async (req, res) => {
-    try {
-      const productAssessmentSchema = z.object({
-        lead: insertProductLeadSchema,
-        answers: z.array(z.object({
-          questionId: z.number().min(1).max(20),
-          selectedOptionIndex: z.number().min(0).max(3)
-        }))
-      });
-
-      const result = productAssessmentSchema.safeParse(req.body);
-      
-      if (!result.success) {
-        console.error("Product assessment validation error:", result.error);
-        return res.status(400).json({ 
-          error: "Invalid assessment data" 
-        });
-      }
-
-      const { lead, answers } = result.data;
-
-      // Verify all 20 questions are answered exactly once
-      const questionIds = answers.map(a => a.questionId);
-      const uniqueQuestions = new Set(questionIds);
-      
-      if (uniqueQuestions.size !== 20 || questionIds.length !== 20) {
-        return res.status(400).json({ 
-          error: "All 20 questions must be answered exactly once" 
-        });
-      }
-
-      // Verify question IDs are 1-20
-      const expectedQuestions = new Set(Array.from({ length: 20 }, (_, i) => i + 1));
-      const hasAllQuestions = Array.from(expectedQuestions).every(num => uniqueQuestions.has(num));
-      
-      if (!hasAllQuestions) {
-        return res.status(400).json({ 
-          error: "Invalid question IDs" 
-        });
-      }
-
-      // Import product assessment questions for server-side validation
-      const { productAssessmentQuestions, getProductScoreBand } = await import("@shared/productAssessmentQuestions");
-
-      // Validate and recalculate scores server-side
-      const validatedAnswers = answers.map(answer => {
-        const question = productAssessmentQuestions.find(q => q.id === answer.questionId);
-        
-        if (!question) {
-          throw new Error(`Invalid question ID: ${answer.questionId}`);
-        }
-
-        if (answer.selectedOptionIndex < 0 || answer.selectedOptionIndex >= question.options.length) {
-          throw new Error(`Invalid option index for question ${answer.questionId}`);
-        }
-
-        const selectedOption = question.options[answer.selectedOptionIndex];
-        
-        return {
-          questionNumber: answer.questionId,
-          section: question.section,
-          selectedOption: selectedOption.text,
-          points: selectedOption.points
-        };
-      });
-
-      // Calculate total score from validated answers
-      const totalScore = validatedAnswers.reduce((sum, answer) => sum + answer.points, 0);
-      const scoreBandObj = getProductScoreBand(totalScore);
-      const scoreBand = scoreBandObj.name;
-
-      // Create lead in database
-      const createdLead = await storage.createProductLead(lead);
-
-      // Create assessment record
-      const assessment = await storage.createProductAssessment({
-        leadId: createdLead.id,
-        totalScore,
-        scoreBand,
-        emailStatus: "pending"
-      });
-
-      // Create assessment answers using validated data
-      const answerRecords = validatedAnswers.map(answer => ({
-        assessmentId: assessment.id,
-        questionNumber: answer.questionNumber,
-        section: answer.section,
-        selectedOption: answer.selectedOption,
-        points: answer.points
-      }));
-
-      await storage.createProductAssessmentAnswers(answerRecords);
-
-      // Send email via SendGrid
-      try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
-        const emailTemplate = getProductAssessmentEmailTemplate(
-          lead.firstName,
-          totalScore,
-          scoreBand,
-          lead.companyName,
-          lead.productName
-        );
-
-        // Email 1: Results to submitter
-        const userResultsEmail = {
-          to: lead.email,
-          from: fromEmail,
-          subject: emailTemplate.subject,
-          text: emailTemplate.text,
-          html: emailTemplate.html
-        };
-
-        // Email 2: Notification to admin (hello@buildmoat.co.uk)
-        const adminNotificationEmail = {
-          to: "hello@buildmoat.co.uk",
-          from: fromEmail,
-          subject: `[Product Assessment] ${lead.firstName} ${lead.lastName} - Score: ${totalScore} (${scoreBand.toUpperCase()})`,
-          text: `
-New Product Assessment submission:
-
-Lead Information:
-- Name: ${lead.firstName} ${lead.lastName}
-- Email: ${lead.email}
-- Company: ${lead.companyName}
-- Product: ${lead.productName}
-- Role: ${lead.role}
-
-Assessment Results:
-- Total Score: ${totalScore}/60
-- Risk Level: ${scoreBand.toUpperCase()}
-- Email Status: sent
-
-View full details in the admin dashboard: https://buildmoat.co.uk/admin
-          `.trim(),
-          html: `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Product Assessment Submission</h2>
-  
-  <div style="background: ${scoreBand === 'Low Risk' ? '#e6f7e6' : scoreBand === 'Moderate Risk' ? '#e6f2ff' : scoreBand === 'High Risk' ? '#fff3e6' : '#ffe6e6'}; padding: 15px; border-left: 4px solid ${scoreBand === 'Low Risk' ? '#28a745' : scoreBand === 'Moderate Risk' ? '#007bff' : scoreBand === 'High Risk' ? '#fd7e14' : '#dc3545'}; margin: 20px 0;">
-    <h3 style="margin: 0 0 10px 0;">Score: ${totalScore}/60</h3>
-    <p style="margin: 0; font-size: 18px; font-weight: bold;">${scoreBand.toUpperCase()}</p>
-  </div>
-  
-  <div style="margin: 20px 0;">
-    <h3>Lead Information</h3>
-    <p><strong>Name:</strong> ${escapeHtml(lead.firstName)} ${escapeHtml(lead.lastName)}</p>
-    <p><strong>Email:</strong> <a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></p>
-    <p><strong>Company:</strong> ${escapeHtml(lead.companyName)}</p>
-    <p><strong>Product:</strong> ${escapeHtml(lead.productName)}</p>
-    <p><strong>Role:</strong> ${escapeHtml(lead.role)}</p>
-  </div>
-  
-  <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-  <p><a href="https://buildmoat.co.uk/admin" style="color: #000; font-weight: bold;">View full details in admin dashboard →</a></p>
-</div>
-          `.trim()
-        };
-
-        // Send both emails
-        await sgMail.send([userResultsEmail, adminNotificationEmail]);
-        await storage.updateProductAssessmentEmailStatus(assessment.id, "sent");
-
-        console.log(`Product assessment emails sent: results to ${lead.email}, notification to admin - score ${totalScore}`);
-      } catch (emailError) {
-        console.error("Failed to send product assessment emails:", emailError);
-        await storage.updateProductAssessmentEmailStatus(assessment.id, "failed");
-      }
-
-      return res.json({ 
-        success: true,
-        totalScore,
-        scoreBand
-      });
-    } catch (error) {
-      console.error("Product assessment submission error:", error);
-      return res.status(500).json({ 
-        error: "Failed to process product assessment. Please try again." 
-        });
-    }
-  });
-
-  // Direct (ungated) PDF download for reference material resources
-  app.get("/api/resources/pdf/:resourceId", async (req, res) => {
-    const { resourceId } = req.params;
-    const ungatedPdfs: Record<string, { file: string; filename: string }> = {
-      "new-economic-moats": {
-        file: "attached_assets/BuildMoat_New_Economic_Moats.pdf",
-        filename: "BuildMoat_New_Economic_Moats.pdf"
-      }
-    };
-    const resource = ungatedPdfs[resourceId];
-    if (!resource) return res.status(404).json({ error: "Resource not found" });
-    const fs = await import("fs");
-    const path = await import("path");
-    const pdfPath = path.resolve(process.cwd(), resource.file);
-    if (!fs.existsSync(pdfPath)) return res.status(404).json({ error: "File not found" });
-    res.setHeader("Content-Type", "application/pdf");
-    res.setHeader("Content-Disposition", `attachment; filename="${resource.filename}"`);
-    fs.createReadStream(pdfPath).pipe(res);
-  });
-
-  // Admin dashboard endpoint - fetch all leads with assessment data (protected)
-  app.get("/api/admin/leads", requireAuth, async (req, res) => {
-    try {
-      const leadsWithAssessments = await storage.getLeadsWithAssessments();
-      return res.json(leadsWithAssessments);
-    } catch (error) {
-      console.error("Failed to fetch leads:", error);
-      return res.status(500).json({ 
-        error: "Failed to fetch leads data" 
-      });
-    }
-  });
-
-  // Product Assessment admin dashboard endpoint (protected)
-  app.get("/api/admin/product-leads", requireAuth, async (req, res) => {
-    try {
-      const productLeadsWithAssessments = await storage.getProductLeadsWithAssessments();
-      return res.json(productLeadsWithAssessments);
-    } catch (error) {
-      console.error("Failed to fetch product leads:", error);
-      return res.status(500).json({ 
-        error: "Failed to fetch product leads data" 
-      });
-    }
-  });
-
-  // Gated resource download endpoint
-  app.post("/api/download-resource", publicFormLimiter, async (req, res) => {
-    try {
-      const result = downloadResourceSchema.safeParse(req.body);
-      
-      if (!result.success) {
-        return res.status(400).json({ 
-          error: result.error.errors[0]?.message || "Invalid request" 
-        });
-      }
-
-      const { email, name, company, resourceId } = result.data;
-
-      // Validate resource exists
-      const resource = DOWNLOADABLE_RESOURCES[resourceId];
-      if (!resource) {
-        return res.status(400).json({ error: "Invalid resource" });
-      }
-
-      // Save to database (using waitlist table with resource-specific source)
-      const waitlistEntry = await storage.createWaitlistEmail({ 
-        email, 
-        name, 
-        role: company, 
-        source: `download-${resourceId}` 
-      });
-      console.log(`Resource download request saved: ${email} for ${resourceId} (company: ${company})`);
-
-      // Add to Google Sheets (non-blocking)
-      appendToWaitlistSheet(email, `download-${resourceId}`, name, company).catch(err => {
-        console.error("Google Sheets append failed:", err);
-      });
-
-      // Send email with resource via SendGrid
-      try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
-        // Read the PDF file and convert to base64
-        const fs = await import("fs");
-        const path = await import("path");
-        
-        // Determine the PDF path based on resourceId
-        const pdfPaths: Record<string, string> = {
-          "ai-anxiety-guide": "attached_assets/BuildMoat_Employee_AI_Anxiety_Guide_1769795418536.pdf",
-          "ai-transformation-gap": "attached_assets/BuildMoat_AI_Transformation_Gap_2026_(1)_1769795602735.pdf",
-          "persona-head-of-ai": "attached_assets/BuildMoat_Persona_Head_of_AI.pdf",
-          "persona-change-director": "attached_assets/BuildMoat_Persona_Change_Director.pdf",
-          "persona-vp-operations": "attached_assets/BuildMoat_Persona_VP_Operations.pdf",
-          "persona-head-of-innovation": "attached_assets/BuildMoat_Persona_Head_of_Innovation.pdf",
-          "persona-risk-compliance": "attached_assets/BuildMoat_Persona_Risk_Compliance_Lead.pdf",
-          "agent-governance-checklist": "attached_assets/agent-governance-checklist.pdf",
-          "ai-governance-checklist-uk-fs": "attached_assets/BuildMoat_AI_Governance_Checklist_UK_FS.pdf",
-        };
-        
-        const pdfPath = path.resolve(process.cwd(), pdfPaths[resourceId]);
-        
-        // Check if PDF file exists
-        if (!fs.existsSync(pdfPath)) {
-          console.error(`PDF file not found: ${pdfPath}`);
-          return res.status(500).json({ 
-            error: "Resource file not available. Please contact support." 
-          });
-        }
-        
-        const pdfBuffer = fs.readFileSync(pdfPath);
-        const pdfBase64 = pdfBuffer.toString("base64");
-
-        // Email to user with PDF attachment
-        const userEmail = {
-          to: email,
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
-          subject: `Your Resource: ${resource.title}`,
-          text: `Hi ${name},\n\nThank you for your interest in "${resource.title}: ${resource.subtitle}".\n\nYour PDF is attached to this email.\n\nIf you have questions about AI adoption or want to learn more about how BuildMoat helps enterprise teams close the AI adoption gap, visit buildmoat.co.uk or reply to this email.\n\nBest,\nEmeka\nBuildMoat`,
-          html: `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-  <div style="border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px;">
-    <h1 style="font-size: 24px; font-weight: bold; margin: 0;">BuildMoat</h1>
-  </div>
-  
-  <p style="font-size: 16px;">Hi ${escapeHtml(name)},</p>
-  
-  <p style="font-size: 16px;">Thank you for your interest in <strong>"${escapeHtml(resource.title)}: ${escapeHtml(resource.subtitle)}"</strong>.</p>
-  
-  <p style="font-size: 16px;">Your PDF is attached to this email.</p>
-  
-  <div style="background-color: #f5f5f5; padding: 20px; margin: 30px 0;">
-    <p style="margin: 0; font-size: 14px;"><strong>Want to close the AI adoption gap at ${escapeHtml(company)}?</strong></p>
-    <p style="margin: 10px 0 0 0; font-size: 14px;">Book a free 30-minute assessment to diagnose your AI adoption challenges and get personalized recommendations.</p>
-    <a href="https://calendly.com/emekaogb/30min" style="display: inline-block; background-color: #000; color: #fff; padding: 12px 24px; text-decoration: none; margin-top: 15px; font-weight: 500;">Book Your Assessment</a>
-  </div>
-  
-  <p style="font-size: 16px;">Best,<br>Emeka<br>BuildMoat</p>
-  
-  <div style="border-top: 1px solid #e5e5e5; padding-top: 20px; margin-top: 30px;">
-    <p style="font-size: 12px; color: #666;">BuildMoat | Human infrastructure for AI adoption<br>
-    <a href="https://buildmoat.co.uk" style="color: #666;">buildmoat.co.uk</a> | <a href="mailto:hello@buildmoat.co.uk" style="color: #666;">hello@buildmoat.co.uk</a></p>
-  </div>
-</body>
-</html>`,
-          attachments: [
-            {
-              content: pdfBase64,
-              filename: resource.filename,
-              type: "application/pdf",
-              disposition: "attachment"
-            }
-          ]
-        };
-
-        // Admin notification email
-        const adminEmail = {
-          to: "hello@buildmoat.co.uk",
-          from: fromEmail,
-          subject: `[Resource Download] ${name} - ${resource.title}`,
-          text: `New resource download request:\n\nResource: ${resource.title}\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nTimestamp: ${new Date().toISOString()}`,
-          html: `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-</head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; padding: 20px;">
-  <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">New Resource Download</h2>
-  <p><strong>Resource:</strong> ${escapeHtml(resource.title)}</p>
-  <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-  <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
-  <p><strong>Company:</strong> ${escapeHtml(company)}</p>
-  <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
-</body>
-</html>`
-        };
-
-        await sgMail.send([userEmail, adminEmail]);
-        console.log(`Resource email sent: ${resource.title} to ${email}, notification to admin`);
-
-      } catch (emailError) {
-        console.error("Failed to send resource email:", emailError);
-        return res.status(500).json({ 
-          error: "Failed to send the resource. Please try again or contact support." 
-        });
-      }
-
-      return res.json({ 
-        success: true, 
-        message: "Resource sent to your email!" 
-      });
-
-    } catch (error) {
-      console.error("Download resource error:", error);
-      return res.status(500).json({ 
-        error: "Failed to process request. Please try again." 
-      });
-    }
-  });
-
-  // AI Consumption Gap Calculator report endpoint
-  app.post("/api/calculator-report", async (req, res) => {
-    try {
-      const validationResult = calculatorReportSchema.safeParse(req.body);
-      
-      if (!validationResult.success) {
-        return res.status(400).json({ 
-          error: validationResult.error.errors[0]?.message || "Invalid request" 
-        });
-      }
-
-      const { email, formData, results } = validationResult.data;
-
-      // Save to database using waitlist table with calculator-specific source
-      await storage.createWaitlistEmail({
-        email,
-        name: formData.companyName,
-        role: `${formData.industry} | ${formData.employeeCount} employees`,
-        source: "calculator-report"
-      });
-      console.log(`Calculator report request saved: ${email} for ${formData.companyName}`);
-
-      // Add to Google Sheets
-      try {
-        await appendToWaitlistSheet(email, formData.companyName, `${formData.industry} | ${formData.employeeCount} employees`);
-        console.log(`Added ${email} to Google Sheet (calculator)`);
-      } catch (sheetError) {
-        console.error("Failed to add to Google Sheet:", sheetError);
-      }
-
-      // Send email with calculator report via SendGrid
-      try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
-        const formatCurrency = (amount: number) => {
-          return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-            maximumFractionDigits: 0
-          }).format(amount);
-        };
-
-        // Email to user with report
-        const userEmail = {
-          to: email,
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
-          subject: `Your AI Consumption Gap Analysis - ${formData.companyName}`,
-          text: `Hi,\n\nThank you for using the AI Consumption Gap Calculator.\n\nYour Results for ${formData.companyName}:\n- Shelfware Cost: ${formatCurrency(results.shelfwareCost)}\n- Adoption Rate: ${results.adoptionRate}%\n- Tool Fragmentation: ${results.fragmentation}\n- Cost per Active User: ${formatCurrency(results.costPerActiveUser)}\n\nRecommendation: ${results.tierTitle}\n\n${results.tierDescription}\n\nNext Steps:\n${results.tierActions.map((a: string) => `- ${a}`).join('\n')}\n\nBook a free 30-minute assessment to discuss your results: https://calendly.com/emekaogb/30min\n\nBest,\nEmeka\nBuildMoat`,
-          html: `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-  <div style="border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px;">
-    <h1 style="font-size: 24px; font-weight: bold; margin: 0;">BuildMoat</h1>
-  </div>
-  
-  <h2 style="font-size: 28px; margin-bottom: 10px;">AI Consumption Gap Analysis</h2>
-  <p style="font-size: 16px; color: #666; margin-bottom: 30px;">${escapeHtml(formData.companyName)}</p>
-  
-  <div style="background-color: #f5f5f5; padding: 24px; margin-bottom: 30px;">
-    <h3 style="font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 20px;">Your Results</h3>
-    
-    <div style="display: grid; gap: 16px;">
-      <div style="background: white; padding: 16px; border-left: 4px solid #dc2626;">
-        <p style="font-size: 12px; color: #666; margin: 0 0 4px 0; text-transform: uppercase;">Shelfware Cost</p>
-        <p style="font-size: 28px; font-weight: bold; color: #dc2626; margin: 0;">${formatCurrency(results.shelfwareCost)}</p>
-      </div>
-      
-      <div style="background: white; padding: 16px; border-left: 4px solid #ea580c;">
-        <p style="font-size: 12px; color: #666; margin: 0 0 4px 0; text-transform: uppercase;">Adoption Rate</p>
-        <p style="font-size: 28px; font-weight: bold; color: #ea580c; margin: 0;">${results.adoptionRate}%</p>
-      </div>
-      
-      <div style="background: white; padding: 16px; border-left: 4px solid #000;">
-        <p style="font-size: 12px; color: #666; margin: 0 0 4px 0; text-transform: uppercase;">Tool Fragmentation</p>
-        <p style="font-size: 28px; font-weight: bold; margin: 0;">${escapeHtml(results.fragmentation)}</p>
-      </div>
-      
-      <div style="background: white; padding: 16px; border-left: 4px solid #000;">
-        <p style="font-size: 12px; color: #666; margin: 0 0 4px 0; text-transform: uppercase;">Cost per Active User</p>
-        <p style="font-size: 28px; font-weight: bold; margin: 0;">${formatCurrency(results.costPerActiveUser)}</p>
-      </div>
-    </div>
-  </div>
-  
-  <div style="border: 2px solid #000; padding: 24px; margin-bottom: 30px;">
-    <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #666; margin-bottom: 8px;">${escapeHtml(results.tierLabel)}</p>
-    <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 16px;">${escapeHtml(results.tierTitle)}</h3>
-    <p style="color: #666; margin-bottom: 20px;">${escapeHtml(results.tierDescription)}</p>
-    
-    <p style="font-weight: 600; margin-bottom: 12px;">Recommended Actions:</p>
-    <ul style="margin: 0; padding-left: 20px;">
-      ${results.tierActions.map((action: string) => `<li style="margin-bottom: 8px;">${escapeHtml(action)}</li>`).join('')}
-    </ul>
-  </div>
-  
-  <div style="background-color: #000; color: #fff; padding: 24px; text-align: center; margin-bottom: 30px;">
-    <h3 style="margin: 0 0 12px 0;">Ready to close your adoption gap?</h3>
-    <p style="margin: 0 0 20px 0; color: #ccc;">Book a free 30-minute assessment to discuss your results.</p>
-    <a href="https://calendly.com/emekaogb/30min" style="display: inline-block; background-color: #fff; color: #000; padding: 12px 24px; text-decoration: none; font-weight: 600;">Book Your Assessment</a>
-  </div>
-  
-  <p style="font-size: 16px;">Best,<br>Emeka<br>BuildMoat</p>
-  
-  <div style="border-top: 1px solid #e5e5e5; padding-top: 20px; margin-top: 30px;">
-    <p style="font-size: 12px; color: #666;">BuildMoat | Human infrastructure for AI adoption<br>
-    <a href="https://buildmoat.co.uk" style="color: #666;">buildmoat.co.uk</a> | <a href="mailto:hello@buildmoat.co.uk" style="color: #666;">hello@buildmoat.co.uk</a></p>
-  </div>
-</body>
-</html>
-          `
-        };
-
-        // Admin notification email
-        const adminEmail = {
-          to: "hello@buildmoat.co.uk",
-          from: { email: fromEmail, name: "BuildMoat System" },
-          subject: `Calculator Report Request: ${formData.companyName}`,
-          text: `New calculator report request:\n\nCompany: ${formData.companyName}\nEmail: ${email}\nIndustry: ${formData.industry}\nAI Spend: ${formatCurrency(formData.aiSpend)}\nEmployees: ${formData.employeeCount}\nUsage Rate: ${formData.usageRate}%\nTools: ${formData.toolCount}\n\nResults:\n- Shelfware Cost: ${formatCurrency(results.shelfwareCost)}\n- Adoption Rate: ${results.adoptionRate}%\n- Fragmentation: ${results.fragmentation}\n- Cost per User: ${formatCurrency(results.costPerActiveUser)}\n- Tier: ${results.tierLabel}`,
-          html: `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; padding: 20px;">
-  <h2 style="margin-bottom: 20px;">New Calculator Report Request</h2>
-  
-  <table style="border-collapse: collapse; width: 100%; max-width: 500px;">
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Company</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(formData.companyName)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Email</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(email)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Industry</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(formData.industry)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>AI Spend</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formatCurrency(formData.aiSpend)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Employees</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formData.employeeCount}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Usage Rate</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formData.usageRate}%</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Tools</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formData.toolCount}</td></tr>
-  </table>
-  
-  <h3 style="margin-top: 30px;">Results</h3>
-  <table style="border-collapse: collapse; width: 100%; max-width: 500px;">
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Shelfware Cost</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee; color: #dc2626;">${formatCurrency(results.shelfwareCost)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Adoption Rate</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${results.adoptionRate}%</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Fragmentation</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(results.fragmentation)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Cost per User</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${formatCurrency(results.costPerActiveUser)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Tier</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(results.tierLabel)}</td></tr>
-  </table>
-</body>
-</html>
-          `
-        };
-
-        await sgMail.send([userEmail, adminEmail]);
-        console.log(`Calculator report sent to ${email}, notification to admin`);
-
-      } catch (emailError) {
-        console.error("Failed to send calculator report email:", emailError);
-        return res.status(500).json({ 
-          error: "Failed to send report. Please try again or contact support." 
-        });
-      }
-
-      return res.json({ 
-        success: true, 
-        message: "Report sent to your email!" 
-      });
-
-    } catch (error) {
-      console.error("Calculator report error:", error);
-      return res.status(500).json({ 
-        error: "Failed to process request. Please try again." 
-      });
-    }
-  });
-
-  // AI Skills Mapper endpoint
-  app.post("/api/skills-mapper", async (req, res) => {
-    try {
-      const skillsMapperSchema = z.object({
-        fullName: z.string().min(1, "Full name is required"),
-        email: z.string().email("Invalid email"),
-        jobTitle: z.string().min(1, "Job title is required"),
-        company: z.string().min(1, "Company is required"),
-        roleType: z.string().min(1, "Role type is required"),
-        teamSize: z.string().min(1, "Team size is required"),
-        aiUsage: z.string().min(1, "AI usage level is required"),
-        tasksAndTools: z.string().min(1, "Tasks and tools are required"),
-        aiChallenge: z.string().min(1, "AI challenge is required"),
-        urgency: z.string().min(1, "Urgency is required"),
-      });
-
-      const validation = skillsMapperSchema.safeParse(req.body);
-      if (!validation.success) {
-        return res.status(400).json({ error: validation.error.errors[0]?.message || "Invalid request" });
-      }
-
-      const data = validation.data;
-
-      const lead = await storage.createSkillsMapperLead({
-        ...data,
-        reportHtml: null,
-        emailStatus: "pending",
-      });
-      const leadId = lead?.id;
-      console.log(`Skills mapper lead saved: ${data.email} (id: ${leadId})`);
-
-      appendToWaitlistSheet(data.email, "ai-skills-mapper", data.fullName, `${data.jobTitle} @ ${data.company}`).catch(err => {
-        console.error("Google Sheets append failed:", err);
-      });
-
-      try {
-        const apiKey = process.env.BEEHIIV_API_KEY;
-        const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
-        if (apiKey && publicationId) {
-          const beehiivRes = await fetch(`https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${apiKey}`,
-            },
-            body: JSON.stringify({
-              email: data.email,
-              reactivate_existing: true,
-              send_welcome_email: false,
-              custom_fields: [
-                { name: "job_title", value: data.jobTitle },
-                { name: "role_type", value: data.roleType },
-                { name: "team_size", value: data.teamSize },
-                { name: "ai_usage", value: data.aiUsage },
-                { name: "ai_challenge", value: data.aiChallenge },
-                { name: "urgency", value: data.urgency },
-              ],
-            }),
-          });
-          const beehiivData = await beehiivRes.json();
-          if (beehiivRes.ok) {
-            console.log(`Beehiiv subscription added for ${data.email}:`, JSON.stringify(beehiivData));
-          } else {
-            console.error(`Beehiiv API error (${beehiivRes.status}) for ${data.email}:`, JSON.stringify(beehiivData));
-          }
-        } else {
-          console.warn("Beehiiv API key or publication ID not configured");
-        }
-      } catch (beehiivError) {
-        console.error("Beehiiv subscription failed:", beehiivError);
-      }
-
-      let reportHtml = "";
-      try {
-        const openai = new OpenAI({
-          apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-          baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-        });
-
-        const prompt = `You are a specialist AI adoption advisor at BuildMoat, focused exclusively on UK financial services GRC (Governance, Risk and Compliance) professionals. Your expertise covers FCA regulatory frameworks, SMCR accountability, AML/financial crime compliance, operational resilience, and the practical application of AI within regulated financial institutions.
-
-Generate a personalized AI Skills Development Report for the following GRC professional:
-
-Name: ${data.fullName}
-Job Title: ${data.jobTitle}
-Company: ${data.company}
-Role Type: ${data.roleType}
-Team Size: ${data.teamSize}
-Current AI Usage: ${data.aiUsage}
-Key Tasks & Tools: ${data.tasksAndTools}
-Biggest AI Challenge: ${data.aiChallenge}
-Urgency: ${data.urgency}
-
-IMPORTANT CONTEXT — write every section through a GRC lens:
-- Reference real FCA regulatory obligations where relevant (SMCR, Consumer Duty, PS7/24, operational resilience, AML/CTF, SYSC rules)
-- For SMF16/CCO or SMF17/MLRO roles, call out personal accountability obligations explicitly
-- AI opportunities must be grounded in actual GRC workflows: regulatory change tracking, policy drafting, SAR narrative quality, KYC/CDD automation, horizon scanning, board reporting, evidence pack creation, thematic review preparation
-- Skills gaps must reflect what a GRC professional in UK financial services actually needs — not generic AI literacy
-- Flag where AI introduces new regulatory risk (model risk, explainability obligations, FCA scrutiny of automated decisions) alongside the opportunity
-- Recommended tools and resources must be appropriate for a regulated environment (not just general productivity AI)
-- 30-day plan must be practical within a compliance function — account for governance approval cycles, senior stakeholder sign-off, and regulatory sensitivity
-
-Create a comprehensive, actionable HTML report with these sections. Use clean HTML with inline styles. Do NOT include <html>, <head>, or <body> tags — just the content divs.
-
-1. AI Readiness Score (0-100 based on their inputs, with a visual progress bar styled in black; include a one-line interpretation of the score)
-2. GRC Context Assessment (2-3 paragraphs analyzing their AI maturity specifically within a compliance function — reference their role type, team size, and the regulatory environment they operate in)
-3. Role-Specific AI Opportunities (5 specific AI use cases directly mapped to their job title, tasks, and tools — each with: the use case name, how it applies to their workflow, expected compliance impact, and any regulatory considerations to manage)
-4. Skills Gap Analysis (4-5 skills they need to develop as a GRC professional adopting AI — label each Critical/High/Medium and explain why it matters in a regulated context)
-5. 30-Day Quick Start Plan (week-by-week, written for a compliance function: practical actions that respect governance processes, include stakeholder engagement steps, and produce defensible evidence of responsible AI adoption)
-6. Recommended Tools and Resources (4-5 specific resources — include at least one relevant to UK regulatory guidance on AI, and recommend the most relevant BuildMoat products by name with direct links. Available BuildMoat resources at https://buildmoat.co.uk/resources:
-   - AI Literacy Toolkit (https://buildmoat.co.uk/resources/products/ai-literacy-toolkit) — foundational AI knowledge for GRC professionals
-   - AI-Proof Your GRC Career Playbook (https://buildmoat.co.uk/resources/products/grc-career-playbook) — 12-month plan to close AI gaps and advance career
-   - AI-Proof Your GRC Career Course (https://buildmoat.co.uk/resources/products/grc-career-course) — structured course to formalise AI expertise and build market authority
-   - SMF16/SMF17 Regulatory Change Playbook (https://buildmoat.co.uk/resources/products/smf16-smf17-playbook) — for compliance leaders managing regulatory change
-   - Reasonable Steps Evidence Pack (https://buildmoat.co.uk/resources/products/reasonable-steps-evidence-pack) — templates for SMF accountability evidence
-   - SAR & AML Case File Quality Pack (https://buildmoat.co.uk/resources/products/sar-aml-quality-pack) — for MLROs and financial crime teams
-   - SMF16, SMF17 & MLRO Pain Point Library (https://buildmoat.co.uk/resources/products/smf-mlro-pain-point-library) — structural challenges and fixes for senior compliance leaders
-   Recommend the 2-3 most relevant to their specific role and challenge.)
-7. Your Next Steps — Personal Development Action Plan (a structured plan covering all four tracks below. Be specific and actionable for a GRC professional:
-   a) AI Training: Which AI tools and concepts to learn first, in what order, linked to their role. Reference the most relevant BuildMoat training (AI Literacy Toolkit or GRC Career Course/Playbook) as the starting point. Include 1-2 external AI learning resources appropriate for regulated professionals.
-   b) Playbooking Your Workflows: Identify 2-3 of their current compliance workflows (from their tasks description) that should be documented as AI-assisted playbooks — explain what to capture, why it builds defensible evidence, and how to structure it for FCA scrutiny.
-   c) Updating Your CV and Professional Profile: Specific guidance on how to reflect AI skills on a compliance CV and LinkedIn — what terminology to use (e.g. "AI-assisted regulatory change monitoring", "prompt engineering for compliance use cases"), which skills to add, and how to position this for the market without overstating capability.
-   d) Professional and Regulatory Development: Suggest 1-2 relevant professional qualifications or CPD activities (e.g. ICA, CISI, relevant FCA guidance reviews) alongside the AI training, so the development plan is balanced across technical AI skills and regulatory depth.)
-8. Managing AI Risk in a Regulated Environment (short section on the key risks of AI adoption specific to their role — model risk, explainability, data governance — and how to manage them within FCA expectations)
-
-Style the HTML with:
-- Black and white color scheme
-- Clean, professional typography suitable for a compliance professional
-- Use <h2> for section headers with border-bottom: 2px solid #000 and padding-bottom: 8px
-- Use tables with clean borders for structured data (skills gap, opportunities)
-- Add padding and spacing for readability
-- Make it look like a premium regulatory consulting deliverable`;
-
-        const completion = await openai.chat.completions.create({
-          model: "gpt-4o-mini",
-          messages: [
-            { role: "system", content: "You are a specialist AI adoption advisor for UK financial services GRC professionals. You have deep knowledge of FCA regulations, SMCR, MLRO obligations, AML/financial crime, and how AI applies within compliance functions. Generate professional, precise, regulation-aware HTML reports tailored to compliance leaders. Output ONLY HTML content, no markdown code fences." },
-            { role: "user", content: prompt }
-          ],
-          max_tokens: 5500,
-          temperature: 0.7,
-        });
-
-        let rawHtml = completion.choices[0]?.message?.content || "";
-        rawHtml = rawHtml.replace(/```html\n?/g, "").replace(/```\n?/g, "").trim();
-        reportHtml = sanitizeHtml(rawHtml, {
-          allowedTags: sanitizeHtml.defaults.allowedTags.concat(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'img', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'div', 'span', 'br', 'hr', 'strong', 'em', 'ul', 'ol', 'li', 'p', 'a', 'b', 'i']),
-          allowedAttributes: {
-            ...sanitizeHtml.defaults.allowedAttributes,
-            '*': ['style', 'class'],
-            'a': ['href', 'target', 'rel', 'style'],
-            'img': ['src', 'alt', 'style'],
-            'td': ['colspan', 'rowspan', 'style'],
-            'th': ['colspan', 'rowspan', 'style'],
-          },
-          allowedSchemes: ['http', 'https', 'mailto'],
-        });
-        console.log(`OpenAI report generated and sanitized for ${data.email}`);
-      } catch (aiError) {
-        console.error("OpenAI report generation failed:", aiError);
-        reportHtml = `
-<div style="padding: 30px;">
-  <h2 style="border-bottom: 2px solid #000; padding-bottom: 10px;">AI Skills Assessment Summary</h2>
-  <p>Thank you for completing the AI Skills Mapper, ${escapeHtml(data.fullName)}.</p>
-  <p>Based on your profile as <strong>${escapeHtml(data.jobTitle)}</strong> at <strong>${escapeHtml(data.company)}</strong>, with ${escapeHtml(data.aiUsage)} AI usage across a team of ${escapeHtml(data.teamSize)}, we've identified key opportunities for your AI adoption journey.</p>
-  <h3>Your Next Steps</h3>
-  <ul>
-    <li>Book a discovery call to discuss your personalized strategy</li>
-    <li>Explore the MOAT Framework at buildmoat.co.uk</li>
-    <li>Subscribe to The MOAT Newsletter for weekly AI adoption insights</li>
-  </ul>
-  <p><a href="https://calendly.com/emekaogb/ai-skills-mapper" style="display: inline-block; background: #000; color: #fff; padding: 12px 24px; text-decoration: none; font-weight: 600;">Book Your Discovery Call</a></p>
-</div>`;
-      }
-
-      if (leadId) {
-        try {
-          await storage.updateSkillsMapperLeadReport(leadId, reportHtml, "generated");
-        } catch (updateErr) {
-          console.error("Failed to update lead report:", updateErr);
-        }
-      }
-
-      let emailSent = false;
-      try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
-        const emailHtml = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 700px; margin: 0 auto; padding: 20px;">
-  <div style="border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px;">
-    <h1 style="font-size: 24px; font-weight: bold; margin: 0;">BuildMoat</h1>
-  </div>
-  
-  <p style="font-size: 16px;">Hi ${escapeHtml(data.fullName)},</p>
-  
-  <p style="font-size: 16px;">Thank you for using the AI Skills Mapper. Here is your personalized AI Skills Development Report.</p>
-  
-  <div style="border: 1px solid #e5e5e5; padding: 30px; margin: 30px 0;">
-    ${reportHtml}
-  </div>
-  
-  <div style="background-color: #000; color: #fff; padding: 24px; text-align: center; margin: 30px 0;">
-    <h3 style="margin: 0 0 12px 0;">Want to accelerate your AI adoption?</h3>
-    <p style="margin: 0 0 20px 0; color: #ccc;">Book a free discovery call to discuss your personalized report.</p>
-    <a href="https://calendly.com/emekaogb/ai-skills-mapper" style="display: inline-block; background-color: #fff; color: #000; padding: 12px 24px; text-decoration: none; font-weight: 600;">Book Your Discovery Call</a>
-  </div>
-  
-  <p style="font-size: 16px;">Best,<br>Emeka<br>BuildMoat</p>
-  
-  <div style="border-top: 1px solid #e5e5e5; padding-top: 20px; margin-top: 30px;">
-    <p style="font-size: 12px; color: #666;">BuildMoat | Human infrastructure for AI adoption<br>
-    <a href="https://buildmoat.co.uk" style="color: #666;">buildmoat.co.uk</a> | <a href="mailto:hello@buildmoat.co.uk" style="color: #666;">hello@buildmoat.co.uk</a></p>
-  </div>
-</body>
-</html>`;
-
-        const adminHtml = `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  <h2 style="border-bottom: 2px solid #000; padding-bottom: 10px;">New AI Skills Mapper Lead</h2>
-  <table style="border-collapse: collapse; width: 100%;">
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Name</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.fullName)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Email</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.email)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Job Title</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.jobTitle)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Company</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.company)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Role Type</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.roleType)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Team Size</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.teamSize)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>AI Usage</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.aiUsage)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Tasks & Tools</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.tasksAndTools)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Challenge</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.aiChallenge)}</td></tr>
-    <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Urgency</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(data.urgency)}</td></tr>
-  </table>
-</div>`;
-
-        await sgMail.send([
-          {
-            to: data.email,
-            from: { email: fromEmail, name: "Emeka @ BuildMoat" },
-            subject: `Your AI Skills Report - ${data.fullName}`,
-            text: `Hi ${data.fullName},\n\nThank you for using the AI Skills Mapper. Your personalized report is attached.\n\nBook a discovery call: https://calendly.com/emekaogb/ai-skills-mapper\n\nBest,\nEmeka\nBuildMoat`,
-            html: emailHtml,
-          },
-          {
-            to: "hello@buildmoat.co.uk",
-            from: { email: fromEmail, name: "BuildMoat System" },
-            subject: `[AI Skills Mapper] New lead: ${data.fullName} - ${data.company}`,
-            text: `New AI Skills Mapper lead:\nName: ${data.fullName}\nEmail: ${data.email}\nTitle: ${data.jobTitle}\nCompany: ${data.company}\nRole: ${data.roleType}\nTeam: ${data.teamSize}\nAI Usage: ${data.aiUsage}\nChallenge: ${data.aiChallenge}\nUrgency: ${data.urgency}`,
-            html: adminHtml,
-          }
-        ]);
-        emailSent = true;
-        console.log(`Skills mapper emails sent to ${data.email} and admin`);
-        if (leadId) {
-          try {
-            await storage.updateSkillsMapperLeadReport(leadId, reportHtml, "sent");
-          } catch (updateErr) {
-            console.error("Failed to update email status:", updateErr);
-          }
-        }
-      } catch (emailError) {
-        console.error("Failed to send skills mapper email:", emailError);
-        if (leadId) {
-          try {
-            await storage.updateSkillsMapperLeadReport(leadId, reportHtml, "email_failed");
-          } catch (updateErr) {
-            console.error("Failed to update email status:", updateErr);
-          }
-        }
-      }
-
-      return res.json({
-        success: true,
-        reportHtml,
-        emailSent,
-        message: emailSent 
-          ? "Your AI Skills Report has been generated and sent to your email!" 
-          : "Your AI Skills Report has been generated! (Email delivery may be delayed)",
-      });
-
-    } catch (error) {
-      console.error("Skills mapper error:", error);
-      return res.status(500).json({ error: "Failed to generate report. Please try again." });
-    }
-  });
-
-  // Workshop waitlist signup endpoint
-  app.post("/api/waitlist", publicFormLimiter, async (req, res) => {
-    try {
-      const result = waitlistSchema.safeParse(req.body);
-      
-      if (!result.success) {
-        return res.status(400).json({ 
-          error: result.error.errors[0]?.message || "Invalid email" 
-        });
-      }
-
-      const { email, name, role, source } = result.data;
-
-      // Save to database
-      const waitlistEntry = await storage.createWaitlistEmail({ email, name, role, source });
-      console.log(`Waitlist signup saved to database: ${email} (source: ${source}, name: ${name || 'N/A'}, role: ${role || 'N/A'})`);
-
-      // Add to Google Sheets (non-blocking) - include name and company/role
-      appendToWaitlistSheet(email, source, name, role).catch(err => {
-        console.error("Google Sheets append failed:", err);
-      });
-
-      // Subscribe to Beehiiv newsletter (non-blocking)
-      subscribeToNewsletter(email, source).catch(err => {
-        console.error("Beehiiv subscription failed:", err);
-      });
-
-      // Send confirmation email via SendGrid
-      try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-        
-        const isPilot = source.includes("30-day-pilot");
-        const isSprint = source.includes("ai-adoption-sprint");
-        const isCourse = source.includes("grc-career-course");
-        
-        // Pilot-specific email content
-        const pilotConfirmationEmail = {
-          to: email,
-          cc: "hello@buildmoat.co.uk",
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
-          subject: "You're on the 30-Day Pilot Waitlist",
-          text: `Hi,
-
-Thanks for your interest in the 30-Day AI Adoption Pilot.
-
-We're running a small number of pilots in January to help organisations make AI adoption visible, social, and measurable - without new tools or employee monitoring.
-
-I'll be in touch shortly with more details.
-
-In the meantime:
-- Subscribe to the MOAT Newsletter at buildmoat.beehiiv.com
-- Visit buildmoat.co.uk to learn more about our approach
-
-Speak soon.
-
-Emeka
-Founder, Build Moat`,
-          html: `
-<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-  <h1 style="color: #000; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 25px;">
-    You're on the Pilot Waitlist
-  </h1>
-  
-  <p style="font-size: 16px; line-height: 1.6;">Hi,</p>
-  
-  <p style="font-size: 16px; line-height: 1.6;">
-    Thanks for your interest in the <strong>30-Day AI Adoption Pilot</strong>.
-  </p>
-  
-  <p style="font-size: 16px; line-height: 1.6;">
-    We're running a small number of pilots in January to help organisations make AI adoption <strong>visible</strong>, <strong>social</strong>, and <strong>measurable</strong> - without new tools or employee monitoring.
-  </p>
-  
-  <p style="font-size: 16px; line-height: 1.6;">
-    I'll be in touch shortly with more details.
-  </p>
-  
-  <h3 style="color: #000; margin-top: 30px;">In the meantime:</h3>
-  <ul style="font-size: 15px; line-height: 1.8;">
-    <li>Subscribe to <a href="https://buildmoat.beehiiv.com" style="color: #000; font-weight: bold;">the MOAT Newsletter</a></li>
-    <li>Visit <a href="https://buildmoat.co.uk" style="color: #000; font-weight: bold;">buildmoat.co.uk</a> to learn more about our approach</li>
-  </ul>
-  
-  <p style="font-size: 16px; line-height: 1.6; margin-top: 30px;">
-    Speak soon.
-  </p>
-
-  <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
-  
-  <p style="color: #666; font-size: 14px;">
-    <strong>Emeka</strong><br>
-    Founder, Build Moat<br>
-    <a href="https://buildmoat.co.uk" style="color: #000;">buildmoat.co.uk</a>
-  </p>
-</div>
-          `.trim()
-        };
-
-        // Workshop-specific email content - AI Adoption Workshop
-        const greeting = name ? `Hi ${escapeHtml(name)},` : "Hi,";
-        const workshopConfirmationEmail = {
-          to: email,
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
-          subject: "You're on the BuildMoat Workshop Waitlist",
-          text: `${name ? `Hi ${name},` : "Hi,"}
-
-Thanks for joining the BuildMoat Workshop waitlist.
-
-Most organisations see only 15% AI adoption. The BuildMoat Workshop will show you why-and how to fix it using the MOAT Framework.
-
-You'll be among the first to access the January 2026 cohort. Limited to 15 participants to ensure depth and peer connection.
-
-In the meantime:
-- Subscribe to the MOAT Newsletter at buildmoat.beehiiv.com
-- Visit buildmoat.co.uk to learn more about our framework
-
-See you soon.
-
-Emeka
-Founder, Build Moat`,
           html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #0A1628; color: #E2E8F0;">
   <div style="border-bottom: 2px solid #C9A227; padding-bottom: 15px; margin-bottom: 25px;">
@@ -2686,10 +431,24 @@ Founder, BuildMoat`,
         mode: "payment",
         line_items: [{ price: resource.stripePriceId, quantity: 1 }],
         metadata: { resourceId },
-        customer_email: undefined,
-        billing_address_collection: "auto",
-        success_url: `${baseUrl}/resources/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${baseUrl}/resources`,
+         billing_address_collection: "auto",
+        ...(resourceId === "ai-accountability-starter-kit" ? {
+          customer_creation: "always" as const,
+          custom_fields: [
+            {
+              key: "organisation",
+              label: { type: "custom" as const, custom: "Organisation" },
+              type: "text" as const,
+              optional: false,
+            },
+          ],
+        } : {}),
+        success_url: resourceId === "ai-accountability-starter-kit"
+          ? `${baseUrl}/resources/ai-accountability-starter-kit/thank-you?session_id={CHECKOUT_SESSION_ID}`
+          : `${baseUrl}/resources/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: resourceId === "ai-accountability-starter-kit"
+          ? `${baseUrl}/resources/ai-accountability-starter-kit?checkout=cancelled`
+          : `${baseUrl}/resources`,
       });
 
       return res.json({ url: session.url });
@@ -2702,21 +461,100 @@ Founder, BuildMoat`,
     }
   });
 
-  // In-memory set of processed Stripe event IDs to prevent duplicate delivery on replay.
-  // Resets on server restart (acceptable for a low-volume paid-resource flow).
-  const processedStripeEventIds = new Set<string>();
+  async function verifyPaidPurchase(sessionId: string) {
+    const stripe = getStripeClient();
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    const resourceId = session.metadata?.resourceId;
+    const resource = resourceId ? PAID_RESOURCES[resourceId] : undefined;
+
+    if (!resource || session.payment_status !== "paid") {
+      return null;
+    }
+
+    return { session, resourceId: resourceId!, resource };
+  }
+
+  app.get("/api/stripe/purchase-access", async (req, res) => {
+    const sessionId = typeof req.query.session_id === "string" ? req.query.session_id : "";
+    const token = typeof req.query.token === "string" ? req.query.token : "";
+    const tokenPayload = token ? verifyPaidAccessToken(token) : null;
+    const purchaseSessionId = tokenPayload?.sessionId || sessionId;
+    if (!purchaseSessionId) return res.status(400).json({ error: "A purchase session is required" });
+
+    try {
+      const purchase = await verifyPaidPurchase(purchaseSessionId);
+      if (!purchase || !purchase.resource.files?.length || (tokenPayload && tokenPayload.resourceId !== purchase.resourceId)) {
+        return res.status(404).json({ error: "No protected download bundle was found for this purchase" });
+      }
+
+      const accessToken = token || createPaidAccessToken(purchase.session.id, purchase.resourceId);
+      const downloadUrl = (file: { slug: string }) =>
+        `/api/stripe/download?token=${encodeURIComponent(accessToken)}&file=${encodeURIComponent(file.slug)}`;
+
+      return res.json({
+        resource: { id: purchase.resourceId, title: purchase.resource.title },
+        files: purchase.resource.files.map((file) => ({ ...file, url: downloadUrl(file) })),
+        bundleUrl: `/api/stripe/download?token=${encodeURIComponent(accessToken)}&file=bundle`,
+      });
+    } catch (error) {
+      console.error("Unable to verify paid purchase access:", error);
+      return res.status(400).json({ error: "We could not verify this purchase session" });
+    }
+  });
+
+  app.get("/api/stripe/download", async (req, res) => {
+    const token = typeof req.query.token === "string" ? req.query.token : "";
+    const fileSlug = typeof req.query.file === "string" ? req.query.file : "";
+    const tokenPayload = verifyPaidAccessToken(token);
+    if (!tokenPayload || !fileSlug) {
+      return res.status(400).json({ error: "A valid, unexpired download link is required" });
+    }
+
+    try {
+      const purchase = await verifyPaidPurchase(tokenPayload.sessionId);
+      if (!purchase || purchase.resourceId !== tokenPayload.resourceId || !purchase.resource.filePath || !purchase.resource.files?.length) {
+        return res.status(404).json({ error: "No protected download was found for this purchase" });
+      }
+
+      const file = fileSlug === "bundle"
+        ? {
+            filename: purchase.resource.filename,
+            label: `${purchase.resource.title} bundle`,
+            contentType: "application/zip",
+          }
+        : purchase.resource.files.find((item) => item.slug === fileSlug);
+
+      if (!file?.filename) {
+        return res.status(404).json({ error: "Unknown download" });
+      }
+
+      const path = await import("path");
+      const fs = await import("fs");
+      const baseDirectory = path.resolve(process.cwd(), purchase.resource.filePath);
+      const filePath = path.resolve(baseDirectory, file.filename);
+      if (!filePath.startsWith(`${baseDirectory}${path.sep}`) || !fs.existsSync(filePath)) {
+        return res.status(404).json({ error: "This download is not currently available" });
+      }
+
+      console.log(`Paid-resource download: ${purchase.resourceId} / ${fileSlug} / ${purchase.session.id}`);
+      return res.type(file.contentType).download(filePath, file.filename);
+    } catch (error) {
+      console.error("Unable to deliver protected download:", error);
+      return res.status(400).json({ error: "We could not verify this download request" });
+    }
+  });
 
   // Stripe: webhook — fires after successful payment
   // Sends PDF by email + subscribes buyer to Beehiiv
   app.post("/api/stripe/webhook", async (req, res) => {
     const sig = req.headers["stripe-signature"];
-    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    const webhookSecret = getStripeWebhookSecret();
 
     let event: Stripe.Event;
 
     if (!webhookSecret) {
-      console.error("STRIPE_WEBHOOK_SECRET is not set — rejecting webhook request");
-      return res.status(400).send("Webhook Error: STRIPE_WEBHOOK_SECRET is not configured");
+      console.error("Stripe webhook signing secret is not set — rejecting webhook request");
+      return res.status(400).send("Webhook Error: Stripe webhook signing secret is not configured");
     }
 
     if (!sig) {
@@ -2736,25 +574,15 @@ Founder, BuildMoat`,
       return res.status(400).send(`Webhook Error: ${err.message}`);
     }
 
-    // Acknowledge Stripe immediately
-    res.json({ received: true });
+    if (event.type !== "checkout.session.completed") return res.json({ received: true });
 
-    if (event.type !== "checkout.session.completed") return;
-
-    // Idempotency guard: skip if we've already processed this Stripe event
-    if (processedStripeEventIds.has(event.id)) {
-      console.log(`Stripe webhook: duplicate event ${event.id} — skipping`);
-      return;
-    }
-    processedStripeEventIds.add(event.id);
-
-    (async () => {
+    try {
       const session = event.data.object as Stripe.Checkout.Session;
 
       // Only process fully paid sessions
       if (session.payment_status !== "paid") {
         console.log(`Stripe webhook: session ${session.id} has payment_status="${session.payment_status}" — skipping delivery`);
-        return;
+        return res.json({ received: true });
       }
 
       const email = session.customer_details?.email;
@@ -2763,60 +591,88 @@ Founder, BuildMoat`,
 
       if (!email || !resourceId) {
         console.error("Stripe webhook: missing email or resourceId", { email, resourceId });
-        return;
+        return res.status(400).json({ error: "Stripe checkout session is missing purchase details" });
       }
 
       const resource = PAID_RESOURCES[resourceId];
       if (!resource) {
         console.error("Stripe webhook: unknown resourceId", resourceId);
-        return;
+        return res.status(400).json({ error: "Unknown paid resource" });
       }
 
       console.log(`Stripe purchase confirmed: ${email} bought ${resource.title}`);
 
-      // 1. Send email with PDF (or confirmation if PDF not yet uploaded)
+      const storedOrder = await db.insert(paidResourceOrders).values({
+        stripeEventId: event.id,
+        stripeSessionId: session.id,
+        resourceId,
+        customerEmail: email,
+        customerName,
+        fulfillmentStatus: "pending",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      }).onConflictDoNothing({ target: paidResourceOrders.stripeEventId }).returning({
+        fulfillmentStatus: paidResourceOrders.fulfillmentStatus,
+      });
+
+      if (storedOrder.length === 0) {
+        const [existingOrder] = await db.select({
+          fulfillmentStatus: paidResourceOrders.fulfillmentStatus,
+        }).from(paidResourceOrders).where(eq(paidResourceOrders.stripeEventId, event.id)).limit(1);
+
+        if (existingOrder?.fulfillmentStatus === "delivered") {
+          console.log(`Stripe webhook: ${event.id} was already fulfilled`);
+          return res.json({ received: true });
+        }
+      }
+
+      // 1. Send email with the paid bundle (or confirmation if it is not yet uploaded)
       try {
         const { client: sgClient, fromEmail } = await getUncachableSendGridClient();
 
         const greeting = customerName ? `Hi ${customerName.split(" ")[0]},` : "Hi,";
 
-        let pdfAttached = false;
+        let fileAttached = false;
         const attachments: MailDataRequired["attachments"] = [];
 
         if (resource.filename) {
           try {
             const fs = await import("fs");
             const path = await import("path");
-            const pdfPath = path.resolve(process.cwd(), "attached_assets", resource.filename);
-            if (fs.existsSync(pdfPath)) {
-              const pdfContent = fs.readFileSync(pdfPath).toString("base64");
+            const resourceDirectory = path.resolve(process.cwd(), resource.filePath || "attached_assets");
+            const downloadPath = path.resolve(resourceDirectory, resource.filename);
+            if (downloadPath.startsWith(resourceDirectory) && fs.existsSync(downloadPath)) {
+              const fileContent = fs.readFileSync(downloadPath).toString("base64");
               attachments.push({
-                content: pdfContent,
+                content: fileContent,
                 filename: resource.filename.split("/").pop() || resource.filename,
-                type: "application/pdf",
+                type: resource.filename.endsWith(".zip") ? "application/zip" : "application/pdf",
                 disposition: "attachment",
               });
-              pdfAttached = true;
+              fileAttached = true;
             } else {
               console.error(
-                `[ALERT] PDF file not found for paid resource "${resourceId}" — file expected at: ${pdfPath}. ` +
+                `[ALERT] Paid file not found for paid resource "${resourceId}". ` +
                 `Customer ${email} will receive a manual follow-up email instead of immediate delivery. ` +
-                `Action required: add the PDF file to attached_assets/${resource.filename} and set filename in PAID_RESOURCES.`
+                `Action required: add the file and set filename in PAID_RESOURCES.`
               );
             }
           } catch (fileErr) {
-            console.error(`[ALERT] Could not read PDF for paid resource "${resourceId}":`, fileErr);
+            console.error(`[ALERT] Could not read paid file for paid resource "${resourceId}":`, fileErr);
           }
         } else {
           console.warn(
-            `[OPERATIONAL] Paid resource "${resourceId}" has no filename set in PAID_RESOURCES. ` +
+              `[OPERATIONAL] Paid resource "${resourceId}" has no filename set in PAID_RESOURCES. ` +
             `Customer ${email} will receive a manual follow-up email. ` +
             `Action required: create the PDF, place it in attached_assets/, and set filename in PAID_RESOURCES.`
           );
         }
 
-        const bodyText = pdfAttached
-          ? `Your copy of ${resource.title} is attached to this email. Thank you for your purchase.`
+        const baseUrl = process.env.APP_BASE_URL || `https://${process.env.REPLIT_DOMAINS?.split(",")[0] || "buildmoat.co.uk"}`;
+        const accessToken = createPaidAccessToken(session.id, resourceId);
+        const accessUrl = `${baseUrl}/resources/success?token=${encodeURIComponent(accessToken)}`;
+        const bodyText = fileAttached
+          ? `Your copy of ${resource.title} is attached to this email. You can also access each protected file using the secure link below for the next seven days. Thank you for your purchase.`
           : `Thank you for purchasing ${resource.title}. We will be in touch within 24 hours with your download link. If you have any questions, reply to this email.`;
 
         const htmlBody = `
@@ -2827,7 +683,7 @@ Founder, BuildMoat`,
   </div>
   <p style="color:#081B2F;font-size:15px;">${greeting}</p>
   <p style="color:#6B7280;font-size:14px;line-height:1.7;">${bodyText}</p>
-  ${pdfAttached ? "" : `<p style="color:#6B7280;font-size:13px;">Order reference: ${session.id}</p>`}
+  ${fileAttached ? `<p><a href="${accessUrl}" style="color:#081B2F;font-weight:700;">Access your protected download bundle</a></p>` : `<p style="color:#6B7280;font-size:13px;">Order reference: ${session.id}</p>`}
   <hr style="border:none;border-top:1px solid #F3F4F7;margin:32px 0;">
   <p style="color:#C4CCD8;font-size:12px;text-align:center;">BuildMoat &mdash; buildmoat.co.uk</p>
 </body></html>`;
@@ -2842,10 +698,17 @@ Founder, BuildMoat`,
         };
 
         await sgClient.send(emailPayload);
-        console.log(`Purchase email sent to ${email} (PDF attached: ${pdfAttached})`);
+        console.log(`Purchase email sent to ${email} (file attached: ${fileAttached})`);
       } catch (emailErr) {
         console.error("Failed to send purchase email:", emailErr);
+        throw emailErr;
       }
+
+      await db.update(paidResourceOrders).set({
+        fulfillmentStatus: "delivered",
+        fulfilledAt: sql`now()`,
+        updatedAt: sql`now()`,
+      }).where(eq(paidResourceOrders.stripeEventId, event.id));
 
       // 2. Subscribe to Beehiiv newsletter
       try {
@@ -2885,7 +748,19 @@ Founder, BuildMoat`,
       } catch (beehiivErr) {
         console.error("Failed to subscribe buyer to Beehiiv:", beehiivErr);
       }
-    })();
+      return res.json({ received: true });
+    } catch (error) {
+      console.error("Stripe webhook fulfilment failed:", error);
+      try {
+        await db.update(paidResourceOrders).set({
+          fulfillmentStatus: "failed",
+          updatedAt: sql`now()`,
+        }).where(eq(paidResourceOrders.stripeEventId, event.id));
+      } catch (orderError) {
+        console.error("Unable to mark paid order as failed:", orderError);
+      }
+      return res.status(500).json({ error: "Fulfilment failed; Stripe will retry" });
+    }
   });
 
   // AI Readiness Assessment submission

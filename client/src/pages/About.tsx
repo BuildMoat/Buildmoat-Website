@@ -12,8 +12,8 @@ export default function About() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="About | The Personal Accountability Layer for Regulated AI"
-        description="BuildMoat builds the real-time evidence infrastructure that proves named individuals acted on their regulatory obligations before, during, and after automated decisions occur."
+        title="About | The Independent Accountability Layer for AI"
+        description="BuildMoat is building the independent Accountability Layer for AI, providing real-time evidence infrastructure for named individuals responsible for AI-influenced decisions."
         canonical="/about"
       />
       <Navigation />
@@ -32,43 +32,55 @@ export default function About() {
 
         {/* Headline */}
         <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-16" data-testid="text-about-headline">
-          The Personal Accountability Layer for Regulated AI.
+          The Independent Accountability Layer for AI.
         </h1>
 
         {/* Body copy, section 1 */}
         <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
           <p>
-            AI is already making and influencing critical decisions inside regulated financial services firms, from creditworthiness and customer outcomes to fraud detection and operational workflows.
+            AI is already making and influencing critical decisions inside regulated financial services firms, from creditworthiness and customer outcomes to fraud detection, compliance, and operational workflows.
           </p>
           <p>
-            The technology moved faster than the governance frameworks designed to contain it. Now, regulators are closing the gap.
+            The technology has moved faster than the governance frameworks designed to contain it. Regulators are now closing the gap.
           </p>
           <p>
-            Their core question is no longer whether your firm uses AI. It is whether the named individual responsible can prove they exercised reasonable steps and oversight, in real time, not forensically reconstructed after an incident.
+            Their core question is no longer whether your firm uses AI. It is whether the named individual responsible can prove they exercised reasonable steps and meaningful oversight, in real time, not reconstructed after an incident.
           </p>
           <p className="text-foreground font-medium">
             Regulators do not hold systems accountable. They hold people accountable.
           </p>
           <p>
-            Under SM&CR, Consumer Duty, DORA, and the EU AI Act, accountability is personal. A named Senior Manager carries ultimate responsibility for decisions influenced by AI systems they may not fully see, track, or govern today.
+            Under SM&CR, the Consumer Duty, operational resilience rules, and emerging expectations around agentic systems, accountability is personal. A named Senior Manager carries ultimate responsibility for decisions influenced or executed by AI systems they may not fully see, track, or govern today.
           </p>
           <p>
-            When a regulator, auditor, or board committee asks what happened, the evidence either exists or it does not. Most firms only discover which position they are in after scrutiny arrives.
+            When a regulator, auditor, or board committee asks what happened, the evidence either exists or it does not. Most firms only discover which position they are in once scrutiny arrives.
           </p>
           <p className="text-foreground font-medium">
-            BuildMoat was created to close that gap.
+            BuildMoat exists to close that gap permanently.
           </p>
           <p>
-            We build the real-time evidence infrastructure that proves named individuals acted on their regulatory obligations before, during, and after automated decisions occur.
+            We are building the independent Accountability Layer for AI.
           </p>
           <p>
-            Not static policy documents sitting in SharePoint.
+            Our platform provides the real-time evidence infrastructure that lets named individuals demonstrate they met their regulatory obligations before, during, and after automated and autonomous decisions occur. Continuously captured, identity-bound, immutable, and ready for examination, without post-hoc reconstruction.
           </p>
           <p>
-            Not generic monitoring dashboards built for developers.
+            This is not static policy documents stored in SharePoint.
           </p>
           <p>
-            A continuously captured, human-reviewed evidence record that answers the regulatory question directly, without post-hoc reconstruction.
+            It is not a generic monitoring dashboard built for developers.
+          </p>
+          <p>
+            It is not another governance checklist.
+          </p>
+          <p>
+            It is the control plane and system of record that sits between AI agents and the enterprise, purpose-built for the realities of UK financial services regulation and designed from the ground up for managed, single-tenant deployment in highly controlled environments.
+          </p>
+          <p>
+            We start in UK financial services because it is the most demanding and sophisticated accountability regime in the world. Solving the problem here creates the standard that the rest of regulated industry will follow as autonomous systems scale.
+          </p>
+          <p className="text-foreground font-medium">
+            BuildMoat turns the regulatory requirement for personal accountability into operational reality.
           </p>
         </div>
 

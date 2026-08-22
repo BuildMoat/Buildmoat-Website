@@ -13,6 +13,7 @@ const downloadFormSchema = z.object({
   name: z.string().min(2, "Name is required"),
   email: z.string().email("Valid email is required"),
   company: z.string().min(1, "Company name is required"),
+  role: z.string().optional(),
 });
 
 type DownloadFormData = z.infer<typeof downloadFormSchema>;
@@ -22,13 +23,15 @@ interface DownloadGateModalProps {
   onClose: () => void;
   resourceTitle: string;
   resourceId: string;
+  requireRole?: boolean;
 }
 
 export default function DownloadGateModal({ 
   isOpen, 
   onClose, 
   resourceTitle,
-  resourceId 
+  resourceId,
+  requireRole = false,
 }: DownloadGateModalProps) {
   const [submitted, setSubmitted] = useState(false);
 
@@ -43,6 +46,7 @@ export default function DownloadGateModal({
       name: "",
       email: "",
       company: "",
+      role: "",
     },
   });
 
@@ -144,6 +148,22 @@ export default function DownloadGateModal({
                   <p className="text-sm text-red-500 mt-1">{errors.company.message}</p>
                 )}
               </div>
+
+              {requireRole && (
+                <div>
+                  <Label htmlFor="role">Job Title or Role</Label>
+                  <Input
+                    id="role"
+                    placeholder="Your job title or role"
+                    {...register("role", { required: "Job title or role is required" })}
+                    className="mt-1"
+                    data-testid="input-download-role"
+                  />
+                  {errors.role && (
+                    <p className="text-sm text-red-500 mt-1">{errors.role.message}</p>
+                  )}
+                </div>
+              )}
 
               {downloadMutation.isError && (
                 <p className="text-sm text-red-500">

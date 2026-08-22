@@ -20,6 +20,17 @@ interface RouteMeta {
 }
 
 const ROUTE_META: Record<string, RouteMeta> = {
+  "/resources/ai-accountability-starter-kit": {
+    title: "AI Accountability Starter Kit for Financial Services | BuildMoat",
+    description:
+      "A practical governance toolkit for financial-services teams defining AI authority, accountability, evidence, change controls and intervention for material workflows.",
+    canonical: `${BASE_URL}/resources/ai-accountability-starter-kit`,
+    ogTitle: "AI Accountability Starter Kit | BuildMoat",
+    ogDescription:
+      "Define authority, ownership, evidence and intervention for a priority AI-enabled workflow.",
+    ogImage: `${BASE_URL}/og-image.png`,
+    ogUrl: `${BASE_URL}/resources/ai-accountability-starter-kit`,
+  },
   "/smf-diagnostic": {
     title: "SMF16 & SMF17 AI Accountability Diagnostic — SM&CR Evidence Assessment | BuildMoat",
     description:
