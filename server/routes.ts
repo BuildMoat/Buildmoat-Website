@@ -6,7 +6,7 @@ import { getUncachableSendGridClient } from "./sendgrid";
 import type { MailDataRequired } from "@sendgrid/helpers/classes/mail";
 import { getStripeClient } from "./stripe";
 import Stripe from "stripe";
-import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema, insertDemoRequestSchema, smfDiagnosticSessions, smfDiagnosticLeads } from "@shared/schema";
+import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema, insertDemoRequestSchema, paidResourceOrders, smfDiagnosticSessions, smfDiagnosticLeads } from "@shared/schema";
 import nodemailer from "nodemailer";
 import { appendToWaitlistSheet, appendToDemoRequestSheet, appendToSMFDiagnosticSheet } from "./googleSheets";
 import { db } from "./db";
@@ -14,7 +14,7 @@ import { eq, lt, and } from "drizzle-orm";
 import { postToSlack } from "./slack";
 import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
-import { randomUUID } from "crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "crypto";
 import "./types";
 import OpenAI from "openai";
 import sanitizeHtml from "sanitize-html";
@@ -138,7 +138,35 @@ const PAID_RESOURCES: Record<string, {
   currency: string;
   stripePriceId: string;
   filename: string | null;
+  filePath?: string;
+  files?: Array<{ slug: string; filename: string; label: string; contentType: string }>;
 }> = {
+  "ai-accountability-starter-kit": {
+    title: "AI Accountability Starter Kit",
+    subtitle: "A practical governance pack for material AI-enabled workflows",
+    displayPrice: "£495 + VAT",
+    pricePence: 49500,
+    currency: "gbp",
+    stripePriceId: "price_1U74qKGb3kIK2PzmybOrB8Zh",
+    filename: "BuildMoat_AI_Accountability_Starter_Kit.zip",
+    filePath: "private/paid/ai-accountability-starter-kit",
+    files: [
+      { slug: "read-me", filename: "01-Read-Me-Start-Here.pdf", label: "01 Read Me / Start Here", contentType: "application/pdf" },
+      { slug: "accountability-record-docx", filename: "02-AI-Use-Case-Accountability-Record.docx", label: "02 Accountability Record (DOCX)", contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
+      { slug: "accountability-record-xlsx", filename: "02-AI-Use-Case-Accountability-Record.xlsx", label: "02 Accountability Record (XLSX)", contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+      { slug: "worked-example", filename: "02-AI-Use-Case-Accountability-Record-Worked-Example.pdf", label: "02 Worked Example", contentType: "application/pdf" },
+      { slug: "autonomy-risk-matrix", filename: "03-AI-Autonomy-Risk-Matrix.pdf", label: "03 Autonomy Risk Matrix", contentType: "application/pdf" },
+      { slug: "autonomy-workshop-deck", filename: "03-AI-Autonomy-Risk-Matrix-Workshop-Deck.pptx", label: "03 Autonomy Risk Matrix Workshop Deck", contentType: "application/vnd.openxmlformats-officedocument.presentationml.presentation" },
+      { slug: "governance-raci", filename: "04-AI-Governance-RACI.xlsx", label: "04 AI Governance RACI", contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+      { slug: "change-control-docx", filename: "05-Material-AI-Change-Control-Template.docx", label: "05 Material AI Change-Control Template", contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
+      { slug: "change-control-tracker", filename: "05-Material-AI-Change-Control-Tracker.xlsx", label: "05 Material AI Change-Control Tracker", contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+      { slug: "incident-runbook", filename: "06-AI-Incident-and-Intervention-Runbook.docx", label: "06 AI Incident and Intervention Runbook", contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
+      { slug: "executive-mi-template", filename: "07-Executive-and-Board-MI-Template.pptx", label: "07 Executive and Board MI Template", contentType: "application/vnd.openxmlformats-officedocument.presentationml.presentation" },
+      { slug: "executive-mi-data", filename: "07-Executive-and-Board-MI-Data-Template.xlsx", label: "07 Executive and Board MI Data Template", contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+      { slug: "implementation-plan", filename: "08-90-Day-Implementation-Plan.xlsx", label: "08 90-Day Implementation Plan", contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+      { slug: "implementation-guide", filename: "09-Implementation-Guide.pdf", label: "09 Implementation Guide", contentType: "application/pdf" },
+    ],
+  },
   "grc-career-course": {
     title: "AI-Proof Your GRC Career Course",
     subtitle: "Formalise Your AI Expertise and Build Market Authority",
@@ -203,6 +231,45 @@ const PAID_RESOURCES: Record<string, {
     filename: "BuildMoat_SMF16_SMF17_MLRO_Pain_Point_Library.pdf",
   },
 };
+
+const PAID_ACCESS_TTL_SECONDS = 60 * 60 * 24 * 7;
+
+function createPaidAccessToken(sessionId: string, resourceId: string): string {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) throw new Error("SESSION_SECRET is required to issue paid download access");
+
+  const payload = Buffer.from(JSON.stringify({
+    sessionId,
+    resourceId,
+    expiresAt: Math.floor(Date.now() / 1000) + PAID_ACCESS_TTL_SECONDS,
+  })).toString("base64url");
+  const signature = createHmac("sha256", secret).update(payload).digest("base64url");
+  return `${payload}.${signature}`;
+}
+
+function verifyPaidAccessToken(token: string): { sessionId: string; resourceId: string } | null {
+  const [payload, suppliedSignature] = token.split(".");
+  const secret = process.env.SESSION_SECRET;
+  if (!payload || !suppliedSignature || !secret) return null;
+
+  const expectedSignature = createHmac("sha256", secret).update(payload).digest("base64url");
+  const signatureMatches = suppliedSignature.length === expectedSignature.length &&
+    timingSafeEqual(Buffer.from(suppliedSignature), Buffer.from(expectedSignature));
+  if (!signatureMatches) return null;
+
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+    if (
+      typeof parsed.sessionId !== "string" ||
+      typeof parsed.resourceId !== "string" ||
+      typeof parsed.expiresAt !== "number" ||
+      parsed.expiresAt < Math.floor(Date.now() / 1000)
+    ) return null;
+    return { sessionId: parsed.sessionId, resourceId: parsed.resourceId };
+  } catch {
+    return null;
+  }
+}
 
 function escapeHtml(text: string): string {
   const map: Record<string, string> = {
@@ -2701,10 +2768,25 @@ Founder, BuildMoat`,
         mode: "payment",
         line_items: [{ price: resource.stripePriceId, quantity: 1 }],
         metadata: { resourceId },
-        customer_email: undefined,
-        billing_address_collection: "auto",
-        success_url: `${baseUrl}/resources/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${baseUrl}/resources`,
+        billing_address_collection: resourceId === "ai-accountability-starter-kit" ? "required" : "auto",
+        ...(resourceId === "ai-accountability-starter-kit" ? {
+          customer_creation: "always" as const,
+          automatic_tax: { enabled: true },
+          custom_fields: [
+            {
+              key: "organisation",
+              label: { type: "custom" as const, custom: "Organisation" },
+              type: "text" as const,
+              optional: false,
+            },
+          ],
+        } : {}),
+        success_url: resourceId === "ai-accountability-starter-kit"
+          ? `${baseUrl}/resources/ai-accountability-starter-kit/thank-you?session_id={CHECKOUT_SESSION_ID}`
+          : `${baseUrl}/resources/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: resourceId === "ai-accountability-starter-kit"
+          ? `${baseUrl}/resources/ai-accountability-starter-kit?checkout=cancelled`
+          : `${baseUrl}/resources`,
       });
 
       return res.json({ url: session.url });
@@ -2717,9 +2799,88 @@ Founder, BuildMoat`,
     }
   });
 
-  // In-memory set of processed Stripe event IDs to prevent duplicate delivery on replay.
-  // Resets on server restart (acceptable for a low-volume paid-resource flow).
-  const processedStripeEventIds = new Set<string>();
+  async function verifyPaidPurchase(sessionId: string) {
+    const stripe = getStripeClient();
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    const resourceId = session.metadata?.resourceId;
+    const resource = resourceId ? PAID_RESOURCES[resourceId] : undefined;
+
+    if (!resource || session.payment_status !== "paid") {
+      return null;
+    }
+
+    return { session, resourceId: resourceId!, resource };
+  }
+
+  app.get("/api/stripe/purchase-access", async (req, res) => {
+    const sessionId = typeof req.query.session_id === "string" ? req.query.session_id : "";
+    const token = typeof req.query.token === "string" ? req.query.token : "";
+    const tokenPayload = token ? verifyPaidAccessToken(token) : null;
+    const purchaseSessionId = tokenPayload?.sessionId || sessionId;
+    if (!purchaseSessionId) return res.status(400).json({ error: "A purchase session is required" });
+
+    try {
+      const purchase = await verifyPaidPurchase(purchaseSessionId);
+      if (!purchase || !purchase.resource.files?.length || (tokenPayload && tokenPayload.resourceId !== purchase.resourceId)) {
+        return res.status(404).json({ error: "No protected download bundle was found for this purchase" });
+      }
+
+      const accessToken = token || createPaidAccessToken(purchase.session.id, purchase.resourceId);
+      const downloadUrl = (file: { slug: string }) =>
+        `/api/stripe/download?token=${encodeURIComponent(accessToken)}&file=${encodeURIComponent(file.slug)}`;
+
+      return res.json({
+        resource: { id: purchase.resourceId, title: purchase.resource.title },
+        files: purchase.resource.files.map((file) => ({ ...file, url: downloadUrl(file) })),
+        bundleUrl: `/api/stripe/download?token=${encodeURIComponent(accessToken)}&file=bundle`,
+      });
+    } catch (error) {
+      console.error("Unable to verify paid purchase access:", error);
+      return res.status(400).json({ error: "We could not verify this purchase session" });
+    }
+  });
+
+  app.get("/api/stripe/download", async (req, res) => {
+    const token = typeof req.query.token === "string" ? req.query.token : "";
+    const fileSlug = typeof req.query.file === "string" ? req.query.file : "";
+    const tokenPayload = verifyPaidAccessToken(token);
+    if (!tokenPayload || !fileSlug) {
+      return res.status(400).json({ error: "A valid, unexpired download link is required" });
+    }
+
+    try {
+      const purchase = await verifyPaidPurchase(tokenPayload.sessionId);
+      if (!purchase || purchase.resourceId !== tokenPayload.resourceId || !purchase.resource.filePath || !purchase.resource.files?.length) {
+        return res.status(404).json({ error: "No protected download was found for this purchase" });
+      }
+
+      const file = fileSlug === "bundle"
+        ? {
+            filename: purchase.resource.filename,
+            label: `${purchase.resource.title} bundle`,
+            contentType: "application/zip",
+          }
+        : purchase.resource.files.find((item) => item.slug === fileSlug);
+
+      if (!file?.filename) {
+        return res.status(404).json({ error: "Unknown download" });
+      }
+
+      const path = await import("path");
+      const fs = await import("fs");
+      const baseDirectory = path.resolve(process.cwd(), purchase.resource.filePath);
+      const filePath = path.resolve(baseDirectory, file.filename);
+      if (!filePath.startsWith(`${baseDirectory}${path.sep}`) || !fs.existsSync(filePath)) {
+        return res.status(404).json({ error: "This download is not currently available" });
+      }
+
+      console.log(`Paid-resource download: ${purchase.resourceId} / ${fileSlug} / ${purchase.session.id}`);
+      return res.type(file.contentType).download(filePath, file.filename);
+    } catch (error) {
+      console.error("Unable to deliver protected download:", error);
+      return res.status(400).json({ error: "We could not verify this download request" });
+    }
+  });
 
   // Stripe: webhook — fires after successful payment
   // Sends PDF by email + subscribes buyer to Beehiiv
@@ -2751,25 +2912,15 @@ Founder, BuildMoat`,
       return res.status(400).send(`Webhook Error: ${err.message}`);
     }
 
-    // Acknowledge Stripe immediately
-    res.json({ received: true });
+    if (event.type !== "checkout.session.completed") return res.json({ received: true });
 
-    if (event.type !== "checkout.session.completed") return;
-
-    // Idempotency guard: skip if we've already processed this Stripe event
-    if (processedStripeEventIds.has(event.id)) {
-      console.log(`Stripe webhook: duplicate event ${event.id} — skipping`);
-      return;
-    }
-    processedStripeEventIds.add(event.id);
-
-    (async () => {
+    try {
       const session = event.data.object as Stripe.Checkout.Session;
 
       // Only process fully paid sessions
       if (session.payment_status !== "paid") {
         console.log(`Stripe webhook: session ${session.id} has payment_status="${session.payment_status}" — skipping delivery`);
-        return;
+        return res.json({ received: true });
       }
 
       const email = session.customer_details?.email;
@@ -2778,60 +2929,86 @@ Founder, BuildMoat`,
 
       if (!email || !resourceId) {
         console.error("Stripe webhook: missing email or resourceId", { email, resourceId });
-        return;
+        return res.status(400).json({ error: "Stripe checkout session is missing purchase details" });
       }
 
       const resource = PAID_RESOURCES[resourceId];
       if (!resource) {
         console.error("Stripe webhook: unknown resourceId", resourceId);
-        return;
+        return res.status(400).json({ error: "Unknown paid resource" });
       }
 
       console.log(`Stripe purchase confirmed: ${email} bought ${resource.title}`);
 
-      // 1. Send email with PDF (or confirmation if PDF not yet uploaded)
+      const storedOrder = await db.insert(paidResourceOrders).values({
+        stripeEventId: event.id,
+        stripeSessionId: session.id,
+        resourceId,
+        customerEmail: email,
+        customerName,
+        fulfillmentStatus: "pending",
+      }).onConflictDoNothing({ target: paidResourceOrders.stripeEventId }).returning({
+        fulfillmentStatus: paidResourceOrders.fulfillmentStatus,
+      });
+
+      if (storedOrder.length === 0) {
+        const [existingOrder] = await db.select({
+          fulfillmentStatus: paidResourceOrders.fulfillmentStatus,
+        }).from(paidResourceOrders).where(eq(paidResourceOrders.stripeEventId, event.id)).limit(1);
+
+        if (existingOrder?.fulfillmentStatus === "delivered") {
+          console.log(`Stripe webhook: ${event.id} was already fulfilled`);
+          return res.json({ received: true });
+        }
+      }
+
+      // 1. Send email with the paid bundle (or confirmation if it is not yet uploaded)
       try {
         const { client: sgClient, fromEmail } = await getUncachableSendGridClient();
 
         const greeting = customerName ? `Hi ${customerName.split(" ")[0]},` : "Hi,";
 
-        let pdfAttached = false;
+        let fileAttached = false;
         const attachments: MailDataRequired["attachments"] = [];
 
         if (resource.filename) {
           try {
             const fs = await import("fs");
             const path = await import("path");
-            const pdfPath = path.resolve(process.cwd(), "attached_assets", resource.filename);
-            if (fs.existsSync(pdfPath)) {
-              const pdfContent = fs.readFileSync(pdfPath).toString("base64");
+            const resourceDirectory = path.resolve(process.cwd(), resource.filePath || "attached_assets");
+            const downloadPath = path.resolve(resourceDirectory, resource.filename);
+            if (downloadPath.startsWith(resourceDirectory) && fs.existsSync(downloadPath)) {
+              const fileContent = fs.readFileSync(downloadPath).toString("base64");
               attachments.push({
-                content: pdfContent,
+                content: fileContent,
                 filename: resource.filename.split("/").pop() || resource.filename,
-                type: "application/pdf",
+                type: resource.filename.endsWith(".zip") ? "application/zip" : "application/pdf",
                 disposition: "attachment",
               });
-              pdfAttached = true;
+              fileAttached = true;
             } else {
               console.error(
-                `[ALERT] PDF file not found for paid resource "${resourceId}" — file expected at: ${pdfPath}. ` +
+                `[ALERT] Paid file not found for paid resource "${resourceId}". ` +
                 `Customer ${email} will receive a manual follow-up email instead of immediate delivery. ` +
-                `Action required: add the PDF file to attached_assets/${resource.filename} and set filename in PAID_RESOURCES.`
+                `Action required: add the file and set filename in PAID_RESOURCES.`
               );
             }
           } catch (fileErr) {
-            console.error(`[ALERT] Could not read PDF for paid resource "${resourceId}":`, fileErr);
+            console.error(`[ALERT] Could not read paid file for paid resource "${resourceId}":`, fileErr);
           }
         } else {
           console.warn(
-            `[OPERATIONAL] Paid resource "${resourceId}" has no filename set in PAID_RESOURCES. ` +
+              `[OPERATIONAL] Paid resource "${resourceId}" has no filename set in PAID_RESOURCES. ` +
             `Customer ${email} will receive a manual follow-up email. ` +
             `Action required: create the PDF, place it in attached_assets/, and set filename in PAID_RESOURCES.`
           );
         }
 
-        const bodyText = pdfAttached
-          ? `Your copy of ${resource.title} is attached to this email. Thank you for your purchase.`
+        const baseUrl = process.env.APP_BASE_URL || `https://${process.env.REPLIT_DOMAINS?.split(",")[0] || "buildmoat.co.uk"}`;
+        const accessToken = createPaidAccessToken(session.id, resourceId);
+        const accessUrl = `${baseUrl}/resources/success?token=${encodeURIComponent(accessToken)}`;
+        const bodyText = fileAttached
+          ? `Your copy of ${resource.title} is attached to this email. You can also access each protected file using the secure link below for the next seven days. Thank you for your purchase.`
           : `Thank you for purchasing ${resource.title}. We will be in touch within 24 hours with your download link. If you have any questions, reply to this email.`;
 
         const htmlBody = `
@@ -2842,7 +3019,7 @@ Founder, BuildMoat`,
   </div>
   <p style="color:#081B2F;font-size:15px;">${greeting}</p>
   <p style="color:#6B7280;font-size:14px;line-height:1.7;">${bodyText}</p>
-  ${pdfAttached ? "" : `<p style="color:#6B7280;font-size:13px;">Order reference: ${session.id}</p>`}
+  ${fileAttached ? `<p><a href="${accessUrl}" style="color:#081B2F;font-weight:700;">Access your protected download bundle</a></p>` : `<p style="color:#6B7280;font-size:13px;">Order reference: ${session.id}</p>`}
   <hr style="border:none;border-top:1px solid #F3F4F7;margin:32px 0;">
   <p style="color:#C4CCD8;font-size:12px;text-align:center;">BuildMoat &mdash; buildmoat.co.uk</p>
 </body></html>`;
@@ -2857,10 +3034,17 @@ Founder, BuildMoat`,
         };
 
         await sgClient.send(emailPayload);
-        console.log(`Purchase email sent to ${email} (PDF attached: ${pdfAttached})`);
+        console.log(`Purchase email sent to ${email} (file attached: ${fileAttached})`);
       } catch (emailErr) {
         console.error("Failed to send purchase email:", emailErr);
+        throw emailErr;
       }
+
+      await db.update(paidResourceOrders).set({
+        fulfillmentStatus: "delivered",
+        fulfilledAt: new Date(),
+        updatedAt: new Date(),
+      }).where(eq(paidResourceOrders.stripeEventId, event.id));
 
       // 2. Subscribe to Beehiiv newsletter
       try {
@@ -2900,7 +3084,19 @@ Founder, BuildMoat`,
       } catch (beehiivErr) {
         console.error("Failed to subscribe buyer to Beehiiv:", beehiivErr);
       }
-    })();
+      return res.json({ received: true });
+    } catch (error) {
+      console.error("Stripe webhook fulfilment failed:", error);
+      try {
+        await db.update(paidResourceOrders).set({
+          fulfillmentStatus: "failed",
+          updatedAt: new Date(),
+        }).where(eq(paidResourceOrders.stripeEventId, event.id));
+      } catch (orderError) {
+        console.error("Unable to mark paid order as failed:", orderError);
+      }
+      return res.status(500).json({ error: "Fulfilment failed; Stripe will retry" });
+    }
   });
 
   // AI Readiness Assessment submission

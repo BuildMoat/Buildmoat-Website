@@ -20,6 +20,7 @@ import Assessment from "@/pages/Assessment";
 import SMFDiagnostic from "@/pages/SMFDiagnostic";
 import Integrations from "@/pages/Integrations";
 import ResourceDetail from "@/pages/ResourceDetail";
+import StarterKitPage from "@/pages/StarterKitPage";
 import PurchaseSuccess from "@/pages/PurchaseSuccess";
 import ProductPage from "@/pages/ProductPage";
 import Login from "@/pages/Login";
@@ -57,6 +58,9 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/resources" component={Resources} />
+      <Route path="/resources/success" component={PurchaseSuccess} />
+      <Route path="/resources/ai-accountability-starter-kit/thank-you" component={PurchaseSuccess} />
+      <Route path="/resources/ai-accountability-starter-kit" component={StarterKitPage} />
       <Route path="/resources/:id" component={ResourceDetail} />
       <Route path="/moat-framework" component={MoatFramework} />
       <Route path="/privacy" component={Privacy} />
@@ -71,7 +75,6 @@ function Router() {
       <Route path="/self-assessment" component={Assessment} />
       <Route path="/smf-diagnostic" component={SMFDiagnostic} />
       <Route path="/integrations" component={Integrations} />
-      <Route path="/resources/success" component={PurchaseSuccess} />
       <Route path="/resources/products/:id" component={ProductPage} />
       <Route path="/login" component={Login} />
       <Route path="/forgot-password" component={ForgotPassword} />
