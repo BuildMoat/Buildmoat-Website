@@ -4,7 +4,7 @@ import heroImage from '@assets/hero-home-optimized.webp';
 import { scrollToDemo } from "@/lib/scrollToDemo";
 import { Link } from "wouter";
 
-const trustItems = ["SM&CR", "Consumer Duty", "EU AI Act", "DORA", "Model Risk", "AI Agents"];
+const trustItems = ["Authority", "Live controls", "Runtime oversight", "Containment", "Evidence"];
 
 export default function Hero() {
   const scrollToHow = () => {
@@ -23,23 +23,22 @@ export default function Hero() {
       <div className="h-20 flex-shrink-0" />
 
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-8 md:px-16 lg:px-20 text-center">
-        <p className="font-mono text-[10px] tracking-[0.25em] text-white/35 uppercase mb-8">
-          BuildMoat
+        <p className="font-mono text-[10px] tracking-[0.25em] text-white/45 uppercase mb-8">
+          Runtime control for autonomous AI
         </p>
 
         <h1
-          className="font-playfair text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] text-white mb-6 max-w-4xl"
+          className="font-playfair text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] text-white mb-6 max-w-5xl"
           data-testid="text-hero-headline"
         >
-          AI Accountability, Without the Paper Trail.
+          Deploy AI Agents with Control.
         </h1>
 
         <p
-          className="text-base md:text-lg text-white/55 leading-relaxed mb-12 max-w-lg"
+          className="text-base md:text-lg text-white/65 leading-relaxed mb-12 max-w-3xl"
           data-testid="text-hero-description"
         >
-          Continuously capture who approved, who acted and what happened,
-          with evidence ready when you need it.
+          BuildMoat is the runtime control and evidence platform that turns written policy into live technical guardrails, contains agent failure in real time, and proves accountable oversight.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
