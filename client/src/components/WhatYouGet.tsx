@@ -1,23 +1,31 @@
 const frameworks = [
   {
-    name: "SM&CR",
-    description:
-      'Proving "Reasonable Steps" for named Senior Managers when AI makes automated or assisted decisions.',
+    name: "SM&CR (Senior Managers & Certification Regime)",
+    requirement:
+      'Senior Managers must demonstrate "Reasonable Steps" when AI systems make autonomous or automated decisions.',
+    control:
+      "Automatically records named executive sign-offs, behavioral boundaries, live overrides, and containment actions in a tamper-evident audit trail.",
   },
   {
     name: "Consumer Duty",
-    description:
-      "Demonstrating ongoing human oversight in credit scoring, pricing, and vulnerability assessments.",
+    requirement:
+      "Firms must prevent foreseeable customer harm and verify ongoing human oversight in automated journeys.",
+    control:
+      "Enforces real-time human-in-the-loop triggers for high-risk credit, pricing, or vulnerability decisions before an agent acts.",
+  },
+  {
+    name: "DORA & Operational Resilience",
+    requirement:
+      "Regulated firms must prove ICT operational resilience, control third-party dependencies, and contain severe disruption.",
+    control:
+      "Provides independent agent kill switches, real-time connector isolation, and failover workflows when third-party models or tools malfunction.",
   },
   {
     name: "EU AI Act & Model Risk",
-    description:
-      "Logging human-in-the-loop interventions, boundary breaches, and real-time model adjustments.",
-  },
-  {
-    name: "DORA",
-    description:
-      "Verifying operational resilience and ICT control boundaries when third-party AI agents execute tasks.",
+    requirement:
+      "High-risk AI systems require continuous logging, human oversight mechanisms, and boundary breach detection.",
+    control:
+      "Monitors live tool calls, reasoning chains, and prompt drift—flagging out-of-bounds behavior in real time.",
   },
 ];
 
@@ -32,41 +40,55 @@ export default function WhatYouGet() {
           Regulatory Scope
         </p>
 
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-end mb-16">
-          <div>
-            <h2
-              className="text-4xl md:text-5xl font-bold leading-[1.05] tracking-tight"
-              data-testid="text-whatyouget-headline"
-            >
-              One accountability layer.<br />Multiple obligations.
-            </h2>
-          </div>
-          <div>
-            <p className="text-foreground/50 text-lg leading-relaxed">
-              BuildMoat helps operationalise requirements across the regulatory
-              frameworks that already govern your business.
-            </p>
-          </div>
+        <div className="max-w-4xl mb-16">
+          <h2
+            className="text-4xl md:text-5xl font-bold leading-[1.05] tracking-tight mb-6"
+            data-testid="text-whatyouget-headline"
+          >
+            One Accountability Layer. Every Regulatory Requirement.
+          </h2>
+          <p className="text-foreground/50 text-lg leading-relaxed max-w-3xl">
+            BuildMoat translates complex regulatory expectations into live
+            infrastructure safeguards—giving accountable leaders a unified
+            control plane across existing rulebooks.
+          </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-foreground/[0.08]">
+        <div className="grid md:grid-cols-2 gap-4">
           {frameworks.map((fw) => (
-            <div
+            <article
               key={fw.name}
-              className="bg-background p-8 space-y-4"
+              className="border border-foreground/[0.08] p-8 md:p-10 space-y-6"
               data-testid={`framework-${fw.name}`}
             >
-              <p className="font-bold text-base">{fw.name}</p>
-              <p className="text-foreground/55 text-sm leading-relaxed">
-                {fw.description}
-              </p>
-            </div>
+              <h3 className="font-bold text-lg leading-snug">{fw.name}</h3>
+              <div className="space-y-2">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-foreground/35 uppercase">
+                  The Requirement
+                </p>
+                <p className="text-foreground/55 text-sm leading-relaxed">
+                  {fw.requirement}
+                </p>
+              </div>
+              <div className="space-y-2">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-foreground/35 uppercase">
+                  The BuildMoat Control
+                </p>
+                <p className="text-foreground/75 text-sm leading-relaxed">
+                  {fw.control}
+                </p>
+              </div>
+            </article>
           ))}
         </div>
 
-        <div className="mt-10 pt-8 border-t border-foreground/[0.08]">
-          <p className="font-mono text-xs text-foreground/35 tracking-[0.15em]">
-            The rules differ. The accountability problem is the same.
+        <div className="mt-10 pt-8 border-t border-foreground/[0.08] max-w-4xl">
+          <h3 className="text-xl md:text-2xl font-bold tracking-tight mb-3">
+            The Frameworks Differ. The Control Problem Is the Same.
+          </h3>
+          <p className="text-foreground/50 leading-relaxed">
+            Whether facing the FCA, PRA, EBA, or internal audit, BuildMoat
+            provides the live enforcement and defensible proof your firm needs.
           </p>
         </div>
       </div>
