@@ -1,10 +1,10 @@
 const rows = [
-  { label: "Policy", desc: "What should people do?" },
-  { label: "Approval", desc: "Who authorised it?" },
-  { label: "Control", desc: "What was AI allowed to do?" },
-  { label: "Activity", desc: "What did it actually do?" },
-  { label: "Oversight", desc: "Who reviewed or intervened?" },
-  { label: "Evidence", desc: "Can you prove it?" },
+  { label: "Policy", desc: "What is the AI system required to do?" },
+  { label: "Approval", desc: "Who authorized the agent and delegated authority?" },
+  { label: "Control", desc: "Which live technical guardrails enforce those boundaries?" },
+  { label: "Activity", desc: "What did the agent actually execute at runtime?" },
+  { label: "Oversight", desc: "Who reviewed, approved, or intercepted out-of-scope actions?" },
+  { label: "Evidence", desc: "Can you prove compliant oversight to regulators and internal audit?" },
 ];
 
 export default function WhyBuildMoat() {
@@ -17,31 +17,39 @@ export default function WhyBuildMoat() {
 
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold leading-[1.05] tracking-tight mb-3">
-              Your policies say what should happen.
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.05] tracking-tight">
+              Your policies say what should happen. BuildMoat proves what actually happened.
             </h2>
-            <h2 className="text-4xl md:text-5xl font-bold leading-[1.05] tracking-tight text-foreground/30">
-              BuildMoat shows what actually happened.
-            </h2>
+            <p className="text-foreground/55 text-lg leading-relaxed mt-6">
+              Traditional governance creates policy documents. BuildMoat
+              creates an unbroken chain of real-time control and evidence
+              across the entire agent lifecycle:
+            </p>
           </div>
 
           <div>
             <div className="space-y-0">
               {rows.map((row, i) => (
                 <div
-                  key={i}
+                  key={row.label}
                   className="flex gap-8 py-5 border-b border-foreground/[0.08] last:border-0"
                 >
-                  <span className="font-bold text-base w-24 flex-shrink-0 text-foreground">
-                    {row.label}
-                  </span>
+                  <div className="flex gap-5 flex-shrink-0">
+                    <span className="font-mono text-xs text-foreground/35 pt-1">
+                      {i + 1}.
+                    </span>
+                    <span className="font-bold text-base w-24 text-foreground">
+                      {row.label}
+                    </span>
+                  </div>
                   <span className="text-foreground/55 text-base">{row.desc}</span>
                 </div>
               ))}
             </div>
-            <div className="pt-8">
-              <p className="text-foreground font-semibold text-lg">
-                BuildMoat connects all six.
+            <div className="mt-8 border-l-2 border-foreground/20 pl-6 py-2">
+              <p className="text-foreground font-semibold text-lg leading-relaxed">
+                BuildMoat connects all six nodes into a single, tamper-evident
+                control plane.
               </p>
             </div>
           </div>
