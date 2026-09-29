@@ -1,60 +1,62 @@
-const questions = [
-  "Who approved it?",
-  "What did the AI do?",
-  "What controls applied?",
-  "Who intervened?",
-  "What happened next?",
+const governanceGaps = [
+  {
+    title: "Static policies",
+    description:
+      "Documents cannot restrict network access, block unapproved API calls or enforce financial limits at runtime.",
+  },
+  {
+    title: "Fragmented governance",
+    description:
+      "Compliance, Security, Technology and Resilience each hold part of the picture. No shared system connects policy to live control.",
+  },
+  {
+    title: "Accountability without control",
+    description:
+      "SM&CR, Consumer Duty and regulatory expectations place responsibility on senior leaders who may lack live oversight of agent activity.",
+  },
 ];
 
 export default function ProblemSection() {
   return (
-    <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
+    <section id="problem" className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
       <div className="max-w-6xl mx-auto">
         <p className="font-mono text-[10px] tracking-[0.2em] text-background/35 uppercase mb-12" data-testid="text-problem-label">
           The Problem
         </p>
 
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+        <div className="mb-16 grid lg:grid-cols-2 gap-10 lg:gap-24 items-end">
           <div>
             <h2
-              className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight mb-8"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight"
               data-testid="text-problem-headline"
             >
-              AI is already making decisions.
+              Agentic AI has outgrown policy-only governance.
             </h2>
-            <p className="text-background/60 text-lg leading-relaxed mb-5">
-              Credit. Fraud. Customer outcomes. Operations. Investment.
-              Increasingly, AI agents are taking action too.
-            </p>
-            <p className="text-background/60 text-lg leading-relaxed mb-3">
-              The problem isn't knowing that AI needs governance.
-            </p>
-            <p className="text-background font-semibold text-xl leading-snug">
-              It's proving what happened.
-            </p>
           </div>
+          <p className="text-background/60 text-lg leading-relaxed">
+            Regulated firms are deploying agents across onboarding, financial crime, credit, trading support and customer operations. Traditional model risk and policy frameworks were not designed to govern agents acting in real time.
+          </p>
+        </div>
 
-          <div className="lg:pt-2">
-            <p className="text-background/45 text-sm mb-6 font-mono tracking-wide">
-              When an AI-driven decision is challenged, can you quickly show:
-            </p>
-            <div className="space-y-0">
-              {questions.map((q, i) => (
-                <div
-                  key={i}
-                  className="border-b border-background/10 py-5 last:border-0"
-                >
-                  <p className="text-background font-semibold text-lg leading-snug">{q}</p>
-                </div>
-              ))}
-            </div>
-            <div className="pt-8">
-              <p className="text-background/55 text-base leading-relaxed">
-                BuildMoat captures the evidence as work happens, so your teams
-                don't have to reconstruct accountability later.
+        <div className="grid md:grid-cols-3 gap-px bg-background/[0.1]">
+          {governanceGaps.map((gap, index) => (
+            <article key={gap.title} className="bg-foreground p-7 md:p-8">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-background/35 uppercase mb-5">
+                0{index + 1}
               </p>
-            </div>
-          </div>
+              <h3 className="text-background font-semibold text-lg mb-3">{gap.title}</h3>
+              <p className="text-background/55 text-sm leading-relaxed">{gap.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-8 border-l-2 border-background/40 pl-6 py-1">
+          <p className="font-mono text-[10px] tracking-[0.18em] text-background/40 uppercase mb-2">
+            The gap
+          </p>
+          <p className="text-background text-lg md:text-xl font-medium leading-relaxed max-w-4xl">
+            The distance between approved policy and live agent behaviour is a primary source of regulatory, cyber and operational risk.
+          </p>
         </div>
       </div>
     </section>

@@ -54,7 +54,7 @@ const outcomes = [
 
 export default function SolutionSection() {
   return (
-    <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+    <section id="solution" className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
       <div className="max-w-6xl mx-auto">
         <p
           className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase mb-12"
