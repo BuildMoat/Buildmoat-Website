@@ -25,7 +25,7 @@ const frameworks = [
     requirement:
       "High-risk AI systems require continuous logging, human oversight mechanisms, and boundary breach detection.",
     control:
-      "Monitors live tool calls, reasoning chains, and prompt drift—flagging out-of-bounds behavior in real time.",
+      "Monitors live tool calls, reasoning chains, and prompt drift, flagging out-of-bounds behavior in real time.",
   },
 ];
 
@@ -49,7 +49,7 @@ export default function WhatYouGet() {
           </h2>
           <p className="text-foreground/50 text-lg leading-relaxed max-w-3xl">
             BuildMoat translates complex regulatory expectations into live
-            infrastructure safeguards—giving accountable leaders a unified
+            infrastructure safeguards, giving accountable leaders a unified
             control plane across existing rulebooks.
           </p>
         </div>
