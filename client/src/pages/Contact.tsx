@@ -68,6 +68,7 @@ export default function Contact() {
       />
       <Navigation />
 
+      <main>
       {/* Hero */}
       <section className="relative min-h-[50vh] flex items-end">
         <div
@@ -82,6 +83,7 @@ export default function Contact() {
               Contact
             </p>
             <h1
+              id="contact-heading"
               className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] text-white"
               data-testid="text-contact-headline"
             >
@@ -263,6 +265,7 @@ export default function Contact() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

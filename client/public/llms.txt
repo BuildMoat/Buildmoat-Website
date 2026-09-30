@@ -8,14 +8,14 @@
 - [Platform](https://buildmoat.co.uk/platform): Runtime controls, monitoring, intervention and evidence.
 - [Solutions](https://buildmoat.co.uk/solutions): Use cases and deployment support.
 - [About](https://buildmoat.co.uk/about): Company and product context.
-- [Contact](https://buildmoat.co.uk/contact): Contact BuildMoat.
+- [Contact](https://buildmoat.co.uk/contact): Discuss an AI agent workflow you are preparing to deploy, reviewing live or addressing because of a control concern. Map authority, technical controls, resilience and evidence, then identify the most relevant next step.
 
 ## Product and governance
 
 - [MOAT framework](https://buildmoat.co.uk/moat-framework)
 - [SMF accountability diagnostic](https://buildmoat.co.uk/smf-diagnostic)
 - [AI accountability assessment](https://buildmoat.co.uk/assessment)
-- [Integrations](https://buildmoat.co.uk/integrations)
+- [Integrations](https://buildmoat.co.uk/integrations): Architecture overview for assessing connections across agent, control and assurance systems, with integration patterns, security and deployment considerations, and a phased implementation path.
 
 ## Guides and resources
 
