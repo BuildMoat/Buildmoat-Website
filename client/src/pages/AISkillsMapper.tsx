@@ -113,7 +113,7 @@ export default function AISkillsMapper() {
       <Navigation />
 
       <section className="relative min-h-[70vh] flex items-center justify-center bg-black text-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black" />
+        <div className="dark-grid-overlay absolute inset-0" />
         <div className="relative z-10 max-w-4xl mx-auto px-6 py-24 text-center">
           <p
             className="text-xs uppercase tracking-[4px] text-neutral-400 mb-6"
@@ -514,7 +514,7 @@ export default function AISkillsMapper() {
         </div>
       </section>
 
-      <section className="py-20 px-6 bg-black text-white">
+      <section className="dark-grid-surface py-20 px-6 bg-black text-white">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-xs uppercase tracking-[4px] text-neutral-400 mb-6">Built by BuildMoat</p>
           <h2 className="text-3xl md:text-4xl font-bold mb-6">

@@ -50,7 +50,7 @@ export default function Footer() {
       {disclaimerOpen && <DisclaimerModal onClose={() => setDisclaimerOpen(false)} />}
 
       {/* Newsletter strip */}
-      <div className="bg-black text-white py-16 px-8 md:px-16 lg:px-20">
+      <div className="dark-grid-surface bg-black text-white py-16 px-8 md:px-16 lg:px-20">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div>
             <h3 className="text-xl font-bold mb-1">BuildMoat Newsletter</h3>

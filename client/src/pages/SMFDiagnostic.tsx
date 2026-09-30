@@ -286,7 +286,7 @@ export default function SMFDiagnostic() {
   // ─── Phase 0: Landing ───
   if (phase === 0) {
     return (
-      <div className="min-h-screen" style={{ background: CHARCOAL }}>
+      <div className="dark-grid-surface min-h-screen" style={{ backgroundColor: CHARCOAL }}>
         <SEO
           title="SMF16 & SMF17 AI Accountability Diagnostic — SM&CR Evidence Assessment | BuildMoat"
           description="Free 6-pillar AI governance diagnostic for SMF16, SMF17, MLROs and CROs. Assess your firm's SM&CR AI evidence architecture in under 5 minutes. Instant anonymised score — no identity required until you choose to receive the full report."
@@ -473,7 +473,7 @@ export default function SMFDiagnostic() {
   // ─── Phase 3: Score Reveal ───
   if (phase === 3) {
     return (
-      <div className="min-h-screen" style={{ background: CHARCOAL }}>
+      <div className="dark-grid-surface min-h-screen" style={{ backgroundColor: CHARCOAL }}>
         <div className="fixed top-0 left-0 right-0 z-50 h-1" style={{ background: "rgba(255,255,255,0.1)" }}>
           <div className="h-full" style={{ width: "75%", background: "white" }} />
         </div>
@@ -602,7 +602,7 @@ export default function SMFDiagnostic() {
 
   // ─── Phase 5: Full Report ───
   return (
-    <div className="min-h-screen" style={{ background: CHARCOAL }} ref={reportRef}>
+    <div className="dark-grid-surface min-h-screen" style={{ backgroundColor: CHARCOAL }} ref={reportRef}>
       <div className="fixed top-0 left-0 right-0 z-50 h-1" style={{ background: "white", opacity: 0.2 }}>
         <div className="h-full" style={{ width: "100%", background: "white" }} />
       </div>

@@ -399,7 +399,7 @@ export default function Platform() {
           </div>
         </section>
 
-        <section className="bg-[#181818] px-6 py-24 text-[#f2f2f2] md:px-10 md:py-32 lg:px-16">
+        <section className="dark-grid-surface bg-[#181818] px-6 py-24 text-[#f2f2f2] md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto max-w-[1320px]">
             <div className="mb-12 flex flex-col justify-between gap-7 md:flex-row md:items-end">
               <div>

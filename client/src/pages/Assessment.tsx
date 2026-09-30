@@ -424,7 +424,7 @@ export default function Assessment() {
   // ─── Phase 0: Landing ───
   if (phase === 0) {
     return (
-      <div className="min-h-screen" style={{ background: CHARCOAL }}>
+      <div className="dark-grid-surface min-h-screen" style={{ backgroundColor: CHARCOAL }}>
         <SEO
           title="Self-Assessment | Evidencing AI Accountability"
           description="Assess your firm's AI accountability posture against SM&CR and FCA obligations. Free self-assessment to identify gaps in your AI governance, oversight, and evidence trails."
@@ -560,7 +560,7 @@ export default function Assessment() {
   if (phase === 2) {
     const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     return (
-      <div className="min-h-screen flex items-center justify-center px-6 py-20" style={{ background: CHARCOAL }}>
+      <div className="dark-grid-surface min-h-screen flex items-center justify-center px-6 py-20" style={{ backgroundColor: CHARCOAL }}>
         <div className="max-w-md w-full">
           <div className="mb-2 flex justify-center">
             <CheckCircle className="w-10 h-10 text-white/40" />
@@ -626,7 +626,7 @@ export default function Assessment() {
   return (
     <div ref={resultsRef}>
       {/* Score header */}
-      <div className="px-6 py-16 text-center" style={{ background: CHARCOAL }}>
+      <div className="dark-grid-surface px-6 py-16 text-center" style={{ backgroundColor: CHARCOAL }}>
         <p className="text-xs font-semibold tracking-[0.18em] uppercase mb-6" style={{ color: STEEL }}>
           BuildMoat AI Readiness Assessment
         </p>

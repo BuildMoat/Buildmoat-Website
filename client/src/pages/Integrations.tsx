@@ -201,7 +201,7 @@ export default function Integrations() {
       </section>
 
       {/* Integration patterns — dark */}
-      <section className="py-20 px-8" style={{ background: NAVY, color: "white" }}>
+      <section className="dark-grid-surface py-20 px-8" style={{ backgroundColor: NAVY, color: "white" }}>
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-12 max-w-[640px]">
             <h2 className="text-3xl font-semibold tracking-tight mb-3.5 text-white" style={{ letterSpacing: "-0.02em" }}>

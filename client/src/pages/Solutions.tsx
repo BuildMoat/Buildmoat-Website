@@ -335,7 +335,7 @@ export default function Solutions() {
           </div>
         </section>
 
-        <section id="solution-finder" className="scroll-mt-20 bg-[#191919] px-6 py-24 text-[#f2f2f0] md:px-10 md:py-32 lg:px-16">
+        <section id="solution-finder" className="dark-grid-surface scroll-mt-20 bg-[#191919] px-6 py-24 text-[#f2f2f0] md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto max-w-[1320px]">
             <div className="mb-12 grid gap-8 lg:grid-cols-[1fr_.7fr] lg:items-end">
               <div>

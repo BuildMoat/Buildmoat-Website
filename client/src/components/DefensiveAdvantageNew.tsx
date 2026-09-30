@@ -26,7 +26,7 @@ export default function DefensiveAdvantageNew() {
   ];
 
   return (
-    <section className="py-16 px-6 lg:px-12 bg-black text-white">
+    <section className="dark-grid-surface py-16 px-6 lg:px-12 bg-black text-white">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-12 text-white" data-testid="text-advantage-headline">
           The Defensibility Layer Your AI Strategy Is Missing

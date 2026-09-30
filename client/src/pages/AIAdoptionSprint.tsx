@@ -142,7 +142,7 @@ export default function AIAdoptionSprint() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="px-4 py-20 md:py-28 text-white bg-black">
+        <section className="dark-grid-surface px-4 py-20 md:py-28 text-white bg-black">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-sm uppercase tracking-[0.2em] text-white/60 mb-6" data-testid="text-badge">
               Limited Places Available
@@ -511,7 +511,7 @@ export default function AIAdoptionSprint() {
         {/* Registration Section */}
         <section 
           ref={waitlistRef}
-          className="py-20 md:py-28 px-6 lg:px-12 bg-black text-white"
+          className="dark-grid-surface py-20 md:py-28 px-6 lg:px-12 bg-black text-white"
         >
           <div className="max-w-xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-register-title">
