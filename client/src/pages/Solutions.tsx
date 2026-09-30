@@ -10,7 +10,7 @@ const solutions = [
     id: "authority",
     number: "01",
     name: "Agent Authority & Governance",
-    short: "Who owns this agent—and what is it allowed to do?",
+    short: "Who owns this agent, and what is it allowed to do?",
     problem:
       "Agents can have technical access without an explicit business mandate. It is difficult to show where authority ends, which actions need human approval, or who remains accountable after deployment.",
     response:
@@ -62,7 +62,7 @@ const solutions = [
     id: "accountability",
     number: "05",
     name: "AI Accountability & Regulatory Assurance",
-    short: "Can we show the reasonable steps taken—without reconstructing the story?",
+    short: "Can we show the reasonable steps taken without reconstructing the story?",
     problem:
       "Evidence of how an AI-assisted decision was governed can be dispersed across email, spreadsheets, change tickets, platform logs and vendor portals. Reconstructing it is slow and can expose gaps.",
     response:
@@ -88,7 +88,7 @@ const challenges = [
   },
   {
     label: "Resilience is untested",
-    text: "Teams cannot demonstrate how an agent failure affects an important business service—or how it will be contained.",
+    text: "Teams cannot demonstrate how an agent failure affects an important business service and how it will be contained.",
   },
   {
     label: "Evidence is fragmented",
@@ -174,10 +174,10 @@ export default function Solutions() {
             <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#151515] to-transparent" />
           </div>
 
-          <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-12">
+          <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-12">
             <div className="relative z-10">
               <Eyebrow light>Solutions / agentic AI control</Eyebrow>
-              <h1 className="max-w-[800px] text-[clamp(3.2rem,6.2vw,6.5rem)] font-semibold leading-[.94] tracking-[-.065em]">
+              <h1 className="max-w-[800px] text-[clamp(3rem,4.5vw,4.75rem)] font-semibold leading-[.96] tracking-[-.06em]">
                 Solve the control gaps that block <span className="text-[#aaa]">safe AI deployment.</span>
               </h1>
               <p className="mt-8 max-w-[650px] text-lg leading-8 text-white/75 md:text-xl">
@@ -283,7 +283,7 @@ export default function Solutions() {
                 ))}
               </div>
               <p className="mt-7 border-l-2 border-[#777] pl-5 text-base font-medium leading-7 text-[#292929]">
-                BuildMoat addresses these problems through five connected solutions—not five disconnected workstreams.
+                BuildMoat addresses these problems through five connected solutions with a shared control model.
               </p>
             </div>
           </div>
@@ -402,7 +402,7 @@ export default function Solutions() {
                 </h2>
               </div>
               <p className="max-w-2xl text-sm leading-7 text-[#666]">
-                Agentic systems cut across functions. A shared control language gives each team a view relevant to its responsibility—without separating the evidence from the decisions it supports.
+                Agentic systems cut across functions. A shared control language gives each team a view relevant to its responsibility, without separating the evidence from the decisions it supports.
               </p>
             </div>
             <div className="grid border-t border-[#242424]/20 sm:grid-cols-2 lg:grid-cols-3">
