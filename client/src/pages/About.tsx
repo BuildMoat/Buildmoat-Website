@@ -54,7 +54,7 @@ export default function About() {
             <div>
               <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[.23em] text-[#c5c9c2]/70">
                 <span className="h-px w-8 bg-[#c5c9c2]/60" />
-                About BuildMoat
+                Our mission
               </p>
               <h1 className="max-w-[780px] text-[clamp(2.75rem,5.4vw,5.1rem)] font-semibold leading-[.99] tracking-[-.055em]">
                 Make agentic AI deployable with control.
@@ -146,7 +146,7 @@ export default function About() {
         <section className="border-y border-[#292e2a]/10 bg-[#eceee9] px-6 py-16 md:px-10 md:py-20 lg:px-16">
           <div className="mx-auto grid max-w-[1120px] items-start gap-8 md:grid-cols-[220px_1fr] md:gap-16">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Our starting market</p>
+              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Our market</p>
               <p className="mt-4 text-sm font-medium text-[#303530]">UK-regulated financial services</p>
             </div>
             <div className="max-w-[720px] space-y-3 text-lg leading-8 text-[#4d534d]">
@@ -165,7 +165,7 @@ export default function About() {
             <div className="mb-10 border-t border-[#292e2a]/15 pt-6">
               <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">What we believe</p>
               <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-.045em] md:text-5xl">
-                Principles for AI that acts.
+                Core values for AI that acts.
               </h2>
             </div>
             <div className="border-t border-[#292e2a]/15">
