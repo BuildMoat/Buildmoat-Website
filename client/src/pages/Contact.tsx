@@ -62,8 +62,8 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Contact | Evidencing AI Accountability"
-        description="We work with a small number of mid-tier UK financial services firms at a time. If your name is on a Statement of Responsibilities and your AI activity is not documented against it, start here."
+        title="Start with One Agent Workflow | Contact BuildMoat"
+        description="Map agent authority, controls, resilience and evidence across your environment to support accountable oversight."
         canonical="/contact"
       />
       <Navigation />
@@ -85,7 +85,7 @@ export default function Contact() {
               className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] text-white"
               data-testid="text-contact-headline"
             >
-              You already know the risk.<br />Let's build the evidence layer.
+              Start with one agent workflow.
             </h1>
           </div>
         </div>
@@ -99,16 +99,13 @@ export default function Contact() {
             {/* Left: info */}
             <div>
               <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase mb-8">
-                Get in Touch
+                Your Starting Point
               </p>
               <p className="text-lg text-foreground/55 leading-relaxed mb-4">
-                Whether you hold a Statement of Responsibilities yourself or lead the risk and
-                governance functions protecting your firm's named executives, the challenge is
-                the same: proving continuous oversight before scrutiny arrives.
+                See how BuildMoat can map agent authority, controls, resilience and evidence across your existing environment.
               </p>
               <p className="text-lg text-foreground/55 leading-relaxed mb-12">
-                We partner with select UK financial institutions to deploy real-time AI
-                accountability and evidence infrastructure.
+                Whether you are preparing to deploy an AI agent, reviewing a live workflow or responding to an emerging control concern, BuildMoat helps you identify the authority, technical controls and evidence required for accountable oversight.
               </p>
 
               <div className="space-y-8 pt-8 border-t border-foreground/10">
@@ -129,9 +126,9 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase">Direct Consultations</p>
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase">Next Step</p>
                   <p className="text-base text-foreground/55 leading-relaxed">
-                    Use the form to initiate an executive diagnostic or discuss a managed deployment.
+                    Tell us what you are working on. We will recommend the most relevant next step.
                   </p>
                 </div>
               </div>
@@ -221,12 +218,12 @@ export default function Contact() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="message" className="text-sm font-medium">
-                    How would you describe your current situation?
+                    What agent workflow are you working on?
                   </Label>
                   <Textarea
                     id="message"
                     name="message"
-                    placeholder="e.g. We have AI running but no accountability documentation. We have a regulatory review coming."
+                    placeholder="e.g. Preparing to deploy an agent, reviewing a live workflow, or responding to a control concern."
                     value={formData.message}
                     onChange={handleChange}
                     rows={4}
