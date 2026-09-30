@@ -1,0 +1,38 @@
+# BuildMoat
+
+> BuildMoat provides runtime control and evidence for autonomous AI in regulated financial services. It helps teams turn written policies into live technical guardrails, intervene in agent actions, and retain evidence of what happened.
+
+## Start here
+
+- [Home](https://buildmoat.co.uk/): Product overview and the control problem BuildMoat addresses.
+- [Platform](https://buildmoat.co.uk/platform): Runtime controls, monitoring, intervention and evidence.
+- [Solutions](https://buildmoat.co.uk/solutions): Use cases and deployment support.
+- [About](https://buildmoat.co.uk/about): Company and product context.
+- [Contact](https://buildmoat.co.uk/contact): Contact BuildMoat.
+
+## Product and governance
+
+- [MOAT framework](https://buildmoat.co.uk/moat-framework)
+- [SMF accountability diagnostic](https://buildmoat.co.uk/smf-diagnostic)
+- [AI accountability assessment](https://buildmoat.co.uk/assessment)
+- [Integrations](https://buildmoat.co.uk/integrations)
+
+## Guides and resources
+
+- [Resources library](https://buildmoat.co.uk/resources)
+- [AI accountability starter kit](https://buildmoat.co.uk/resources/ai-accountability-starter-kit)
+- [From AI assistance to accountable action](https://buildmoat.co.uk/resources/ai-assistance-to-accountable-action)
+- [AI accountability readiness checklist](https://buildmoat.co.uk/resources/ai-accountability-readiness-checklist)
+- [AI use-case accountability record](https://buildmoat.co.uk/resources/ai-use-case-accountability-record)
+- [AI autonomy risk matrix](https://buildmoat.co.uk/resources/ai-autonomy-risk-matrix)
+- [Board questions for AI-enabled actions](https://buildmoat.co.uk/resources/board-questions-ai-enabled-actions)
+- [Mills Review and AI accountability](https://buildmoat.co.uk/resources/mills-review-ai-accountability)
+- [The accountability gap](https://buildmoat.co.uk/guides/accountability-gap)
+- [Agent productionization](https://buildmoat.co.uk/guides/agent-productionization)
+
+## Policies
+
+- [Privacy policy](https://buildmoat.co.uk/privacy)
+- [Terms and conditions](https://buildmoat.co.uk/terms)
+
+Pages are provided for general information. Governance resources are not legal advice, regulatory certification, or a substitute for a firm's own legal and risk decisions.

@@ -1,123 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://buildmoat.co.uk/</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/about</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/contact</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/resources</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/moat-framework</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/platform</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/solutions</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/ai-skills-mapper</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/ai-adoption-sprint</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/guides/accountability-gap</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/guides/ai-adoption-office</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/guides/agent-productionization</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/guides/new-economic-moats</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/faq</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/assessment</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/privacy</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-
-  <url>
-    <loc>https://buildmoat.co.uk/terms</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-
+  <url><loc>https://buildmoat.co.uk/</loc></url>
+  <url><loc>https://buildmoat.co.uk/about</loc></url>
+  <url><loc>https://buildmoat.co.uk/contact</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources</loc></url>
+  <url><loc>https://buildmoat.co.uk/moat-framework</loc></url>
+  <url><loc>https://buildmoat.co.uk/platform</loc></url>
+  <url><loc>https://buildmoat.co.uk/solutions</loc></url>
+  <url><loc>https://buildmoat.co.uk/ai-adoption-sprint</loc></url>
+  <url><loc>https://buildmoat.co.uk/guides/ai-adoption-office</loc></url>
+  <url><loc>https://buildmoat.co.uk/guides/agent-productionization</loc></url>
+  <url><loc>https://buildmoat.co.uk/guides/new-economic-moats</loc></url>
+  <url><loc>https://buildmoat.co.uk/guides/accountability-gap</loc></url>
+  <url><loc>https://buildmoat.co.uk/ai-skills-mapper</loc></url>
+  <url><loc>https://buildmoat.co.uk/assessment</loc></url>
+  <url><loc>https://buildmoat.co.uk/smf-diagnostic</loc></url>
+  <url><loc>https://buildmoat.co.uk/integrations</loc></url>
+  <url><loc>https://buildmoat.co.uk/privacy</loc></url>
+  <url><loc>https://buildmoat.co.uk/terms</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/ai-accountability-starter-kit</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/ai-assistance-to-accountable-action</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/ai-accountability-readiness-checklist</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/ai-use-case-accountability-record</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/ai-autonomy-risk-matrix</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/board-questions-ai-enabled-actions</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/mills-review-ai-accountability</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/products/ai-literacy-toolkit</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/products/grc-career-playbook</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/products/smf16-smf17-playbook</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/products/reasonable-steps-evidence-pack</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/products/sar-aml-quality-pack</loc></url>
+  <url><loc>https://buildmoat.co.uk/resources/products/smf-mlro-pain-point-library</loc></url>
 </urlset>

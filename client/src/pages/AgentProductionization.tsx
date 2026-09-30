@@ -16,6 +16,7 @@ export default function AgentProductionization() {
         canonical="/guides/agent-productionization"
       />
       <Navigation />
+      <main>
       
       {/* Hero Section */}
       <section className="relative min-h-[50vh] flex items-end">
@@ -373,6 +374,7 @@ export default function AgentProductionization() {
         </div>
       </article>
       
+      </main>
       <Footer />
     </div>
   );

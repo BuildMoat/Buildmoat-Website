@@ -17,6 +17,7 @@ export default function NewEconomicMoats() {
         canonical="/guides/new-economic-moats"
       />
       <Navigation />
+      <main>
 
       {/* Hero */}
       <section className="relative min-h-[50vh] flex items-end">
@@ -269,6 +270,7 @@ export default function NewEconomicMoats() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

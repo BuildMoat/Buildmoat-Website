@@ -19,8 +19,8 @@ export default function Navigation() {
   }, []);
 
   const navLinks = [
-    { label: "Platform", href: "/Platform", testId: "link-platform" },
-    { label: "Solutions", href: "/Solutions", testId: "link-solutions" },
+    { label: "Platform", href: "/platform", testId: "link-platform" },
+    { label: "Solutions", href: "/solutions", testId: "link-solutions" },
     { label: "About", href: "/about", testId: "link-about" },
     { label: "Contact", href: "/contact", testId: "link-contact" },
   ];
@@ -81,6 +81,9 @@ export default function Navigation() {
           <button
             className={`xl:hidden transition-colors duration-300 ${transparent ? "text-white" : "text-foreground"}`}
             data-testid="button-mobile-menu"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation-menu"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -91,8 +94,12 @@ export default function Navigation() {
           </button>
         </div>
 
-        {isMenuOpen && (
-          <div className="xl:hidden border-t border-foreground/10 bg-background/95 backdrop-blur-md" data-testid="mobile-menu">
+        <div
+          id="mobile-navigation-menu"
+          className="xl:hidden border-t border-foreground/10 bg-background/95 backdrop-blur-md"
+          data-testid="mobile-menu"
+          hidden={!isMenuOpen}
+        >
             <div className="px-6 py-4 space-y-3">
               {navLinks.map((item) => (
                 <Link key={item.href} href={item.href} onClick={closeMenu}>
@@ -114,8 +121,7 @@ export default function Navigation() {
                 </Button>
               </div>
             </div>
-          </div>
-        )}
+        </div>
       </div>
     </nav>
   );

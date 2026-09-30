@@ -16,6 +16,7 @@ export default function AIAdoptionOffice() {
         canonical="/guides/ai-adoption-office"
       />
       <Navigation />
+      <main>
       
       {/* Hero Section */}
       <section className="relative min-h-[50vh] flex items-end">
@@ -378,6 +379,7 @@ export default function AIAdoptionOffice() {
         </div>
       </article>
       
+      </main>
       <Footer />
     </div>
   );

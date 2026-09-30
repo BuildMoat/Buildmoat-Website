@@ -245,12 +245,12 @@ export default function AISkillsMapper() {
 
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label>Role Type</Label>
+                <Label htmlFor="mapper-role-type">Role Type</Label>
                 <Select
                   value={formData.roleType}
                   onValueChange={(value) => setFormData({ ...formData, roleType: value })}
                 >
-                  <SelectTrigger data-testid="select-role-type">
+                  <SelectTrigger id="mapper-role-type" data-testid="select-role-type">
                     <SelectValue placeholder="Select your role type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -266,12 +266,12 @@ export default function AISkillsMapper() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Team Size</Label>
+                <Label htmlFor="mapper-team-size">Team Size</Label>
                 <Select
                   value={formData.teamSize}
                   onValueChange={(value) => setFormData({ ...formData, teamSize: value })}
                 >
-                  <SelectTrigger data-testid="select-team-size">
+                  <SelectTrigger id="mapper-team-size" data-testid="select-team-size">
                     <SelectValue placeholder="How many people on your team?" />
                   </SelectTrigger>
                   <SelectContent>
@@ -287,12 +287,12 @@ export default function AISkillsMapper() {
             </div>
 
             <div className="space-y-2">
-              <Label>Current AI Usage Level</Label>
+              <Label htmlFor="mapper-ai-usage">Current AI Usage Level</Label>
               <Select
                 value={formData.aiUsage}
                 onValueChange={(value) => setFormData({ ...formData, aiUsage: value })}
               >
-                <SelectTrigger data-testid="select-ai-usage">
+                <SelectTrigger id="mapper-ai-usage" data-testid="select-ai-usage">
                   <SelectValue placeholder="How much does your team use AI today?" />
                 </SelectTrigger>
                 <SelectContent>
@@ -321,12 +321,12 @@ export default function AISkillsMapper() {
             </div>
 
             <div className="space-y-2">
-              <Label>Biggest AI Challenge</Label>
+              <Label htmlFor="mapper-ai-challenge">Biggest AI Challenge</Label>
               <Select
                 value={formData.aiChallenge}
                 onValueChange={(value) => setFormData({ ...formData, aiChallenge: value })}
               >
-                <SelectTrigger data-testid="select-ai-challenge">
+                <SelectTrigger id="mapper-ai-challenge" data-testid="select-ai-challenge">
                   <SelectValue placeholder="What's your biggest AI adoption challenge?" />
                 </SelectTrigger>
                 <SelectContent>
@@ -343,12 +343,12 @@ export default function AISkillsMapper() {
             </div>
 
             <div className="space-y-2">
-              <Label>How Urgent Is This?</Label>
+              <Label htmlFor="mapper-urgency">How Urgent Is This?</Label>
               <Select
                 value={formData.urgency}
                 onValueChange={(value) => setFormData({ ...formData, urgency: value })}
               >
-                <SelectTrigger data-testid="select-urgency">
+                <SelectTrigger id="mapper-urgency" data-testid="select-urgency">
                   <SelectValue placeholder="When do you need to act?" />
                 </SelectTrigger>
                 <SelectContent>

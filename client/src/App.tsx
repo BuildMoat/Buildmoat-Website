@@ -57,7 +57,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/platform" component={Platform} />
       <Route path="/Platform" component={Platform} />
+      <Route path="/solutions" component={Solutions} />
       <Route path="/Solutions" component={Solutions} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />

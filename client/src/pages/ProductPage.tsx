@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, ShoppingCart, Loader2, Check, Brain, BookOpen, TrendingUp, FileText, Users, Target, Zap, Shield, Clock, Bell, Briefcase, Search, UserCog, Scale } from "lucide-react";
 import NotFound from "@/pages/not-found";
@@ -399,8 +400,14 @@ export default function ProductPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title={`${product.title} | BuildMoat`}
+        description={product.tagline}
+        canonical={`/resources/products/${product.id}`}
+      />
       <Navigation />
 
+      <main>
       <WaitlistModal
         open={waitlistOpen}
         onOpenChange={setWaitlistOpen}
@@ -663,6 +670,7 @@ export default function ProductPage() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

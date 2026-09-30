@@ -143,7 +143,7 @@ export default function Platform() {
       <SEO
         title="The BuildMoat Platform | Runtime Control for AI Agents"
         description="Connect agent authority to live controls, operational response and evidence. Explore the BuildMoat control model for regulated AI deployment."
-        canonical="/Platform"
+        canonical="/platform"
       />
       <Navigation />
 

@@ -205,9 +205,9 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-sm font-medium">I'm interested in…</Label>
+                  <Label htmlFor="contact-subject" className="text-sm font-medium">I'm interested in…</Label>
                   <Select onValueChange={(v) => setFormData(prev => ({ ...prev, subject: v }))} value={formData.subject}>
-                    <SelectTrigger className="bg-background border-border" data-testid="select-subject">
+                    <SelectTrigger id="contact-subject" className="bg-background border-border" data-testid="select-subject">
                       <SelectValue placeholder="Select a topic" />
                     </SelectTrigger>
                     <SelectContent>

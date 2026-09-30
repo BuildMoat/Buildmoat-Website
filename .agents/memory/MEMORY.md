@@ -2,3 +2,5 @@
 - [Homepage positioning](homepage-sections.md) — frame BuildMoat as the execution-time control plane translating policy into live guardrails and accountable agent oversight.
 - [Paid download access](paid-download-access.md) — paid files are served only after Stripe verification through short-lived signed access tokens.
 - [Stripe launch verification](stripe-launch-verification.md) — end-to-end checkout tests require matching test credentials and active Tax registrations; never substitute live keys.
+- [Crawler-visible page HTML](crawler-visible-page-html.md) — keep public route snapshots in the production build so crawlers can read content and metadata without executing React.
+- [Puppeteer browser in Replit](puppeteer-system-chromium.md) — Puppeteer may be installed without its downloaded Chrome; use the system Chromium binary.

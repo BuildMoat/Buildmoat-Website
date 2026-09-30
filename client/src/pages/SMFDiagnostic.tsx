@@ -527,22 +527,22 @@ export default function SMFDiagnostic() {
           <form onSubmit={handleLeadSubmit} className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>First Name *</label>
-                <input required value={firstName} onChange={(e) => setFirstName(e.target.value)}
+                <label htmlFor="diagnostic-first-name" className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>First Name *</label>
+                <input id="diagnostic-first-name" required value={firstName} onChange={(e) => setFirstName(e.target.value)}
                   className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2"
                   style={{ borderColor: "#D1D5DB" }} placeholder="Sarah" />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>Last Name *</label>
-                <input required value={lastName} onChange={(e) => setLastName(e.target.value)}
+                <label htmlFor="diagnostic-last-name" className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>Last Name *</label>
+                <input id="diagnostic-last-name" required value={lastName} onChange={(e) => setLastName(e.target.value)}
                   className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2"
                   style={{ borderColor: "#D1D5DB" }} placeholder="Jenkins" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>Work Email *</label>
-              <input required type="email" value={workEmail}
+              <label htmlFor="diagnostic-work-email" className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>Work Email *</label>
+              <input id="diagnostic-work-email" required type="email" value={workEmail}
                 onChange={(e) => { setWorkEmail(e.target.value); setEmailError(""); }}
                 className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2"
                 style={{ borderColor: emailError ? "#dc2626" : "#D1D5DB" }}
@@ -551,22 +551,22 @@ export default function SMFDiagnostic() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>Firm / Institution Name *</label>
-              <input required value={firmName} onChange={(e) => setFirmName(e.target.value)}
+              <label htmlFor="diagnostic-firm-name" className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>Firm / Institution Name *</label>
+              <input id="diagnostic-firm-name" required value={firmName} onChange={(e) => setFirmName(e.target.value)}
                 className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2"
                 style={{ borderColor: "#D1D5DB" }} placeholder="MidTier Bank Ltd" />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>Job Title *</label>
-              <input required value={jobTitle} onChange={(e) => setJobTitle(e.target.value)}
+              <label htmlFor="diagnostic-job-title" className="block text-xs font-semibold mb-1" style={{ color: NAVY }}>Job Title *</label>
+              <input id="diagnostic-job-title" required value={jobTitle} onChange={(e) => setJobTitle(e.target.value)}
                 className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2"
                 style={{ borderColor: "#D1D5DB" }} placeholder="Head of Compliance" />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: GREY }}>Phone Number (optional)</label>
-              <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)}
+              <label htmlFor="diagnostic-phone" className="block text-xs font-semibold mb-1" style={{ color: GREY }}>Phone Number (optional)</label>
+              <input id="diagnostic-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)}
                 className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2"
                 style={{ borderColor: "#D1D5DB" }} placeholder="+44 7700 900000" />
             </div>

@@ -5,6 +5,7 @@ import { createServer as createViteServer, createLogger } from "vite";
 import { type Server } from "http";
 import viteConfig from "../vite.config";
 import { nanoid } from "nanoid";
+import { APP_SHELL_PATHS, PATH_REDIRECTS, PUBLIC_SNAPSHOT_PATHS } from "../shared/siteIndex";
 
 // ─── Route-specific meta tags injected server-side for reliable crawler indexing ───
 const BASE_URL = "https://buildmoat.co.uk";
@@ -44,6 +45,22 @@ const ROUTE_META: Record<string, RouteMeta> = {
   },
 };
 
+function injectNoIndex(html: string): string {
+  const tag = '<meta name="robots" content="noindex, nofollow">';
+  if (/<meta name="robots"[^>]*>/i.test(html)) {
+    return html.replace(/<meta name="robots"[^>]*>/i, tag);
+  }
+  return html.replace("</head>", `  ${tag}\n  </head>`);
+}
+
+function escapeAttribute(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
 /**
  * Injects route-specific <title> and <meta> tags into the HTML string so that
  * crawlers (Googlebot, LinkedIn, Slack) see correct values without executing JS.
@@ -52,27 +69,29 @@ function injectRouteMeta(html: string, url: string): string {
   // Strip query string / hash to match route map keys
   const pathname = url.split("?")[0].split("#")[0].replace(/\/$/, "") || "/";
   const meta = ROUTE_META[pathname];
-  if (!meta) return html;
+  if (!meta) {
+    return APP_SHELL_PATHS.includes(pathname) ? injectNoIndex(html) : html;
+  }
 
   // Replace <title>
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`);
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttribute(meta.title)}</title>`);
 
   // Replace <meta name="title"> if present
   html = html.replace(
     /<meta name="title"[^>]*>/,
-    `<meta name="title" content="${meta.title}">`,
+    `<meta name="title" content="${escapeAttribute(meta.title)}">`,
   );
 
   // Replace <meta name="description">
   html = html.replace(
     /<meta name="description"[^>]*>/,
-    `<meta name="description" content="${meta.description}">`,
+    `<meta name="description" content="${escapeAttribute(meta.description)}">`,
   );
 
   // Replace canonical <link>
   html = html.replace(
     /<link rel="canonical"[^>]*>/,
-    `<link rel="canonical" href="${meta.canonical}">`,
+    `<link rel="canonical" href="${escapeAttribute(meta.canonical)}">`,
   );
 
   // Replace OG tags
@@ -84,8 +103,8 @@ function injectRouteMeta(html: string, url: string): string {
   };
   for (const [prop, content] of Object.entries(ogReplacements)) {
     html = html.replace(
-      new RegExp(`<meta property="${prop}"[^>]*>`, "g"),
-      `<meta property="${prop}" content="${content}">`,
+      new RegExp(`<meta (?:property|name)="${prop}"[^>]*>`, "g"),
+      `<meta property="${prop}" content="${escapeAttribute(content)}">`,
     );
   }
 
@@ -97,8 +116,8 @@ function injectRouteMeta(html: string, url: string): string {
   };
   for (const [prop, content] of Object.entries(twitterReplacements)) {
     html = html.replace(
-      new RegExp(`<meta property="${prop}"[^>]*>`, "g"),
-      `<meta property="${prop}" content="${content}">`,
+      new RegExp(`<meta (?:property|name)="${prop}"[^>]*>`, "g"),
+      `<meta name="${prop}" content="${escapeAttribute(content)}">`,
     );
   }
 
@@ -176,17 +195,71 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  app.use((req, res, next) => {
+    const redirect = PATH_REDIRECTS[req.path];
+    if (redirect && (req.method === "GET" || req.method === "HEAD")) {
+      const queryIndex = req.originalUrl.indexOf("?");
+      const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : "";
+      res.redirect(301, `${redirect}${query}`);
+      return;
+    }
+    next();
+  });
 
-  // fall through to index.html if the file doesn't exist, injecting route-specific meta
+  app.use(express.static(distPath, { index: false, redirect: false }));
+
+  // Serve generated page snapshots directly; keep only transactional and
+  // authenticated routes on the client-rendered app shell.
   const indexPath = path.resolve(distPath, "index.html");
   app.use("*", (req, res) => {
+    let pathname: string;
     try {
-      let html = fs.readFileSync(indexPath, "utf-8");
-      html = injectRouteMeta(html, req.originalUrl);
-      res.status(200).set({ "Content-Type": "text/html" }).end(html);
+      pathname = decodeURIComponent(new URL(req.originalUrl, "http://localhost").pathname)
+        .replace(/\/+$/, "") || "/";
     } catch {
-      res.sendFile(indexPath);
+      res.status(400).end();
+      return;
+    }
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.status(404).end();
+      return;
+    }
+    if (pathname === "/api" || pathname.startsWith("/api/")) {
+      res.status(404).json({ message: "Not found" });
+      return;
+    }
+
+    try {
+      const pagePath = path.resolve(distPath, `.${pathname}`, "index.html");
+      const relativePath = path.relative(distPath, pagePath);
+      const isWithinPublicDirectory =
+        relativePath !== "" &&
+        !relativePath.startsWith("..") &&
+        !path.isAbsolute(relativePath);
+
+      if (
+        isWithinPublicDirectory &&
+        PUBLIC_SNAPSHOT_PATHS.includes(pathname) &&
+        fs.existsSync(pagePath)
+      ) {
+        res.type("html").sendFile(pagePath);
+        return;
+      }
+
+      if (APP_SHELL_PATHS.includes(pathname)) {
+        const html = injectNoIndex(fs.readFileSync(indexPath, "utf-8"));
+        res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
+        return;
+      }
+
+      res
+        .status(404)
+        .type("html")
+        .send(
+          '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Page not found | BuildMoat</title></head><body><main><h1>Page not found</h1><p>The page you requested does not exist.</p><a href="/">Return to BuildMoat</a></main></body></html>',
+        );
+    } catch (error) {
+      res.status(500).type("text").send("Unable to load this page.");
     }
   });
 }

@@ -67,7 +67,7 @@ export default function About() {
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
-                  href="/Platform"
+                  href="/platform"
                   className="group inline-flex min-h-14 items-center justify-center gap-4 bg-[#efefea] px-6 text-sm font-semibold text-[#171918] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6d8d0]"
                 >
                   Explore the platform
@@ -245,7 +245,7 @@ export default function About() {
                 <ArrowRight aria-hidden="true" className="ml-3 h-4 w-4" />
               </Button>
               <Link
-                href="/Platform"
+                href="/platform"
                 className="group inline-flex min-h-10 items-center gap-2 text-sm text-white/65 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Explore the platform

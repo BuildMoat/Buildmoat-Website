@@ -571,7 +571,9 @@ export default function Assessment() {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            <label htmlFor="assessment-capture-name" className="sr-only">Your name</label>
             <input
+              id="assessment-capture-name"
               type="text"
               placeholder="Your name"
               value={name}
@@ -580,7 +582,9 @@ export default function Assessment() {
               style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(196,204,216,0.2)", color: "white" }}
               data-testid="input-capture-name"
             />
+            <label htmlFor="assessment-capture-email" className="sr-only">Work email address</label>
             <input
+              id="assessment-capture-email"
               type="email"
               required
               placeholder="Work email address"
@@ -590,7 +594,9 @@ export default function Assessment() {
               style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(196,204,216,0.2)", color: "white" }}
               data-testid="input-capture-email"
             />
+            <label htmlFor="assessment-capture-role" className="sr-only">Your role</label>
             <input
+              id="assessment-capture-role"
               type="text"
               placeholder="Your role (e.g. Compliance Manager)"
               value={role}

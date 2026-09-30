@@ -7,5 +7,6 @@ Disallow: /login
 Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /resources/success
+Disallow: /resources/ai-accountability-starter-kit/thank-you
 
 Sitemap: https://buildmoat.co.uk/sitemap.xml

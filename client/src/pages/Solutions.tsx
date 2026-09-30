@@ -160,7 +160,7 @@ export default function Solutions() {
       <SEO
         title="Solutions | Agentic AI Control for Regulated Organisations"
         description="Explore BuildMoat solutions for agent authority, control assurance, runtime risk, operational resilience and accountable AI oversight."
-        canonical="/Solutions"
+        canonical="/solutions"
       />
       <Navigation />
 

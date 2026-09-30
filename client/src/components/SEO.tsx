@@ -39,13 +39,16 @@ export default function SEO({ title, description, canonical, ogImage, ogTitle, o
     const fullTitle = title.includes("BuildMoat") ? title : `${title} | BuildMoat`;
     document.title = fullTitle;
 
+    setMeta("title", fullTitle);
     setMeta("description", description);
     setMeta("robots", noIndex ? "noindex, nofollow" : "index, follow");
 
-    const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : BASE_URL;
+    const canonicalUrl = canonical
+      ? new URL(canonical, BASE_URL).toString()
+      : new URL(window.location.pathname, BASE_URL).toString();
     setLink("canonical", canonicalUrl);
 
-    const image = ogImage || DEFAULT_IMAGE;
+    const image = ogImage ? new URL(ogImage, BASE_URL).toString() : DEFAULT_IMAGE;
     const resolvedOgTitle = ogTitle
       ? (ogTitle.includes("BuildMoat") ? ogTitle : `${ogTitle}`)
       : fullTitle;
@@ -56,14 +59,34 @@ export default function SEO({ title, description, canonical, ogImage, ogTitle, o
     setMeta("og:url", canonicalUrl, true);
     setMeta("og:image", image, true);
     setMeta("og:image:width", "1200", true);
-    setMeta("og:image:height", "627", true);
+    setMeta("og:image:height", "630", true);
+    setMeta("og:image:type", "image/png", true);
+    setMeta("og:image:alt", `${resolvedOgTitle} — BuildMoat`, true);
     setMeta("og:type", "website", true);
     setMeta("og:site_name", "BuildMoat", true);
+    setMeta("og:locale", "en_GB", true);
 
-    setMeta("twitter:card", "summary_large_image", true);
-    setMeta("twitter:title", resolvedOgTitle, true);
-    setMeta("twitter:description", resolvedOgDescription, true);
-    setMeta("twitter:image", image, true);
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:title", resolvedOgTitle);
+    setMeta("twitter:description", resolvedOgDescription);
+    setMeta("twitter:url", canonicalUrl);
+    setMeta("twitter:image", image);
+
+    let pageSchema = document.querySelector<HTMLScriptElement>('script[data-route-seo-schema="true"]');
+    if (!pageSchema) {
+      pageSchema = document.createElement("script");
+      pageSchema.type = "application/ld+json";
+      pageSchema.dataset.routeSeoSchema = "true";
+      document.head.appendChild(pageSchema);
+    }
+    pageSchema.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: fullTitle,
+      description,
+      url: canonicalUrl,
+      isPartOf: { "@id": `${BASE_URL}/#website` },
+    });
   }, [title, description, canonical, ogImage, ogTitle, ogDescription, noIndex]);
 
   return null;

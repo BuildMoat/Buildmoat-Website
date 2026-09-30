@@ -218,6 +218,7 @@ export default function AccountabilityGap() {
       />
       <Navigation />
 
+      <main>
       {/* Hero */}
       <section className="bg-foreground text-background py-20 md:py-28 px-6 md:px-12 text-center">
         <p className="text-xs font-semibold tracking-[0.25em] uppercase text-background/50 mb-7">Reference Guide · SM&CR &amp; Financial Crime</p>
@@ -409,6 +410,7 @@ export default function AccountabilityGap() {
           </Link>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>
