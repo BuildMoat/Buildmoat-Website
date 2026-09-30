@@ -36,7 +36,7 @@ function setLink(rel: string, href: string) {
 
 export default function SEO({ title, description, canonical, ogImage, ogTitle, ogDescription, noIndex = false }: SEOProps) {
   useEffect(() => {
-    const fullTitle = title.includes("BuildMoat") ? title : `${title} | BuildMoat`;
+    const fullTitle = title;
     document.title = fullTitle;
 
     setMeta("title", fullTitle);

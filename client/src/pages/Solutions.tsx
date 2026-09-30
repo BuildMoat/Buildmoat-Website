@@ -158,7 +158,7 @@ export default function Solutions() {
   return (
     <div className="min-h-[100dvh] overflow-hidden bg-[#f4f4f2] text-[#171717]">
       <SEO
-        title="Solutions | Agentic AI Control for Regulated Organisations"
+        title="Solutions | Agentic AI Control for Regulated Firms"
         description="Explore BuildMoat solutions for agent authority, control assurance, runtime risk, operational resilience and accountable AI oversight."
         canonical="/solutions"
       />

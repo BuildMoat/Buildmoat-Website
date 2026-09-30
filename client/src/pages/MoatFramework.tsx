@@ -92,7 +92,6 @@ const comparisonRows = [
 
 export default function MoatFramework() {
   useEffect(() => {
-    document.title = "The MOAT Framework | BuildMoat";
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute(

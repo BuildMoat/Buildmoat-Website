@@ -141,7 +141,7 @@ export default function Platform() {
   return (
     <div className="min-h-screen overflow-hidden bg-[#f7f7f7] text-[#171717]">
       <SEO
-        title="The BuildMoat Platform | Runtime Control for AI Agents"
+        title="Platform | Runtime Control for AI Agents"
         description="Connect agent authority to live controls, operational response and evidence. Explore the BuildMoat control model for regulated AI deployment."
         canonical="/platform"
       />

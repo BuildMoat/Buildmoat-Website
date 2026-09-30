@@ -38,7 +38,7 @@ export default function About() {
   return (
     <div className="min-h-screen bg-[#f7f7f5] text-[#171918]">
       <SEO
-        title="About BuildMoat | Make Agentic AI Deployable with Control"
+        title="About | BuildMoat - Make Agentic AI Deployable with Control"
         description="BuildMoat helps regulated organisations define agent authority, connect it to working controls, prepare for disruption and evidence oversight."
         canonical="/about"
       />

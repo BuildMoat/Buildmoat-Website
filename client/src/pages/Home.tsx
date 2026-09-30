@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="BuildMoat | Deploy AI Agents with Control"
+        title="BuildMoat | The agentic AI control and assurance platform."
         description="Runtime control and evidence for autonomous AI. Turn written policy into live technical guardrails, contain agent failures and prove accountable oversight."
         canonical="/"
       />
