@@ -1,0 +1,288 @@
+Connect agent governance to the systems you already operate.
+BuildMoat sits alongside your agent estate and enterprise control stack. It connects the evidence that defines agent authority, technical controls, runtime activity, exceptions and response—creating one accountable record across the systems you already trust.
+
+Built for controlled deployment in regulated environments.
+
+[Book an architecture review] [Explore the BuildMoat platform]
+
+Shared platform capabilities. Isolated customer control environments.
+
+BuildMoat’s architectural role
+The control and assurance layer across your AI estate.
+BuildMoat does not replace your identity provider, API gateway, workflow platform, GRC system, document repository, cloud controls or security tooling.
+
+It connects them to the authority granted to each material AI agent.
+
+text
++----------------------------------------------------------------------------------+
+|                            BUILDMOAT CONTROL PLANE                               |
+|                                                                                  |
+|  Authority Studio  |  Control Fabric  |  Runtime Guard  |  Resilience Hub        |
+|                              Evidence Ledger                                    |
+|                                                                                  |
+|  Agent authority • Control evidence • Exceptions • Response • Assurance          |
++----------------------------------------------------------------------------------+
+                |                         |                          |
+                v                         v                          v
++---------------------------+  +---------------------------+  +-------------------+
+| AGENT & AUTOMATION ESTATE |  | ENTERPRISE CONTROL ESTATE |  | ASSURANCE ESTATE  |
+|                           |  |                           |  |                   |
+| Agents and copilots       |  | Identity and access       |  | GRC and risk      |
+| Models and orchestration  |  | APIs and workflow tools   |  | Policies/docs     |
+| Tools and MCP connectors  |  | Cloud, network and data   |  | Audit/reporting   |
+| Vendor AI services        |  | Security and incident ops |  | Third-party risk  |
++---------------------------+  +---------------------------+  +-------------------+
+BuildMoat provides five functions across this environment:
+
+Defines agent authority, ownership, limits and approval requirements.
+
+Maps policy and control requirements to the systems that implement them.
+
+Connects relevant telemetry, approvals, changes, exceptions and test evidence.
+
+Coordinates escalation, attestation, remediation and response workflows.
+
+Maintains a structured evidence record for Senior Managers, audit and regulatory assurance.
+
+BuildMoat governs and evidences the control environment. Your existing enterprise systems remain the enforcement points.
+
+Configured to your environment
+Integration is designed around your control estate.
+BuildMoat is delivered through a managed implementation, not a generic app marketplace.
+
+During onboarding, we map one material agent workflow and the systems that define its authority, permissions, data boundaries, approvals, runtime activity and business outcome. We then configure the relevant connections, evidence model and workflow integration around your existing operating environment.
+
+Every integration is scoped with clear agreement on:
+
+The evidence and events BuildMoat will receive or reference.
+
+The required data fields and data-minimisation approach.
+
+Read, write and workflow permissions.
+
+Identity, authentication and credential-management method.
+
+Data residency, retention, export and deletion requirements.
+
+Control owners, exception routes and assurance reporting.
+
+Whether the connection is observation-only, workflow-integrated or supports a defined pre-action check.
+
+Start with one workflow. Expand when the evidence model is proven.
+
+What BuildMoat connects
+Seven integration categories. One accountable record.
+01. Identity and access
+Who acted, under which authority.
+BuildMoat connects relevant identity, workload-identity, permission and access-review evidence to associate agent activity with a named human, service account or scoped agent identity.
+
+BuildMoat can capture or reference:
+
+Initiating user, agent and workload identities.
+
+Role, entitlement and permission evidence.
+
+Authentication and authorisation events.
+
+Privileged-access and credential-lifecycle records.
+
+Access-review and recertification outcomes.
+
+Approval authority and separation-of-duties evidence.
+
+Typical environments: Microsoft Entra ID, Okta, Auth0, SailPoint, CyberArk and client-specific identity platforms.
+
+Architecture outcome: Establish whether technical permissions remain within the agent’s approved authority.
+
+02. Regulatory intelligence and control sources
+Turn obligations into owned control decisions.
+BuildMoat connects to the firm’s regulatory-intelligence, policy and control sources to translate relevant obligations into accountable reviews, control requirements, evidence tasks and approvals.
+
+BuildMoat can capture or reference:
+
+Regulatory updates and applicability assessments.
+
+Internal policy statements and control objectives.
+
+Obligation-to-control mappings.
+
+Assigned owners, review dates and decisions.
+
+Exceptions, risk acceptance and remediation actions.
+
+Typical environments: Regulatory-intelligence providers, internal policy libraries, GRC platforms and controlled document repositories.
+
+Architecture outcome: Show why an agent control exists, who owns it and how it is evidenced.
+
+03. Workflow and case management
+Keep approvals and exceptions in the tools teams already use.
+BuildMoat connects to workflow and case-management systems so approvals, exceptions, investigations, remediation and attestations remain part of established business processes.
+
+BuildMoat can capture or route:
+
+Approval and maker-checker events.
+
+Policy exceptions and risk acceptance.
+
+Incident, issue and remediation records.
+
+Escalations, ownership changes and service-level tracking.
+
+Control attestations, retests and closure evidence.
+
+Typical environments: ServiceNow, Jira, Microsoft Power Platform, custom case-management tools and internal workflow systems.
+
+Architecture outcome: Create a documented, accountable route from exception to decision, remediation and closure.
+
+04. Documents and evidence repositories
+Keep supporting evidence within governed records.
+BuildMoat references or exchanges relevant artefacts with the repositories your firm already governs.
+
+BuildMoat can capture or reference:
+
+Agent mandates and behavioural envelopes.
+
+Policy documents and control specifications.
+
+Approval and sign-off records.
+
+Test evidence, assurance assessments and incident reports.
+
+Senior-management oversight packs.
+
+Version history, source links and retention status.
+
+Typical environments: Microsoft SharePoint, Google Drive, Confluence, enterprise document-management systems and controlled file repositories.
+
+Architecture outcome: Link structured agent evidence to the documents and records your firm already retains.
+
+05. Agent, model and automation frameworks
+Capture the context of where agents operate.
+BuildMoat connects to internal agents, copilots, orchestration frameworks, custom applications and vendor AI services to establish agent configuration, scope and relevant runtime activity.
+
+BuildMoat can capture or reference:
+
+Agent, model, prompt and configuration version.
+
+Agent deployment and environment metadata.
+
+Available tools, APIs, connectors and workflows.
+
+Runtime events, execution status and activity metadata.
+
+Model, prompt, tool and connector changes.
+
+Vendor assurance and third-party control evidence.
+
+Typical environments: LangChain, LlamaIndex, Microsoft Copilot Studio, Azure AI Foundry, custom orchestration platforms, vendor APIs and internal applications.
+
+Architecture outcome: Maintain a governed view of what agents exist, how they are configured and what they can affect.
+
+06. Agent tools, APIs and MCP connectors
+Evidence what agents attempt, use and trigger.
+BuildMoat connects to supported tool-call, API, function-call and MCP integration patterns to capture the actions agents attempt and the control context around them.
+
+BuildMoat can capture or reference:
+
+Tool, API and connector inventories.
+
+Tool and function invocation events.
+
+Requested and approved actions.
+
+Approval or policy-check outcomes.
+
+Downstream action status and exceptions.
+
+Newly enabled or changed connectors.
+
+Typical environments: API gateways, function-calling implementations, MCP-compatible services, custom tool connectors and workflow engines.
+
+Architecture outcome: Trace agent action to approved scope, control status and business outcome.
+
+07. Core business and operational systems
+Connect agent activity to the outcome that matters.
+Where AI contributes to a material customer, financial, operational or control process, BuildMoat connects relevant evidence from the business systems that record the outcome.
+
+BuildMoat can capture or reference:
+
+Business events and workflow outcomes.
+
+Customer, transaction or case context.
+
+Approval, exception and final-decision records.
+
+Customer-impact and operational-impact indicators.
+
+Service dependencies and recovery context.
+
+Typical environments: Core banking and payments platforms, lending and collections systems, portfolio and wealth platforms, policy-administration and claims systems, CRM, AML/KYC platforms and client-specific systems of record.
+
+Architecture outcome: Connect AI activity and controls to the regulated business outcome—not only to the model or agent layer.
+
+Integration patterns
+Use the right connection for the risk of the action.
+Not every workflow requires a real-time control point. BuildMoat applies the lightest integration pattern that meets the evidence, control and resilience requirement.
+
+Integration pattern	Best for	BuildMoat role
+Event and webhook ingestion	Routine agent activity, approvals, configuration changes, exceptions and workflow events	Receives structured events and maps them to agent authority, controls and evidence records
+API and evidence connector	Control verification, configuration evidence, access/permission data and document references	Reads or references approved evidence from enterprise systems on an agreed schedule or event basis
+Workflow integration	Escalation, approval, attestation, issue management, remediation and reporting	Creates, updates or links governed workflows in your existing operating tools
+Pre-action policy or approval check	Selected high-risk or irreversible actions	Supports a connected policy check or approval step before the workflow continues, where agreed and technically supported
+Secure batch exchange	Legacy systems or low-frequency assurance evidence	Maintains a structured control and evidence record without requiring a live connection
+BuildMoat does not require every system to be integrated before you begin. Start with the controls and evidence that matter most for one material workflow.
+
+Controlled deployment
+Shared platform capabilities. Isolated customer control environments.
+BuildMoat is designed for regulated environments that need robust separation between customer data, integrations and control records.
+
+Each customer environment is configured with:
+
+Tenant-scoped identities, roles, integrations and evidence records.
+
+Defined access controls and administrative audit trails.
+
+Per-client integration credentials and permission scopes.
+
+Agreed data-minimisation, retention, export and deletion requirements.
+
+Regional deployment and data-residency options, subject to availability.
+
+Encryption in transit and at rest.
+
+Evidence and workflow configuration aligned to the client’s control model.
+
+For firms with additional requirements, dedicated or customer-controlled deployment models can be assessed during enterprise onboarding.
+
+BuildMoat is designed to minimise the data required for assurance while preserving the traceability required for accountable oversight.
+
+Implementation approach
+From architecture discovery to governed operation.
+BuildMoat starts with one material AI-assisted decision or agent workflow—not a broad integration programme.
+
+Phase	What happens	Deliverable
+Weeks 1–2: Discover	Map the workflow, accountable roles, agent authority, data flows, evidence sources, systems, dependencies and deployment requirements	Integration and control design
+Weeks 3–5: Configure	Configure agreed connections, evidence schema, authority model, control mapping, workflows and reporting	Controlled pilot environment
+Week 6: Shadow mode	Validate signal quality and evidence completeness against live activity before relying on new workflow steps or control checks	Operating baseline and issue log
+Week 7 onwards: Governed operation	Activate agreed assurance cadence, exception workflows, reporting and review processes	Continuous evidence and governance reporting
+No material control is relied upon until its signals, ownership, response workflow and evidence requirements have been tested.
+
+Architecture review CTA
+See where BuildMoat fits in your architecture.
+Bring one AI-assisted decision or agent workflow and the systems it touches.
+
+In a 30-minute architecture review, we will map:
+
+The agent’s authority and control points.
+
+The identity, workflow, data, API, cloud and evidence systems involved.
+
+The evidence BuildMoat would connect or reference.
+
+The permissions and deployment assumptions to validate.
+
+A practical first integration path for a controlled pilot.
+
+[Book an architecture review]
+
+No system access required. Start with one workflow and one control question.
