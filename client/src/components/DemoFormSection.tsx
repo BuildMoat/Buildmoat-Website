@@ -79,19 +79,15 @@ export default function DemoFormSection() {
           {/* Left: copy */}
           <div className="space-y-8">
             <h2 className="text-3xl md:text-4xl font-bold leading-[1.15] tracking-tight">
-              Prove it for one decision.
+              See agentic AI controls in action.
             </h2>
-            <div className="space-y-6 text-background/70 text-lg leading-relaxed">
-              <p>
-                Pick a single AI-assisted decision from last month. Who set the constraints it operated under, who reviewed the output, and what record exists that was written at the time?
-              </p>
-              <p>
-                If answering that involves reconstructing anything, the reconstruction is the finding.
-              </p>
-              <p>
-                Tell us what you would be able to produce. We will be straight with you about what it covers.
-              </p>
-            </div>
+            <p className="text-background/70 text-lg leading-relaxed">
+              Explore how BuildMoat connects agent authority, technical controls
+              and defensible evidence in one control environment. Bring one
+              AI-assisted decision or agent workflow. In 30 minutes, see how
+              BuildMoat maps its authority, controls, evidence and accountability
+              gaps, without needing system access.
+            </p>
           </div>
 
           {/* Right: form */}
