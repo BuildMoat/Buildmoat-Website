@@ -1,0 +1,169 @@
+Hero
+The control and assurance platform for AI agents.
+Define authority. Connect controls. Govern action. Prove oversight.
+BuildMoat connects agent mandates to the controls, telemetry, response workflows and evidence that regulated organisations need to deploy AI agents with confidence.
+
+[See the BuildMoat control model] [Request a demo]
+
+One governed environment for agent authority, technical assurance, resilience and evidence.
+
+What changes with agents
+AI agents introduce a new control surface.
+AI agents do more than generate outputs. They access data, invoke tools, call APIs, trigger workflows and influence customer, financial and operational outcomes.
+
+That means the risk sits across the entire environment around the model:
+
+Agent and workload identities.
+
+Tool, API and connector permissions.
+
+Data access and retrieval sources.
+
+Workflow actions and downstream systems.
+
+Network and external-service exposure.
+
+Human approvals and decision thresholds.
+
+Third-party dependencies and supplier changes.
+
+Response and recovery when controls fail.
+
+Most firms already own controls across these areas. What they lack is a way to connect them to the authority granted to each agent and to create a complete record of whether those controls worked.
+
+BuildMoat is the layer that connects approved agent authority to live control evidence.
+
+Architecture
+One control plane across your agent and enterprise estate.
+text
++----------------------------------------------------------------------------------+
+|                            BUILDMOAT CONTROL PLANE                               |
+|                                                                                  |
+|  Authority Studio  |  Control Fabric  |  Runtime Guard  |  Resilience Hub        |
+|                              Evidence Ledger                                    |
+|                                                                                  |
+|  Define authority | Map safeguards    | Monitor action  | Coordinate response    |
+|  Set boundaries   | Verify evidence   | Detect exception| Test recovery          |
++----------------------------------------------------------------------------------+
+                 |                                     |
+                 | API integrations, telemetry,         |
+                 | evidence connectors and workflows   |
+                 v                                     v
++--------------------------------------+-------------------------------------------+
+|       AGENT & AUTOMATION ESTATE      |          ENTERPRISE CONTROL ESTATE        |
+|                                      |                                           |
+|  Internal agents and copilots        |  Identity and access management           |
+|  Agent frameworks and orchestrators  |  API gateways and workflow platforms      |
+|  Custom applications and workflows   |  Cloud, network and data environments     |
+|  Vendor agents and AI services       |  Security, monitoring and ticketing       |
+|  Models, tools, APIs and connectors  |  GRC, audit and resilience systems        |
++--------------------------------------+-------------------------------------------+
+BuildMoat is designed to sit across the environments where agents operate and the systems that govern enterprise risk.
+
+It does not attempt to replace your identity provider, API gateway, cloud-security tooling, SIEM or GRC platform. It gives those systems a common operating context: agent authority, approved boundaries, accountable ownership, control status and evidence.
+
+Five platform capabilities
+Five capabilities. One governed agent estate.
+Authority Studio
+Define what every agent is authorised to do.
+Create behavioural envelopes before deployment. Define the business purpose, autonomy level, accountable owner, permitted actions, data boundaries, approved tools, operational limits, financial thresholds, human-approval rules and prohibited activities for every material agent.
+
+For: AI leaders, Product, Risk, Compliance and accountable Senior Managers.
+
+Outcome: Every agent has a defined mandate, named owner and reviewable authority.
+
+[Explore Authority Studio]
+
+Control Fabric
+Convert policy into a verifiable control model.
+Map internal policy, risk appetite and regulatory obligations to safeguards across identity, permissions, tools, APIs, data, networks, workflow approvals, configuration management and containment procedures.
+
+Track the owner, evidence source, test status, exception position and remediation actions for every material control.
+
+For: Security Architecture, Technology Risk, Compliance, Internal Audit and Control Owners.
+
+Outcome: A live view of how policy requirements are implemented and evidenced across the technical environment.
+
+[Explore Control Fabric]
+
+Runtime Guard and Telemetry
+Monitor live behaviour against approved boundaries.
+Connect evidence from agent frameworks, API gateways, identity platforms, cloud environments, workflow systems, security tools and ticketing workflows.
+
+Identify material exceptions including unapproved tools, changed permissions, approval bypasses, anomalous activity, configuration drift, control failures and new dependencies.
+
+For: CISO teams, AI Platform teams, Risk, Security Operations and Compliance.
+
+Outcome: Earlier identification of agent risk, with context on ownership, authority and required action.
+
+[Explore Runtime Guard and Telemetry]
+
+Resilience and Containment Hub
+Prepare for agent disruption before it affects customers.
+Map agents to business services, technical dependencies and third-party providers. Define and test response procedures for pause, isolation, credential review, connector disablement, manual fallback, recovery and remediation.
+
+For: Operational Resilience, COO, CISO, CIO and Incident Response teams.
+
+Outcome: Tested readiness to contain and recover from agent-related operational disruption.
+
+[Explore Resilience and Containment]
+
+Evidence Ledger
+Maintain the evidence of accountable oversight.
+Build a time-stamped, tamper-evident record that links agent authority, controls, activity, approvals, exceptions, decisions, risk acceptance, remediation and closure.
+
+Generate decision-grade views for Senior Managers, boards, internal audit, clients and regulators.
+
+For: SMF holders, CCOs, MLROs, Risk, Audit and Board Secretariat teams.
+
+Outcome: Defensible evidence that governance was active, controls were tested and material risks were managed.
+
+[Explore Evidence Ledger]
+
+How it works
+One lifecycle for every material agent.
+Authorise → Secure → Observe → Control → Recover → Prove
+Stage	What BuildMoat does	What the firm gains
+Authorise	Records purpose, ownership, autonomy, limits, approvals and prohibited actions	Explicit delegated authority
+Secure	Connects requirements to identity, data, tool, API, network, workflow and containment controls	Defined technical boundaries
+Observe	Monitors relevant activity, control evidence, changes and exceptions	Live visibility of agent and control risk
+Control	Routes approvals, escalations, exception management and response actions through governed workflows	An accountable path from detection to action
+Recover	Supports containment, impact assessment, manual fallback, restoration, remediation and retesting	Greater operational-resilience readiness
+Prove	Preserves the evidence of authority, controls, activity, decisions and outcome	Defensible oversight under scrutiny
+BuildMoat makes the control lifecycle repeatable across internal agents, vendor AI, copilots, custom workflows and connected enterprise systems.
+
+Integrations and deployment
+Work with the controls you already have.
+BuildMoat is built to connect with the systems where agents are built, deployed, monitored and governed.
+
+Environment	Evidence and controls BuildMoat can connect
+Agent and workflow estate	Internal agents, vendor agents, models, tools, APIs, connectors, orchestration and automation platforms
+Identity and access	Workload identity, service accounts, permissions, access reviews, authentication and privileged actions
+Cloud, network and data	Cloud configurations, databases, gateways, network boundaries, egress controls and DLP signals
+Security and operations	Monitoring, SIEM, alerts, incident response, ticketing, vulnerability and case-management workflows
+Governance and assurance	Policies, risk registers, controls libraries, attestations, audit evidence, vendor risk and board reporting
+Start with one material workflow and the systems that already produce relevant evidence. Expand the control model as your agent estate grows.
+
+Enterprise assurance
+Built for accountable AI deployment.
+BuildMoat is designed to support the realities of regulated operation:
+
+Clear ownership and delegated authority for material agents.
+
+Control evidence across technical, operational and third-party environments.
+
+Change, exception and risk-acceptance workflows.
+
+Operational-resilience testing and evidence of recovery readiness.
+
+Evidence packs for Senior Managers, boards, audit and regulatory engagement.
+
+A cross-platform control model for internal, vendor and third-party AI.
+
+BuildMoat is not an additional policy repository. It is the control environment that makes AI policy operational.
+
+Platform CTA
+See BuildMoat on one real workflow.
+Bring one AI-assisted decision or agent workflow. In 30 minutes, see how BuildMoat maps authority, controls, evidence and accountability gaps—without requiring system access.
+
+[Book a 30-minute Agent Control Review]
