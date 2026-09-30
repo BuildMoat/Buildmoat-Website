@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 import { scrollToDemo } from "@/lib/scrollToDemo";
 
-export default function Navigation() {
+export default function Navigation({ opaqueAtTop = false }: { opaqueAtTop?: boolean }) {
   const [location] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -25,7 +25,7 @@ export default function Navigation() {
     { label: "Contact", href: "/contact", testId: "link-contact" },
   ];
 
-  const transparent = !scrolled && !isMenuOpen;
+  const transparent = !opaqueAtTop && !scrolled && !isMenuOpen;
 
   return (
     <nav

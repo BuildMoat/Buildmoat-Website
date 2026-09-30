@@ -10,72 +10,82 @@ const CONCRETE = "#F3F4F7";
 
 const CATEGORIES = [
   {
-    num: "01. Identity & access",
-    title: "Who and what acted",
-    desc: "AI identity and permission signals, so every action in the Evidence Vault is tied to a named human or a scoped agent identity.",
-    tags: ["Okta", "Auth0", "SailPoint", "Azure AD"],
+    num: "01 · Identity & access",
+    title: "Identity, authority and permissions",
+    desc: "Associate activity with user, workload or agent identities, then link roles, approvals and access-review evidence.",
+    tags: ["Microsoft Entra ID", "Okta", "SailPoint", "CyberArk"],
   },
   {
-    num: "02. Regulatory intelligence",
-    title: "Obligations, mapped",
-    desc: "BuildMoat doesn't scrape regulatory change itself. It sits on top of an existing feed provider and turns obligations into tracked, owned decisions.",
-    tags: ["Compliance.ai", "Corlytics", "Ascent", "4CRisk", "Regnology"],
+    num: "02 · Policy, risk & regulation",
+    title: "Obligations mapped to controls",
+    desc: "Reference regulatory updates, policies and control objectives alongside owners, review dates and decisions.",
+    tags: ["GRC platforms", "Regulatory feeds", "Policy libraries"],
   },
   {
-    num: "03. Workflow & case management",
-    title: "Approvals and escalations",
-    desc: "Sign-offs, exception handling and the Emergent Event Protocol read and write into the case tools your teams already use daily.",
-    tags: ["ServiceNow", "Jira", "Custom case tools"],
+    num: "03 · Workflow & case management",
+    title: "Approvals, exceptions and remediation",
+    desc: "Keep approvals, incidents, attestations and remediation in established case-management workflows.",
+    tags: ["ServiceNow", "Jira", "Power Platform", "Custom tools"],
   },
   {
-    num: "04. Document & evidence",
-    title: "Signed artefacts",
-    desc: "Behavioural envelopes, sign-off certificates and quarterly oversight packs reference and store alongside the repositories you already govern.",
-    tags: ["SharePoint", "Google Drive", "Confluence"],
+    num: "04 · Documents & evidence",
+    title: "Governed records and artefacts",
+    desc: "Reference mandates, policies, approvals, tests and assurance records in repositories your firm already governs.",
+    tags: ["SharePoint", "Google Drive", "Confluence", "DMS"],
   },
   {
-    num: "05. Agent & model frameworks",
-    title: "Activity telemetry",
-    desc: "The Agent Telemetry Monitor ingests activity events from wherever your models and agents actually run, model- and vendor-neutral by design.",
-    tags: ["LangChain", "Custom orchestration", "Vendor APIs"],
+    num: "05 · Agents, models & orchestration",
+    title: "Agent configuration and activity",
+    desc: "Record agent and model versions, deployment context, available tools and relevant runtime events.",
+    tags: ["Copilot Studio", "Azure AI Foundry", "LangChain", "Internal agents"],
   },
   {
-    num: "06. Agentic tooling & MCP",
-    title: "Where the agent takes action",
-    desc: "When an agent acts through a tool call or an MCP-connected server, that's the point telemetry is captured, not reconstructed afterward from logs.",
-    tags: ["MCP", "Function calling", "Custom tool connectors"],
+    num: "06 · Agent tools, APIs & MCP",
+    title: "Tool calls and downstream actions",
+    desc: "Trace tool, function and API calls against approved scope, policy checks and action outcomes.",
+    tags: ["API gateways", "MCP services", "Function calls", "Custom connectors"],
   },
   {
-    num: "07. Core business systems",
-    title: "Where the regulated outcome happens",
-    desc: "For AI acting inside the actual process, not just the AI layer around it, telemetry connects into the systems of record themselves.",
-    tags: ["Core banking platforms", "Portfolio & wealth systems", "Policy admin & claims"],
+    num: "07 · Core business systems",
+    title: "Business and customer outcomes",
+    desc: "Connect agent activity to the transaction, customer, case or operational outcome that matters.",
+    tags: ["Core banking", "Payments", "Lending & claims", "CRM, AML/KYC"],
   },
 ];
 
 const PATTERNS = [
   {
-    tag: "Default",
-    title: "Async webhook",
-    desc: "Most activity: decisions, approvals, exceptions, arrives as structured events with no added latency to model or workflow processing.",
+    tag: "EVENTS",
+    title: "Event or webhook ingestion",
+    desc: "Receive structured activity, approval, configuration-change and exception events.",
   },
   {
-    tag: "Irreversible actions",
-    title: "Synchronous gate",
-    desc: "For actions that can't be undone, the Pre-Commit Gate holds the decision for a check, sub-200ms, before it proceeds.",
+    tag: "READ / REFERENCE",
+    title: "API and evidence connector",
+    desc: "Read or reference approved configuration, permissions and evidence on an agreed schedule or event.",
   },
   {
-    tag: "Legacy systems",
-    title: "Batch upload",
-    desc: "Where a live connector isn't practical yet, structured batch upload keeps the Evidence Vault current without waiting on a build.",
+    tag: "EXISTING PROCESSES",
+    title: "Workflow integration",
+    desc: "Link or route approvals, incidents, attestations, remediation and reporting in client tools.",
+  },
+  {
+    tag: "SELECTED HIGH-RISK ACTIONS",
+    title: "Pre-action check",
+    desc: "Add a policy or approval step before an action where technically supported and agreed.",
+  },
+  {
+    tag: "LEGACY / LOW-FREQUENCY",
+    title: "Secure batch exchange",
+    desc: "Exchange structured assurance evidence where a live connection is not practical.",
   },
 ];
 
 const ONBOARDING = [
-  { week: "Wks 1–2", title: "Discovery", desc: "Map the client's actual regulatory perimeter, workflows, team structure, existing tooling and any deployment boundary requirements." },
-  { week: "Wks 3–5", title: "Configuration", desc: "Build and configure connectors to the client's specific systems and regulatory feed of record." },
-  { week: "Wk 6",    title: "Shadow mode", desc: "Live data flows through before any threshold goes live, so nothing is enforced on unproven signal." },
-  { week: "Wk 7+",   title: "Go-live", desc: "Full service cadence, with quarterly governance packs and ongoing review." },
+  { week: "Weeks 1–2", title: "Discover", desc: "Map the workflow, accountable roles, agent authority, data flows, evidence sources and deployment needs." },
+  { week: "Weeks 3–5", title: "Configure", desc: "Set up agreed connections, evidence fields, control mappings, workflows and permissions." },
+  { week: "Week 6", title: "Validate in shadow mode", desc: "Check signal quality and evidence completeness before enabling operational control steps." },
+  { week: "Week 7+", title: "Operate and govern", desc: "Activate agreed exception workflows, reporting, review cadence and assurance." },
 ];
 
 function Tag({ label }: { label: string }) {
@@ -87,31 +97,46 @@ function Tag({ label }: { label: string }) {
   );
 }
 
-function RingDiagram() {
+function ArchitectureDiagram() {
+  const capabilities = [
+    "Authority model",
+    "Control mapping",
+    "Runtime signals",
+    "Response workflows",
+    "Evidence ledger",
+  ];
+  const estates = [
+    { title: "Agent estate", desc: "Agents · models · tools" },
+    { title: "Control estate", desc: "Identity · APIs · workflow" },
+    { title: "Assurance estate", desc: "GRC · policy · audit" },
+  ];
+
   return (
-    <div className="relative w-full max-w-[320px] mx-auto" style={{ aspectRatio: "1/1" }}>
-      {/* Rings */}
-      <div className="absolute rounded-full border inset-0" style={{ borderColor: STEEL }} />
-      <div className="absolute rounded-full border" style={{ borderColor: STEEL, top: "13%", left: "13%", right: "13%", bottom: "13%" }} />
-      <div className="absolute rounded-full border" style={{ borderColor: NAVY, borderWidth: "1.5px", top: "26%", left: "26%", right: "26%", bottom: "26%" }} />
-      {/* Core */}
-      <div className="absolute rounded-full flex items-center justify-center text-center"
-        style={{ background: NAVY, color: "white", top: "35%", left: "35%", right: "35%", bottom: "35%", fontSize: "10px", fontWeight: 600, lineHeight: 1.3, padding: "6px" }}>
-        Evidence &amp; accountability layer
+    <div className="mx-auto w-full max-w-[420px]" role="group" aria-label="BuildMoat control plane connected to three system estates">
+      <div className="p-5 md:p-6" style={{ background: NAVY, color: "white" }}>
+        <p className="mb-4 text-[10px] font-semibold tracking-[0.16em]" style={{ color: STEEL }}>
+          BUILDMOAT CONTROL PLANE
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          {capabilities.map((capability, index) => (
+            <div
+              key={capability}
+              className={`border px-3 py-2 text-xs font-medium ${index === capabilities.length - 1 ? "col-span-2 text-center" : ""}`}
+              style={{ borderColor: "rgba(255,255,255,0.22)" }}
+            >
+              {capability}
+            </div>
+          ))}
+        </div>
       </div>
-      {/* Labels */}
-      {[
-        { label: "Identity",  className: "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2" },
-        { label: "Workflow",  className: "top-1/2 right-0 translate-x-1/2 -translate-y-1/2" },
-        { label: "GRC",       className: "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2" },
-        { label: "Documents", className: "top-1/2 left-0 -translate-x-1/2 -translate-y-1/2" },
-      ].map(({ label, className }) => (
-        <span key={label}
-          className={`absolute text-xs font-semibold px-2 py-0.5 whitespace-nowrap ${className}`}
-          style={{ color: GREY, background: "white" }}>
-          {label}
-        </span>
-      ))}
+      <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {estates.map((estate) => (
+          <div key={estate.title} className="border p-3" style={{ borderColor: STEEL }}>
+            <p className="text-xs font-semibold">{estate.title}</p>
+            <p className="mt-1 text-[10px] leading-relaxed" style={{ color: GREY }}>{estate.desc}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -120,11 +145,12 @@ export default function Integrations() {
   return (
     <div className="min-h-screen bg-white" style={{ color: NAVY }}>
       <SEO
-        title="Integrations | BuildMoat"
-        description="BuildMoat connects to your existing identity providers, GRC stack, workflow tools, document repositories, and agent frameworks. Configured per client during onboarding."
+        title="Integrations | Connect Agent Governance to Existing Systems"
+        description="Architecture overview for connecting agent authority, runtime activity, enterprise controls and assurance evidence across existing client systems."
         canonical="/integrations"
       />
-      <Navigation />
+      <Navigation opaqueAtTop />
+      <main>
 
       {/* Hero */}
       <div className="max-w-[1100px] mx-auto px-8 pt-24 pb-16 grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-16 items-center">
@@ -133,14 +159,14 @@ export default function Integrations() {
             <span className="inline-block w-4 h-px" style={{ background: GREY }} />
             <span className="text-xs font-semibold tracking-[0.06em] uppercase" style={{ color: GREY }}>Integrations</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.12] mb-6" style={{ letterSpacing: "-0.02em" }}>
-            Sits alongside the systems you already run
+          <h1 id="integrations-heading" className="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.12] mb-6" style={{ letterSpacing: "-0.02em" }}>
+            Connect agent governance to the systems you already operate.
           </h1>
           <p className="text-lg leading-relaxed max-w-[46ch]" style={{ color: GREY }}>
-            BuildMoat doesn't replace your identity provider, your GRC stack, your workflow tools or your document repositories. Delivered as a managed service, our team configures the platform to read from your systems, write structured evidence back to them, and give named individuals a defensible regulatory record across all of it.
+            BuildMoat connects agent authority, technical controls, runtime activity, exceptions and outcomes across your agent, control and assurance systems. Your systems remain the enforcement points; BuildMoat links them to a governed control and evidence record.
           </p>
         </div>
-        <RingDiagram />
+        <ArchitectureDiagram />
       </div>
 
       {/* Status strip */}
@@ -148,8 +174,8 @@ export default function Integrations() {
         <div className="max-w-[1100px] mx-auto flex items-start gap-3.5 text-sm" style={{ color: NAVY }}>
           <span className="mt-1.5 flex-shrink-0 w-2 h-2 rounded-full" style={{ background: NAVY }} />
           <p>
-            <strong className="font-semibold">Where we are today:</strong>{" "}
-            <span style={{ color: GREY }}>connectors are configured per client during onboarding by our integration team, not shipped as a self-serve app marketplace. If a system below isn't listed, tell us on the call and we'll scope it.</span>
+            <strong className="font-semibold">Integration model:</strong>{" "}
+            <span style={{ color: GREY }}>managed, client-scoped connections—not a self-serve marketplace. During architecture discovery, we agree the systems, data, permissions and deployment requirements for each workflow.</span>
           </p>
         </div>
       </div>
@@ -159,10 +185,10 @@ export default function Integrations() {
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-12 max-w-[640px]">
             <h2 className="text-3xl font-semibold tracking-tight mb-3.5" style={{ letterSpacing: "-0.02em" }}>
-              What BuildMoat is built to integrate with
+              Seven system domains. One accountable record.
             </h2>
             <p className="text-base" style={{ color: GREY }}>
-              Seven categories of system feed the Accountability Record and Evidence Vault. Each is configured to a client's actual estate during the onboarding engagement, not assumed off the shelf.
+              Start with the evidence needed to govern one material agent workflow. The systems shown are examples to assess, not a promise of out-of-the-box support.
             </p>
           </div>
 
@@ -181,19 +207,19 @@ export default function Integrations() {
         </div>
       </section>
 
-      {/* Bank-grade isolation */}
+      {/* Security and deployment boundaries */}
       <section className="pt-0 pb-20 px-8">
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-6 max-w-[640px]">
             <h2 className="text-2xl font-semibold tracking-tight mb-3" style={{ letterSpacing: "-0.02em" }}>
-              Bank-grade data isolation
+              Security and deployment boundaries
             </h2>
             <p className="text-base" style={{ color: GREY }}>
-              BuildMoat operates a strict zero data co-mingling model. Every client's Evidence Vault runs in its own dedicated, isolated environment, never shared infrastructure. For clients with strict cloud perimeter requirements, we scope a deployment inside your own boundary as part of onboarding.
+              Each client environment is configured with scoped identities, roles, integration credentials and administrative audit trails. Data minimisation, retention, export and deletion are agreed during design. Encryption is applied in transit and at rest; regional, dedicated or customer-controlled deployment options are assessed against requirements and availability.
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {["Zero data co-mingling", "Dedicated per-client environment", "UK data residency", "Sealed, tamper-evident audit trail"].map((t) => (
+            {["Scoped identities and roles", "Per-client credentials", "Encryption in transit and at rest", "Agreed data lifecycle", "Residency options subject to availability"].map((t) => (
               <Tag key={t} label={t} />
             ))}
           </div>
@@ -205,10 +231,10 @@ export default function Integrations() {
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-12 max-w-[640px]">
             <h2 className="text-3xl font-semibold tracking-tight mb-3.5 text-white" style={{ letterSpacing: "-0.02em" }}>
-              Three ways evidence gets in
+              Choose the connection pattern for the control requirement
             </h2>
             <p className="text-base" style={{ color: STEEL }}>
-              Not every integration should behave the same way. BuildMoat picks the pattern that matches the risk of the action, not a single one-size-fits-all connector.
+              Not every workflow needs a real-time control point. Use the lightest pattern that meets the evidence, control and resilience requirements. Pre-action checks are scoped only where technically supported and agreed.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -228,10 +254,10 @@ export default function Integrations() {
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-12 max-w-[640px]">
             <h2 className="text-3xl font-semibold tracking-tight mb-3.5" style={{ letterSpacing: "-0.02em" }}>
-              How integration actually happens
+              From architecture discovery to governed operation
             </h2>
             <p className="text-base" style={{ color: GREY }}>
-              Every connector is scoped and built during the eight-week onboarding engagement, against your real environment, not a generic template.
+              Start with one material agent workflow. Map its authority, evidence, data flows, dependencies and deployment constraints, then expand when the evidence model is proven.
             </p>
           </div>
           <div>
@@ -255,21 +281,23 @@ export default function Integrations() {
         <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-10 flex-wrap">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight mb-2" style={{ letterSpacing: "-0.02em" }}>
-              Running something we haven't listed?
+              See where BuildMoat fits in your architecture.
             </h2>
             <p className="text-base max-w-[44ch]" style={{ color: GREY }}>
-              Tell us what's in your stack and our team will scope the connector as part of onboarding, not promise it in advance.
+              Bring one agent workflow and the systems it touches. We’ll map control points, evidence sources, permissions and a practical first integration path.
             </p>
+            <p className="mt-3 text-sm" style={{ color: GREY }}>30-minute review · No system access required to start</p>
           </div>
           <Link href="/contact">
             <span className="inline-block font-semibold text-sm px-7 py-3.5 rounded cursor-pointer transition-opacity hover:opacity-90"
               style={{ background: NAVY, color: "white" }}>
-              Talk to us
+              Book an architecture review
             </span>
           </Link>
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
