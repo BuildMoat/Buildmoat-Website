@@ -9,14 +9,37 @@ import founderImage from "@assets/Emeka.profile_1764187932394.png";
 
 const assuranceChain = ["Authority", "Controls", "Activity", "Response", "Evidence"];
 
+const principles = [
+  {
+    title: "Authority is explicit.",
+    detail: "Every material agent needs a defined mandate, scope and accountable owner.",
+  },
+  {
+    title: "Policy connects to operational controls.",
+    detail: "Requirements must reach the identity, access and workflow controls used in practice.",
+  },
+  {
+    title: "Resilience is tested.",
+    detail: "Pause, recovery and manual fallback procedures should be exercised before they are needed.",
+  },
+  {
+    title: "Evidence is captured in operation.",
+    detail: "Keep a record of what was authorised, what happened and how exceptions were handled.",
+  },
+  {
+    title: "Control enables responsible innovation.",
+    detail: "Clear boundaries make room to deploy useful AI where the consequences matter.",
+  },
+];
+
 export default function About() {
   const { openDemoModal } = useDemoModal();
 
   return (
     <div className="min-h-screen bg-[#f7f7f5] text-[#171918]">
       <SEO
-        title="About BuildMoat | Control and Assurance for AI Agents"
-        description="BuildMoat helps regulated organisations define AI agent authority, connect it to technical controls, prepare for disruption and evidence accountable oversight."
+        title="About BuildMoat | Make Agentic AI Deployable with Control"
+        description="BuildMoat helps regulated organisations define agent authority, connect it to working controls, prepare for disruption and evidence oversight."
         canonical="/about"
       />
       <Navigation />
@@ -34,10 +57,10 @@ export default function About() {
                 About BuildMoat
               </p>
               <h1 className="max-w-[780px] text-[clamp(2.75rem,5.4vw,5.1rem)] font-semibold leading-[.99] tracking-[-.055em]">
-                Building the control and assurance layer for AI agents.
+                Make agentic AI deployable with control.
               </h1>
               <p className="mt-8 max-w-[640px] text-lg leading-8 text-[#e5e6e1]/75 md:text-xl md:leading-9">
-                We help regulated organisations define agent authority, connect it to technical controls, prepare for disruption and evidence accountable oversight.
+                We help regulated organisations define agent authority, connect it to working controls, prepare for disruption and evidence oversight.
               </p>
               <p className="mt-5 max-w-[590px] text-sm leading-7 text-[#e5e6e1]/55 md:text-base">
                 Firms can delegate tasks to agents. They cannot delegate accountability.
@@ -64,7 +87,7 @@ export default function About() {
               <div className="absolute -inset-4 border border-white/10" aria-hidden="true" />
               <div className="relative border border-white/15 bg-[#202220]/95 p-5 md:p-7">
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <p className="font-mono text-[9px] uppercase tracking-[.2em] text-white/45">A connected control picture</p>
+                  <p className="font-mono text-[9px] uppercase tracking-[.2em] text-white/45">The control chain</p>
                   <span className="font-mono text-[9px] uppercase tracking-[.12em] text-white/35">BuildMoat</span>
                 </div>
                 <div className="my-5 grid grid-cols-2 gap-2">
@@ -73,13 +96,13 @@ export default function About() {
                     <p className="mt-2 text-xs leading-5 text-white/75">Agents · tools · workflows</p>
                   </div>
                   <div className="min-h-[82px] border border-white/10 bg-white/[.025] p-3">
-                    <p className="font-mono text-[9px] uppercase tracking-[.14em] text-white/40">Existing systems</p>
-                    <p className="mt-2 text-xs leading-5 text-white/75">Identity · security · cloud · GRC</p>
+                    <p className="font-mono text-[9px] uppercase tracking-[.14em] text-white/40">Working controls</p>
+                    <p className="mt-2 text-xs leading-5 text-white/75">Identity · access · approvals</p>
                   </div>
                 </div>
                 <div className="mb-5 flex items-center gap-3" aria-hidden="true">
                   <span className="h-px flex-1 bg-white/15" />
-                  <span className="font-mono text-[8px] uppercase tracking-[.16em] text-white/40">Connected evidence</span>
+                  <span className="font-mono text-[8px] uppercase tracking-[.16em] text-white/40">Accountable oversight</span>
                   <span className="h-px flex-1 bg-white/15" />
                 </div>
                 <div className="divide-y divide-white/10 border border-white/10">
@@ -94,7 +117,7 @@ export default function About() {
                   ))}
                 </div>
                 <p className="mt-4 text-[10px] leading-5 text-white/40">
-                  From delegated authority to accountable oversight.
+                  From delegated authority to evidence of oversight.
                 </p>
               </div>
             </div>
@@ -106,18 +129,15 @@ export default function About() {
             <div>
               <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Our point of view</p>
               <h2 className="max-w-md text-3xl font-semibold leading-[1.08] tracking-[-.045em] md:text-5xl">
-                Govern what agents are authorised to do.
+                Govern authority, not just models.
               </h2>
             </div>
             <div className="space-y-5 text-base leading-7 text-[#555955] md:text-lg md:leading-8">
               <p>
-                Policies and model reviews matter, but they do not on their own show how an agent is authorised, what controls apply in practice, or what happened when circumstances changed.
+                Model evaluation remains important. But an agent that can use tools and take action also needs explicit boundaries for what it can access and do.
               </p>
               <p>
-                BuildMoat connects authority, controls, activity, response and evidence—alongside the identity, security, cloud and GRC systems organisations already use.
-              </p>
-              <p className="border-l-2 border-[#777e74] pl-5 font-medium text-[#242724]">
-                The aim is practical: make oversight part of how agent operations run, not a story assembled after the fact.
+                Those boundaries must connect to technical controls at runtime, with evidence of how the controls worked as the system operated.
               </p>
             </div>
           </div>
@@ -126,16 +146,44 @@ export default function About() {
         <section className="border-y border-[#292e2a]/10 bg-[#eceee9] px-6 py-16 md:px-10 md:py-20 lg:px-16">
           <div className="mx-auto grid max-w-[1120px] items-start gap-8 md:grid-cols-[220px_1fr] md:gap-16">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Where we begin</p>
-              <p className="mt-4 text-sm font-medium text-[#303530]">UK financial services</p>
+              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Our starting market</p>
+              <p className="mt-4 text-sm font-medium text-[#303530]">UK-regulated financial services</p>
             </div>
-            <p className="max-w-[720px] text-lg leading-8 text-[#4d534d]">
-              We are starting with UK financial services, where AI deployment meets established expectations for operational control and personal accountability. The work is focused on helping firms build the conditions for responsible agent operations—not promising a shortcut to compliance.
-            </p>
+            <div className="max-w-[720px] space-y-3 text-lg leading-8 text-[#4d534d]">
+              <p>
+                High-consequence workflows demand clear control, with accountability resting on named people—not the system.
+              </p>
+              <p className="text-sm leading-6 text-[#70736f]">
+                Over time, the same need may apply in other high-consequence sectors.
+              </p>
+            </div>
           </div>
         </section>
 
         <section className="px-6 py-20 md:px-10 md:py-28 lg:px-16">
+          <div className="mx-auto max-w-[1120px]">
+            <div className="mb-10 border-t border-[#292e2a]/15 pt-6">
+              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">What we believe</p>
+              <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-.045em] md:text-5xl">
+                Principles for AI that acts.
+              </h2>
+            </div>
+            <div className="border-t border-[#292e2a]/15">
+              {principles.map((principle, index) => (
+                <div
+                  key={principle.title}
+                  className="grid gap-2 border-b border-[#292e2a]/15 py-6 md:grid-cols-[72px_.85fr_1.15fr] md:items-start md:gap-8 md:py-7"
+                >
+                  <span className="font-mono text-[10px] tracking-[.12em] text-[#858a82]">0{index + 1}</span>
+                  <h3 className="text-lg font-semibold tracking-[-.02em] text-[#252925]">{principle.title}</h3>
+                  <p className="max-w-[540px] text-sm leading-6 text-[#626761] md:text-base md:leading-7">{principle.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[#292e2a]/10 bg-[#eceee9] px-6 py-20 md:px-10 md:py-24 lg:px-16">
           <div className="mx-auto max-w-[1120px]">
             <div className="mb-10 border-t border-[#292e2a]/15 pt-6">
               <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">From the founder</p>
@@ -167,10 +215,10 @@ export default function About() {
                 </p>
                 <blockquote className="mt-7 space-y-5 border-l border-[#91968e] pl-6 text-base leading-7 text-[#555955] md:text-lg md:leading-8">
                   <p>
-                    I spent 15 years in regulated financial services, including the Bank of England, HSBC, Mastercard and BMO Capital Markets. I saw how responsibility can become fragmented as systems change, while the evidence needed to explain a decision sits across disconnected places.
+                    I have spent my career in heavily regulated financial-services environments, where accountability matters long before a regulator arrives. I saw responsibility fragment as systems changed, while the evidence needed to explain a decision sat in disconnected places.
                   </p>
                   <p>
-                    Agentic AI accelerates that challenge. I founded BuildMoat to help firms set clear authority, connect safeguards to operations and keep a record of accountable oversight.
+                    Agentic AI accelerates that problem. I founded BuildMoat to help organisations set clear authority before deployment, evidence safeguards in operation and maintain a defensible record of oversight.
                   </p>
                 </blockquote>
               </div>
