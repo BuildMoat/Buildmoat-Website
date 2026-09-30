@@ -38,7 +38,7 @@ export default function Hero() {
           className="text-base md:text-lg text-white/65 leading-relaxed mb-12 max-w-3xl"
           data-testid="text-hero-description"
         >
-          BuildMoat is the runtime control and evidence platform that turns written policy into live technical guardrails, contains agent failure in real time, and proves accountable oversight.
+          BuildMoat is the control and assurance platform for agentic AI, connecting written policy to technical guardrails, runtime control signals, resilience response and defensible evidence of accountable oversight.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
