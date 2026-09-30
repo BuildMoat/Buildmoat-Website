@@ -66,8 +66,10 @@ export default function Navigation() {
 
           <Button
             variant={transparent ? "outline" : "default"}
-            className={`hidden xl:block px-6 py-3 text-sm rounded-full transition-all duration-300 ${
-              transparent ? "border-white/60 text-white bg-white/10 backdrop-blur-sm hover:bg-white/20" : ""
+            className={`hidden xl:block px-6 py-3 text-sm font-bold rounded-full shadow-md transition-all duration-300 ${
+              transparent
+                ? "border-white bg-white text-black hover:border-white hover:bg-white/90 hover:text-black"
+                : "border-black bg-black text-white hover:border-black hover:bg-black/90 hover:text-white"
             }`}
             onClick={scrollToDemo}
             data-testid="button-book-assessment"
@@ -103,7 +105,7 @@ export default function Navigation() {
               <div className="pt-4 border-t border-foreground/10">
                 <Button
                   variant="default"
-                  className="w-full px-6 py-3 text-sm"
+                  className="w-full px-6 py-3 text-sm font-bold bg-black text-white hover:bg-black/90 hover:text-white"
                   onClick={() => { closeMenu(); scrollToDemo(); }}
                   data-testid="button-book-assessment-mobile"
                 >
