@@ -1,0 +1,183 @@
+Hero
+Building the control and assurance layer for AI agents.
+BuildMoat helps regulated organisations deploy AI agents with defined authority, technical controls, operational resilience and defensible evidence of oversight.
+
+We are building the infrastructure that enables firms to move from AI experimentation to governed agentic operations.
+
+AI can act at machine speed. Accountability cannot be an afterthought.
+
+[Explore the platform] [Book an executive briefing]
+
+The company
+AI is changing how regulated firms operate
+AI is no longer limited to analysis, assistance or content generation.
+
+It increasingly supports—and will increasingly execute—work across onboarding, customer operations, financial crime, credit, fraud, compliance, security and operational workflows. AI agents can access data, use tools, invoke APIs, coordinate processes and influence outcomes that matter to customers, markets and the firm.
+
+That creates a new operating challenge:
+
+Firms can delegate tasks to AI agents. They cannot delegate accountability.
+
+A regulated organisation must be able to show what an agent was authorised to do, which controls constrained it, what occurred in practice, who intervened when risk emerged and how the firm recovered and learned.
+
+BuildMoat exists to make that possible.
+
+Our mission
+Make agentic AI deployable with control.
+Our mission is to give regulated organisations the control environment required to deploy AI agents safely, scale them responsibly and demonstrate accountable oversight when it matters.
+
+BuildMoat connects the layers that are usually fragmented:
+
+Business authority and delegated decision rights.
+
+Policy, risk appetite and regulatory obligations.
+
+Technical controls across identity, data, tools, APIs, workflows and networks.
+
+Runtime evidence of agent activity, exceptions and change.
+
+Containment, recovery and operational-resilience procedures.
+
+Senior-management, audit and regulatory assurance.
+
+The result is one continuous chain:
+
+Authority
+→
+Controls
+→
+Activity
+→
+Response
+→
+Evidence
+Authority→Controls→Activity→Response→Evidence
+BuildMoat turns that chain into a practical operating system for governing AI systems that act.
+
+What we build
+The BuildMoat control plane.
+BuildMoat is the control and assurance platform for agentic AI.
+
+It enables firms to define agent authority before deployment, connect requirements to technical safeguards, monitor live behaviour, manage exceptions, prepare for disruption and maintain a defensible record of oversight.
+
+Platform capability	What it enables
+Authority Studio	Defined mandates, behavioural envelopes, ownership, approval rules and prohibited actions
+Control Fabric	Policy-to-control mapping across identity, data, APIs, tools, workflows, networks and third parties
+Runtime Guard & Telemetry	Contextual visibility into agent activity, change, exceptions, control status and risk drift
+Resilience & Containment Hub	Tested containment, recovery, manual fallback and response procedures for agent-related disruption
+Evidence Ledger	Time-stamped records of authority, controls, approvals, exceptions, remediation and accountable decisions
+BuildMoat is not a policy repository. It is not a generic monitoring dashboard. It is not a replacement for a firm’s existing identity, security, cloud or GRC stack.
+
+It is the layer that connects those systems to the authority granted to every material agent—and makes the resulting oversight visible, actionable and defensible.
+
+[Explore the BuildMoat platform]
+
+Why now
+Agentic AI is becoming a control, cyber and resilience issue.
+As firms move from AI-assisted work to AI systems that can take action, risk no longer sits only in the quality of an output. It sits in authority, access, execution, data flows, connected tools, vendor dependencies and control failure.
+
+The questions facing regulated firms are increasingly operational:
+
+What is this agent allowed to do?
+
+Which identity, data, API and network controls enforce that authority?
+
+Can the firm detect when its behaviour, access or dependencies change?
+
+Can it pause, isolate or recover from an agent-related failure?
+
+Can accountable leaders demonstrate active oversight without reconstructing evidence after the event?
+
+The UK regulatory direction is clear. The Bank of England, FCA and HM Treasury have highlighted the cyber-resilience implications of frontier AI, including the importance of governance, access control, network security, third-party risk management, vulnerability response and recovery planning. The EU AI Act increases the focus on lifecycle risk management, documentation, traceability, human oversight, robustness and cybersecurity for high-risk systems.
+
+BuildMoat gives firms an operating model to act on these expectations rather than respond to them with another static policy document.
+
+Our market
+Built in the UK. Designed for regulated Europe.
+BuildMoat starts with regulated financial services because it sits at the intersection of high-stakes decisions, personal accountability, sophisticated control environments and rapid AI adoption.
+
+Our initial focus is on UK firms navigating:
+
+SM&CR and the evidence of reasonable steps.
+
+Consumer Duty and foreseeable customer harm.
+
+Operational resilience and important business services.
+
+Cyber resilience, identity and access risk.
+
+Financial-crime, fraud and customer-protection controls.
+
+Outsourcing, cloud and third-party dependencies.
+
+EU AI Act requirements for firms operating across Europe.
+
+This is not a narrow compliance opportunity. It is the first market for a broader category: the control and assurance infrastructure required wherever autonomous systems act in regulated, high-consequence environments.
+
+Financial services provides the most demanding proving ground. The same problem will extend to insurance, healthcare, critical infrastructure, energy, telecoms, public services and other regulated industries as agentic systems become operational.
+
+Our point of view
+Govern authority, not just models.
+Most AI governance approaches begin with the model: its performance, explainability, bias, documentation or lifecycle review.
+
+Those controls remain essential. But agentic AI creates an additional question:
+
+What authority has the organisation delegated to a system that can access information, call tools, trigger actions and affect real-world outcomes?
+
+That question cannot be answered by a model inventory alone.
+
+It requires a control environment that joins:
+
+The agent’s approved purpose and scope.
+
+Its human, technical and Senior Manager owners.
+
+The access it has to data, systems and external services.
+
+The controls intended to constrain it.
+
+The evidence of how it operated.
+
+The response when controls fail.
+
+The record that proves accountable oversight.
+
+BuildMoat is built around this reality.
+
+From the founder
+“AI changes the speed of work. It does not change who is accountable.”
+Emeka Ogbonnaya
+Founder and CEO, BuildMoat
+
+“I have spent my career working in heavily regulated financial-services environments, where accountability matters long before a regulator arrives.
+
+Across institutions, I saw the same pattern: systems changed faster than governance, responsibility became fragmented, and the evidence needed to explain a decision existed across too many disconnected places.
+
+Agentic AI accelerates that problem. Firms are beginning to delegate tasks, access and action to systems that can operate at machine speed, while human accountability remains personal and regulated.
+
+I founded BuildMoat to give organisations the control environment to use AI with confidence: clear authority before deployment, safeguards that can be evidenced in operation, and a defensible record when scrutiny arrives.”
+
+Connect with Emeka on LinkedIn
+
+What we believe
+The principles behind BuildMoat.
+Authority must be explicit
+No material agent should operate on implied access or undefined autonomy. It needs a clear mandate, named owner, permitted scope and escalation boundary.
+
+Policy must connect to control
+A written policy is not a safeguard. Requirements must be linked to the identity, data, tool, network, workflow and approval controls that operate in practice.
+
+Resilience must be tested
+An agent-related incident cannot be managed with a static runbook. Firms need tested pause, isolation, recovery, manual fallback and evidence-preservation procedures.
+
+Evidence must exist before scrutiny
+The record of authority, control, decision and remediation should be captured as the system operates—not reconstructed across emails, tickets and logs after the fact.
+
+Innovation needs a control environment
+The aim is not to slow AI adoption. It is to make high-value deployment possible in environments where customer outcomes, operational continuity and personal accountability matter.
+
+Closing CTA
+Build control before AI becomes critical.
+BuildMoat helps regulated organisations define agent authority, connect policy to controls, prepare for disruption and demonstrate accountable oversight.
+
+[Explore the platform] [Book an executive briefing]
