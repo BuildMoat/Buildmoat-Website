@@ -1,0 +1,163 @@
+Hero
+Solve the control gaps that block safe AI deployment.
+BuildMoat connects agent authority, technical controls, runtime oversight, resilience and evidence in one operating environment.
+Start with the problem you need to solve today. Build a control model that supports every agent you deploy tomorrow.
+
+[Assess your agentic AI control environment] [Book an executive briefing]
+
+Deploy AI agents with control. Scale them without scaling unmanaged risk.
+
+Decision-maker challenge
+The barriers to agentic AI adoption are no longer technical.
+Your teams can build or buy agents. The harder question is whether the firm can govern them once they act across customer, financial and operational processes.
+
+The obstacles appear in different forms:
+
+An AI programme cannot move from pilot to production because ownership, authority and approvals are unclear.
+
+Security cannot confirm whether agent access is proportionate to the task.
+
+Compliance cannot demonstrate that policies translate into working controls.
+
+Resilience teams cannot show how an agent failure affects important business services.
+
+Internal audit cannot reconstruct evidence without chasing multiple teams.
+
+Senior Managers are asked to accept accountability without a coherent view of agent activity and exceptions.
+
+BuildMoat addresses these problems through five connected solutions.
+
+Solution 1: Agent Authority and Governance
+Define what every agent is authorised to do.
+The problem
+Agents are often deployed with technical access but no explicit business mandate. Firms cannot consistently show what an agent may do, where its authority ends, which actions need human approval or who owns it after deployment.
+
+The BuildMoat solution
+BuildMoat creates an authority record and behavioural envelope for each material agent: purpose, risk tier, owner, autonomy level, permitted actions, prohibited actions, data boundaries, tools, limits, approval rules and escalation triggers.
+
+For
+Senior Managers, Compliance, Risk, AI leaders, Product owners and Technology leaders.
+
+Outcome
+Every material agent has named accountability, defined authority and reviewable operating boundaries.
+
+[Explore Agent Authority and Governance]
+
+Solution 2: Agent Control Assurance
+Show that policy is implemented, not merely documented.
+The problem
+Most firms can show an AI policy. Fewer can show exactly which controls enforce it across identity, data, tools, APIs, workflows, network access and third-party services.
+
+The BuildMoat solution
+BuildMoat maps policy and regulatory requirements to technical and operational safeguards. It records ownership, evidence sources, test status, exceptions, remediation and residual-risk decisions.
+
+For
+CISOs, Security Architecture, CIO/CTO teams, Compliance, Technology Risk and Internal Audit.
+
+Outcome
+A defensible policy-to-control record showing what safeguards exist, who owns them and whether they are evidenced.
+
+[Explore Agent Control Assurance]
+
+Solution 3: Runtime Agent Risk Management
+Identify material risk when agents act.
+The problem
+Point-in-time approvals do not reveal what changes after deployment. Agents acquire new connectors, use different tools, receive updated prompts, inherit changed permissions and operate through evolving third-party services.
+
+The BuildMoat solution
+BuildMoat connects runtime evidence across agent platforms, identity, APIs, cloud systems, security tools and workflows. It highlights out-of-bounds activity, approval bypasses, configuration drift, changed access, failed controls and emerging dependency risk.
+
+For
+CISOs, Security Operations, AI Platform teams, Risk leaders, Compliance and Technology Control teams.
+
+Outcome
+Contextual, continuous visibility of agent risk with clear ownership and an accountable route to action.
+
+[Explore Runtime Agent Risk Management]
+
+Solution 4: Agentic Operational Resilience
+Prepare for agent disruption before it affects customers.
+The problem
+An agent failure can become a business-service incident: unsafe customer communication, failed fraud control, unauthorised action, data exposure, third-party interruption or disruption to a critical workflow.
+
+Most firms have not tested how they would pause, isolate, recover from and evidence such an event.
+
+The BuildMoat solution
+BuildMoat connects agents to important business services and their dependencies. It supports the definition, testing and evidence of containment, recovery, manual fallback, customer-impact assessment, remediation and retesting procedures.
+
+For
+COOs, Heads of Operational Resilience, CIOs, CISOs, Incident Response leaders and Service Owners.
+
+Outcome
+A tested, accountable response model for agent-related disruption.
+
+[Explore Agentic Operational Resilience]
+
+Solution 5: AI Accountability and Regulatory Assurance
+Prove oversight without reconstructing the story.
+The problem
+When a board, auditor, client or regulator asks how an AI-assisted decision was governed, the evidence is often dispersed across emails, spreadsheets, change tickets, platform logs and vendor portals.
+
+Reconstruction is slow, incomplete and exposes weaknesses in the control environment.
+
+The BuildMoat solution
+BuildMoat maintains a record connecting agent authority, control requirements, technical evidence, approvals, exceptions, decisions, incidents, remediation and residual-risk acceptance.
+
+For
+SMF16/17 holders, CCOs, MLROs, CROs, Boards, Internal Audit and Regulatory Affairs.
+
+Outcome
+A defensible reasonable-steps record for accountable leaders and assurance teams.
+
+[Explore AI Accountability and Regulatory Assurance]
+
+How to choose a solution
+Start where the risk is most immediate.
+If your immediate question is…	Start with	First engagement
+“Who owns this agent and what is it allowed to do?”	Agent Authority and Governance	Agent Authority Diagnostic
+“Which safeguards prove our policy is actually enforced?”	Agent Control Assurance	Policy-to-Control Assurance Review
+“How will we detect access, action or control risk after go-live?”	Runtime Agent Risk Management	Runtime Risk and Evidence Assessment
+“Can we contain an agent-related incident without improvising?”	Agentic Operational Resilience	Containment and Resilience Exercise
+“Can we show a Senior Manager’s reasonable steps today?”	AI Accountability and Regulatory Assurance	AI Evidence and Accountability Review
+Each engagement produces a clear control baseline and a prioritised implementation path into the wider BuildMoat platform.
+
+Why BuildMoat
+A common control model across the lines of defence.
+BuildMoat is designed for the reality that AI agents cut across functions.
+
+Team	What BuildMoat gives them
+Senior Managers and Board	Authority, material-risk and exception visibility; documented challenge and accountable decisions
+Compliance, Risk and MLRO	Policy alignment, control status, evidence, attestations, exceptions and remediation
+Security and CISO	Agent identities, permissions, tools, data exposure, policy context and incident prioritisation
+CIO, CTO and AI leaders	Reusable governance patterns that reduce friction in deployment and change
+Operational Resilience	Business-service mapping, dependencies, containment, recovery testing and impact evidence
+Internal Audit	Traceability from approved authority through controls, operation, exception, remediation and closure
+One agent estate. One control language. One defensible evidence record.
+
+Regulatory relevance
+Built for the accountability and resilience questions that matter.
+BuildMoat helps firms operationalise their existing obligations as agentic AI changes how decisions and work are performed.
+
+It supports control evidence relevant to:
+
+SM&CR accountability and reasonable steps.
+
+Consumer Duty and foreseeable customer harm.
+
+Operational resilience and important business services.
+
+Cyber resilience, access management and vulnerability response.
+
+Outsourcing, vendor and third-party risk.
+
+Data protection, confidentiality and information security.
+
+EU AI Act requirements where applicable, including risk management, recordkeeping, human oversight, robustness and cybersecurity.
+
+The Bank of England, FCA and HM Treasury have identified frontier AI as a cyber-resilience issue that requires stronger governance, access controls, network security, third-party oversight, vulnerability management and response/recovery capability. The EU AI Act’s high-risk framework likewise places emphasis on lifecycle risk management, logging, human oversight, robustness and cybersecurity.
+
+Solutions CTA
+Start with one agent. Build control across the estate.
+Choose one AI-assisted decision or agent workflow. In a 30-minute Agent Control Review, see the authority, control, resilience and evidence questions your firm needs to answer.
+
+[Book a 30-minute Agent Control Review]

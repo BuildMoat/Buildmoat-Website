@@ -20,6 +20,7 @@ export default function Navigation() {
 
   const navLinks = [
     { label: "Platform", href: "/Platform", testId: "link-platform" },
+    { label: "Solutions", href: "/Solutions", testId: "link-solutions" },
     { label: "About", href: "/about", testId: "link-about" },
     { label: "Contact", href: "/contact", testId: "link-contact" },
   ];
