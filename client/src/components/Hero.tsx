@@ -31,7 +31,7 @@ export default function Hero() {
           className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] text-white mb-6 max-w-5xl"
           data-testid="text-hero-headline"
         >
-          Deploy AI Agents with Control.
+          Govern every AI agent. Prove every decision
         </h1>
 
         <p
