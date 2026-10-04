@@ -38,7 +38,7 @@ export default function Hero() {
           className="text-base md:text-lg text-white/65 leading-relaxed mb-12 max-w-3xl"
           data-testid="text-hero-description"
         >
-          BuildMoat is the control and assurance platform for agentic AI, connecting written policy to technical guardrails, runtime control signals, resilience response and defensible evidence of accountable oversight.
+          BuildMoat is the control layer between AI agents and the models, tools, data and systems they use. It defines and enforces what each agent is authorised to do, contains failures as they happen, and captures the evidence your Senior Managers, auditors and regulators need.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
