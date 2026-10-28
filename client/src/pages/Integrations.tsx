@@ -304,7 +304,7 @@ export default function Integrations() {
       </section>
 
       </main>
-      <Footer darkSurface />
+      <Footer />
     </div>
   );
 }
