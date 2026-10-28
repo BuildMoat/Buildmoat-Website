@@ -6,7 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 import DisclaimerModal from "@/components/DisclaimerModal";
 
-export default function Footer() {
+export default function Footer({ darkSurface = false }: { darkSurface?: boolean }) {
   const [email, setEmail] = useState("");
   const [isSubscribing, setIsSubscribing] = useState(false);
   const [disclaimerOpen, setDisclaimerOpen] = useState(false);
@@ -88,7 +88,7 @@ export default function Footer() {
               <img
                 src={logoImage}
                 alt="BuildMoat"
-                className="h-7 w-auto"
+                className={`h-7 w-auto ${darkSurface ? "invert" : ""}`}
                 data-testid="image-footer-logo"
               />
               <span className="text-2xl font-bold">BuildMoat</span>

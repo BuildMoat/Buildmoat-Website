@@ -3,10 +3,10 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "wouter";
 
-const NAVY = "#081B2F";
-const GREY = "#6B7280";
-const STEEL = "#C4CCD8";
-const CONCRETE = "#F3F4F7";
+const NAVY = "#111111";
+const GREY = "#B4B4B4";
+const STEEL = "#3D3D3D";
+const CONCRETE = "#181818";
 
 const CATEGORIES = [
   {
@@ -96,7 +96,7 @@ const ONBOARDING = [
 function Tag({ label }: { label: string }) {
   return (
     <span className="inline-block text-xs font-medium px-2.5 py-1 rounded-sm border"
-      style={{ color: NAVY, background: CONCRETE, borderColor: STEEL }}>
+      style={{ color: "#F4F4F4", background: CONCRETE, borderColor: STEEL }}>
       {label}
     </span>
   );
@@ -117,9 +117,9 @@ function ArchitectureDiagram() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[420px]" role="group" aria-label="BuildMoat control plane connected to three system estates">
+    <div className="mx-auto w-full max-w-[580px]" role="group" aria-label="BuildMoat control plane connected to three system estates">
       <div className="p-5 md:p-6" style={{ background: NAVY, color: "white" }}>
-        <p className="mb-4 text-[10px] font-semibold tracking-[0.16em]" style={{ color: STEEL }}>
+        <p className="mb-4 text-[10px] font-semibold tracking-[0.16em]" style={{ color: GREY }}>
           BUILDMOAT CONTROL PLANE
         </p>
         <div className="grid grid-cols-2 gap-2">
@@ -148,17 +148,17 @@ function ArchitectureDiagram() {
 
 export default function Integrations() {
   return (
-    <div className="min-h-screen bg-white" style={{ color: NAVY }}>
+    <div className="dark min-h-screen bg-[#090909] text-[#F4F4F4]" style={{ color: "#F4F4F4" }}>
       <SEO
         title="Integrations | Connect Agent Governance to Existing Systems"
         description="Connect agent governance to runtime control, OpenTelemetry and evidence across existing client systems."
         canonical="/integrations"
       />
-      <Navigation opaqueAtTop />
+      <Navigation opaqueAtTop darkSurface />
       <main>
 
       {/* Hero */}
-      <div className="max-w-[1100px] mx-auto px-8 pt-24 pb-16 grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-16 items-center">
+      <div className="dark-grid-surface max-w-[1200px] mx-auto px-8 pt-28 pb-20 grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
         <div>
           <div className="flex items-center gap-2.5 mb-5">
             <span className="inline-block w-4 h-px" style={{ background: GREY }} />
@@ -176,8 +176,8 @@ export default function Integrations() {
 
       {/* Status strip */}
       <div className="border-t border-b px-8 py-5" style={{ background: CONCRETE, borderColor: STEEL }}>
-        <div className="max-w-[1100px] mx-auto flex items-start gap-3.5 text-sm" style={{ color: NAVY }}>
-          <span className="mt-1.5 flex-shrink-0 w-2 h-2 rounded-full" style={{ background: NAVY }} />
+        <div className="max-w-[1100px] mx-auto flex items-start gap-3.5 text-sm" style={{ color: "#F4F4F4" }}>
+            <span className="mt-1.5 flex-shrink-0 w-2 h-2 rounded-full" style={{ background: "#F4F4F4" }} />
           <p>
             <strong className="font-semibold">Integration model:</strong>{" "}
             <span style={{ color: GREY }}>managed, client-scoped connections, not a self-serve marketplace. During architecture discovery, we agree the systems, data, permissions and deployment requirements for each workflow.</span>
@@ -199,7 +199,7 @@ export default function Integrations() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border" style={{ borderColor: STEEL, gap: "1px", background: STEEL }}>
             {CATEGORIES.map((cat) => (
-              <div key={cat.num} className="bg-white p-8">
+              <div key={cat.num} className="p-8" style={{ background: CONCRETE }}>
                 <p className="text-xs font-semibold tracking-[0.04em] mb-4" style={{ color: GREY }}>{cat.num}</p>
                 <h3 className="text-lg font-semibold mb-2.5">{cat.title}</h3>
                 <p className="text-sm mb-4" style={{ color: GREY }}>{cat.desc}</p>
@@ -208,6 +208,7 @@ export default function Integrations() {
                 </div>
               </div>
             ))}
+            <div className="hidden lg:block" aria-hidden="true" style={{ background: CONCRETE }} />
           </div>
         </div>
       </section>
@@ -245,9 +246,9 @@ export default function Integrations() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {PATTERNS.map((p) => (
               <div key={p.title} className="border-t pt-5" style={{ borderColor: "rgba(255,255,255,0.2)" }}>
-                <span className="block text-xs font-semibold tracking-[0.04em] uppercase mb-3" style={{ color: STEEL }}>{p.tag}</span>
+                <span className="block text-xs font-semibold tracking-[0.04em] uppercase mb-3" style={{ color: GREY }}>{p.tag}</span>
                 <h3 className="text-lg font-semibold mb-2.5 text-white">{p.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: STEEL }}>{p.desc}</p>
+                <p className="text-sm leading-relaxed" style={{ color: GREY }}>{p.desc}</p>
               </div>
             ))}
           </div>
@@ -294,8 +295,8 @@ export default function Integrations() {
             <p className="mt-3 text-sm" style={{ color: GREY }}>30-minute review · No system access required to start</p>
           </div>
           <Link href="/contact">
-            <span className="inline-block font-semibold text-sm px-7 py-3.5 rounded cursor-pointer transition-opacity hover:opacity-90"
-              style={{ background: NAVY, color: "white" }}>
+              <span className="inline-block font-semibold text-sm px-7 py-3.5 rounded cursor-pointer transition-opacity hover:opacity-90"
+              style={{ background: "#F4F4F4", color: "#090909" }}>
               Book an architecture review
             </span>
           </Link>
@@ -303,7 +304,7 @@ export default function Integrations() {
       </section>
 
       </main>
-      <Footer />
+      <Footer darkSurface />
     </div>
   );
 }

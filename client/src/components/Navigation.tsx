@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 import { scrollToDemo } from "@/lib/scrollToDemo";
 
-export default function Navigation({ opaqueAtTop = false }: { opaqueAtTop?: boolean }) {
+export default function Navigation({ opaqueAtTop = false, darkSurface = false }: { opaqueAtTop?: boolean; darkSurface?: boolean }) {
   const [location] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -32,7 +32,9 @@ export default function Navigation({ opaqueAtTop = false }: { opaqueAtTop?: bool
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         transparent
           ? "bg-transparent border-b border-transparent"
-          : "bg-background/95 backdrop-blur-md border-b border-foreground/10"
+          : darkSurface
+            ? "bg-[#090909]/95 backdrop-blur-md border-b border-white/10"
+            : "bg-background/95 backdrop-blur-md border-b border-foreground/10"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
@@ -42,10 +44,10 @@ export default function Navigation({ opaqueAtTop = false }: { opaqueAtTop?: bool
               <img
                 src={logoImage}
                 alt="BuildMoat"
-                className={`h-8 w-auto transition-all duration-300 ${transparent ? "invert" : ""}`}
+                className={`h-8 w-auto transition-all duration-300 ${transparent || darkSurface ? "invert" : ""}`}
                 data-testid="image-logo"
               />
-              <span className={`text-2xl font-bold tracking-tight transition-colors duration-300 ${transparent ? "text-white" : "text-foreground"}`}>
+              <span className={`text-2xl font-bold tracking-tight transition-colors duration-300 ${transparent || darkSurface ? "text-white" : "text-foreground"}`}>
                 BuildMoat
               </span>
             </div>
@@ -55,7 +57,7 @@ export default function Navigation({ opaqueAtTop = false }: { opaqueAtTop?: bool
             {navLinks.map((item) => (
               <Link key={item.href} href={item.href} data-testid={item.testId}>
                 <span className={`cursor-pointer text-base font-medium hover-elevate px-3 py-2 transition-colors duration-300 ${
-                  transparent
+                  transparent || darkSurface
                     ? location === item.href ? "text-white opacity-100" : "text-white/70"
                     : location === item.href ? "opacity-100" : "opacity-70"
                 }`}>
@@ -66,9 +68,9 @@ export default function Navigation({ opaqueAtTop = false }: { opaqueAtTop?: bool
           </div>
 
           <Button
-            variant={transparent ? "outline" : "default"}
+            variant={transparent || darkSurface ? "outline" : "default"}
             className={`hidden xl:block px-6 py-3 text-sm font-bold rounded-full shadow-md transition-all duration-300 ${
-              transparent
+              transparent || darkSurface
                 ? "border-white bg-white text-black hover:border-white hover:bg-white/90 hover:text-black"
                 : "border-black bg-black text-white hover:border-black hover:bg-black/90 hover:text-white"
             }`}
@@ -79,7 +81,7 @@ export default function Navigation({ opaqueAtTop = false }: { opaqueAtTop?: bool
           </Button>
 
           <button
-            className={`xl:hidden transition-colors duration-300 ${transparent ? "text-white" : "text-foreground"}`}
+            className={`xl:hidden transition-colors duration-300 ${transparent || darkSurface ? "text-white" : "text-foreground"}`}
             data-testid="button-mobile-menu"
             aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMenuOpen}
@@ -96,7 +98,7 @@ export default function Navigation({ opaqueAtTop = false }: { opaqueAtTop?: bool
 
         <div
           id="mobile-navigation-menu"
-          className="xl:hidden border-t border-foreground/10 bg-background/95 backdrop-blur-md"
+          className={`xl:hidden border-t backdrop-blur-md ${darkSurface ? "border-white/10 bg-[#090909]/95 text-white" : "border-foreground/10 bg-background/95"}`}
           data-testid="mobile-menu"
           hidden={!isMenuOpen}
         >

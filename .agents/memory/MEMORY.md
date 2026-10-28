@@ -4,3 +4,4 @@
 - [Stripe launch verification](stripe-launch-verification.md) — end-to-end checkout tests require matching test credentials and active Tax registrations; never substitute live keys.
 - [Crawler-visible page HTML](crawler-visible-page-html.md) — keep public route snapshots in the production build so crawlers can read content and metadata without executing React.
 - [Puppeteer browser in Replit](puppeteer-system-chromium.md) — Puppeteer may be installed without its downloaded Chrome; use the system Chromium binary.
+- [Mockup sandbox startup](mockup-sandbox-startup.md) — install dependencies inside the newly created sandbox before starting its preview workflow.
