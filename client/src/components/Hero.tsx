@@ -7,10 +7,6 @@ import { Link } from "wouter";
 const trustItems = ["Authority", "Live controls", "Runtime oversight", "Containment", "Evidence"];
 
 export default function Hero() {
-  const scrollToHow = () => {
-    document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section className="relative min-h-screen flex flex-col">
       <div
@@ -42,14 +38,12 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
-          <Button
-            size="lg"
-            variant="outline"
-            className="border-white/25 text-white bg-white/8 hover:bg-white/15 backdrop-blur-sm font-medium px-8"
-            onClick={scrollToHow}
+          <Link
+            href="/smf-diagnostic"
+            className="inline-flex min-h-11 items-center justify-center border border-white/25 bg-white/8 px-8 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/15"
           >
-            See How It Works
-          </Button>
+            Take Accountability Diagnostic
+          </Link>
           <Button
             size="lg"
             className="bg-white text-black font-medium px-8 group"
@@ -59,13 +53,6 @@ export default function Hero() {
             Request a Demo
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Button>
-        </div>
-        <div className="mt-5">
-          <Link href="/smf-diagnostic">
-            <span className="text-white/50 text-sm hover:text-white/80 transition-colors cursor-pointer underline underline-offset-4 decoration-white/25 hover:decoration-white/60">
-              SMF16/17 holder? Take the free accountability diagnostic →
-            </span>
-          </Link>
         </div>
       </div>
 

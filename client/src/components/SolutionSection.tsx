@@ -65,13 +65,13 @@ export default function SolutionSection() {
 
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-24 items-end mb-14">
           <h2
-            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight max-w-3xl"
+            className="text-2xl md:text-3xl lg:text-4xl font-bold leading-[1.1] tracking-tight max-w-3xl"
             data-testid="text-solution-headline"
           >
-            The execution-time control plane for autonomous AI.
+            BuildMoat connects enterprise infrastructure to live agents, enforcing operational boundaries, containing out-of-scope actions and recording the evidence needed to demonstrate oversight.
           </h2>
           <p className="text-foreground/55 text-lg leading-relaxed max-w-xl lg:pb-1">
-            BuildMoat connects enterprise infrastructure to live agents—enforcing operational boundaries, containing out-of-scope actions and recording the evidence needed to demonstrate oversight.
+            BuildMoat is the execution-time control plane for autonomous AI.
           </p>
         </div>
 

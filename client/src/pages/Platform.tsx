@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
@@ -226,11 +227,18 @@ export default function Platform() {
                   </div>
                   <div className="grid grid-cols-5 gap-1.5">
                     {capabilities.map((item, index) => (
-                      <div key={item.name} className={`min-h-[86px] border p-2 ${index === 2 ? "border-white/40 bg-white/10" : "border-white/10 bg-white/[.025]"}`}>
+                      <div
+                        key={item.name}
+                        className="control-sequence-stage min-h-[86px] border border-white/10 bg-white/[.025] p-2"
+                        style={{ "--sequence-delay": `${index * 1.2}s` } as CSSProperties}
+                      >
                         <span className="font-mono text-[9px] text-white/60">0{index + 1}</span>
                         <p className="mt-3 text-[9px] leading-[1.35] text-white/80 md:text-[10px]">{item.name.replace(" & Telemetry", "").replace(" Hub", "")}</p>
                       </div>
                     ))}
+                  </div>
+                  <div className="control-sequence-track mt-3" aria-hidden="true">
+                    <span className="control-sequence-progress" />
                   </div>
                 </div>
                 <div className="mt-4 flex items-center justify-between text-[9px] text-white/40">

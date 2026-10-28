@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
@@ -217,7 +217,9 @@ export default function Solutions() {
                   <span className="border border-white/20 px-2 py-1 font-mono text-[8px] uppercase tracking-[.16em] text-white/60">Operating model</span>
                 </div>
                 <div className="relative my-6">
-                  <div className="absolute left-[17px] top-5 h-[calc(100%-40px)] w-px bg-white/20" />
+                  <div className="absolute left-[17px] top-5 h-[calc(100%-40px)] w-px bg-white/20">
+                    <span className="control-sequence-progress-vertical" aria-hidden="true" />
+                  </div>
                   {[
                     ["01", "Define authority", "Purpose · owner · limits"],
                     ["02", "Connect controls", "Identity · data · tools"],
@@ -225,8 +227,15 @@ export default function Solutions() {
                     ["04", "Prepare response", "Containment · recovery"],
                     ["05", "Preserve evidence", "Decisions · remediation · closure"],
                   ].map(([number, title, detail], index) => (
-                    <div key={number} className={`relative flex items-center gap-4 py-3 ${index === 2 ? "text-white" : "text-white/75"}`}>
-                      <span className={`z-10 flex h-[35px] w-[35px] shrink-0 items-center justify-center border font-mono text-[9px] ${index === 2 ? "border-white/55 bg-[#3a3a3a]" : "border-white/20 bg-[#202020]"}`}>{number}</span>
+                    <div
+                      key={number}
+                      className="control-sequence-stage relative flex items-center gap-4 py-3 text-white/75"
+                      style={{ "--sequence-delay": `${index * 1.2}s` } as CSSProperties}
+                    >
+                      <span
+                        className="control-sequence-node z-10 flex h-[35px] w-[35px] shrink-0 items-center justify-center border border-white/20 bg-[#202020] font-mono text-[9px]"
+                        style={{ "--sequence-delay": `${index * 1.2}s` } as CSSProperties}
+                      >{number}</span>
                       <div className="flex flex-1 items-center justify-between gap-3 border-b border-white/[.08] pb-3">
                         <p className="text-sm font-medium">{title}</p>
                         <p className="hidden text-right font-mono text-[8px] uppercase tracking-[.1em] text-white/40 sm:block">{detail}</p>

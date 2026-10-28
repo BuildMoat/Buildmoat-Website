@@ -346,3 +346,96 @@
     inset: -1px;
   }
 }
+
+@keyframes control-stage-progression {
+  0%, 14% {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .72), 0 0 18px rgba(255, 255, 255, .12);
+  }
+  20%, 100% {
+    opacity: .86;
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+@keyframes control-sequence-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(500%); }
+}
+
+@keyframes control-sequence-progress-vertical {
+  from { top: 0; }
+  to { top: calc(100% - 6px); }
+}
+
+@keyframes control-sequence-node {
+  0%, 14% {
+    border-color: rgba(255, 255, 255, .82);
+    background-color: rgba(255, 255, 255, .2);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(255, 255, 255, .14);
+  }
+  20%, 100% {
+    border-color: rgba(255, 255, 255, .2);
+    background-color: rgba(255, 255, 255, .025);
+    color: rgba(255, 255, 255, .6);
+    box-shadow: none;
+  }
+}
+
+.control-sequence-track {
+  height: 1px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .16);
+}
+
+.control-sequence-progress {
+  display: block;
+  width: 20%;
+  height: 100%;
+  background: rgba(255, 255, 255, .78);
+}
+
+.control-sequence-progress-vertical {
+  position: absolute;
+  top: 0;
+  left: -2.5px;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 0 12px rgba(255, 255, 255, .3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .control-sequence-stage {
+    animation: control-stage-progression 6s ease-in-out infinite;
+    animation-delay: var(--sequence-delay, 0s);
+  }
+
+  .control-sequence-node {
+    animation: control-sequence-node 6s ease-in-out infinite;
+    animation-delay: var(--sequence-delay, 0s);
+  }
+
+  .control-sequence-progress {
+    animation: control-sequence-progress 6s linear infinite;
+  }
+
+  .control-sequence-progress-vertical {
+    animation: control-sequence-progress-vertical 6s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control-sequence-stage,
+  .control-sequence-node,
+  .control-sequence-progress,
+  .control-sequence-progress-vertical {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    box-shadow: none;
+  }
+}
