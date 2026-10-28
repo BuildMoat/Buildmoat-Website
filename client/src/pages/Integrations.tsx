@@ -24,8 +24,8 @@ const CATEGORIES = [
   {
     num: "03 · Workflow & case management",
     title: "Approvals, exceptions and remediation",
-    desc: "Keep approvals, incidents, attestations and remediation in established case-management workflows.",
-    tags: ["ServiceNow", "Jira", "Power Platform", "Custom tools"],
+    desc: "Keep approvals, incidents, attestations and remediation in established case-management workflows. Use Slack and email as escalation channels for out-of-bounds activity. Pause an individual agent without taking the service offline. Restart requires the accountable Senior Manager's recorded rationale.",
+    tags: ["ServiceNow", "Jira", "Power Platform", "Slack", "Email", "Custom tools"],
   },
   {
     num: "04 · Documents & evidence",
@@ -36,7 +36,7 @@ const CATEGORIES = [
   {
     num: "05 · Agents, models & orchestration",
     title: "Agent configuration and activity",
-    desc: "Record agent and model versions, deployment context, available tools and relevant runtime events.",
+    desc: "Record agent and model versions, deployment context, available tools and relevant runtime events. Recording the model and version behind each agent gives visibility of vendor model changes and supports mapping AI dependencies into resilience planning.",
     tags: ["Copilot Studio", "Azure AI Foundry", "LangChain", "Internal agents"],
   },
   {
@@ -55,6 +55,11 @@ const CATEGORIES = [
 
 const PATTERNS = [
   {
+    tag: "AGENT TELEMETRY",
+    title: "Agent telemetry (OpenTelemetry)",
+    desc: "Ingests client-scoped traces of agent tool, function and API calls via OpenTelemetry (OTLP) to compare activity with approved boundaries. Works with LangChain and custom or in-house agents.",
+  },
+  {
     tag: "EVENTS",
     title: "Event or webhook ingestion",
     desc: "Receive structured activity, approval, configuration-change and exception events.",
@@ -71,8 +76,8 @@ const PATTERNS = [
   },
   {
     tag: "SELECTED HIGH-RISK ACTIONS",
-    title: "Pre-action check",
-    desc: "Add a policy or approval step before an action where technically supported and agreed.",
+    title: "Runtime gateway",
+    desc: "Holds or blocks agent actions that fall outside approved boundaries before they execute. Observe mode supports shadow running before enforcement.",
   },
   {
     tag: "LEGACY / LOW-FREQUENCY",
@@ -84,7 +89,7 @@ const PATTERNS = [
 const ONBOARDING = [
   { week: "Weeks 1–2", title: "Discover", desc: "Map the workflow, accountable roles, agent authority, data flows, evidence sources and deployment needs." },
   { week: "Weeks 3–5", title: "Configure", desc: "Set up agreed connections, evidence fields, control mappings, workflows and permissions." },
-  { week: "Week 6", title: "Validate in shadow mode", desc: "Check signal quality and evidence completeness before enabling operational control steps." },
+  { week: "Week 6", title: "Validate in Observe mode", desc: "Check signal quality and evidence completeness in Observe mode before switching the gateway to Enforce mode." },
   { week: "Week 7+", title: "Operate and govern", desc: "Activate agreed exception workflows, reporting, review cadence and assurance." },
 ];
 
@@ -99,11 +104,11 @@ function Tag({ label }: { label: string }) {
 
 function ArchitectureDiagram() {
   const capabilities = [
-    "Authority model",
-    "Control mapping",
-    "Runtime signals",
-    "Response workflows",
-    "Evidence ledger",
+    "Authority Studio",
+    "Active Control Fabric",
+    "Runtime Guard & Telemetry",
+    "Resilience & Containment",
+    "Evidence Ledger",
   ];
   const estates = [
     { title: "Agent estate", desc: "Agents · models · tools" },
@@ -146,7 +151,7 @@ export default function Integrations() {
     <div className="min-h-screen bg-white" style={{ color: NAVY }}>
       <SEO
         title="Integrations | Connect Agent Governance to Existing Systems"
-        description="Architecture overview for connecting agent authority, runtime activity, enterprise controls and assurance evidence across existing client systems."
+        description="Connect agent governance to runtime control, OpenTelemetry and evidence across existing client systems."
         canonical="/integrations"
       />
       <Navigation opaqueAtTop />
@@ -163,7 +168,7 @@ export default function Integrations() {
             Connect agent governance to the systems you already operate.
           </h1>
           <p className="text-lg leading-relaxed max-w-[46ch]" style={{ color: GREY }}>
-            BuildMoat connects agent authority, technical controls, runtime activity, exceptions and outcomes across your agent, control and assurance systems. Your systems remain the enforcement points; BuildMoat links them to a governed control and evidence record.
+            BuildMoat’s runtime gateway checks agent actions against each agent’s approved boundaries and can hold or block out-of-scope actions before they execute. Your identity, payments and core systems remain the enforcement points for their own domains. BuildMoat ties them to one governed control and evidence record.
           </p>
         </div>
         <ArchitectureDiagram />
@@ -175,7 +180,7 @@ export default function Integrations() {
           <span className="mt-1.5 flex-shrink-0 w-2 h-2 rounded-full" style={{ background: NAVY }} />
           <p>
             <strong className="font-semibold">Integration model:</strong>{" "}
-            <span style={{ color: GREY }}>managed, client-scoped connections—not a self-serve marketplace. During architecture discovery, we agree the systems, data, permissions and deployment requirements for each workflow.</span>
+            <span style={{ color: GREY }}>managed, client-scoped connections, not a self-serve marketplace. During architecture discovery, we agree the systems, data, permissions and deployment requirements for each workflow.</span>
           </p>
         </div>
       </div>
@@ -234,7 +239,7 @@ export default function Integrations() {
               Choose the connection pattern for the control requirement
             </h2>
             <p className="text-base" style={{ color: STEEL }}>
-              Not every workflow needs a real-time control point. Use the lightest pattern that meets the evidence, control and resilience requirements. Pre-action checks are scoped only where technically supported and agreed.
+              Not every workflow needs a real-time control point. Use the lightest pattern that meets the evidence, control and resilience requirements. BuildMoat’s runtime gateway checks agent actions against approved boundaries and can hold or block them before execution. Identity, payments and core systems remain the enforcement points for their own domains.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
