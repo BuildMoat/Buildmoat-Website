@@ -62,4 +62,4 @@ SLACK_CHANNEL_ID = "U0B54RFQSUC"
 
 [postMerge]
 path = "scripts/post-merge.sh"
-timeoutMs = 20000
+timeoutMs = 120000
