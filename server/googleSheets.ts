@@ -90,7 +90,8 @@ export async function appendToWaitlistSheet(
     const timestamp = new Date().toISOString();
     const response = await connectors.proxy(
       "google-sheet",
-      `/v4/spreadsheets/${SPREADSHEET_ID}/values/Sheet1!A:E:append?valueInputOption=USER_ENTERED`,
+      // Public form values must remain literal text, never spreadsheet formulas.
+      `/v4/spreadsheets/${SPREADSHEET_ID}/values/Sheet1!A:E:append?valueInputOption=RAW`,
       {
         method: "POST",
         body: JSON.stringify({ values: [[email, name || "", company || "", source, timestamp]] }),
