@@ -20,6 +20,15 @@ export default function ProblemSection() {
   return (
     <section id="problem" className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
       <div className="max-w-6xl mx-auto">
+        <div className="mb-16 border-y border-background/15 py-6 md:py-8">
+          <p className="font-mono text-[10px] tracking-[0.2em] text-background/40 uppercase mb-3">
+            Who we serve
+          </p>
+          <p className="max-w-4xl text-xl md:text-2xl font-medium leading-relaxed text-background">
+            For UK consumer lenders using AI in complaints, arrears and customer support
+          </p>
+        </div>
+
         <p className="font-mono text-[10px] tracking-[0.2em] text-background/35 uppercase mb-12" data-testid="text-problem-label">
           The Problem
         </p>
