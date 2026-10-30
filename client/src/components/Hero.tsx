@@ -19,8 +19,8 @@ export default function Hero() {
       <div className="h-20 flex-shrink-0" />
 
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-8 md:px-16 lg:px-20 text-center">
-        <p className="font-mono text-[10px] tracking-[0.25em] text-white/45 uppercase mb-8">
-          Runtime control for autonomous AI
+        <p className="max-w-2xl border border-white/20 bg-white/[0.06] px-5 py-3 text-sm leading-relaxed text-white/85 backdrop-blur-sm md:text-base mb-8">
+          For UK consumer lenders using AI in complaints, arrears and customer support
         </p>
 
         <h1
