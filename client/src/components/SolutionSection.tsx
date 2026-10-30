@@ -63,6 +63,15 @@ export default function SolutionSection() {
           The BuildMoat Platform
         </p>
 
+        <div className="mb-12 border-y border-foreground/15 py-6 md:py-8">
+          <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/40 uppercase mb-3">
+            Who we serve
+          </p>
+          <p className="max-w-4xl text-xl md:text-2xl font-medium leading-relaxed text-foreground">
+            For UK consumer lenders using AI in complaints, arrears and customer support
+          </p>
+        </div>
+
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-24 items-end mb-14">
           <h2
             className="text-2xl md:text-3xl lg:text-4xl font-bold leading-[1.1] tracking-tight max-w-3xl"
