@@ -39,7 +39,6 @@ import { preloadImages } from "./lib/imagePreload";
 import { DemoModalProvider } from "@/contexts/DemoModalContext";
 import BookDemoModal from "@/components/BookDemoModal";
 
-import heroHome from '@assets/hero-home-optimized.webp';
 import heroAbout from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
 import heroServices from '@assets/pexels-tima-miroshnichenko-6914042_1768697629858.jpg';
 import heroContact from '@assets/pexels-vlada-karpovich-8367814_1768697629859.jpg';
@@ -103,7 +102,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    preloadImages([heroHome, heroAbout, heroServices, heroContact, heroResources]);
+    preloadImages([heroAbout, heroServices, heroContact, heroResources]);
   }, []);
 
   return (

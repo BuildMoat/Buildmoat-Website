@@ -1,30 +1,26 @@
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
-import Hero from "@/components/Hero";
-import ProblemSection from "@/components/ProblemSection";
-import SolutionSection from "@/components/SolutionSection";
-import HowItWorks from "@/components/HowItWorks";
-import WhatYouGet from "@/components/WhatYouGet";
-import WhyBuildMoat from "@/components/WhyBuildMoat";
-import DemoFormSection from "@/components/DemoFormSection";
+import HomepageCommercial from "@/components/homepage-commercial";
 import Footer from "@/components/Footer";
+import { useDemoModal } from "@/contexts/DemoModalContext";
+import { useLocation } from "wouter";
 
 export default function Home() {
+  const { openDemoModal } = useDemoModal();
+  const [, navigate] = useLocation();
+
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="BuildMoat | The agentic AI control and assurance platform."
-        description="Runtime control and evidence for autonomous AI. Turn written policy into live technical guardrails, contain agent failures and prove accountable oversight."
+        title="BuildMoat | Authority Infrastructure for Agentic AI"
+        description="Authority infrastructure for regulated financial services. Delegate business authority to AI agents, enforce approved limits before execution and retain accountability as autonomy scales."
         canonical="/"
       />
       <Navigation />
-      <Hero />
-      <ProblemSection />
-      <SolutionSection />
-      <HowItWorks />
-      <WhatYouGet />
-      <WhyBuildMoat />
-      <DemoFormSection />
+      <HomepageCommercial
+        onBookDemo={openDemoModal}
+        onBookAssessment={() => navigate("/contact?intent=authority-value-assessment")}
+      />
       <Footer />
     </div>
   );

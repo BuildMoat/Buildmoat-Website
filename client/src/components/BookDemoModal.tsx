@@ -349,7 +349,7 @@ export default function BookDemoModal() {
                 disabled={mutation.isPending || (TURNSTILE_ENABLED && !turnstileToken)}
                 data-testid="button-demo-submit"
               >
-                {mutation.isPending ? "Sending…" : "Request an AI Accountability Diagnostic"}
+                {mutation.isPending ? "Sending…" : "Request a Demo"}
               </Button>
               <p className="text-xs text-muted-foreground text-center mt-3">
                 We never share your data. View our{" "}

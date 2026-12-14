@@ -428,7 +428,7 @@ export default function Solutions() {
           </div>
         </section>
 
-        <section className="bg-[#e7e7e5] px-6 py-24 md:px-10 md:py-32 lg:px-16">
+        <section id="regulatory-alignment" className="bg-[#e7e7e5] px-6 py-24 md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
             <div>
               <Eyebrow>Regulatory relevance / 05</Eyebrow>

@@ -5,14 +5,12 @@ description: User-approved positioning for the BuildMoat homepage and future mar
 
 # Homepage positioning
 
-Position BuildMoat as the runtime control and evidence platform for autonomous AI: it translates written policy into live technical guardrails, contains out-of-scope agent behaviour in real time, and produces evidence of accountable oversight.
+Lead the homepage with commercial outcomes from accelerating regulated financial-services adoption. Position BuildMoat as authority infrastructure that lets institutions delegate more business activity to AI while retaining control and accountability.
 
-The target audience is UK consumer lenders using AI in complaints, arrears and customer support. Make this audience clear on the homepage, but not in the hero.
+Keep the homepage to five principal sections: commercial hero, outcomes, platform capabilities, regulatory confidence and conversion. The dedicated Platform page retains the full five-module explanation; detailed governance journeys and regulatory mappings stay on supporting pages.
 
-The homepage problem framing is that agentic AI has outgrown policy-only governance. Emphasise the gap between approved policy and live agent behaviour, fragmented governance ownership, and senior accountability without runtime controls.
+Use only genuine Northvale Bank demonstration screenshots and recordings for product visuals. Do not fabricate dashboards, customer claims, metrics or regulatory guarantees. Keep product claims within verified functionality, use British English and avoid em dashes.
 
-The platform story should describe the execution-time control plane, its lifecycle (Authorise, Secure, Observe, Control, Recover, Prove), and capabilities across authority definition, active technical controls, runtime monitoring, containment and evidence.
+**Why:** The user repositioned the homepage from a governance-first explanation to a commercial destination centred on accountable autonomy.
 
-**Why:** The user explicitly repositioned the site from general AI accountability/evidence capture toward operational control of autonomous agents.
-
-**How to apply:** Keep homepage headlines, section copy and future platform messaging consistent with runtime enforcement and accountable oversight. Avoid reverting to a policy-only or post-incident reconstruction framing.
+**How to apply:** Make value, adoption and productivity clear within 15 seconds, while showing accountability as the condition that makes greater autonomy possible. Keep runtime controls and evidence as the mechanism, not the lead story.

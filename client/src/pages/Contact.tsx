@@ -13,13 +13,16 @@ import heroImage from '@assets/pexels-vlada-karpovich-8367814_1768697629859.jpg'
 import { scrollToDemo } from "@/lib/scrollToDemo";
 
 export default function Contact() {
+  const assessmentIntent =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("intent") === "authority-value-assessment";
   const [formData, setFormData] = useState({
     name: "",
     firm: "",
     role: "",
     email: "",
-    subject: "",
-    message: "",
+    subject: assessmentIntent ? "authority-value-assessment" : "",
+    message: assessmentIntent ? "I would like to book an AI Authority and Value Assessment." : "",
     honeypot: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -211,6 +214,7 @@ export default function Contact() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="demo">Request a demo</SelectItem>
+                      <SelectItem value="authority-value-assessment">AI Authority and Value Assessment</SelectItem>
                       <SelectItem value="managed-service">BuildMoat managed service</SelectItem>
                       <SelectItem value="investor-partnership">Investor or partnership enquiry</SelectItem>
                       <SelectItem value="other">Something else</SelectItem>
