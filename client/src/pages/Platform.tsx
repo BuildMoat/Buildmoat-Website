@@ -9,123 +9,66 @@ const capabilities = [
   {
     number: "01",
     name: "Authority Studio",
-    summary: "Define what every agent is authorised to do.",
+    summary: "Define what AI can do.",
     detail:
-      "Set a behavioural envelope before deployment: business purpose, autonomy level, accountable owner, permitted actions, data boundaries, approved tools, operational limits, financial thresholds, human-approval rules and prohibited activities.",
-    audience: "AI leadership · Product · Risk · Compliance · accountable Senior Managers",
-    outcome: "A defined mandate, named owner and reviewable authority for every material agent.",
+      "Create version-controlled behavioural envelopes that establish each agent's business purpose, permissions, financial limits and accountable ownership.",
+    supporting: "Approve the authority before granting autonomy.",
     mark: "A",
   },
   {
     number: "02",
     name: "Control Fabric",
-    summary: "Convert policy into a verifiable control model.",
+    summary: "Make business authority enforceable.",
     detail:
-      "Map internal policy, risk appetite and regulatory obligations to safeguards across identity, permissions, tools, APIs, data, networks, workflow approvals, configuration management and containment procedures.",
-    audience: "Security Architecture · Technology Risk · Compliance · Internal Audit · Control Owners",
-    outcome: "A live view of how policy requirements are implemented and evidenced.",
+      "Connect approved business mandates to technical safeguards across integrated systems, APIs, tools and data sources.",
+    supporting: "Turn institutional decisions into operational controls.",
     mark: "C",
   },
   {
     number: "03",
     name: "Runtime Guard & Telemetry",
-    summary: "Monitor live behaviour against approved boundaries.",
+    summary: "Let authorised actions happen.",
     detail:
-      "Connect evidence from agent frameworks, API gateways, identity platforms, cloud environments, workflow systems, security tools and ticketing workflows. Identify material exceptions and changed conditions.",
-    audience: "CISO teams · AI Platform teams · Risk · Security Operations · Compliance",
-    outcome: "Earlier identification of agent risk, with context on ownership, authority and required action.",
+      "Evaluate agent requests against approved behavioural envelopes before execution.",
+    supporting:
+      "Observe proposed activity, enable authorised requests and prevent actions outside approved authority when enforcement is active.",
     mark: "R",
   },
   {
     number: "04",
-    name: "Resilience & Containment Hub",
-    summary: "Prepare for agent disruption before it affects customers.",
+    name: "Resilience & Containment",
+    summary: "Retain the ability to intervene.",
     detail:
-      "Map agents to business services, technical dependencies and third-party providers. Define and test procedures for pause, isolation, credential review, connector disablement, manual fallback, recovery and remediation.",
-    audience: "Operational Resilience · COO · CISO · CIO · Incident Response",
-    outcome: "Tested readiness to contain and recover from agent-related operational disruption.",
+      "Support operational intervention and containment through connected controls when agent activity requires restriction or additional oversight.",
+    supporting: "Maintain institutional control as autonomy expands.",
     mark: "↯",
   },
   {
     number: "05",
     name: "Evidence Ledger",
-    summary: "Maintain the evidence of accountable oversight.",
+    summary: "Make autonomy accountable.",
     detail:
-      "Build a time-stamped, tamper-evident record linking agent authority, controls, activity, approvals, exceptions, decisions, risk acceptance, remediation and closure.",
-    audience: "SMF holders · CCOs · MLROs · Risk · Audit · Board Secretariat",
-    outcome: "Decision-grade evidence for Senior Managers, boards, internal audit, clients and regulators.",
+      "Maintain tamper-evident records of delegated authority, agent activity and enforcement decisions.",
+    supporting: "Connect governed actions to approved mandates and accountable ownership.",
     mark: "E",
   },
 ];
 
-const lifecycle = [
-  {
-    stage: "Authorise",
-    work: "Records purpose, ownership, autonomy, limits, approvals and prohibited actions.",
-    result: "Explicit delegated authority",
-  },
-  {
-    stage: "Secure",
-    work: "Connects requirements to identity, data, tool, API, network, workflow and containment controls.",
-    result: "Defined technical boundaries",
-  },
-  {
-    stage: "Observe",
-    work: "Monitors relevant activity, control evidence, changes and exceptions.",
-    result: "Live visibility of agent and control risk",
-  },
-  {
-    stage: "Control",
-    work: "Routes approvals, escalations, exception management and response actions through governed workflows.",
-    result: "An accountable path from detection to action",
-  },
-  {
-    stage: "Recover",
-    work: "Supports containment, impact assessment, manual fallback, restoration, remediation and retesting.",
-    result: "Greater operational-resilience readiness",
-  },
-  {
-    stage: "Prove",
-    work: "Preserves evidence of authority, controls, activity, decisions and outcome.",
-    result: "Defensible oversight under scrutiny",
-  },
-];
+const executionStages = ["Authorise", "Observe", "Enforce", "Evidence", "Expand"];
 
-const integrationGroups = [
-  {
-    area: "Agent & workflow estate",
-    connects: "Internal and vendor agents · Models · Tools · APIs · Connectors · Orchestration · Automation platforms",
-    signal: "What the agent can reach and do",
-  },
-  {
-    area: "Identity & access",
-    connects: "Workload identity · Service accounts · Permissions · Access reviews · Authentication · Privileged actions",
-    signal: "Who and what is acting",
-  },
-  {
-    area: "Cloud, network & data",
-    connects: "Cloud configurations · Databases · Gateways · Network boundaries · Egress controls · DLP signals",
-    signal: "Where actions and data flow",
-  },
-  {
-    area: "Security & operations",
-    connects: "Monitoring · SIEM · Alerts · Incident response · Ticketing · Vulnerability and case management",
-    signal: "How exceptions are detected and handled",
-  },
-  {
-    area: "Governance & assurance",
-    connects: "Policies · Risk registers · Control libraries · Attestations · Audit evidence · Vendor risk · Board reporting",
-    signal: "How oversight is owned and evidenced",
-  },
+const integrationItems = [
+  "Agent frameworks and orchestration",
+  "Enterprise APIs, tools and data",
+  "Identity and access management",
+  "Security and operational controls",
+  "Governance and assurance systems",
 ];
 
 const assuranceItems = [
-  "Clear ownership and delegated authority for material agents",
-  "Control evidence across technical, operational and third-party environments",
-  "Change, exception and risk-acceptance workflows",
-  "Operational-resilience testing and evidence of recovery readiness",
-  "Evidence packs for Senior Managers, boards, audit and regulatory engagement",
-  "One cross-platform control model for internal, vendor and third-party AI",
+  "Deterministic runtime enforcement",
+  "Named accountable ownership",
+  "Version-controlled authority",
+  "Tamper-evident evidence",
 ];
 
 function ArrowMark({ light = false }: { light?: boolean }) {
@@ -142,8 +85,8 @@ export default function Platform() {
   return (
     <div className="min-h-screen overflow-hidden bg-[#f7f7f7] text-[#171717]">
       <SEO
-        title="Platform | Runtime Control for AI Agents"
-        description="Connect agent authority to live controls, operational response and evidence. Explore the BuildMoat control model for regulated AI deployment."
+        title="BuildMoat Platform | Infrastructure for Accountable AI Autonomy"
+        description="Give AI agents authority to perform consequential business activities with enforceable boundaries and continuous accountability."
         canonical="/platform"
       />
       <Navigation />
@@ -160,34 +103,34 @@ export default function Platform() {
             <div className="relative z-10">
               <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[.24em] text-[#c6c6c6]/70">
                 <span className="h-px w-8 bg-[#c6c6c6]/60" />
-                BuildMoat platform / 01
+                The BuildMoat platform
               </p>
               <h1 className="max-w-[760px] text-[clamp(3rem,5vw,5rem)] font-semibold leading-[.96] tracking-[-.06em]">
-                The control and assurance platform <span className="text-[#c8c8c8]">for AI agents.</span>
+                The infrastructure for <span className="text-[#c8c8c8]">accountable autonomy.</span>
               </h1>
               <p className="mt-8 max-w-[620px] text-lg leading-8 text-[#e0e0e0]/72 md:text-xl">
-                Define authority. Connect controls. Govern action. Prove oversight.
+                Give AI agents the authority to perform consequential business activities, with enforceable operating boundaries and continuous accountability.
               </p>
               <p className="mt-4 max-w-[590px] text-sm leading-7 text-[#d0d0d0]/65 md:text-base">
-                BuildMoat connects agent mandates to the controls, telemetry, response workflows and evidence regulated organisations need to deploy AI agents with confidence.
+                BuildMoat connects approved business authority to the point where AI agents act.
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href="#control-model"
-                  className="group inline-flex min-h-14 items-center justify-center gap-5 bg-[#ededed] px-6 text-sm font-semibold text-[#171717] transition-colors hover:bg-white"
-                >
-                  See the BuildMoat control model <ArrowMark />
-                </a>
                 <Button
                   type="button"
                   onClick={openDemoModal}
-                  className="min-h-14 rounded-none border border-white/25 bg-transparent px-6 text-sm font-semibold text-white hover:bg-white/10 hover:text-white"
+                  className="min-h-14 rounded-none bg-[#ededed] px-6 text-sm font-semibold text-[#171717] hover:bg-white"
                 >
-                  Request a demo
+                  Book a demo
                 </Button>
+                <a
+                  href="/contact?intent=authority-value-assessment"
+                  className="group inline-flex min-h-14 items-center justify-center gap-3 border border-white/25 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                >
+                  Book an AI Authority and Value Assessment <ArrowMark light />
+                </a>
               </div>
               <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5 font-mono text-[9px] uppercase tracking-[.17em] text-[#d0d0d0]/55 md:text-[10px]">
-                <span>Agent authority</span><span>Runtime controls</span><span>Operational response</span><span>Decision-grade evidence</span>
+                <span>Approved authority</span><span>Enforceable boundaries</span><span>Continuous accountability</span>
               </div>
             </div>
 
@@ -223,7 +166,7 @@ export default function Platform() {
                 <div className="mt-5 border border-white/20 bg-[#252525] p-4 md:p-5">
                   <div className="mb-4 flex items-center justify-between">
                     <p className="font-mono text-[9px] uppercase tracking-[.2em] text-white/55">BuildMoat / governed environment</p>
-                    <span className="font-mono text-[9px] text-white/45">01 — 05</span>
+                    <span className="font-mono text-[9px] text-white/45">01 to 05</span>
                   </div>
                   <div className="grid grid-cols-5 gap-1.5">
                     {capabilities.map((item, index) => (
@@ -258,125 +201,16 @@ export default function Platform() {
         </section>
 
         <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16">
-          <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
-            <div>
-              <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">The control gap / 02</p>
-              <h2 className="max-w-lg text-4xl font-semibold leading-[1.05] tracking-[-.045em] md:text-5xl">
-                Agents change the control surface.
-              </h2>
-            </div>
-            <div className="pt-1">
-              <p className="text-lg leading-8 text-[#454545]">
-                AI agents do more than generate outputs. They access data, invoke tools, call APIs, trigger workflows and influence customer, financial and operational outcomes.
-              </p>
-              <p className="mt-5 text-sm leading-7 text-[#666666]">
-                Risk now sits across the environment around the model. Most firms already own controls across these areas; what is missing is a way to connect them to the authority granted to each agent—and to create a complete record of whether those controls worked.
-              </p>
-              <div className="mt-9 grid grid-cols-1 gap-x-10 border-t border-[#333333]/15 sm:grid-cols-2">
-                {[
-                  "Agent and workload identities",
-                  "Tool, API and connector permissions",
-                  "Data access and retrieval sources",
-                  "Workflow actions and downstream systems",
-                  "Network and external-service exposure",
-                  "Human approvals and decision thresholds",
-                  "Third-party dependencies and supplier changes",
-                  "Response and recovery when controls fail",
-                ].map((item, i) => (
-                  <div key={item} className="flex items-start gap-4 border-b border-[#333333]/15 py-4">
-                    <span className="mt-0.5 font-mono text-[10px] text-[#777777]">0{i + 1}</span>
-                    <span className="text-sm text-[#444444]">{item}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-8 border-l-2 border-[#777777] pl-5 text-base font-medium leading-7 text-[#292929]">
-                BuildMoat is the layer that connects approved agent authority to live control evidence.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section id="control-model" className="scroll-mt-20 bg-[#ededed] px-6 py-24 md:px-10 md:py-32 lg:px-16">
-          <div className="mx-auto max-w-[1320px]">
-            <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
-              <div>
-                <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Control model / 03</p>
-                <h2 className="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-[-.05em] md:text-6xl">
-                  One control plane across your agent and enterprise estate.
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-6 text-[#606060]">
-                BuildMoat sits across the environments where agents operate and the systems that govern enterprise risk.
-              </p>
-            </div>
-
-            <div className="border border-[#333333]/15 bg-[#f7f7f7]">
-              <div className="bg-[#181818] px-5 py-7 text-[#f2f2f2] md:px-9 md:py-9">
-                <div className="mb-7 flex flex-col justify-between gap-4 border-b border-white/15 pb-5 sm:flex-row sm:items-end">
-                  <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[.22em] text-white/60">BuildMoat control plane</p>
-                    <h3 className="mt-2 text-xl font-medium tracking-tight">Authority, technical assurance, resilience & evidence</h3>
-                  </div>
-                  <p className="font-mono text-[9px] uppercase tracking-[.13em] text-white/40">Common operating context</p>
-                </div>
-                <div className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-5">
-                  {capabilities.map((item, i) => (
-                    <div key={item.name} className={`py-4 sm:px-4 sm:py-2 ${i === 0 ? "sm:pl-0" : ""}`}>
-                      <span className="font-mono text-[9px] text-[#c0c0c0]/65">0{i + 1}</span>
-                      <p className="mt-3 text-sm font-medium leading-5">{item.name}</p>
-                      <p className="mt-2 text-xs leading-5 text-white/45">{["Define authority", "Map safeguards", "Monitor action", "Coordinate response", "Preserve evidence"][i]}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid divide-y divide-[#333333]/15 md:grid-cols-2 md:divide-x md:divide-y-0">
-                <div className="p-5 md:p-8">
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="h-2 w-2 bg-[#777777]" />
-                    <p className="font-mono text-[9px] uppercase tracking-[.2em] text-[#666666]">Agent & automation estate</p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {["Internal agents & copilots", "Agent frameworks & orchestrators", "Custom applications & workflows", "Vendor agents & AI services", "Models · tools · APIs · connectors"].map((item) => (
-                      <div key={item} className="min-h-[64px] border border-[#333333]/10 bg-[#f0f0f0] p-3 text-xs leading-5 text-[#444444]">{item}</div>
-                    ))}
-                  </div>
-                </div>
-                <div className="p-5 md:p-8">
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="h-2 w-2 bg-[#777777]" />
-                    <p className="font-mono text-[9px] uppercase tracking-[.2em] text-[#666666]">Enterprise control estate</p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {["Identity & access management", "API gateways & workflow platforms", "Cloud · network · data environments", "Security · monitoring · ticketing", "GRC · audit · resilience systems"].map((item) => (
-                      <div key={item} className="min-h-[64px] border border-[#333333]/10 bg-[#f0f0f0] p-3 text-xs leading-5 text-[#444444]">{item}</div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-col justify-between gap-3 border-t border-[#333333]/15 px-5 py-4 text-xs text-[#666666] md:flex-row md:items-center md:px-8">
-                <span>API integrations · telemetry · evidence connectors · workflows</span>
-                <span className="font-mono text-[9px] uppercase tracking-[.12em]">Your systems remain your systems</span>
-              </div>
-            </div>
-
-            <p className="mt-6 max-w-4xl text-sm leading-7 text-[#606060]">
-              BuildMoat does not attempt to replace your identity provider, API gateway, cloud-security tooling, SIEM or GRC platform. It gives those systems a common operating context: agent authority, approved boundaries, accountable ownership, control status and evidence.
-            </p>
-          </div>
-        </section>
-
-        <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto max-w-[1320px]">
             <div className="mb-12 grid gap-7 lg:grid-cols-[1fr_.7fr] lg:items-end">
               <div>
-                <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Five platform capabilities / 04</p>
+                <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">The authority infrastructure</p>
                 <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-.05em] md:text-6xl">
-                  Five capabilities. One governed agent estate.
+                  Five capabilities. One authority infrastructure.
                 </h2>
               </div>
               <p className="max-w-lg text-sm leading-7 text-[#666666]">
-                Connect governance intent to engineering controls and operational action—with ownership and evidence carried across the lifecycle.
+                Connect approved business authority to the controls, decisions and evidence that govern agent action.
               </p>
             </div>
             <div className="border-t border-[#333333]/20">
@@ -391,15 +225,8 @@ export default function Platform() {
                     <p className="mt-2 text-sm font-medium text-[#555555]">{item.summary}</p>
                     <p className="mt-4 max-w-xl text-sm leading-7 text-[#666666]">{item.detail}</p>
                   </div>
-                  <div className="flex flex-col justify-between gap-5 md:border-l md:border-[#333333]/15 md:pl-8">
-                    <div>
-                      <p className="font-mono text-[9px] uppercase tracking-[.17em] text-[#777777]">For</p>
-                      <p className="mt-2 text-xs leading-6 text-[#606060]">{item.audience}</p>
-                    </div>
-                    <div className="border-l border-[#777777] pl-4">
-                      <p className="font-mono text-[9px] uppercase tracking-[.17em] text-[#777777]">Outcome</p>
-                      <p className="mt-2 text-sm leading-6 text-[#333333]">{item.outcome}</p>
-                    </div>
+                  <div className="flex items-center md:border-l md:border-[#333333]/15 md:pl-8">
+                    <p className="border-l border-[#777777] pl-4 text-sm font-medium leading-6 text-[#333333]">{item.supporting}</p>
                   </div>
                 </article>
               ))}
@@ -411,40 +238,26 @@ export default function Platform() {
           <div className="mx-auto max-w-[1320px]">
             <div className="mb-12 flex flex-col justify-between gap-7 md:flex-row md:items-end">
               <div>
-                <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-white/55">How it works / 05</p>
-                <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-.05em] md:text-6xl">One lifecycle for every material agent.</h2>
+                <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-white/55">The operating sequence</p>
+                <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-.05em] md:text-6xl">From approved authority to accountable execution.</h2>
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-white/60">Authorise → Secure → Observe → Control → Recover → Prove</p>
+              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-white/60">Authorise → Observe → Enforce → Evidence → Expand</p>
             </div>
 
-            <div className="hidden overflow-hidden border border-white/15 lg:block">
-              <div className="grid grid-cols-[.62fr_1.55fr_1fr] bg-white/[.045] font-mono text-[9px] uppercase tracking-[.17em] text-white/45">
-                <div className="px-5 py-4">Stage</div><div className="px-5 py-4">What BuildMoat does</div><div className="px-5 py-4">What the firm gains</div>
-              </div>
-              {lifecycle.map((row, i) => (
-                <div key={row.stage} className="grid grid-cols-[.62fr_1.55fr_1fr] border-t border-white/10">
-                  <div className="flex items-center gap-4 px-5 py-5">
-                    <span className="font-mono text-[9px] text-white/50">0{i + 1}</span>
-                    <span className="text-sm font-medium">{row.stage}</span>
-                  </div>
-                  <p className="border-l border-white/10 px-5 py-5 text-sm leading-6 text-white/65">{row.work}</p>
-                  <p className="border-l border-white/10 px-5 py-5 text-sm leading-6 text-[#d0d0d0]">{row.result}</p>
-                </div>
+            <ol className="grid overflow-hidden border border-white/15 sm:grid-cols-2 lg:grid-cols-5">
+              {executionStages.map((stage, i) => (
+                <li
+                  key={stage}
+                  className="control-sequence-stage border-b border-white/10 p-5 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0"
+                  style={{ "--sequence-delay": `${i * 1.2}s` } as CSSProperties}
+                >
+                  <span className="font-mono text-[9px] text-white/45">0{i + 1}</span>
+                  <p className="mt-4 text-lg font-medium">{stage}</p>
+                </li>
               ))}
-            </div>
-            <div className="space-y-3 lg:hidden">
-              {lifecycle.map((row, i) => (
-                <article key={row.stage} className="border border-white/15 p-5">
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="font-mono text-[9px] text-white/50">0{i + 1}</span><h3 className="font-medium">{row.stage}</h3>
-                  </div>
-                  <p className="text-sm leading-6 text-white/65">{row.work}</p>
-                  <p className="mt-3 border-l border-[#999999] pl-3 text-sm leading-6 text-[#d0d0d0]">{row.result}</p>
-                </article>
-              ))}
-            </div>
-            <p className="mt-7 max-w-3xl text-sm leading-7 text-white/50">
-              Make the control lifecycle repeatable across internal agents, vendor AI, copilots, custom workflows and connected enterprise systems.
+            </ol>
+            <p className="mt-7 max-w-3xl text-sm leading-7 text-white/65">
+              Define the mandate. Understand agent behaviour. Enforce approved boundaries. Capture evidence. Use operational outcomes to inform greater delegation.
             </p>
           </div>
         </section>
@@ -452,40 +265,35 @@ export default function Platform() {
         <section className="bg-[#ededed] px-6 py-24 md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
             <div>
-              <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Integrations & deployment / 06</p>
-              <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-.05em] md:text-5xl">Work with the controls you already have.</h2>
+              <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Integrations and deployment</p>
+              <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-.05em] md:text-5xl">Works with your enterprise. Not against it.</h2>
               <p className="mt-6 max-w-md text-sm leading-7 text-[#606060]">
-                Connect the systems where agents are built, deployed, monitored and governed. Start with one material workflow and the systems already producing relevant evidence; expand the control model as your agent estate grows.
+                BuildMoat is designed to complement your existing AI infrastructure, enterprise systems and governance frameworks.
               </p>
-              <div className="mt-8 flex items-center gap-3 border-t border-[#333333]/15 pt-5">
-                <span className="h-2 w-2 bg-[#777777]" />
-                <span className="font-mono text-[9px] uppercase tracking-[.16em] text-[#666666]">Connect what exists. Extend as needed.</span>
+              <div className="mt-8 border-t border-[#333333]/15 pt-5">
+                <a href="/integrations" className="group inline-flex items-center text-sm font-semibold text-[#292929] hover:text-black">
+                  Explore integrations and deployment <ArrowMark />
+                </a>
               </div>
             </div>
-            <div className="border-t border-[#333333]/20">
-              {integrationGroups.map((group, i) => (
-                <div key={group.area} className="grid gap-3 border-b border-[#333333]/20 py-5 sm:grid-cols-[170px_1fr] sm:gap-6">
-                  <div className="flex items-start gap-3">
-                    <span className="mt-0.5 font-mono text-[9px] text-[#777777]">0{i + 1}</span>
-                    <h3 className="text-sm font-semibold leading-5">{group.area}</h3>
-                  </div>
-                  <div>
-                    <p className="text-sm leading-6 text-[#606060]">{group.connects}</p>
-                    <p className="mt-2 font-mono text-[9px] uppercase tracking-[.11em] text-[#777777]">Evidence context: {group.signal}</p>
-                  </div>
-                </div>
+            <ul className="border-t border-[#333333]/20">
+              {integrationItems.map((item, i) => (
+                <li key={item} className="flex items-start gap-4 border-b border-[#333333]/20 py-5">
+                  <span className="mt-0.5 font-mono text-[9px] text-[#777777]">0{i + 1}</span>
+                  <span className="text-sm leading-6 text-[#454545]">{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
         <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.83fr_1.17fr] lg:gap-24">
             <div>
-              <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Enterprise assurance / 07</p>
-              <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-.05em] md:text-5xl">Built for accountable AI deployment.</h2>
+              <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Regulated financial services</p>
+              <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-.05em] md:text-5xl">Built for consequential business decisions.</h2>
               <p className="mt-6 text-sm leading-7 text-[#666666]">
-                Regulated operation requires more than a policy statement. It requires ownership, technical evidence and a credible route from exception to action.
+                Designed for the demands of regulated financial services.
               </p>
             </div>
             <div>
@@ -497,9 +305,6 @@ export default function Platform() {
                   </div>
                 ))}
               </div>
-              <p className="mt-8 border-l-2 border-[#777777] pl-5 text-lg font-medium leading-7 tracking-[-.02em] text-[#292929]">
-                BuildMoat is not an additional policy repository. It is the control environment that makes AI policy operational.
-              </p>
             </div>
           </div>
         </section>
@@ -509,10 +314,10 @@ export default function Platform() {
           <div className="absolute -right-6 -top-14 h-60 w-60 rounded-full border border-[#555555]/10 md:right-20 md:top-[-95px] md:h-[390px] md:w-[390px]" aria-hidden="true" />
           <div className="relative mx-auto flex max-w-[1320px] flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <div>
-              <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Technical review / 08</p>
-              <h2 className="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-[-.05em] md:text-6xl">See BuildMoat on one real workflow.</h2>
+              <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Accountable autonomy</p>
+              <h2 className="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-[-.05em] md:text-6xl">Give your agents the authority to do more.</h2>
               <p className="mt-6 max-w-2xl text-base leading-7 text-[#505050]">
-                Bring one AI-assisted decision or agent workflow. In 30 minutes, see how BuildMoat maps authority, controls, evidence and accountability gaps—without requiring system access.
+                Explore how BuildMoat can help your institution expand autonomous operations while retaining enforceable control.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
@@ -521,8 +326,14 @@ export default function Platform() {
                 onClick={openDemoModal}
                 className="group min-h-14 rounded-none bg-[#181818] px-6 text-sm font-semibold text-[#f3f3f3] hover:bg-[#303030] hover:text-white"
               >
-                Book a 30-minute Agent Control Review <span className="ml-2">↗</span>
+                Book a demo <span className="ml-2">↗</span>
               </Button>
+              <a
+                href="/contact?intent=authority-value-assessment"
+                className="group inline-flex min-h-14 items-center justify-center border border-[#181818]/25 px-6 text-sm font-semibold text-[#181818] transition-colors hover:bg-[#181818]/5"
+              >
+                Book an AI Authority and Value Assessment <ArrowMark />
+              </a>
             </div>
           </div>
         </section>
