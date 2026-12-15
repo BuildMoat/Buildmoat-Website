@@ -145,7 +145,7 @@ function CommercialCalculator() {
         <div>
           <Eyebrow>Illustrative commercial value</Eyebrow>
           <h2 id="calculator-title" className="max-w-lg text-4xl font-semibold leading-[1.02] tracking-[-.055em] md:text-5xl">Put your own assumptions to work.</h2>
-          <p className="mt-5 max-w-md text-sm leading-6 text-[#626b63]">Change each input to explore a hypothetical workflow. This is a simple capacity-value illustration, not a forecast, saving estimate or promise.</p>
+          <p className="mt-5 max-w-md text-sm leading-6 text-[#626b63]">The starting values are hypothetical and editable. Explore a workflow scenario, not a forecast, saving estimate or promise.</p>
           <div className="mt-8 border-l-2 border-[#8a9b72] pl-4 text-xs leading-5 text-[#687068]">
             <p className="font-semibold text-[#333a34]">Transparent calculation</p>
             <p className="mt-1">Cases × minutes ÷ 60 × hourly cost × assumed delegation share × 12 months.</p>
@@ -166,7 +166,7 @@ function CommercialCalculator() {
               <p className="font-mono text-[8px] uppercase tracking-[.18em] text-[#c4e66c]/75">Illustration only</p>
               <p className="mt-5 text-xs text-white/55">Potential annual capacity value</p>
               <p className="mt-2 text-4xl font-medium tracking-[-.055em] md:text-5xl">{currency.format(annualValue)}</p>
-              <p className="mt-3 text-xs leading-5 text-white/45">Based on editable assumptions. Not a forecast or promised financial result.</p>
+              <p aria-live="polite" className="mt-3 text-xs leading-5 text-white/45">Based on editable hypothetical assumptions. Not a forecast or promised financial result.</p>
             </div>
             <p className="mt-7 border-t border-white/15 pt-4 font-mono text-[9px] leading-5 text-white/55">{currency.format(cases)} × {minutes} ÷ 60 × £{hourly} × {delegated}% × 12</p>
           </div>
@@ -180,8 +180,6 @@ export default function SolutionsRedesign() {
   const { openDemoModal } = useDemoModal();
   const [activeFlowId, setActiveFlowId] = useState(flows[0].id);
   const activeFlow = flows.find((flow) => flow.id === activeFlowId) ?? flows[0];
-  const onBookAssessment = () => { window.location.href = "/contact?intent=authority-value-assessment"; };
-
   return (
     <div className="solutions-page min-h-[100dvh] overflow-hidden">
       <SEO
@@ -199,7 +197,7 @@ export default function SolutionsRedesign() {
               <div className="sol-reveal">
                 <Eyebrow dark>BuildMoat solutions / financial services</Eyebrow>
                 <h1 className="max-w-[690px] text-[clamp(3.2rem,6vw,6.3rem)] font-semibold leading-[.91] tracking-[-.065em]">Make autonomous AI your <span className="sol-serif font-normal italic text-[#c4e66c]">competitive advantage.</span></h1>
-                <p className="mt-7 max-w-xl text-base leading-7 text-white/70 md:text-lg">Expand what your business can confidently delegate to AI, while retaining institutional accountability.</p>
+                <p className="mt-7 max-w-xl text-base leading-7 text-white/70 md:text-lg">Expand what your business can confidently delegate to AI. Unlock new opportunities for productivity, operational efficiency and growth while retaining institutional accountability.</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Button type="button" onClick={openDemoModal} className="group min-h-12 rounded-none bg-[#c4e66c] px-5 text-sm font-semibold text-[#202622] hover:bg-[#d4ef8c]">Book a demo <ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Button>
                   <a href="/contact?intent=authority-value-assessment" className="group inline-flex min-h-12 items-center justify-center border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[.08]">Book an AI Authority and Value Assessment <ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4" /></a>
@@ -208,7 +206,7 @@ export default function SolutionsRedesign() {
                   <span className="h-1.5 w-1.5 rounded-full bg-[#c4e66c]" /> More productive autonomy. Institutional accountability.
                 </div>
               </div>
-              <div className="relative z-10">
+              <div id="workflow-demo" className="relative z-10">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <p className="font-mono text-[8px] uppercase tracking-[.17em] text-white/45">Explore a business activity</p>
                   <p className="font-mono text-[8px] uppercase tracking-[.13em] text-[#c4e66c]/70">Illustrative only</p>
@@ -239,12 +237,12 @@ export default function SolutionsRedesign() {
         <section id="business-possibilities" aria-labelledby="business-title" className="px-5 py-20 sm:px-8 md:py-28 lg:px-14">
           <div className="mx-auto max-w-[1320px]">
             <div className="grid items-end gap-7 md:grid-cols-[1fr_.7fr] md:gap-16">
-              <div><Eyebrow>Business possibilities / 01</Eyebrow><h2 id="business-title" className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-.055em] md:text-6xl">More of the work can move forward.</h2></div>
-              <p className="max-w-lg text-sm leading-6 text-[#667068]">From customer journeys to financial operations, make room for AI to take on eligible work within approved authority.</p>
+              <div><Eyebrow>Business possibilities / 01</Eyebrow><h2 id="business-title" className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-.055em] md:text-6xl">More of the work can move forward.</h2><p className="mt-4 font-mono text-[9px] uppercase leading-5 tracking-[.12em] text-[#687169]">For UK consumer lenders using AI in complaints, arrears and customer support</p></div>
+              <p className="max-w-lg text-sm leading-6 text-[#667068]">Explore lending, servicing and financial operations that could move forward within approved authority.</p>
             </div>
             <div className="mt-10 grid gap-x-10 border-t border-[#28312b]/15 sm:grid-cols-2 lg:grid-cols-3">
               {flows.map((flow, index) => (
-                <button key={flow.id} type="button" onClick={() => { setActiveFlowId(flow.id); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }} className="group border-b border-[#28312b]/15 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#64734d] focus-visible:ring-inset">
+                <button key={flow.id} type="button" onClick={() => { setActiveFlowId(flow.id); document.getElementById("workflow-demo")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }} className="group border-b border-[#28312b]/15 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#64734d] focus-visible:ring-inset">
                   <span className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[.14em] text-[#818a81]"><span>0{index + 1} / {flow.label}</span><ChevronRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
                   <span className="mt-5 block text-xl font-semibold tracking-[-.03em]">{flow.promise}</span>
                   <span className="mt-2 block max-w-sm text-sm leading-6 text-[#687169]">{flow.summary}</span>
@@ -284,24 +282,9 @@ export default function SolutionsRedesign() {
 
         <CommercialCalculator />
 
-        <section aria-labelledby="shared-title" className="px-5 py-20 sm:px-8 md:py-28 lg:px-14">
-          <div className="mx-auto max-w-[1320px]">
-            <div className="max-w-2xl"><Eyebrow>One ambition / shared across your business</Eyebrow><h2 id="shared-title" className="text-4xl font-semibold leading-[1.02] tracking-[-.055em] md:text-6xl">More possibility. Clear ownership.</h2></div>
-            <div className="mt-10 grid border-t border-[#28312b]/15 sm:grid-cols-2 lg:grid-cols-4">
-              {leadership.map((item, index) => (
-                <article key={item.role} className={`py-6 pr-5 ${index > 0 ? "border-t border-[#28312b]/15 sm:border-l sm:pl-5 sm:border-t-0" : ""}`}>
-                  <p className="font-mono text-[8px] uppercase tracking-[.15em] text-[#808981]">{item.role}</p>
-                  <h3 className="mt-4 text-xl font-semibold leading-tight tracking-[-.035em]">{item.headline}</h3>
-                  <p className="mt-3 max-w-xs text-sm leading-6 text-[#69726a]">{item.detail}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="bg-[#202622] px-5 py-16 text-[#f0f2eb] sm:px-8 md:py-24 lg:px-14">
           <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div><Eyebrow dark>Your next conversation</Eyebrow><h2 className="max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-.055em] md:text-6xl">Bring one workflow. Find the room to do more.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-white/60">Explore the commercial potential, opportunities for delegation and requirements for accountable execution.</p></div>
+            <div><Eyebrow dark>Your next conversation</Eyebrow><h2 className="max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-.055em] md:text-6xl">What could greater autonomy unlock for your business?</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-white/60">Bring one AI agent or business workflow. Explore its commercial potential, opportunities for delegation and requirements for accountable execution.</p></div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
               <Button type="button" onClick={openDemoModal} className="group min-h-12 rounded-none bg-[#c4e66c] px-5 text-sm font-semibold text-[#202622] hover:bg-[#d4ef8c]">Book a demo <ArrowRight aria-hidden="true" className="ml-3 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button>
               <a href="/contact?intent=authority-value-assessment" className="group inline-flex min-h-12 items-center justify-center border border-white/25 px-5 text-center text-sm font-semibold text-white transition-colors hover:bg-white/[.08]">Book an AI Authority and Value Assessment <ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4" /></a>
