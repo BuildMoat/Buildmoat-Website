@@ -196,7 +196,7 @@ export default function SolutionsRedesign() {
             <div className="grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
               <div className="sol-reveal">
                 <Eyebrow dark>BuildMoat solutions / financial services</Eyebrow>
-                <h1 className="max-w-[690px] text-[clamp(3.2rem,6vw,6.3rem)] font-semibold leading-[.91] tracking-[-.065em]">Make autonomous AI your <span className="sol-serif font-normal italic text-[#c4e66c]">competitive advantage.</span></h1>
+                <h1 className="max-w-[690px] text-[clamp(3.2rem,6vw,6.3rem)] font-semibold leading-[.91] tracking-[-.065em]">Make autonomous AI your <span className="sol-serif font-normal text-[#c4e66c]">competitive advantage.</span></h1>
                 <p className="mt-7 max-w-xl text-base leading-7 text-white/70 md:text-lg">Expand what your business can confidently delegate to AI. Unlock new opportunities for productivity, operational efficiency and growth while retaining institutional accountability.</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Button type="button" onClick={openDemoModal} className="group min-h-12 rounded-none bg-[#c4e66c] px-5 text-sm font-semibold text-[#202622] hover:bg-[#d4ef8c]">Book a demo <ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Button>
