@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import heroBackground from "@assets/hero-home-optimized.webp";
 import autonomousExecution from "@assets/buildmoat-autonomous-execution_1797294929425.gif";
 import behaviouralEnvelope from "@assets/buildmoat-behavioural-envelope_1797295117242.gif";
 import evidenceLedger from "@assets/buildmoat-evidence-ledger_1797295122818.gif";
@@ -116,9 +117,14 @@ export function HeroSection({ onBookDemo, onBookAssessment }: HomepageCommercial
       id="homepage-hero"
       aria-labelledby="home-hero-title"
       data-testid="homepage-section-hero"
-      className="relative overflow-hidden bg-[#202622] px-5 pb-12 pt-32 text-[#f3f4ef] sm:px-8 md:pb-16 md:pt-40 lg:px-14"
+      className="relative isolate overflow-hidden bg-[#202622] px-5 pb-12 pt-32 text-[#f3f4ef] sm:px-8 md:pb-16 md:pt-40 lg:px-14"
     >
-      <div className="mx-auto max-w-[1320px]">
+      <div className="absolute inset-0 z-0" aria-hidden="true">
+        <img src={heroBackground} alt="" className="h-full w-full scale-[1.06] object-cover object-[center_60%] grayscale" />
+        <div className="absolute inset-0 bg-[#101713]/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#101713]/20 via-transparent to-transparent" />
+      </div>
+      <div className="relative z-10 mx-auto max-w-[1320px]">
         <div className="max-w-[1080px]">
           <div>
             <Eyebrow>Authority infrastructure for agentic AI</Eyebrow>
