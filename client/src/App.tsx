@@ -32,7 +32,7 @@ import Admin from "@/pages/Admin";
 import AdminInbox from "@/pages/AdminInbox";
 import ProductAdmin from "@/pages/ProductAdmin";
 import NotFound from "@/pages/not-found";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
 import { preloadImages } from "./lib/imagePreload";
@@ -49,7 +49,16 @@ function Router() {
 
   useAnalytics();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [location]);
 
