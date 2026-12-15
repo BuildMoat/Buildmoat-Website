@@ -32,7 +32,7 @@ export default function About() {
   const { openDemoModal } = useDemoModal();
 
   return (
-    <div className="min-h-screen bg-[#f7f7f5] text-[#171918]">
+    <div className="min-h-screen bg-[#f3f4ef] text-[#202622]">
       <SEO
         title="About BuildMoat | Authority Infrastructure for Accountable AI"
         description="BuildMoat builds authority infrastructure that helps institutions unlock the commercial potential of autonomous AI while retaining control and accountability."
@@ -41,34 +41,34 @@ export default function About() {
       <Navigation />
 
       <main>
-        <section className="relative overflow-hidden bg-[#171918] px-6 pb-20 pt-32 text-[#f3f3ef] md:px-10 md:pb-28 md:pt-40 lg:px-16">
+        <section className="relative overflow-hidden bg-[#202622] px-6 pb-20 pt-32 text-[#f0f2eb] md:px-10 md:pb-28 md:pt-40 lg:px-16">
           <div className="absolute inset-0 opacity-25" aria-hidden="true">
             <div className="absolute inset-y-0 right-0 w-[52%] border-l border-white/10" />
             <div className="absolute right-0 top-0 h-full w-[52%] [background-image:linear-gradient(rgba(233,237,228,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(233,237,228,.07)_1px,transparent_1px)] [background-size:72px_72px]" />
           </div>
           <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
             <div>
-              <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[.23em] text-[#c5c9c2]/70">
-                <span className="h-px w-8 bg-[#c5c9c2]/60" />
+              <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[.23em] text-[#c4e66c]/70">
+                <span className="h-px w-8 bg-[#c4e66c]/60" />
                 About BuildMoat
               </p>
               <h1 className="max-w-[780px] text-[clamp(2.75rem,5.4vw,5.1rem)] font-semibold leading-[.99] tracking-[-.055em]">
-                We believe AI should do more for business.
+                We believe AI should <span className="text-[#c4e66c]">do more for business.</span>
               </h1>
-              <p className="mt-8 max-w-[640px] text-lg leading-8 text-[#e5e6e1]/75 md:text-xl md:leading-9">
+              <p className="mt-8 max-w-[640px] text-lg leading-8 text-[#f0f2eb]/75 md:text-xl md:leading-9">
                 Agentic AI has crossed a line. Systems that once supported decisions now take consequential business actions: issuing refunds, moving payments, resolving complaints and servicing accounts.
               </p>
-              <p className="mt-5 max-w-[590px] text-sm leading-7 text-[#e5e6e1]/55 md:text-base">
+              <p className="mt-5 max-w-[590px] text-sm leading-7 text-[#f0f2eb]/60 md:text-base">
                 Capability alone does not create value. Institutions must have the confidence to grant these systems the authority to act, within limits they can enforce and evidence they can defend.
               </p>
-              <p className="mt-5 max-w-[590px] text-sm leading-7 text-[#e5e6e1]/55 md:text-base">
+              <p className="mt-5 max-w-[590px] text-sm leading-7 text-[#f0f2eb]/60 md:text-base">
                 BuildMoat exists to make that possible. We are building the authority infrastructure that closes the Autonomy Value Gap, the distance between what AI agents can do and what regulated institutions can confidently allow them to do.
               </p>
             </div>
 
             <div className="relative mx-auto w-full max-w-[480px] lg:ml-auto">
               <div className="absolute -inset-4 border border-white/10" aria-hidden="true" />
-              <div className="relative border border-white/15 bg-[#202220]/95 p-5 md:p-7">
+              <div className="relative border border-white/15 bg-[#263029]/95 p-5 md:p-7">
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <p className="font-mono text-[9px] uppercase tracking-[.2em] text-white/45">The control chain</p>
                   <span className="font-mono text-[9px] uppercase tracking-[.12em] text-white/35">BuildMoat</span>
@@ -107,7 +107,7 @@ export default function About() {
           </div>
         </section>
 
-        <section className="px-6 py-20 md:px-10 md:py-28 lg:px-16">
+        <section className="bg-[#f3f4ef] px-6 py-20 md:px-10 md:py-28 lg:px-16">
           <div className="mx-auto grid max-w-[1120px] gap-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-24">
             <div>
               <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Our mission</p>
@@ -123,7 +123,7 @@ export default function About() {
           </div>
         </section>
 
-        <section className="border-y border-[#292e2a]/10 bg-[#eceee9] px-6 py-16 md:px-10 md:py-20 lg:px-16">
+        <section className="border-y border-[#27312a]/10 bg-[#e8ebe4] px-6 py-16 md:px-10 md:py-20 lg:px-16">
           <div className="mx-auto grid max-w-[1120px] items-start gap-8 md:grid-cols-[220px_1fr] md:gap-16">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Starting where accountability matters most</p>
@@ -140,7 +140,7 @@ export default function About() {
           </div>
         </section>
 
-        <section className="px-6 py-20 md:px-10 md:py-28 lg:px-16">
+        <section className="bg-[#f3f4ef] px-6 py-20 md:px-10 md:py-28 lg:px-16">
           <div className="mx-auto max-w-[1120px]">
             <div className="mb-10 border-t border-[#292e2a]/15 pt-6">
               <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-.045em] md:text-5xl">
@@ -162,7 +162,7 @@ export default function About() {
           </div>
         </section>
 
-        <section className="border-t border-[#292e2a]/10 bg-[#eceee9] px-6 py-20 md:px-10 md:py-24 lg:px-16">
+        <section className="border-t border-[#27312a]/10 bg-[#dfe5d9] px-6 py-20 md:px-10 md:py-24 lg:px-16">
           <div className="mx-auto max-w-[1120px]">
             <div className="mb-10 border-t border-[#292e2a]/15 pt-6">
               <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">From our founder</p>
@@ -189,10 +189,10 @@ export default function About() {
                 </a>
               </div>
               <div className="max-w-[760px]">
-                <p className="text-xl font-semibold leading-8 tracking-[-.02em] text-[#292e2a] md:text-2xl md:leading-9">
+                <p className="text-xl font-semibold leading-8 tracking-[-.02em] text-[#263029] md:text-2xl md:leading-9">
                   Innovation moves at the speed of institutional confidence.
                 </p>
-                <blockquote className="mt-7 space-y-5 border-l border-[#91968e] pl-6 text-base leading-7 text-[#555955] md:text-lg md:leading-8">
+                <blockquote className="mt-7 space-y-5 border-l border-[#8a9b72] pl-6 text-base leading-7 text-[#555955] md:text-lg md:leading-8">
                   <p>
                     Throughout my career across financial services, financial market infrastructure and enterprise technology, including roles at the Bank of England, Mastercard, HSBC, Barclays, BMO Capital Markets and Accenture, I have seen how the ability to manage risk and retain accountability influences the pace at which institutions adopt new technology.
                   </p>
@@ -214,12 +214,12 @@ export default function About() {
           </div>
         </section>
 
-        <section className="bg-[#171918] px-6 py-16 text-[#f3f3ef] md:px-10 md:py-20 lg:px-16">
+        <section className="bg-[#202622] px-6 py-16 text-[#f0f2eb] md:px-10 md:py-20 lg:px-16">
           <div className="mx-auto flex max-w-[1120px] flex-col justify-between gap-8 md:flex-row md:items-center">
             <div className="max-w-[680px]">
               <p className="font-mono text-[10px] uppercase tracking-[.2em] text-white/45">A next step</p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-.04em] md:text-4xl">
-                Let’s build the future of accountable autonomy.
+                Let’s build the future of <span className="text-[#c4e66c]">accountable autonomy.</span>
               </h2>
               <p className="mt-5 max-w-[620px] text-sm leading-7 text-white/65 md:text-base">
                 Bring one AI agent or business workflow, and explore what greater authority could unlock.
