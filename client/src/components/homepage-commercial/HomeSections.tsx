@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import heroDemo from "@assets/buildmoat-autonomous-execution_1797294929425.gif";
+import behaviouralEnvelope from "@assets/buildmoat-behavioural-envelope_1797295117242.gif";
+import evidenceLedger from "@assets/buildmoat-evidence-ledger_1797295122818.gif";
 import MediaPlaceholder from "./MediaPlaceholder";
 
 type HomepageCommercialProps = {
@@ -148,8 +151,10 @@ export function HeroSection({ onBookDemo, onBookAssessment }: HomepageCommercial
             kind="video"
             title="Hero demo recording"
             testId="media-placeholder-hero-demo"
-            className="min-h-[280px] text-[#efefec] md:min-h-[390px]"
-            caption="Reserved for an actual product demo recording. Awaiting actual Northvale demo captures."
+            className="text-[#efefec]"
+            mediaSrc={heroDemo}
+            mediaAlt="Northvale Bank demonstration showing a credit limit agent sending an authorised credit limit increase through the BuildMoat gateway to a business system."
+            loading="eager"
           />
         </div>
 
@@ -249,11 +254,26 @@ export function CapabilitiesSection() {
                 kind="image"
                 title={capability.capture}
                 testId={`media-placeholder-${capability.capture.toLowerCase().replaceAll(" ", "-")}`}
-                className={`min-h-[230px] text-[#383836] md:min-h-[290px] ${capability.imageFirst ? "md:order-1" : ""}`}
+                className={`${capability.capture === "Gateway outcomes" ? "min-h-[230px] md:min-h-[290px]" : ""} text-[#383836] ${capability.imageFirst ? "md:order-1" : ""}`}
+                mediaSrc={
+                  capability.capture === "Behavioural Envelope"
+                    ? behaviouralEnvelope
+                    : capability.capture === "Evidence Ledger"
+                      ? evidenceLedger
+                      : undefined
+                }
+                mediaAlt={
+                  capability.capture === "Behavioural Envelope"
+                    ? "Northvale Bank credit-limit-agent behavioural envelope, showing permitted actions, approval requirements, restrictions, signature status and policy mapping."
+                    : capability.capture === "Evidence Ledger"
+                      ? "Northvale Bank Evidence Ledger interface, showing chain verification, audit export, decision filters and the ledger table."
+                      : undefined
+                }
+                loading="lazy"
                 caption={
                   capability.capture === "Gateway outcomes"
                     ? "Reserve space for a real capture showing successful authorised actions as prominently as blocked actions. Awaiting actual Northvale demo captures."
-                    : `Reserved for an actual ${capability.capture} screenshot. Awaiting actual Northvale demo captures.`
+                    : undefined
                 }
               />
             </article>
