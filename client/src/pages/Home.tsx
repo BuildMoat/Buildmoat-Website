@@ -10,7 +10,7 @@ export default function Home() {
   const [, navigate] = useLocation();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="home-page min-h-screen bg-[#f3f4ef]">
       <SEO
         title="BuildMoat | Authority Infrastructure for Agentic AI"
         description="Authority infrastructure for regulated financial services. Delegate business authority to AI agents, enforce approved limits before execution and retain accountability as autonomy scales."

@@ -63,7 +63,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="contact-page min-h-screen bg-[#f3f4ef] text-[#202622]">
       <SEO
         title="Start with One Agent Workflow | Contact BuildMoat"
         description="Map agent authority, controls, resilience and evidence across your environment to support accountable oversight."
@@ -87,7 +87,7 @@ export default function Contact() {
             </p>
             <h1
               id="contact-heading"
-              className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] text-white"
+              className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-[-.055em] text-white"
               data-testid="text-contact-headline"
             >
               Start with one agent workflow.
@@ -97,7 +97,7 @@ export default function Contact() {
       </section>
 
       {/* Contact section */}
-      <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-background">
+      <section className="contact-content py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-[#f3f4ef]">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
 
@@ -140,7 +140,7 @@ export default function Contact() {
             </div>
 
             {/* Right: form */}
-            <div className="bg-muted/30 p-8 md:p-10">
+            <div className="contact-form-panel bg-[#e8ebe4] p-8 md:p-10">
               <p className="font-mono text-[10px] tracking-[0.2em] text-foreground/35 uppercase mb-8">
                 Tell Us About Your Situation
               </p>

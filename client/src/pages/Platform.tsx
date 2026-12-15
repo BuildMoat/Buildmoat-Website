@@ -83,7 +83,7 @@ export default function Platform() {
   const { openDemoModal } = useDemoModal();
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#f7f7f7] text-[#171717]">
+    <div className="platform-page min-h-screen overflow-hidden bg-[#f3f4ef] text-[#202622]">
       <SEO
         title="BuildMoat Platform | Infrastructure for Accountable AI Autonomy"
         description="Give AI agents authority to perform consequential business activities with enforceable boundaries and continuous accountability."
@@ -92,7 +92,7 @@ export default function Platform() {
       <Navigation />
 
       <main>
-        <section className="relative isolate min-h-[760px] overflow-hidden bg-[#111111] px-6 pb-24 pt-36 text-[#f2f2f2] md:px-10 md:pt-44 lg:min-h-[800px] lg:px-16">
+        <section className="platform-hero relative isolate min-h-[760px] overflow-hidden bg-[#202622] px-6 pb-24 pt-36 text-[#f3f4ef] md:px-10 md:pt-44 lg:min-h-[800px] lg:px-16">
           <div className="absolute inset-0 -z-10 opacity-50" aria-hidden="true">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_82%_38%,rgba(190,190,190,0.16),transparent_43%)]" />
             <div className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(rgba(224,231,213,.13)_1px,transparent_1px),linear-gradient(90deg,rgba(224,231,213,.13)_1px,transparent_1px)] [background-size:68px_68px]" />
@@ -200,7 +200,7 @@ export default function Platform() {
           </div>
         </section>
 
-        <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16">
+        <section className="platform-capabilities px-6 py-24 md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto max-w-[1320px]">
             <div className="mb-12 grid gap-7 lg:grid-cols-[1fr_.7fr] lg:items-end">
               <div>
@@ -234,7 +234,7 @@ export default function Platform() {
           </div>
         </section>
 
-        <section className="dark-grid-surface bg-[#181818] px-6 py-24 text-[#f2f2f2] md:px-10 md:py-32 lg:px-16">
+        <section className="platform-sequence dark-grid-surface bg-[#202622] px-6 py-24 text-[#f3f4ef] md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto max-w-[1320px]">
             <div className="mb-12 flex flex-col justify-between gap-7 md:flex-row md:items-end">
               <div>
@@ -262,7 +262,7 @@ export default function Platform() {
           </div>
         </section>
 
-        <section className="bg-[#ededed] px-6 py-24 md:px-10 md:py-32 lg:px-16">
+        <section className="platform-integrations bg-[#e8ebe4] px-6 py-24 md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
             <div>
               <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Integrations and deployment</p>
@@ -287,7 +287,7 @@ export default function Platform() {
           </div>
         </section>
 
-        <section className="px-6 py-24 md:px-10 md:py-32 lg:px-16">
+        <section className="platform-assurance px-6 py-24 md:px-10 md:py-32 lg:px-16">
           <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.83fr_1.17fr] lg:gap-24">
             <div>
               <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#666666]">Regulated financial services</p>
@@ -309,7 +309,7 @@ export default function Platform() {
           </div>
         </section>
 
-        <section className="relative overflow-hidden bg-[#e7e7e7] px-6 py-20 md:px-10 md:py-28 lg:px-16">
+        <section className="platform-cta relative overflow-hidden bg-[#e8ebe4] px-6 py-20 md:px-10 md:py-28 lg:px-16">
           <div className="absolute -right-16 -top-24 h-80 w-80 rounded-full border border-[#555555]/10 md:right-10 md:top-[-135px] md:h-[510px] md:w-[510px]" aria-hidden="true" />
           <div className="absolute -right-6 -top-14 h-60 w-60 rounded-full border border-[#555555]/10 md:right-20 md:top-[-95px] md:h-[390px] md:w-[390px]" aria-hidden="true" />
           <div className="relative mx-auto flex max-w-[1320px] flex-col justify-between gap-10 lg:flex-row lg:items-end">

@@ -3,10 +3,10 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "wouter";
 
-const NAVY = "#111111";
-const GREY = "#B4B4B4";
-const STEEL = "#3D3D3D";
-const CONCRETE = "#181818";
+const NAVY = "#202622";
+const GREY = "#bfc6bd";
+const STEEL = "#465048";
+const CONCRETE = "#29312c";
 
 const CATEGORIES = [
   {
@@ -148,7 +148,7 @@ function ArchitectureDiagram() {
 
 export default function Integrations() {
   return (
-    <div className="dark min-h-screen bg-[#090909] text-[#F4F4F4]" style={{ color: "#F4F4F4" }}>
+    <div className="dark integrations-page min-h-screen bg-[#202622] text-[#f3f4ef]" style={{ color: "#f3f4ef" }}>
       <SEO
         title="Integrations | Connect Agent Governance to Existing Systems"
         description="Connect agent governance to runtime control, OpenTelemetry and evidence across existing client systems."
@@ -158,7 +158,7 @@ export default function Integrations() {
       <main>
 
       {/* Hero */}
-      <div className="dark-grid-surface max-w-[1200px] mx-auto px-8 pt-28 pb-20 grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
+      <div className="integrations-hero dark-grid-surface max-w-[1200px] mx-auto px-8 pt-28 pb-20 grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
         <div>
           <div className="flex items-center gap-2.5 mb-5">
             <span className="inline-block w-4 h-px" style={{ background: GREY }} />
@@ -186,7 +186,7 @@ export default function Integrations() {
       </div>
 
       {/* Integration categories */}
-      <section className="py-20 px-8">
+      <section className="integrations-categories py-20 px-8">
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-12 max-w-[640px]">
             <h2 className="text-3xl font-semibold tracking-tight mb-3.5" style={{ letterSpacing: "-0.02em" }}>
@@ -214,7 +214,7 @@ export default function Integrations() {
       </section>
 
       {/* Security and deployment boundaries */}
-      <section className="pt-0 pb-20 px-8">
+      <section className="integrations-security pt-0 pb-20 px-8">
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-6 max-w-[640px]">
             <h2 className="text-2xl font-semibold tracking-tight mb-3" style={{ letterSpacing: "-0.02em" }}>
@@ -233,7 +233,7 @@ export default function Integrations() {
       </section>
 
       {/* Integration patterns — dark */}
-      <section className="dark-grid-surface py-20 px-8" style={{ backgroundColor: NAVY, color: "white" }}>
+      <section className="integrations-patterns dark-grid-surface py-20 px-8" style={{ backgroundColor: NAVY, color: "white" }}>
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-12 max-w-[640px]">
             <h2 className="text-3xl font-semibold tracking-tight mb-3.5 text-white" style={{ letterSpacing: "-0.02em" }}>
@@ -256,7 +256,7 @@ export default function Integrations() {
       </section>
 
       {/* How it works */}
-      <section className="py-20 px-8">
+      <section className="integrations-onboarding py-20 px-8">
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-12 max-w-[640px]">
             <h2 className="text-3xl font-semibold tracking-tight mb-3.5" style={{ letterSpacing: "-0.02em" }}>
@@ -283,7 +283,7 @@ export default function Integrations() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-8" style={{ background: CONCRETE }}>
+      <section className="integrations-cta py-20 px-8" style={{ background: CONCRETE }}>
         <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-10 flex-wrap">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight mb-2" style={{ letterSpacing: "-0.02em" }}>
@@ -295,8 +295,7 @@ export default function Integrations() {
             <p className="mt-3 text-sm" style={{ color: GREY }}>30-minute review · No system access required to start</p>
           </div>
           <Link href="/contact">
-              <span className="inline-block font-semibold text-sm px-7 py-3.5 rounded cursor-pointer transition-opacity hover:opacity-90"
-              style={{ background: "#F4F4F4", color: "#090909" }}>
+              <span className="integrations-cta-button inline-block font-semibold text-sm px-7 py-3.5 rounded cursor-pointer transition-opacity hover:opacity-90">
               Book an architecture review
             </span>
           </Link>

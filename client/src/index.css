@@ -439,3 +439,205 @@
     box-shadow: none;
   }
 }
+
+/* BuildMoat public-page visual system — intentionally scoped so admin tools and
+   shared Shadcn surfaces retain their existing tokens. */
+.home-page,
+.platform-page,
+.integrations-page,
+.contact-page {
+  --bm-charcoal: #202622;
+  --bm-paper: #f3f4ef;
+  --bm-sage: #e8ebe4;
+  --bm-green: #c4e66c;
+  --bm-ink: #202622;
+  --bm-muted: #626b63;
+  color: var(--bm-ink);
+  background: var(--bm-paper);
+  font-family: var(--font-sans);
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.platform-page h1,
+.platform-page h2,
+.platform-page h3,
+.integrations-page h1,
+.integrations-page h2,
+.integrations-page h3,
+.contact-page h1,
+.contact-page h2,
+.contact-page h3 {
+  font-family: var(--font-sans);
+}
+
+.home-page section,
+.platform-page section,
+.contact-page .contact-content {
+  transition: background-color 240ms ease;
+}
+
+.home-page [data-testid="homepage-section-hero"],
+.home-page [data-testid="homepage-section-conversion"] {
+  background-color: var(--bm-charcoal);
+}
+.home-page [data-testid="homepage-section-outcomes"],
+.home-page [data-testid="homepage-section-regulatory"] {
+  background-color: var(--bm-sage);
+}
+.home-page [data-testid="homepage-section-capabilities"] {
+  background-color: var(--bm-paper);
+}
+.home-page button[class*="border-white/30"] {
+  border-color: rgba(243, 244, 239, .35);
+}
+.home-page button[class*="border-white/30"]:hover {
+  background-color: var(--bm-green);
+  border-color: var(--bm-green);
+  color: var(--bm-charcoal);
+}
+.home-page button[data-testid="button-home-hero-demo"],
+.home-page button[data-testid="button-home-final-demo"] {
+  background-color: var(--bm-green);
+  border-color: var(--bm-green);
+  color: var(--bm-charcoal);
+}
+.home-page button[data-testid="button-home-hero-demo"]:hover,
+.home-page button[data-testid="button-home-final-demo"]:hover {
+  background-color: #d4ef8c;
+  border-color: #d4ef8c;
+}
+.home-page a:focus-visible,
+.home-page button:focus-visible,
+.platform-page a:focus-visible,
+.platform-page button:focus-visible,
+.integrations-page a:focus-visible,
+.contact-page a:focus-visible,
+.contact-page button:focus-visible,
+.contact-page input:focus-visible,
+.contact-page textarea:focus-visible,
+.contact-page [role="combobox"]:focus-visible {
+  outline: 2px solid var(--bm-green);
+  outline-offset: 3px;
+}
+
+.platform-page > main > .platform-hero {
+  background-color: var(--bm-charcoal);
+}
+.platform-page .platform-hero button,
+.platform-page .platform-cta button {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.platform-page .platform-hero button:first-child,
+.platform-page .platform-cta button:first-child {
+  background-color: var(--bm-green);
+  color: var(--bm-charcoal);
+}
+.platform-page .platform-hero button:first-child:hover,
+.platform-page .platform-cta button:first-child:hover {
+  background-color: #d4ef8c;
+}
+.platform-page .platform-capabilities,
+.platform-page .platform-assurance {
+  background-color: var(--bm-paper);
+}
+.platform-page .platform-sequence {
+  background-color: var(--bm-charcoal);
+}
+.platform-page .platform-integrations,
+.platform-page .platform-cta {
+  background-color: var(--bm-sage);
+}
+.platform-page .control-sequence-stage {
+  animation-timing-function: ease-in-out;
+}
+
+.integrations-page {
+  background-color: var(--bm-charcoal) !important;
+  color: var(--bm-paper);
+}
+.integrations-page main > div,
+.integrations-page main > section {
+  background-color: var(--bm-charcoal);
+}
+.integrations-page .integrations-hero,
+.integrations-page .integrations-patterns {
+  background-color: var(--bm-charcoal);
+}
+.integrations-page .integrations-categories,
+.integrations-page .integrations-security,
+.integrations-page .integrations-onboarding {
+  background-color: #242d27;
+}
+.integrations-page .integrations-cta,
+.integrations-page .integrations-categories > div > div > div {
+  background-color: #29312c;
+}
+.integrations-page h1,
+.integrations-page h2,
+.integrations-page h3,
+.integrations-page h4 {
+  color: var(--bm-paper);
+}
+.integrations-page .integrations-patterns > div > div > p {
+  color: #bfc6bd !important;
+}
+.integrations-page a:focus-visible {
+  outline-color: var(--bm-green);
+}
+.integrations-page .integrations-cta-button {
+  background-color: var(--bm-green) !important;
+  color: var(--bm-charcoal) !important;
+}
+.integrations-page .integrations-cta-button:hover {
+  opacity: .88;
+}
+
+.contact-page .contact-content {
+  background-color: var(--bm-paper);
+}
+.contact-page .contact-form-panel {
+  background-color: var(--bm-sage);
+  border: 1px solid rgba(32, 38, 34, .12);
+}
+.contact-page input:not([type="hidden"]),
+.contact-page textarea,
+.contact-page [role="combobox"] {
+  background-color: var(--bm-paper) !important;
+  border-color: rgba(32, 38, 34, .24) !important;
+  color: var(--bm-ink) !important;
+}
+.contact-page input::placeholder,
+.contact-page textarea::placeholder {
+  color: #69736b !important;
+}
+.contact-page button[type="submit"] {
+  background-color: var(--bm-green);
+  color: var(--bm-charcoal);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.contact-page button[type="submit"]:hover:not(:disabled) {
+  background-color: #d4ef8c;
+  color: var(--bm-charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page *,
+  .platform-page *,
+  .integrations-page *,
+  .contact-page *,
+  .home-page *::before,
+  .home-page *::after,
+  .platform-page *::before,
+  .platform-page *::after,
+  .integrations-page *::before,
+  .integrations-page *::after,
+  .contact-page *::before,
+  .contact-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

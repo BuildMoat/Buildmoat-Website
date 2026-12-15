@@ -113,7 +113,7 @@ export function HeroSection({ onBookDemo, onBookAssessment }: HomepageCommercial
       id="homepage-hero"
       aria-labelledby="home-hero-title"
       data-testid="homepage-section-hero"
-      className="relative overflow-hidden bg-[#171717] px-5 pb-12 pt-32 text-[#f3f3f1] sm:px-8 md:pb-16 md:pt-40 lg:px-14"
+      className="relative overflow-hidden bg-[#202622] px-5 pb-12 pt-32 text-[#f3f4ef] sm:px-8 md:pb-16 md:pt-40 lg:px-14"
     >
       <div className="mx-auto max-w-[1320px]">
         <div className="grid items-center gap-12 lg:grid-cols-[1.03fr_.97fr] lg:gap-16">
@@ -124,7 +124,7 @@ export function HeroSection({ onBookDemo, onBookAssessment }: HomepageCommercial
               className="max-w-[760px] text-[clamp(3.1rem,7.2vw,6.8rem)] font-semibold leading-[.94] tracking-[-.065em]"
               data-testid="text-home-hero-heading"
             >
-              Accelerate agentic AI. Unlock greater value.
+              Accelerate agentic AI. <span className="text-[#c4e66c]">Unlock greater value.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-7 text-white/75 md:text-xl md:leading-8">
               Give your AI agents the authority to do more, without giving up control.
@@ -176,7 +176,7 @@ export function OutcomesSection() {
     <section
       aria-labelledby="home-outcomes-title"
       data-testid="homepage-section-outcomes"
-      className="bg-[#f0f0ee] px-5 py-20 text-[#202020] sm:px-8 md:py-28 lg:px-14"
+      className="bg-[#e8ebe4] px-5 py-20 text-[#202622] sm:px-8 md:py-28 lg:px-14"
     >
       <div className="mx-auto max-w-[1320px]">
         <div className="grid gap-8 md:grid-cols-[.9fr_1.1fr] md:items-end md:gap-20">
@@ -213,7 +213,7 @@ export function CapabilitiesSection() {
     <section
       aria-labelledby="home-capabilities-title"
       data-testid="homepage-section-capabilities"
-      className="bg-[#f8f8f6] px-5 py-20 text-[#202020] sm:px-8 md:py-28 lg:px-14"
+      className="bg-[#f3f4ef] px-5 py-20 text-[#202622] sm:px-8 md:py-28 lg:px-14"
     >
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-12 grid gap-7 md:grid-cols-[1fr_.7fr] md:items-end md:gap-16">
@@ -291,7 +291,7 @@ export function RegulatorySection() {
     <section
       aria-labelledby="home-regulatory-title"
       data-testid="homepage-section-regulatory"
-      className="bg-[#e6e6e4] px-5 py-20 text-[#202020] sm:px-8 md:py-28 lg:px-14"
+      className="bg-[#e8ebe4] px-5 py-20 text-[#202622] sm:px-8 md:py-28 lg:px-14"
     >
       <div className="mx-auto grid max-w-[1320px] gap-10 md:grid-cols-[.9fr_1.1fr] md:gap-20">
         <div>
@@ -335,7 +335,7 @@ export function ConversionSection({ onBookDemo, onBookAssessment }: HomepageComm
       id="demo-form"
       aria-labelledby="home-conversion-title"
       data-testid="homepage-section-conversion"
-      className="bg-[#171717] px-5 py-20 text-[#f3f3f1] sm:px-8 md:py-28 lg:px-14"
+      className="bg-[#202622] px-5 py-20 text-[#f3f4ef] sm:px-8 md:py-28 lg:px-14"
     >
       <div className="mx-auto max-w-[1320px]">
         <Eyebrow>Next step / 05</Eyebrow>
