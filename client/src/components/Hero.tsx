@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import heroImage from '@assets/hero-home-optimized.webp';
 import { scrollToDemo } from "@/lib/scrollToDemo";
-import { Link } from "wouter";
 
 const trustItems = ["Authority", "Live controls", "Runtime oversight", "Containment", "Evidence"];
 
@@ -34,12 +33,6 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
-          <Link
-            href="/smf-diagnostic"
-            className="inline-flex min-h-11 items-center justify-center border border-white/25 bg-white/8 px-8 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/15"
-          >
-            Take Accountability Diagnostic
-          </Link>
           <Button
             size="lg"
             className="bg-white text-black font-medium px-8 group"

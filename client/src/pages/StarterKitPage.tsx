@@ -259,8 +259,8 @@ export default function StarterKitPage() {
         <div className="max-w-4xl mx-auto">
           <p className="text-sm tracking-[0.2em] text-muted-foreground mb-5">HOW IT FITS</p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">A practical first step, with support when needed</h2>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-8">The Kit helps a team establish a baseline for one workflow. Firms that need independent challenge, a review across multiple use cases or a decision-ready executive roadmap can progress to BuildMoat’s AI Accountability Diagnostic.</p>
-          <Link href="/smf-diagnostic" className="inline-flex items-center gap-2 font-semibold hover:gap-3 transition-all" data-testid="link-starter-kit-diagnostic">Explore the free SMF Accountability Diagnostic <ArrowRight className="w-4 h-4" /></Link>
+          <p className="text-lg text-muted-foreground leading-relaxed mb-8">The Kit helps a team establish a baseline for one workflow. Firms that need independent challenge, a review across multiple use cases or a decision-ready executive roadmap can speak with BuildMoat about next steps.</p>
+          <Link href="/contact" className="inline-flex items-center gap-2 font-semibold hover:gap-3 transition-all" data-testid="link-starter-kit-contact">Discuss next steps with BuildMoat <ArrowRight className="w-4 h-4" /></Link>
           <div className="mt-5"><Link href="/resources/ai-use-case-accountability-record" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground" data-testid="link-starter-kit-record">View the free Accountability Record <ArrowRight className="w-4 h-4" /></Link></div>
         </div>
       </section>

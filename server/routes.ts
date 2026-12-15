@@ -3579,7 +3579,7 @@ Founder, BuildMoat`,
               to: d.workEmail,
               from: { email: fromEmail, name: "BuildMoat" },
               subject: `Your SMF AI Exposure Diagnostic Report – ${tierName}`,
-              text: `Your SMF AI Exposure Diagnostic: Score ${totalScore}/18 — ${tierName}. Visit buildmoat.co.uk/smf-diagnostic for more.`,
+              text: `Your SMF AI Exposure Diagnostic: Score ${totalScore}/18 — ${tierName}. Visit buildmoat.co.uk/contact for more.`,
               html,
             });
             console.log(`SMF diagnostic report email sent to ${d.workEmail}`);

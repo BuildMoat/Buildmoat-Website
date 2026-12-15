@@ -112,9 +112,6 @@ export default function Footer() {
             <Link href="/integrations" data-testid="link-footer-integrations">
               <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">Integrations</span>
             </Link>
-            <Link href="/smf-diagnostic" data-testid="link-footer-smf-diagnostic">
-              <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">SMF Diagnostic</span>
-            </Link>
             <a
               href="https://buildmoat.beehiiv.com"
               target="_blank"

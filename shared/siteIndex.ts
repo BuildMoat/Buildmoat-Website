@@ -24,7 +24,6 @@ const STATIC_PUBLIC_PATHS = [
   "/guides/accountability-gap",
   "/ai-skills-mapper",
   "/assessment",
-  "/smf-diagnostic",
   "/integrations",
   "/privacy",
   "/terms",
