@@ -154,8 +154,8 @@ export function OutcomesSection() {
       className="bg-[#e8ebe4] px-5 py-20 text-[#202622] sm:px-8 md:py-28 lg:px-14"
     >
       <div className="mx-auto max-w-[1320px]">
-        <div className="grid items-center gap-8 border-b border-[#222]/20 pb-12 md:grid-cols-[.9fr_1.1fr] md:gap-16 md:pb-16">
-          <div>
+        <div className="border-b border-[#222]/20 pb-12 md:pb-16">
+          <div className="max-w-4xl">
             <Eyebrow>The Autonomy Value Gap</Eyebrow>
             <h2 id="home-gap-title" className="max-w-2xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] md:text-5xl" data-testid="text-home-gap-heading">
               AI capability alone does not unlock business value.
@@ -165,7 +165,7 @@ export function OutcomesSection() {
             </p>
           </div>
           <figure
-            className="border border-[#263029]/15 bg-[#f3f4ef] p-4 sm:p-6"
+            className="mt-9 border border-[#263029]/15 bg-[#f3f4ef] p-3 sm:mt-12 sm:p-6"
             data-testid="autonomy-value-gap-illustration"
           >
             <AutonomyValueGap />
