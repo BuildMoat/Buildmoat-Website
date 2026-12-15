@@ -6,6 +6,7 @@ import autonomousExecution from "@assets/buildmoat-autonomous-execution_17972949
 import behaviouralEnvelope from "@assets/buildmoat-behavioural-envelope_1797295117242.gif";
 import evidenceLedger from "@assets/buildmoat-evidence-ledger_1797295122818.gif";
 import MediaPlaceholder from "./MediaPlaceholder";
+import AutonomyValueGap from "./AutonomyValueGap";
 
 type HomepageCommercialProps = {
   onBookDemo: () => void;
@@ -155,41 +156,24 @@ export function OutcomesSection() {
       <div className="mx-auto max-w-[1320px]">
         <div className="grid items-center gap-8 border-b border-[#222]/20 pb-12 md:grid-cols-[.9fr_1.1fr] md:gap-16 md:pb-16">
           <div>
-            <Eyebrow>The Autonomy Value Gap / 02</Eyebrow>
+            <Eyebrow>The Autonomy Value Gap</Eyebrow>
             <h2 id="home-gap-title" className="max-w-2xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] md:text-5xl" data-testid="text-home-gap-heading">
-              Capability is not the same as value.
+              AI capability alone does not unlock business value.
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-7 text-[#5f5f5d] md:text-base">
-              AI may be capable of more than an institution is ready to delegate. BuildMoat helps expand productive autonomy while accountability stays with the institution.
+              The gap between what AI agents can do and what institutions can confidently authorise them to do represents unrealised commercial potential.
             </p>
           </div>
           <figure
-            className="border border-[#263029]/15 bg-[#f3f4ef] p-5 sm:p-8"
-            role="img"
-            aria-label="Conceptual illustration of the gap between AI capability and the authority an institution is confident to delegate."
+            className="border border-[#263029]/15 bg-[#f3f4ef] p-4 sm:p-6"
             data-testid="autonomy-value-gap-illustration"
           >
-            <div className="mb-7 flex items-center justify-between gap-4 font-mono text-[8px] uppercase tracking-[.13em] text-[#667067]">
-              <span>Conceptual illustration</span>
-              <span className="text-right">Business value unlocked by autonomy</span>
-            </div>
-            <div className="relative">
-              <div className="grid grid-cols-2 items-end gap-3">
-                <div className="flex h-36 flex-col justify-between border border-[#27312a]/15 bg-white/60 p-4 sm:h-44">
-                  <span className="font-mono text-[8px] uppercase tracking-[.13em] text-[#7b857b]">AI capability</span>
-                  <span className="text-lg font-semibold tracking-[-.03em] sm:text-2xl">Can do</span>
-                </div>
-                <div className="flex h-24 flex-col justify-between border border-[#718163]/35 bg-[#d9e4ca] p-4 sm:h-32">
-                  <span className="font-mono text-[8px] uppercase tracking-[.13em] text-[#5e6e57]">Institutional confidence</span>
-                  <span className="text-lg font-semibold tracking-[-.03em] sm:text-2xl">Can delegate</span>
-                </div>
-              </div>
-              <div aria-hidden="true" className="absolute bottom-[6.2rem] left-[40%] right-[40%] border-t border-dashed border-[#718163] sm:bottom-[7.7rem]">
-                <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-[#f3f4ef] px-2 font-mono text-[7px] uppercase tracking-[.12em] text-[#718163]">Value gap</span>
-              </div>
-            </div>
-            <figcaption className="mt-5 text-xs leading-5 text-[#6a746b]">
-              As authority and institutional confidence grow, more of AI's capability can become productive business activity. This is a conceptual illustration, not a measured result.
+            <AutonomyValueGap />
+            <p className="mt-2 text-xs leading-5 text-[#6a746b]">
+              BuildMoat is designed to help financial institutions close this gap through enforceable delegated business authority, without delegating accountability.
+            </p>
+            <figcaption className="mt-3 border-t border-[#263029]/10 pt-3 font-mono text-[9px] leading-5 tracking-[.04em] text-[#6a746b]">
+              Conceptual illustration. Not empirical performance or ROI data.
             </figcaption>
           </figure>
         </div>
