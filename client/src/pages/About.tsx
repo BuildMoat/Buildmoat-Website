@@ -11,24 +11,20 @@ const assuranceChain = ["Authority", "Controls", "Activity", "Response", "Eviden
 
 const principles = [
   {
-    title: "Authority is explicit.",
-    detail: "Every material agent needs a defined mandate, scope and accountable owner.",
+    title: "AI should create value.",
+    detail: "Technological capability must translate into productive business activity and meaningful commercial outcomes. Pilots that never reach production are stranded investment.",
   },
   {
-    title: "Policy connects to operational controls.",
-    detail: "Requirements must reach the identity, access and workflow controls used in practice.",
+    title: "Authority must be explicit.",
+    detail: "Every consequential AI agent should operate within clearly defined, approved business authority, with a named authoriser and an accountable owner.",
   },
   {
-    title: "Resilience is tested.",
-    detail: "Pause, recovery and manual fallback procedures should be exercised before they are needed.",
+    title: "Control enables innovation.",
+    detail: "Enforceable operating boundaries give institutions the confidence to expand autonomy. Meaningful control is not a brake on adoption. It is the condition for it.",
   },
   {
-    title: "Evidence is captured in operation.",
-    detail: "Keep a record of what was authorised, what happened and how exceptions were handled.",
-  },
-  {
-    title: "Control enables responsible innovation.",
-    detail: "Clear boundaries make room to deploy useful AI where the consequences matter.",
+    title: "Accountability remains institutional.",
+    detail: "Businesses can delegate authority to AI. They cannot delegate their responsibility for how that authority is exercised.",
   },
 ];
 
@@ -38,8 +34,8 @@ export default function About() {
   return (
     <div className="min-h-screen bg-[#f7f7f5] text-[#171918]">
       <SEO
-        title="About | BuildMoat - Make Agentic AI Deployable with Control"
-        description="BuildMoat helps regulated organisations define agent authority, connect it to working controls, prepare for disruption and evidence oversight."
+        title="About BuildMoat | Authority Infrastructure for Accountable AI"
+        description="BuildMoat builds authority infrastructure that helps institutions unlock the commercial potential of autonomous AI while retaining control and accountability."
         canonical="/about"
       />
       <Navigation />
@@ -54,33 +50,20 @@ export default function About() {
             <div>
               <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[.23em] text-[#c5c9c2]/70">
                 <span className="h-px w-8 bg-[#c5c9c2]/60" />
-                Our mission
+                About BuildMoat
               </p>
               <h1 className="max-w-[780px] text-[clamp(2.75rem,5.4vw,5.1rem)] font-semibold leading-[.99] tracking-[-.055em]">
-                Make agentic AI deployable with control.
+                We believe AI should do more for business.
               </h1>
               <p className="mt-8 max-w-[640px] text-lg leading-8 text-[#e5e6e1]/75 md:text-xl md:leading-9">
-                We help regulated organisations define agent authority, connect it to working controls, prepare for disruption and evidence oversight.
+                Agentic AI has crossed a line. Systems that once supported decisions now take consequential business actions: issuing refunds, moving payments, resolving complaints and servicing accounts.
               </p>
               <p className="mt-5 max-w-[590px] text-sm leading-7 text-[#e5e6e1]/55 md:text-base">
-                Firms can delegate tasks to agents. They cannot delegate accountability.
+                Capability alone does not create value. Institutions must have the confidence to grant these systems the authority to act, within limits they can enforce and evidence they can defend.
               </p>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href="/platform"
-                  className="group inline-flex min-h-14 items-center justify-center gap-4 bg-[#efefea] px-6 text-sm font-semibold text-[#171918] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6d8d0]"
-                >
-                  Explore the platform
-                  <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-                <Button
-                  type="button"
-                  onClick={openDemoModal}
-                  className="min-h-14 rounded-none border border-white/25 bg-transparent px-6 text-sm font-semibold text-white hover:bg-white/10 hover:text-white"
-                >
-                  Book an executive briefing
-                </Button>
-              </div>
+              <p className="mt-5 max-w-[590px] text-sm leading-7 text-[#e5e6e1]/55 md:text-base">
+                BuildMoat exists to make that possible. We are building the authority infrastructure that closes the Autonomy Value Gap, the distance between what AI agents can do and what regulated institutions can confidently allow them to do.
+              </p>
             </div>
 
             <div className="relative mx-auto w-full max-w-[480px] lg:ml-auto">
@@ -127,17 +110,14 @@ export default function About() {
         <section className="px-6 py-20 md:px-10 md:py-28 lg:px-16">
           <div className="mx-auto grid max-w-[1120px] gap-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-24">
             <div>
-              <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Our point of view</p>
+              <p className="mb-5 font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Our mission</p>
               <h2 className="max-w-md text-3xl font-semibold leading-[1.08] tracking-[-.045em] md:text-5xl">
-                Govern authority, not just models.
+                Unlock the commercial potential of autonomous AI.
               </h2>
             </div>
             <div className="space-y-5 text-base leading-7 text-[#555955] md:text-lg md:leading-8">
               <p>
-                Model evaluation remains important. But an agent that can use tools and take action also needs explicit boundaries for what it can access and do.
-              </p>
-              <p>
-                Those boundaries must connect to technical controls at runtime, with evidence of how the controls worked as the system operated.
+                Enable institutions to delegate greater business authority to AI agents, accelerate production adoption and realise more value from their AI investments, while retaining control and accountability. A world where businesses can confidently delegate to AI, and remain answerable for the authority they delegate.
               </p>
             </div>
           </div>
@@ -146,15 +126,15 @@ export default function About() {
         <section className="border-y border-[#292e2a]/10 bg-[#eceee9] px-6 py-16 md:px-10 md:py-20 lg:px-16">
           <div className="mx-auto grid max-w-[1120px] items-start gap-8 md:grid-cols-[220px_1fr] md:gap-16">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Our market</p>
-              <p className="mt-4 text-sm font-medium text-[#303530]">UK-regulated financial services</p>
+              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">Starting where accountability matters most</p>
+              <p className="mt-4 text-sm font-medium text-[#303530]">Regulated financial services</p>
             </div>
             <div className="max-w-[720px] space-y-3 text-lg leading-8 text-[#4d534d]">
               <p>
-                High-consequence workflows demand clear control, with accountability resting on named people—not the system.
+                Our initial focus is regulated financial services, where commercial ambition, consumer protection, operational resilience and institutional accountability must coexist. Banks, insurers, payments firms and wealth managers are where delegated authority is hardest to grant and most valuable to get right.
               </p>
               <p className="text-sm leading-6 text-[#70736f]">
-                Over time, the same need may apply in other high-consequence sectors.
+                Our longer term vision extends to other industries where AI agents are entrusted with consequential business activities.
               </p>
             </div>
           </div>
@@ -163,9 +143,8 @@ export default function About() {
         <section className="px-6 py-20 md:px-10 md:py-28 lg:px-16">
           <div className="mx-auto max-w-[1120px]">
             <div className="mb-10 border-t border-[#292e2a]/15 pt-6">
-              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">What we believe</p>
               <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-.045em] md:text-5xl">
-                Core values for AI that acts.
+                What we believe
               </h2>
             </div>
             <div className="border-t border-[#292e2a]/15">
@@ -186,7 +165,7 @@ export default function About() {
         <section className="border-t border-[#292e2a]/10 bg-[#eceee9] px-6 py-20 md:px-10 md:py-24 lg:px-16">
           <div className="mx-auto max-w-[1120px]">
             <div className="mb-10 border-t border-[#292e2a]/15 pt-6">
-              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">From the founder</p>
+              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#70736f]">From our founder</p>
             </div>
             <div className="grid gap-10 md:grid-cols-[250px_1fr] md:gap-16">
               <div>
@@ -197,7 +176,7 @@ export default function About() {
                   data-testid="image-founder"
                 />
                 <p className="mt-5 font-semibold">Emeka Ogbonnaya</p>
-                <p className="mt-1 text-sm text-[#70736f]">Founder &amp; CEO, BuildMoat</p>
+                <p className="mt-1 text-sm text-[#70736f]">Founder and CEO, BuildMoat</p>
                 <a
                   href="https://www.linkedin.com/in/emeka-ogbonnaya/"
                   target="_blank"
@@ -210,17 +189,26 @@ export default function About() {
                 </a>
               </div>
               <div className="max-w-[760px]">
-                <p className="text-xl font-medium leading-8 tracking-[-.02em] text-[#292e2a] md:text-2xl md:leading-9">
-                  “AI changes the speed of work. It does not change who is accountable.”
+                <p className="text-xl font-semibold leading-8 tracking-[-.02em] text-[#292e2a] md:text-2xl md:leading-9">
+                  Innovation moves at the speed of institutional confidence.
                 </p>
                 <blockquote className="mt-7 space-y-5 border-l border-[#91968e] pl-6 text-base leading-7 text-[#555955] md:text-lg md:leading-8">
                   <p>
-                    I have spent my career in heavily regulated financial-services environments, where accountability matters long before a regulator arrives. I saw responsibility fragment as systems changed, while the evidence needed to explain a decision sat in disconnected places.
+                    Throughout my career across financial services, financial market infrastructure and enterprise technology, including roles at the Bank of England, Mastercard, HSBC, Barclays, BMO Capital Markets and Accenture, I have seen how the ability to manage risk and retain accountability influences the pace at which institutions adopt new technology.
                   </p>
                   <p>
-                    Agentic AI accelerates that problem. I founded BuildMoat to help organisations set clear authority before deployment, evidence safeguards in operation and maintain a defensible record of oversight.
+                    Agentic AI presents an extraordinary commercial opportunity. But its value will not be determined by technological capability alone. It will also depend on how confidently institutions can delegate business authority to intelligent systems.
+                  </p>
+                  <p>
+                    I founded BuildMoat because I believe control and accountability should enable innovation, not become barriers to it.
+                  </p>
+                  <p>
+                    Our ambition is to build the infrastructure that makes greater autonomy commercially viable, operationally enforceable and institutionally accountable.
                   </p>
                 </blockquote>
+                <p className="mt-7 text-sm leading-6 text-[#555955] md:text-base md:leading-7">
+                  I also author The Accountability Record, an independent publication on who authorises, controls and answers for AI agents in regulated financial services. It is editorially independent of BuildMoat, and BuildMoat is excluded from its research.
+                </p>
               </div>
             </div>
           </div>
@@ -229,28 +217,35 @@ export default function About() {
         <section className="bg-[#171918] px-6 py-16 text-[#f3f3ef] md:px-10 md:py-20 lg:px-16">
           <div className="mx-auto flex max-w-[1120px] flex-col justify-between gap-8 md:flex-row md:items-center">
             <div className="max-w-[680px]">
-              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-white/45">A considered next step</p>
+              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-white/45">A next step</p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-.04em] md:text-4xl">
-                Discuss what accountable agent operations could look like for your organisation.
+                Let’s build the future of accountable autonomy.
               </h2>
+              <p className="mt-5 max-w-[620px] text-sm leading-7 text-white/65 md:text-base">
+                Bring one AI agent or business workflow, and explore what greater authority could unlock.
+              </p>
+              <p className="mt-7 font-mono text-[9px] uppercase tracking-[.16em] text-white/40">
+                Delegate authority. Unlock value. Retain accountability.
+              </p>
             </div>
             <div className="flex flex-col items-start gap-4 sm:flex-row md:flex-col md:items-stretch">
+              <Link
+                href="/contact?intent=authority-value-assessment"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#c4e66c] px-5 text-sm font-semibold text-[#202622] transition-colors hover:bg-[#d4ef8c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c4e66c]"
+                data-testid="link-about-assessment"
+              >
+                Book an AI Authority and Value Assessment
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
               <Button
                 type="button"
                 onClick={openDemoModal}
-                className="min-h-12 rounded-none bg-[#efefea] px-5 text-sm font-semibold text-[#171918] hover:bg-white"
-                data-testid="button-about-cta"
+                className="min-h-12 rounded-none border border-white/25 bg-transparent px-5 text-sm font-semibold text-white hover:bg-white/10 hover:text-white"
+                data-testid="button-about-demo"
               >
-                Book an executive briefing
+                Book a demo
                 <ArrowRight aria-hidden="true" className="ml-3 h-4 w-4" />
               </Button>
-              <Link
-                href="/platform"
-                className="group inline-flex min-h-10 items-center gap-2 text-sm text-white/65 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                Explore the platform
-                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
             </div>
           </div>
         </section>
