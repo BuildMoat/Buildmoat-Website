@@ -217,7 +217,7 @@ export function CapabilitiesSection() {
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-12 grid gap-7 md:grid-cols-[1fr_.7fr] md:items-end md:gap-16">
           <div>
-            <Eyebrow>Product demonstrations / 03</Eyebrow>
+            <Eyebrow>Product demonstrations</Eyebrow>
             <h2 id="home-capabilities-title" className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] md:text-6xl" data-testid="text-home-capabilities-heading">
               Three questions. One accountable record.
             </h2>
@@ -285,7 +285,7 @@ export function CapabilitiesSection() {
             </div>
             <div>
               <p className="max-w-3xl text-sm leading-6 text-[#626260]">
-                The supplied Northvale demonstration materials show a behavioural envelope, an authorised gateway workflow and an Evidence Ledger interface. They illustrate product scenarios, not independent test results or performance benchmarks.
+                These Northvale scenarios show how an agent's mandate is set, how each action is checked against it at the gateway, and how the outcome is recorded in the Evidence Ledger. They are illustrative walkthroughs, not test results or performance benchmarks.
               </p>
               <ul className="mt-5 grid gap-3 border-t border-[#222]/15 pt-4 text-sm text-[#404541] sm:grid-cols-2">
                 <li className="flex gap-3"><span className="font-mono text-[9px] text-[#718163]">01</span><span>Named accountable ownership</span></li>
@@ -322,7 +322,7 @@ export function RegulatorySection() {
     >
       <div className="mx-auto grid max-w-[1320px] gap-10 md:grid-cols-[.9fr_1.1fr] md:gap-20">
         <div>
-          <Eyebrow>Institutional confidence / 04</Eyebrow>
+          <Eyebrow>Institutional confidence</Eyebrow>
           <h2 id="home-regulatory-title" className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] md:text-6xl" data-testid="text-home-regulatory-heading">
             Commercial ambition. Institutional accountability.
           </h2>
@@ -365,7 +365,7 @@ export function ConversionSection({ onBookDemo, onBookAssessment }: HomepageComm
       className="bg-[#202622] px-5 py-20 text-[#f3f4ef] sm:px-8 md:py-28 lg:px-14"
     >
       <div className="mx-auto max-w-[1320px]">
-        <Eyebrow>Next step / 05</Eyebrow>
+        <Eyebrow>Next step</Eyebrow>
         <h2 id="home-conversion-title" className="max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] md:text-6xl" data-testid="text-home-conversion-heading">
           Your AI investment deserves more than a pilot.
         </h2>
