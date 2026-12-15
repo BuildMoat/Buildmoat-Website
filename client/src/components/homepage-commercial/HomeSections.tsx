@@ -119,15 +119,15 @@ export function HeroSection({ onBookDemo, onBookAssessment }: HomepageCommercial
       className="relative overflow-hidden bg-[#202622] px-5 pb-12 pt-32 text-[#f3f4ef] sm:px-8 md:pb-16 md:pt-40 lg:px-14"
     >
       <div className="mx-auto max-w-[1320px]">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.03fr_.97fr] lg:gap-16">
+        <div className="max-w-[1080px]">
           <div>
             <Eyebrow>Authority infrastructure for agentic AI</Eyebrow>
             <h1
               id="home-hero-title"
-              className="max-w-[760px] text-[clamp(3.1rem,7.2vw,6.8rem)] font-semibold leading-[.94] tracking-[-.065em]"
+              className="max-w-[1080px] text-[clamp(3.1rem,6vw,6rem)] font-semibold leading-[.94] tracking-[-.065em]"
               data-testid="text-home-hero-heading"
             >
-              Accelerate agentic AI. <span className="text-[#c4e66c]">Unlock greater value.</span>
+              Accelerate agentic AI. <span className="block text-[#c4e66c]">Unlock greater value.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-7 text-white/75 md:text-xl md:leading-8">
               Give your AI agents the authority to do more, without giving up control.
@@ -147,13 +147,6 @@ export function HeroSection({ onBookDemo, onBookAssessment }: HomepageCommercial
               Built for regulated financial services. Model and framework agnostic by design.
             </p>
           </div>
-          <MediaPlaceholder
-            kind="video"
-            title="Hero demo recording"
-            testId="media-placeholder-hero-demo"
-            className="min-h-[280px] text-[#efefec] md:min-h-[390px]"
-            caption="Reserved for an actual product demo recording. Awaiting actual Northvale demo captures."
-          />
         </div>
 
         <div className="mt-14 grid border-t border-white/15 sm:grid-cols-3">
