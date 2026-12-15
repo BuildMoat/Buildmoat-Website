@@ -106,7 +106,7 @@ export default function Platform() {
                 The BuildMoat platform
               </p>
               <h1 className="max-w-[760px] text-[clamp(3rem,5vw,5rem)] font-semibold leading-[.96] tracking-[-.06em]">
-                The infrastructure for <span className="text-[#c8c8c8]">accountable autonomy.</span>
+                  The infrastructure for <span className="text-[#c4e66c]">accountable autonomy.</span>
               </h1>
               <p className="mt-8 max-w-[620px] text-lg leading-8 text-[#e0e0e0]/72 md:text-xl">
                 Give AI agents the authority to perform consequential business activities, with enforceable operating boundaries and continuous accountability.
@@ -142,8 +142,8 @@ export default function Platform() {
                     <p className="font-mono text-[9px] uppercase tracking-[.22em] text-white/45">Control plane</p>
                     <p className="mt-1 text-sm font-medium text-white/85">Authority connected to evidence</p>
                   </div>
-                  <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[.12em] text-[#d0d0d0]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#bdbdbd]" /> Governed
+                  <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[.12em] text-[#c4e66c]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#c4e66c]" /> Governed
                   </span>
                 </div>
 
