@@ -5,3 +5,4 @@
 - [Crawler-visible page HTML](crawler-visible-page-html.md) — keep public route snapshots in the production build so crawlers can read content and metadata without executing React.
 - [Puppeteer browser in Replit](puppeteer-system-chromium.md) — Puppeteer may be installed without its downloaded Chrome; use the system Chromium binary.
 - [Mockup sandbox startup](mockup-sandbox-startup.md) — install dependencies inside the newly created sandbox before starting its preview workflow.
+- [Deployment dependency locks](deployment-dependency-locks.md) — publishing uses npm's lockfile here, so keep it aligned with pnpm's lockfile.
