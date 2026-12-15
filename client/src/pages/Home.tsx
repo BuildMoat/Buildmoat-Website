@@ -12,11 +12,14 @@ export default function Home() {
   return (
     <div className="home-page min-h-screen bg-[#f3f4ef]">
       <SEO
-        title="BuildMoat | Authority Infrastructure for Agentic AI"
-        description="Authority infrastructure for regulated financial services. Delegate business authority to AI agents, enforce approved limits before execution and retain accountability as autonomy scales."
+        title="BuildMoat | Delegate AI Authority. Retain Accountability."
+        description="Unlock greater value from AI investments by delegating business authority to agents, enforcing approved limits and retaining institutional accountability."
         canonical="/"
       />
-      <Navigation />
+      <Navigation
+        ctaLabel="Book an AI Authority and Value Assessment"
+        onCtaClick={() => navigate("/contact?intent=authority-value-assessment")}
+      />
       <HomepageCommercial
         onBookDemo={openDemoModal}
         onBookAssessment={() => navigate("/contact?intent=authority-value-assessment")}

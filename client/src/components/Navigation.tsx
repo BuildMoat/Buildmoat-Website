@@ -4,7 +4,19 @@ import { useState, useEffect } from "react";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 import { scrollToDemo } from "@/lib/scrollToDemo";
 
-export default function Navigation({ opaqueAtTop = false, darkSurface = false }: { opaqueAtTop?: boolean; darkSurface?: boolean }) {
+type NavigationProps = {
+  opaqueAtTop?: boolean;
+  darkSurface?: boolean;
+  ctaLabel?: string;
+  onCtaClick?: () => void;
+};
+
+export default function Navigation({
+  opaqueAtTop = false,
+  darkSurface = false,
+  ctaLabel = "Request a Demo",
+  onCtaClick = scrollToDemo,
+}: NavigationProps) {
   const [location] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -43,7 +55,8 @@ export default function Navigation({ opaqueAtTop = false, darkSurface = false }:
             <div className="flex items-center gap-3 cursor-pointer">
               <img
                 src={logoImage}
-                alt="BuildMoat"
+                alt=""
+                aria-hidden="true"
                 className={`h-8 w-auto transition-all duration-300 ${transparent || darkSurface ? "invert" : ""}`}
                 data-testid="image-logo"
               />
@@ -74,10 +87,10 @@ export default function Navigation({ opaqueAtTop = false, darkSurface = false }:
                 ? "border-white bg-white text-black hover:border-white hover:bg-white/90 hover:text-black"
                 : "border-black bg-black text-white hover:border-black hover:bg-black/90 hover:text-white"
             }`}
-            onClick={scrollToDemo}
+            onClick={onCtaClick}
             data-testid="button-book-assessment"
           >
-            Request a Demo
+            {ctaLabel}
           </Button>
 
           <button
@@ -116,10 +129,10 @@ export default function Navigation({ opaqueAtTop = false, darkSurface = false }:
                 <Button
                   variant="default"
                   className="w-full px-6 py-3 text-sm font-bold bg-black text-white hover:bg-black/90 hover:text-white"
-                  onClick={() => { closeMenu(); scrollToDemo(); }}
+                  onClick={() => { closeMenu(); onCtaClick(); }}
                   data-testid="button-book-assessment-mobile"
                 >
-                  Request a Demo
+                  {ctaLabel}
                 </Button>
               </div>
             </div>

@@ -12,64 +12,49 @@ type HomepageCommercialProps = {
   onBookAssessment: () => void;
 };
 
-const roles = [
-  {
-    name: "For CEOs",
-    statement: "Realise greater AI value.",
-    detail: "Turn AI investment into productive business operations.",
-  },
-  {
-    name: "For Risk Leaders",
-    statement: "Retain institutional control.",
-    detail: "Enforce approved risk boundaries and demonstrate accountability.",
-  },
-  {
-    name: "For AI Leaders",
-    statement: "Accelerate deployment.",
-    detail: "Move more AI agents from pilot to production.",
-  },
-];
-
 const outcomes = [
   {
-    title: "Accelerate adoption",
-    body: "Put more AI use cases into production with enforceable business authority.",
+    audience: "For CEOs",
+    title: "Realise greater AI value.",
+    body: "Turn AI investment into productive business operations.",
   },
   {
-    title: "Unlock productivity",
-    body: "Enable agents to perform approved business activities without unnecessary manual intervention.",
+    audience: "For Risk Leaders",
+    title: "Retain institutional control.",
+    body: "Enforce approved boundaries and demonstrate accountability as agents act.",
   },
   {
-    title: "Scale with confidence",
-    body: "Expand autonomous operations while maintaining institutional control and accountability.",
+    audience: "For AI Leaders",
+    title: "Accelerate deployment.",
+    body: "Move more AI agents from pilot to production.",
   },
 ];
 
 const capabilities = [
   {
     number: "01",
-    title: "Define business authority",
+    title: "Who authorised the agent?",
     modules: "Authority Studio | Behavioural Envelope",
     description:
-      "Establish exactly what each AI agent is permitted to do, within what limits and under whose accountability.",
+      "See the named accountable owner, mandate version and signature status behind the agent's approved authority.",
     capture: "Behavioural Envelope",
     imageFirst: false,
   },
   {
     number: "02",
-    title: "Enforce authority before execution",
+    title: "Did it act within its authority?",
     modules: "Active Control Fabric | Runtime Guard and Telemetry",
     description:
-      "Allow authorised actions to proceed. Prevent actions outside approved mandates. Retain control as agents operate.",
+      "Follow an authorised action through the gateway and see how the request is assessed against the mandate in force.",
     capture: "Gateway outcomes",
     imageFirst: true,
   },
   {
     number: "03",
-    title: "Demonstrate accountable execution",
+    title: "Can the institution prove it?",
     modules: "Evidence Ledger",
     description:
-      "Maintain a tamper-evident record of approved authority, agent actions, enforcement decisions and accountable ownership.",
+      "Review the evidence view for agent activity, accountable ownership and enforcement decisions.",
     capture: "Evidence Ledger",
     imageFirst: false,
   },
@@ -87,23 +72,27 @@ function ActionButton({
   children,
   onClick,
   inverse = false,
+  primary = false,
   testId,
 }: {
   children: ReactNode;
   onClick: () => void;
   inverse?: boolean;
+  primary?: boolean;
   testId: string;
 }) {
+  const buttonStyles = primary
+    ? "border-[#c4e66c] bg-[#c4e66c] text-[#202622] hover:bg-[#d4ef8c] focus-visible:ring-offset-[#151515]"
+    : inverse
+      ? "border-white/30 text-white hover:bg-white hover:text-[#151515] focus-visible:ring-offset-[#151515]"
+      : "border-[#252525]/25 text-[#202020] hover:bg-[#202020] hover:text-[#f3f3f1] focus-visible:ring-offset-[#f3f3f1]";
+
   return (
     <button
       type="button"
       onClick={onClick}
       data-testid={testId}
-      className={`group inline-flex min-h-12 items-center justify-center gap-4 border px-5 py-3 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2 ${
-        inverse
-          ? "border-white/30 text-white hover:bg-white hover:text-[#151515] focus-visible:ring-offset-[#151515]"
-          : "border-[#252525]/25 text-[#202020] hover:bg-[#202020] hover:text-[#f3f3f1] focus-visible:ring-offset-[#f3f3f1]"
-      }`}
+      className={`group inline-flex min-h-12 items-center justify-center gap-4 border px-5 py-3 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2 ${buttonStyles}`}
     >
       <span>{children}</span>
       <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -133,40 +122,23 @@ export function HeroSection({ onBookDemo, onBookAssessment }: HomepageCommercial
               className="max-w-[1080px] text-[clamp(3.1rem,6vw,6rem)] font-semibold leading-[.94] tracking-[-.065em]"
               data-testid="text-home-hero-heading"
             >
-              Accelerate agentic AI. <span className="block text-[#c4e66c]">Unlock greater value.</span>
+              Delegate the authority. <span className="block text-[#c4e66c]">Not the accountability.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-7 text-white/75 md:text-xl md:leading-8">
-              Give your AI agents the authority to do more, without giving up control.
-            </p>
-            <p className="mt-5 max-w-[620px] text-sm leading-7 text-white/55 md:text-base">
-              BuildMoat enables financial institutions to confidently delegate business authority to AI agents, enforce approved limits before execution and retain accountability as autonomy scales.
+            <p className="mt-7 max-w-[680px] text-base leading-7 text-white/70 md:text-lg md:leading-8">
+              Unlock greater value from AI investments by confidently delegating business authority to agents, enforcing approved limits and retaining institutional accountability.
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap">
+              <ActionButton inverse primary onClick={onBookAssessment} testId="button-home-hero-assessment">
+                Book an AI Authority and Value Assessment
+              </ActionButton>
               <ActionButton inverse onClick={onBookDemo} testId="button-home-hero-demo">
                 Book a demo
               </ActionButton>
-              <ActionButton inverse onClick={onBookAssessment} testId="button-home-hero-assessment">
-                Book an AI Authority and Value Assessment
-              </ActionButton>
             </div>
-            <p className="mt-6 font-mono text-[9px] uppercase leading-5 tracking-[.14em] text-white/40">
+            <p className="mt-7 border-t border-white/15 pt-5 font-mono text-[9px] uppercase leading-5 tracking-[.14em] text-white/45">
               Built for regulated financial services. Model and framework agnostic by design.
             </p>
           </div>
-        </div>
-
-        <div className="mt-14 grid border-t border-white/15 sm:grid-cols-3">
-          {roles.map((role, index) => (
-            <article
-              key={role.name}
-              className={`py-5 sm:pr-6 md:py-7 ${index > 0 ? "border-t border-white/15 sm:border-l sm:border-t-0 sm:pl-6" : ""}`}
-              data-testid={`hero-role-${index + 1}`}
-            >
-              <p className="font-mono text-[9px] uppercase tracking-[.16em] text-white/45">{role.name}</p>
-              <h2 className="mt-3 text-base font-medium">{role.statement}</h2>
-              <p className="mt-2 max-w-xs text-xs leading-5 text-white/55">{role.detail}</p>
-            </article>
-          ))}
         </div>
       </div>
     </section>
@@ -181,11 +153,52 @@ export function OutcomesSection() {
       className="bg-[#e8ebe4] px-5 py-20 text-[#202622] sm:px-8 md:py-28 lg:px-14"
     >
       <div className="mx-auto max-w-[1320px]">
+        <div className="grid items-center gap-8 border-b border-[#222]/20 pb-12 md:grid-cols-[.9fr_1.1fr] md:gap-16 md:pb-16">
+          <div>
+            <Eyebrow>The Autonomy Value Gap / 02</Eyebrow>
+            <h2 id="home-gap-title" className="max-w-2xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] md:text-5xl" data-testid="text-home-gap-heading">
+              Capability is not the same as value.
+            </h2>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-[#5f5f5d] md:text-base">
+              AI may be capable of more than an institution is ready to delegate. BuildMoat helps expand productive autonomy while accountability stays with the institution.
+            </p>
+          </div>
+          <figure
+            className="border border-[#263029]/15 bg-[#f3f4ef] p-5 sm:p-8"
+            role="img"
+            aria-label="Conceptual illustration of the gap between AI capability and the authority an institution is confident to delegate."
+            data-testid="autonomy-value-gap-illustration"
+          >
+            <div className="mb-7 flex items-center justify-between gap-4 font-mono text-[8px] uppercase tracking-[.13em] text-[#667067]">
+              <span>Conceptual illustration</span>
+              <span className="text-right">Business value unlocked by autonomy</span>
+            </div>
+            <div className="relative">
+              <div className="grid grid-cols-2 items-end gap-3">
+                <div className="flex h-36 flex-col justify-between border border-[#27312a]/15 bg-white/60 p-4 sm:h-44">
+                  <span className="font-mono text-[8px] uppercase tracking-[.13em] text-[#7b857b]">AI capability</span>
+                  <span className="text-lg font-semibold tracking-[-.03em] sm:text-2xl">Can do</span>
+                </div>
+                <div className="flex h-24 flex-col justify-between border border-[#718163]/35 bg-[#d9e4ca] p-4 sm:h-32">
+                  <span className="font-mono text-[8px] uppercase tracking-[.13em] text-[#5e6e57]">Institutional confidence</span>
+                  <span className="text-lg font-semibold tracking-[-.03em] sm:text-2xl">Can delegate</span>
+                </div>
+              </div>
+              <div aria-hidden="true" className="absolute bottom-[6.2rem] left-[40%] right-[40%] border-t border-dashed border-[#718163] sm:bottom-[7.7rem]">
+                <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-[#f3f4ef] px-2 font-mono text-[7px] uppercase tracking-[.12em] text-[#718163]">Value gap</span>
+              </div>
+            </div>
+            <figcaption className="mt-5 text-xs leading-5 text-[#6a746b]">
+              As authority and institutional confidence grow, more of AI's capability can become productive business activity. This is a conceptual illustration, not a measured result.
+            </figcaption>
+          </figure>
+        </div>
+
         <div className="grid gap-8 md:grid-cols-[.9fr_1.1fr] md:items-end md:gap-20">
           <div>
-            <Eyebrow>Commercial outcomes / 02</Eyebrow>
+            <Eyebrow>Commercial outcomes</Eyebrow>
             <h2 id="home-outcomes-title" className="max-w-2xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] md:text-6xl" data-testid="text-home-outcomes-heading">
-              More autonomy. More business value.
+              Accelerate agentic AI. Unlock greater value.
             </h2>
           </div>
           <p className="max-w-xl pb-1 text-base leading-7 text-[#5f5f5d] md:text-lg">
@@ -199,7 +212,7 @@ export function OutcomesSection() {
               className={`py-6 md:py-8 md:pr-8 ${index > 0 ? "border-t border-[#222]/20 md:border-l md:border-t-0 md:pl-8" : ""}`}
               data-testid={`outcome-${index + 1}`}
             >
-              <p className="font-mono text-[9px] tracking-[.15em] text-[#777]">0{index + 1}</p>
+              <p className="font-mono text-[9px] uppercase tracking-[.15em] text-[#777]">{outcome.audience}</p>
               <h3 className="mt-5 text-xl font-semibold tracking-tight">{outcome.title}</h3>
               <p className="mt-3 max-w-sm text-sm leading-6 text-[#626260]">{outcome.body}</p>
             </article>
@@ -220,15 +233,19 @@ export function CapabilitiesSection() {
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-12 grid gap-7 md:grid-cols-[1fr_.7fr] md:items-end md:gap-16">
           <div>
-            <Eyebrow>Platform capabilities / 03</Eyebrow>
+            <Eyebrow>Product demonstrations / 03</Eyebrow>
             <h2 id="home-capabilities-title" className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] md:text-6xl" data-testid="text-home-capabilities-heading">
-              Delegate the authority. Not the accountability.
+              Three questions. One accountable record.
             </h2>
           </div>
           <p className="max-w-lg text-sm leading-7 text-[#626260]">
-            One authority infrastructure connecting your governance decisions to the point where AI agents act.
+            Follow an illustrative credit-limit workflow from its approved mandate through execution and evidence.
           </p>
         </div>
+
+        <p className="mb-6 border-l-2 border-[#718163] pl-4 text-sm leading-6 text-[#626260]">
+          Northvale Bank is a fictional financial institution used for illustrative product demonstrations. These visuals are not customer deployments.
+        </p>
 
         <div className="border-t border-[#222]/20">
           {capabilities.map((capability) => (
@@ -276,15 +293,25 @@ export function CapabilitiesSection() {
           ))}
         </div>
 
-        <article className="mt-8 grid gap-4 border-l-2 border-[#777] bg-[#f0f0ee] px-5 py-5 sm:grid-cols-[.65fr_1.35fr] sm:items-center md:px-7" data-testid="capability-resilience">
-          <div>
-            <p className="font-mono text-[9px] uppercase tracking-[.17em] text-[#777]">Resilience and Containment</p>
-            <h3 className="mt-2 text-base font-semibold">Retain the ability to intervene</h3>
+        <div className="mt-8 border border-[#222]/15 bg-[#e8ebe4] p-5 sm:p-7" data-testid="product-validation">
+          <div className="grid gap-6 md:grid-cols-[.8fr_1.2fr] md:items-start md:gap-12">
+            <div>
+              <p className="font-mono text-[9px] uppercase tracking-[.17em] text-[#777]">Product validation / documented scenario</p>
+              <h3 className="mt-3 text-xl font-semibold leading-tight tracking-[-.03em]">Review the authority behind each action.</h3>
+            </div>
+            <div>
+              <p className="max-w-3xl text-sm leading-6 text-[#626260]">
+                The supplied Northvale demonstration materials show a behavioural envelope, an authorised gateway workflow and an Evidence Ledger interface. They illustrate product scenarios, not independent test results or performance benchmarks.
+              </p>
+              <ul className="mt-5 grid gap-3 border-t border-[#222]/15 pt-4 text-sm text-[#404541] sm:grid-cols-2">
+                <li className="flex gap-3"><span className="font-mono text-[9px] text-[#718163]">01</span><span>Named accountable ownership</span></li>
+                <li className="flex gap-3"><span className="font-mono text-[9px] text-[#718163]">02</span><span>Approved authority and mandate version</span></li>
+                <li className="flex gap-3"><span className="font-mono text-[9px] text-[#718163]">03</span><span>Gateway outcome against the mandate</span></li>
+                <li className="flex gap-3"><span className="font-mono text-[9px] text-[#718163]">04</span><span>Decision record to reconstruct enforcement outcomes</span></li>
+              </ul>
+            </div>
           </div>
-          <p className="max-w-2xl text-sm leading-6 text-[#626260]">
-            Support operational intervention and containment through integrated controls when additional oversight is required.
-          </p>
-        </article>
+        </div>
 
         <div className="mt-10 flex flex-col justify-between gap-5 border-t border-[#222]/20 pt-6 sm:flex-row sm:items-center">
           <p className="font-mono text-[10px] uppercase tracking-[.15em] text-[#575755]">Authorise. Observe. Enforce. Evidence.</p>
@@ -311,7 +338,7 @@ export function RegulatorySection() {
     >
       <div className="mx-auto grid max-w-[1320px] gap-10 md:grid-cols-[.9fr_1.1fr] md:gap-20">
         <div>
-          <Eyebrow>Regulatory confidence / 04</Eyebrow>
+          <Eyebrow>Institutional confidence / 04</Eyebrow>
           <h2 id="home-regulatory-title" className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] md:text-6xl" data-testid="text-home-regulatory-heading">
             Commercial ambition. Institutional accountability.
           </h2>
@@ -362,26 +389,26 @@ export function ConversionSection({ onBookDemo, onBookAssessment }: HomepageComm
           Discover how enforceable business authority could enable greater productivity, accelerated AI adoption and new commercial opportunities.
         </p>
         <div className="mt-12 grid border-t border-white/15 md:grid-cols-2">
-          <article className="py-7 md:pr-10 md:py-9" data-testid="conversion-demo">
-            <p className="font-mono text-[9px] uppercase tracking-[.18em] text-white/40">01 / Demonstration</p>
+          <article className="py-7 md:pr-10 md:py-9" data-testid="conversion-assessment">
+            <p className="font-mono text-[9px] uppercase tracking-[.18em] text-white/40">01 / Assessment</p>
+            <h3 className="mt-5 text-2xl font-semibold tracking-tight">Discover your commercial opportunity.</h3>
+            <p className="mt-3 max-w-md text-sm leading-6 text-white/55">
+              Bring one AI agent or business workflow. Explore its commercial potential, authority requirements and opportunities for greater accountable autonomy.
+            </p>
+            <div className="mt-6">
+              <ActionButton inverse primary onClick={onBookAssessment} testId="button-home-final-assessment">
+                Book an AI Authority and Value Assessment
+              </ActionButton>
+            </div>
+          </article>
+          <article className="border-t border-white/15 py-7 md:border-l md:border-t-0 md:pl-10 md:py-9" data-testid="conversion-demo">
+            <p className="font-mono text-[9px] uppercase tracking-[.18em] text-white/40">02 / Demonstration</p>
             <h3 className="mt-5 text-2xl font-semibold tracking-tight">See BuildMoat in action.</h3>
             <p className="mt-3 max-w-md text-sm leading-6 text-white/55">
               Explore how BuildMoat defines, enforces and evidences delegated business authority.
             </p>
             <div className="mt-6">
               <ActionButton inverse onClick={onBookDemo} testId="button-home-final-demo">Book a demo</ActionButton>
-            </div>
-          </article>
-          <article className="border-t border-white/15 py-7 md:border-l md:border-t-0 md:pl-10 md:py-9" data-testid="conversion-assessment">
-            <p className="font-mono text-[9px] uppercase tracking-[.18em] text-white/40">02 / Assessment</p>
-            <h3 className="mt-5 text-2xl font-semibold tracking-tight">Discover your commercial opportunity.</h3>
-            <p className="mt-3 max-w-md text-sm leading-6 text-white/55">
-              Bring one AI agent or business workflow. Explore its commercial potential, authority requirements and opportunities for greater accountable autonomy.
-            </p>
-            <div className="mt-6">
-              <ActionButton inverse onClick={onBookAssessment} testId="button-home-final-assessment">
-                Book an AI Authority and Value Assessment
-              </ActionButton>
             </div>
           </article>
         </div>

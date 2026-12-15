@@ -9,11 +9,17 @@ export default function DisclaimerModal({ onClose }: DisclaimerModalProps) {
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-background w-full max-w-2xl max-h-[85vh] flex flex-col z-10">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="disclaimer-title"
+        className="relative bg-background w-full max-w-2xl max-h-[85vh] flex flex-col z-10"
+      >
         <div className="flex items-start justify-between p-8 pb-4 border-b border-foreground/10">
-          <h2 className="text-xl font-bold leading-tight pr-8">Important Legal Disclaimer</h2>
+          <h2 id="disclaimer-title" className="text-xl font-bold leading-tight pr-8">Important Legal Disclaimer</h2>
           <button
             onClick={onClose}
+            aria-label="Close disclaimer"
             className="text-muted-foreground hover:text-foreground flex-shrink-0"
             data-testid="button-disclaimer-close"
           >

@@ -87,7 +87,8 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-3">
               <img
                 src={logoImage}
-                alt="BuildMoat"
+                alt=""
+                aria-hidden="true"
                 className="h-7 w-auto invert"
                 data-testid="image-footer-logo"
               />
