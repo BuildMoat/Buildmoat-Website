@@ -54,7 +54,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div>
             <h3 className="text-xl font-bold mb-1">Newsletter</h3>
-            <p className="text-white/60 text-sm">AI accountability intelligence for regulated financial services.</p>
+            <p className="text-white/60 text-sm">AI adoption, value and accountability in financial services.</p>
           </div>
           <form onSubmit={handleSubscribe} className="flex gap-3 max-w-md w-full">
             <Input
