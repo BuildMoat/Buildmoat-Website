@@ -1,0 +1,51 @@
+.solutions-page {
+  --sol-ink: #202522;
+  --sol-muted: #67706a;
+  --sol-paper: #f3f4ef;
+  --sol-panel: #e8ebe4;
+  --sol-line: rgba(32, 37, 34, .16);
+  --sol-accent: #c4e66c;
+  color: var(--sol-ink);
+  background: var(--sol-paper);
+  font-family: var(--font-sans);
+}
+
+.solutions-page .sol-serif {
+  font-family: var(--font-serif);
+}
+
+.solutions-page .sol-flow-pulse {
+  animation: sol-pulse 2.4s ease-in-out infinite;
+}
+
+.solutions-page .sol-flow-line {
+  transform-origin: left center;
+  animation: sol-flow 3.8s cubic-bezier(.22,.7,.2,1) infinite;
+}
+
+.solutions-page .sol-reveal {
+  animation: sol-rise .7s cubic-bezier(.22,.7,.2,1) both;
+}
+
+@keyframes sol-pulse {
+  0%, 100% { opacity: .48; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes sol-flow {
+  0% { transform: scaleX(0); opacity: .45; }
+  55%, 100% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes sol-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solutions-page *,
+  .solutions-page *::before,
+  .solutions-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
