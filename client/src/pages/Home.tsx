@@ -17,8 +17,8 @@ export default function Home() {
         canonical="/"
       />
       <Navigation
-        ctaLabel="Book an AI Authority and Value Assessment"
-        onCtaClick={() => navigate("/contact?intent=authority-value-assessment")}
+        ctaLabel="Request a demo"
+        onCtaClick={openDemoModal}
       />
       <HomepageCommercial
         onBookDemo={openDemoModal}
