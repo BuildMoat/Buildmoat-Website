@@ -1,15 +1,16 @@
 import type { AuthorityAssessmentResult } from "@shared/authorityValueAssessment";
 import type { AuthorityValueAssessment } from "@shared/schema";
-import { ReplitConnectors } from "@replit/connectors-sdk";
 import { createAuthorityAssessmentReport } from "./authorityAssessmentReport";
 
-const connectors = new ReplitConnectors();
 const senderEmail =
   process.env.RESEND_FROM_EMAIL ||
   process.env.SENDGRID_FROM_EMAIL ||
   "hello@buildmoat.co.uk";
 
-async function sendAssessmentEmail(input: {
+const redactEmails = (value: string) =>
+  value.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted email]");
+
+export async function sendAssessmentEmail(input: {
   idempotencyKey: string;
   fromName: string;
   to: string;
@@ -17,20 +18,31 @@ async function sendAssessmentEmail(input: {
   text: string;
   html: string;
 }): Promise<void> {
-  const response = await connectors.proxy("resend", "/emails", {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error("RESEND_API_KEY is not configured.");
+
+  const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { "Idempotency-Key": input.idempotencyKey },
-    body: {
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": input.idempotencyKey,
+      "User-Agent": "BuildMoat/1.0 (Replit)",
+    },
+    body: JSON.stringify({
       from: `${input.fromName} <${senderEmail}>`,
       to: input.to,
       subject: input.subject,
       text: input.text,
       html: input.html,
-    },
+    }),
   });
 
   if (!response.ok) {
-    throw new Error(`Resend rejected the assessment email (HTTP ${response.status}).`);
+    const details = await response.json().catch(() => null) as { name?: unknown; message?: unknown } | null;
+    const errorName = typeof details?.name === "string" ? details.name : "unknown_error";
+    const message = typeof details?.message === "string" ? redactEmails(details.message).slice(0, 240) : "";
+    throw new Error(`Resend rejected the assessment email (${errorName}, HTTP ${response.status})${message ? `: ${message}` : "."}`);
   }
 }
 
