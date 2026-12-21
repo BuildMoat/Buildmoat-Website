@@ -3335,21 +3335,6 @@ Founder, BuildMoat`,
 
     const submissionKey = parsed.data.submissionKey;
     const accessTokenHash = createHash("sha256").update(submissionKey).digest("hex");
-    const existing = await storage.getAuthorityValueAssessmentBySubmissionKey(submissionKey);
-    if (existing) {
-      const storedHash = Buffer.from(existing.accessTokenHash);
-      const presentedHash = Buffer.from(accessTokenHash);
-      if (storedHash.length !== presentedHash.length || !timingSafeEqual(storedHash, presentedHash)) {
-        return res.status(404).json({ error: "Assessment not found." });
-      }
-      return res.json({
-        assessmentId: existing.id,
-        accessToken: submissionKey,
-        result: publicAuthorityAssessmentResult(existing.result),
-        emailStatus: existing.emailStatus,
-      });
-    }
-
     const result = evaluateAuthorityAssessment(answers);
     let created;
     try {

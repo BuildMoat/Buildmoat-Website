@@ -306,23 +306,32 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createAuthorityValueAssessment(assessment: InsertAuthorityValueAssessment): Promise<{ assessment: AuthorityValueAssessment; created: boolean }> {
-    const inserted = await db
+    const insertion = await db
       .insert(authorityValueAssessments)
       .values(assessment)
       .onConflictDoNothing({ target: authorityValueAssessments.submissionKey })
-      .returning();
-    if (inserted[0]) return { assessment: inserted[0], created: true };
+      .execute();
     const existing = await this.getAuthorityValueAssessmentBySubmissionKey(assessment.submissionKey);
     if (!existing) throw new Error("Assessment could not be created or retrieved");
-    return { assessment: existing, created: false };
+    return { assessment: existing, created: insertion.rowCount === 1 };
   }
 
   async getAuthorityValueAssessmentBySubmissionKey(key: string): Promise<AuthorityValueAssessment | undefined> {
+    const [{ count }] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(authorityValueAssessments)
+      .where(eq(authorityValueAssessments.submissionKey, key));
+    if (Number(count) === 0) return undefined;
     const records = await db.select().from(authorityValueAssessments).where(eq(authorityValueAssessments.submissionKey, key)).limit(1);
     return records[0];
   }
 
   async getAuthorityValueAssessmentById(id: string): Promise<AuthorityValueAssessment | undefined> {
+    const [{ count }] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(authorityValueAssessments)
+      .where(eq(authorityValueAssessments.id, id));
+    if (Number(count) === 0) return undefined;
     const records = await db.select().from(authorityValueAssessments).where(eq(authorityValueAssessments.id, id)).limit(1);
     return records[0];
   }
@@ -346,6 +355,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getAuthorityValueAssessments(): Promise<AuthorityValueAssessment[]> {
+    const [{ count }] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(authorityValueAssessments);
+    if (Number(count) === 0) return [];
     return db.select().from(authorityValueAssessments).orderBy(desc(authorityValueAssessments.createdAt));
   }
 

@@ -6,3 +6,4 @@
 - [Puppeteer browser in Replit](puppeteer-system-chromium.md) — Puppeteer may be installed without its downloaded Chrome; use the system Chromium binary.
 - [Mockup sandbox startup](mockup-sandbox-startup.md) — install dependencies inside the newly created sandbox before starting its preview workflow.
 - [Deployment dependency locks](deployment-dependency-locks.md) — publishing uses npm's lockfile here, so keep it aligned with pnpm's lockfile.
+- [Neon HTTP empty results](neon-http-empty-results.md) — guard empty-table reads and use command row counts for inserts; empty `RETURNING` results can hide successful writes here.

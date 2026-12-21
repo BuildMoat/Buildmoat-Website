@@ -49,6 +49,18 @@ function readDraft() {
   }
 }
 
+async function readJsonResponse(response: Response) {
+  const body = await response.text();
+  if (!body.trim()) {
+    throw new Error(`The assessment service returned an empty response (HTTP ${response.status}). Please try again.`);
+  }
+  try {
+    return JSON.parse(body);
+  } catch {
+    throw new Error(`The assessment service returned an unreadable response (HTTP ${response.status}). Please try again.`);
+  }
+}
+
 const smfOptions = [
   ...SMF_REFERENCE.map((item) => ({
     value: item.code,
@@ -223,7 +235,7 @@ export default function AuthorityValueAssessment() {
           privacyNoticeVersion: AUTHORITY_ASSESSMENT_PRIVACY_VERSION,
         }),
       });
-      const data = await response.json();
+      const data = await readJsonResponse(response);
       if (!response.ok) throw new Error(data.error || "We could not prepare your assessment. Please try again.");
 
       setResult(data.result);
@@ -251,7 +263,7 @@ export default function AuthorityValueAssessment() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ accessToken }),
       });
-      const data = await response.json();
+      const data = await readJsonResponse(response);
       if (!response.ok) throw new Error(data.error || "The report could not be resent. Please try again.");
       setEmailStatus(data.emailStatus);
       trackEvent(`authority_assessment_report_${data.emailStatus}`, "assessment", "email_resend");
