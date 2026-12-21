@@ -2,12 +2,12 @@ import { z } from "zod";
 
 const short = z.string().trim().min(1).max(100);
 const optionalShort = z.string().trim().max(100).optional().default("");
-const numericText = (max = 16) =>
-  z.string().trim().max(max).optional().default("").refine((value) => {
+const numericText = (maximumValue = Number.MAX_SAFE_INTEGER, integer = false, maxLength = 16) =>
+  z.string().trim().max(maxLength).optional().default("").refine((value) => {
     if (!value) return true;
     const number = Number(value);
-    return Number.isFinite(number) && number >= 0;
-  }, "Enter a non-negative number");
+    return Number.isFinite(number) && number >= 0 && number <= maximumValue && (!integer || Number.isInteger(number));
+  }, "Enter a valid number within the stated limit");
 const choice = (allowed: string[]) =>
   z.string().refine((value) => allowed.includes(value), "Select one of the available options");
 const multiChoice = (allowed: string[]) =>
@@ -25,10 +25,11 @@ const authorityAssessmentAnswersSchema = z.object({
     action: z.string().trim().min(5).max(800),
     stage: choice(["live", "pilot", "within-six-months", "six-to-twelve-months", "beyond-twelve-months", "exploring", "no-plans"]),
     outcomes: multiChoice(["reduced-manual", "lower-costs", "faster-outcomes", "more-capacity", "customer-experience", "fewer-errors", "faster-deployment", "increased-revenue", "new-products", "better-oversight", "not-established"]),
-    monthlyVolume: numericText(),
-    manualMinutes: numericText(),
-    targetImprovement: numericText().refine((value) => !value || Number(value) <= 100, "Target must be 100% or less"),
-    estimatedBenefit: numericText(),
+    targetMetric: z.enum(["processing-time-reduction", "processing-capacity", "operating-cost-reduction", "customer-resolution-speed", "revenue-increase", "other-measurable", "not-selected"]).optional().default("not-selected"),
+    monthlyVolume: numericText(10_000_000, true),
+    manualMinutes: numericText(1_440),
+    targetImprovement: numericText(100),
+    estimatedBenefit: numericText(1_000_000_000),
     executionModel: choice(["recommendations", "human-approval", "connected", "automated", "independent", "unknown"]),
     hasExecutionInterface: choice(["yes", "no", "unknown"]),
     executionInterface: z.string().max(50).optional().default("").refine((value) => !value || ["api", "business-application", "workflow-platform", "other", "unknown"].includes(value)),

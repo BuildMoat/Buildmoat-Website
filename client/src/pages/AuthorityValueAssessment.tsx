@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
+import { formatAssessmentAnswer } from "@shared/authorityAssessmentLabels";
 import {
   AUTHORITY_ASSESSMENT_PRIVACY_VERSION,
   SMF_REFERENCE,
@@ -274,6 +275,30 @@ export default function AuthorityValueAssessment() {
     }
   }
 
+  async function downloadReport() {
+    if (!assessmentId || !accessToken) return;
+    setFormError("");
+    try {
+      const response = await fetch(`/api/authority-value-assessments/${assessmentId}/download`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accessToken }),
+      });
+      if (!response.ok) {
+        const data = await readJsonResponse(response);
+        throw new Error(data.error || "The report could not be downloaded.");
+      }
+      const url = URL.createObjectURL(await response.blob());
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `buildmoat-assessment-${assessmentId.slice(0, 8)}.html`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : "The report could not be downloaded.");
+    }
+  }
+
   function assessAnotherWorkflow() {
     setAnswers({});
     setContact({ ...EMPTY_CONTACT });
@@ -528,108 +553,80 @@ export default function AuthorityValueAssessment() {
 
     if (!result) return null;
     const emailMessage = emailStatus === "sent"
-      ? `A detailed report has been emailed to ${contact.email}.`
+      ? `Resend accepted the report for ${contact.email}. This confirms the provider accepted it, not final delivery to the inbox.`
       : emailStatus === "failed"
         ? `We could not confirm delivery to ${contact.email}. Your on-screen findings are available below.`
         : "Your findings are available below.";
 
     return (
-      <main className="min-h-[75vh] bg-[#f3f4ef] px-5 py-28 sm:px-8 md:py-36 lg:px-14">
-        <div className="mx-auto max-w-5xl">
-          <div className="border-b border-[#cbd1c8] pb-8">
-            <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#7b9259]">Your AI Authority &amp; Value Assessment</p>
-            <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-[-.05em] text-[#202622] md:text-5xl">Your findings, {contact.firstName}.</h1>
-            <p className="mt-3 text-sm text-[#616a62]">Workflow: <strong className="text-[#202622]">{getWorkflowLabel(answers.workflow)}</strong></p>
-            <p role="status" className={`mt-5 border-l-2 px-4 py-3 text-sm ${emailStatus === "sent" ? "border-[#7b9259] bg-[#e5eddb] text-[#33472a]" : "border-[#ad8a3d] bg-[#f3ead7] text-[#654f26]"}`}>{emailMessage}</p>
-            {emailStatus === "failed" && (
-              <Button type="button" variant="outline" onClick={resendReport} disabled={isResending} className="mt-3 rounded-none border-[#b8c0b5]">
-                {isResending ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : null}
-                Retry report email
-              </Button>
-            )}
-            {formError && <p role="alert" className="mt-3 text-sm text-[#74372f]">{formError}</p>}
-          </div>
+      <main className="min-h-[75vh] bg-[#f4f6f8] px-4 py-24 text-[#172b42] sm:px-8 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <header className="mb-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#9a7838]">AI Authority &amp; Value Assessment · Executive summary</p>
+            <h1 className="mt-3 max-w-4xl text-3xl font-semibold leading-tight tracking-[-.035em] md:text-4xl">{result.executiveHeadline}</h1>
+            <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-600">{result.executiveSummary}</p>
+            <p className="mt-4 text-sm text-slate-600">{contact.organisationName} · {getWorkflowLabel(answers.workflow)} · {String(answers.action || "Action not supplied")}</p>
+            <div role="status" className="mt-4 rounded-md bg-slate-50 px-4 py-3 text-sm text-slate-700">{emailMessage}</div>
+            {emailStatus === "failed" && <Button type="button" variant="outline" onClick={resendReport} disabled={isResending} className="mt-3">{isResending ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : null}Retry report email</Button>}
+            {formError && <p role="alert" className="mt-3 text-sm text-red-800">{formError}</p>}
+          </header>
 
-          <section className="grid gap-8 border-b border-[#cbd1c8] py-8 md:grid-cols-[.8fr_1.2fr]">
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-[.17em] text-[#7b9259]">Commercial opportunity</p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-[-.03em] text-[#202622]">What greater autonomy could support</h2>
+          <section className="mb-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+            <h2 className="text-xl font-semibold">Commercial opportunity</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{result.commercialOpportunity}</p>
+            <p className="mt-2 text-sm font-medium text-[#8d6d31]">Intended outcomes: {Array.isArray(answers.outcomes) ? answers.outcomes.map((item) => formatAssessmentAnswer("outcomes", item)).join(", ") : "Not established"}</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Selected metric", result.commercialModel.metric],
+                ["Monthly manual hours", result.commercialModel.monthlyManualHours === null ? "Not calculated" : `${result.commercialModel.monthlyManualHours.toLocaleString("en-GB", { maximumFractionDigits: 1 })} hours`],
+                ["Potential capacity released yearly", result.commercialModel.potentialAnnualHoursReleased === null ? "Not calculated" : `${result.commercialModel.potentialAnnualHoursReleased.toLocaleString("en-GB", { maximumFractionDigits: 1 })} hours`],
+                ["Participant estimate", result.commercialModel.participantEstimatedAnnualBenefitGBP === null ? "Not supplied" : `£${result.commercialModel.participantEstimatedAnnualBenefitGBP.toLocaleString("en-GB")}`],
+              ].map(([label, value]) => <div key={label} className="rounded-lg border border-slate-200 p-4"><p className="text-xs text-slate-500">{label}</p><p className="mt-2 font-semibold">{value}</p></div>)}
             </div>
-            <p className="text-base leading-7 text-[#4f5850]">{result.commercialOpportunity}</p>
+            <p className="mt-4 text-xs leading-5 text-slate-500">{result.commercialModel.qualification}</p>
           </section>
 
-          <section className="border-b border-[#cbd1c8] py-8">
-            <div className="grid gap-5 md:grid-cols-[.8fr_1.2fr]">
-              <div>
-                <p className="font-mono text-[9px] uppercase tracking-[.17em] text-[#7b9259]">Your workflow</p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-[-.03em] text-[#202622]">The opportunity you described</h2>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#202622]">{String(answers.action)}</p>
-                <p className="mt-2 text-sm leading-6 text-[#4f5850]">
-                  Selected outcomes: {Array.isArray(answers.outcomes) ? answers.outcomes.map((item) => String(item).replace(/-/g, " ")).join(", ") : "Not supplied"}.
-                </p>
-                {["monthlyVolume", "manualMinutes", "targetImprovement", "estimatedBenefit"].some((key) => String(answers[key] ?? "").length > 0) && (
-                  <div className="mt-4 border-l-2 border-[#7b9259] bg-white/70 px-4 py-3">
-                    <p className="text-xs font-semibold text-[#303830]">Participant-provided estimates, not independently verified</p>
-                    <ul className="mt-2 space-y-1 text-xs leading-5 text-[#616a62]">
-                      {String(answers.monthlyVolume ?? "").length > 0 && <li>Monthly workflow volume: {String(answers.monthlyVolume)}</li>}
-                      {String(answers.manualMinutes ?? "").length > 0 && <li>Current manual time per case: {String(answers.manualMinutes)} minutes</li>}
-                      {String(answers.targetImprovement ?? "").length > 0 && <li>Target improvement: {String(answers.targetImprovement)}%</li>}
-                      {String(answers.estimatedBenefit ?? "").length > 0 && <li>Estimated business benefit: {String(answers.estimatedBenefit)}</li>}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </div>
+          <section className="mb-6 grid gap-4 lg:grid-cols-[1.2fr_.8fr]">
+            <article className="rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+              <h2 className="text-lg font-semibold">Priority finding</h2><p className="mt-3 text-sm leading-6 text-slate-700">{result.primaryFinding}</p>
+            </article>
+            <article className="rounded-xl border border-[#d6c7a6] bg-[#fbf8f1] p-5 sm:p-7">
+              <h2 className="text-lg font-semibold">{result.nextStep.title}</h2><p className="mt-3 text-sm leading-6 text-slate-700">{result.nextStep.description}</p>
+              <a href={result.nextStep.href} onClick={() => trackEvent("authority_assessment_followup_cta_clicked", "assessment", "results")} className="mt-4 inline-flex min-h-11 items-center rounded-md bg-[#172b42] px-4 py-2 text-sm font-semibold text-white">{result.nextStep.ctaLabel}<ChevronRight className="ml-2 h-4 w-4" /></a>
+            </article>
           </section>
 
-          <section className="py-9">
-            <p className="font-mono text-[9px] uppercase tracking-[.17em] text-[#7b9259]">Seven assessment dimensions</p>
-            <div className="mt-5 grid gap-3 md:grid-cols-2">
-              {result.dimensions.map((dimension) => (
-                <article key={dimension.key} className={`border p-5 ${statusStyle(dimension.status)}`}>
-                  <div className="flex items-start justify-between gap-3">
-                    <h2 className="font-semibold">{dimension.title}</h2>
-                    <span className="shrink-0 text-xs font-semibold">{dimension.label}</span>
-                  </div>
-                  <p className="mt-3 text-sm leading-6 opacity-90">{dimension.explanation}</p>
-                </article>
-              ))}
+          <section className="mb-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+            <h2 className="text-xl font-semibold">Assessment dimensions</h2>
+            <div className="mt-4 divide-y divide-slate-100">
+              {result.dimensions.map((dimension) => <details key={dimension.key} className="py-3">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+                  <span className="font-medium">{dimension.title}</span>
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{dimension.label}</span>
+                </summary>
+                <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-600">{dimension.explanation}</p>
+              </details>)}
             </div>
           </section>
 
-          <section className="grid gap-8 border-y border-[#cbd1c8] py-8 md:grid-cols-2">
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-[.17em] text-[#7b9259]">Primary finding</p>
-              <p className="mt-3 text-base leading-7 text-[#303830]">{result.primaryFinding}</p>
-            </div>
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-[.17em] text-[#7b9259]">Recommended next step</p>
-              <p className="mt-3 text-base leading-7 text-[#303830]">{result.recommendedNextAction}</p>
-            </div>
+          <section className="mb-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+            <h2 className="text-xl font-semibold">Recommended action plan</h2>
+            <ol className="mt-4 space-y-3">{result.recommendedActions.map((action, index) => <li key={action} className="flex gap-3 text-sm leading-6"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-semibold">{index + 1}</span>{action}</li>)}</ol>
           </section>
 
-          <p className="mt-7 text-xs leading-5 text-[#747d74]">
-            This assessment provides indicative findings based on information supplied by you. It is not a regulatory compliance determination, independent assurance opinion or authorisation to deploy an AI system. Validate findings against your organisation&apos;s actual controls, policies and operating environment.
-          </p>
+          <details className="mb-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+            <summary className="cursor-pointer font-semibold">How BuildMoat could support this opportunity</summary>
+            <p className="mt-3 text-sm leading-6 text-slate-600">{result.buildMoatSupport.summary}</p>
+            {result.buildMoatSupport.capabilities.length > 0 && <ul className="mt-4 space-y-2 text-sm text-slate-600">{result.buildMoatSupport.capabilities.map((item) => <li key={item.name}><strong>{item.name}:</strong> {item.role}</li>)}</ul>}
+          </details>
 
-          <section className="mt-9 flex flex-col justify-between gap-5 border border-[#202622] bg-[#202622] p-6 text-[#f3f4ef] sm:flex-row sm:items-center sm:p-8">
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#c4e66c]">Your next conversation</p>
-              <h2 className="mt-2 text-xl font-semibold">Discuss the workflow and its next step.</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-white/65">{result.recommendedNextAction}</p>
+          <p className="text-xs leading-5 text-slate-500">This deterministic assessment uses participant-provided information. It is not an audit, regulatory opinion, legal advice, deployment approval, performance benchmark or verified forecast. Capacity released is not equivalent to cash savings. Validate all findings against your institution's policies, data and control environment.</p>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="outline" onClick={downloadReport}>Download report</Button>
+              <Button type="button" variant="outline" onClick={() => window.print()}>Print or save as PDF</Button>
             </div>
-            <a href="/contact?intent=authority-value-assessment" onClick={() => trackEvent("authority_assessment_followup_cta_clicked", "assessment", "results")} className="inline-flex min-h-11 shrink-0 items-center justify-center bg-[#c4e66c] px-5 text-sm font-semibold text-[#202622] hover:bg-[#d4ef8c]">
-              Discuss this workflow <ChevronRight className="ml-2 h-4 w-4" />
-            </a>
-          </section>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <button type="button" onClick={assessAnotherWorkflow} className="inline-flex items-center gap-2 text-sm font-semibold text-[#344434] underline underline-offset-4">
-              Assess another workflow <ArrowRight className="h-4 w-4" />
-            </button>
-            <span className="inline-flex items-center gap-2 text-xs text-[#758076]"><Check className="h-3.5 w-3.5" /> No overall compliance score is calculated.</span>
+            <button type="button" onClick={assessAnotherWorkflow} className="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">Assess another workflow <ArrowRight className="h-4 w-4" /></button>
           </div>
         </div>
       </main>

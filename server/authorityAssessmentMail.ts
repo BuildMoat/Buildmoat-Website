@@ -1,6 +1,7 @@
-import type { AuthorityAssessmentResult } from "@shared/authorityValueAssessment";
+import { evaluateAuthorityAssessment, type AuthorityAssessmentResult } from "@shared/authorityValueAssessment";
 import type { AuthorityValueAssessment } from "@shared/schema";
 import { createAuthorityAssessmentReport } from "./authorityAssessmentReport";
+import { formatAssessmentAnswer, getWorkflowLabel } from "@shared/authorityAssessmentLabels";
 
 const senderEmail =
   process.env.RESEND_FROM_EMAIL ||
@@ -55,22 +56,26 @@ const escapeHtml = (value: unknown) =>
     .replace(/'/g, "&#039;");
 
 export async function sendAuthorityAssessmentReport(record: AuthorityValueAssessment): Promise<void> {
+  const submittedAt = record.createdAt ?? new Date();
+  const referenceDate = new Date(submittedAt);
+  const reference = `BM-${referenceDate.toISOString().slice(0, 10).replace(/-/g, "")}-${record.id.slice(0, 6).toUpperCase()}`;
+  const assessmentResult = (record.result as unknown as AuthorityAssessmentResult)?.commercialModel
+    ? record.result as unknown as AuthorityAssessmentResult
+    : evaluateAuthorityAssessment(record.answers, record.organisationName);
   const email = createAuthorityAssessmentReport({
     answers: { ...record.answers, additionalComments: record.additionalComments ?? "" },
-    contact: {
-      firstName: record.firstName,
-      lastName: record.lastName,
-      email: record.email,
-      organisationName: record.organisationName,
-    },
-    result: record.result as unknown as AuthorityAssessmentResult,
+    result: assessmentResult,
+    organisationName: record.organisationName,
+    reference,
+    submittedAt,
+    siteOrigin: "https://buildmoat.co.uk",
   });
 
   await sendAssessmentEmail({
     idempotencyKey: `authority-assessment-report-${record.id}`,
     to: record.email,
     fromName: "BuildMoat",
-    subject: email.subject,
+    subject: `Your AI Authority & Value Assessment | ${reference}`,
     text: email.text,
     html: email.html,
   });
@@ -78,25 +83,30 @@ export async function sendAuthorityAssessmentReport(record: AuthorityValueAssess
 
 export async function sendAuthorityAssessmentFounderNotice(record: AuthorityValueAssessment): Promise<void> {
   const answers = record.answers;
-  const result = record.result as unknown as AuthorityAssessmentResult;
-  const outcomeLabels = Array.isArray(answers.outcomes) ? answers.outcomes.join(", ") : "Not established";
+  const storedResult = record.result as unknown as AuthorityAssessmentResult;
+  const result = storedResult?.commercialModel ? storedResult : evaluateAuthorityAssessment(record.answers, record.organisationName);
+  const outcomeLabels = Array.isArray(answers.outcomes)
+    ? answers.outcomes.map((item) => formatAssessmentAnswer("outcomes", item)).join(", ")
+    : "Not established";
   const safeOrganisationName = record.organisationName.replace(/[\r\n]+/g, " ").slice(0, 140);
   const body = `
     <h2>New AI Authority &amp; Value Assessment</h2>
     <p><strong>Organisation:</strong> ${escapeHtml(record.organisationName)}</p>
     <p><strong>Contact:</strong> ${escapeHtml(record.firstName)} ${escapeHtml(record.lastName)} · ${escapeHtml(record.email)} · ${escapeHtml(record.jobTitle)}</p>
-    <p><strong>Sector:</strong> ${escapeHtml(record.organisationType)} · <strong>Regulatory status:</strong> ${escapeHtml(record.regulatoryStatus)}</p>
-    <p><strong>Workflow:</strong> ${escapeHtml(record.workflow)}</p>
+    <p><strong>Sector:</strong> ${escapeHtml(formatAssessmentAnswer("organisationType", record.organisationType))} · <strong>Regulatory status:</strong> ${escapeHtml(formatAssessmentAnswer("regulatoryStatus", record.regulatoryStatus))}</p>
+    <p><strong>Workflow:</strong> ${escapeHtml(getWorkflowLabel(record.workflow, String(answers.workflowOtherDetails ?? "")))}</p>
     <p><strong>Proposed action:</strong> ${escapeHtml(answers.action)}</p>
-    <p><strong>Mandate approver:</strong> ${escapeHtml(answers.mandateApprover)}</p>
+    <p><strong>Mandate approver:</strong> ${escapeHtml(formatAssessmentAnswer("mandateApprover", answers.mandateApprover))}</p>
     <p><strong>Potential business outcomes:</strong> ${escapeHtml(outcomeLabels)}</p>
     <p><strong>Commercial classification:</strong> ${escapeHtml(result.leadClassificationLabel)} (${result.qualificationScore}/10)</p>
     <p><strong>Pilot readiness:</strong> ${escapeHtml(result.pilotReadinessLabel)}</p>
     <p><strong>Primary finding:</strong> ${escapeHtml(result.primaryFinding)}</p>
     <p><strong>Recommended follow-up:</strong> ${escapeHtml(result.recommendedNextAction)}</p>
     <p><strong>Urgent review:</strong> ${record.urgentReview ? "Yes" : "No"}</p>
-    <p><strong>Initiative sponsorship:</strong> ${escapeHtml(answers.sponsorship)}</p>
-    <p><strong>Decision timeframe:</strong> ${escapeHtml(answers.decisionTimeframe)}</p>`;
+    <p><strong>Initiative sponsorship:</strong> ${escapeHtml(formatAssessmentAnswer("sponsorship", answers.sponsorship))}</p>
+    <p><strong>Decision timeframe:</strong> ${escapeHtml(formatAssessmentAnswer("decisionTimeframe", answers.decisionTimeframe))}</p>
+    <p><strong>Implementation stage:</strong> ${escapeHtml(formatAssessmentAnswer("stage", answers.stage))}</p>
+    <p><strong>Execution model:</strong> ${escapeHtml(formatAssessmentAnswer("executionModel", answers.executionModel))}</p>`;
 
   await sendAssessmentEmail({
     idempotencyKey: `authority-assessment-founder-${record.id}`,
@@ -106,25 +116,39 @@ export async function sendAuthorityAssessmentFounderNotice(record: AuthorityValu
     text: [
       `Organisation: ${record.organisationName}`,
       `Contact: ${record.firstName} ${record.lastName} (${record.email})`,
-      `Workflow: ${record.workflow}`,
+      `Workflow: ${getWorkflowLabel(record.workflow, String(answers.workflowOtherDetails ?? ""))}`,
       `Proposed action: ${String(answers.action ?? "")}`,
-      `Mandate approver: ${String(answers.mandateApprover ?? "")}`,
+      `Mandate approver: ${formatAssessmentAnswer("mandateApprover", answers.mandateApprover)}`,
       `Classification: ${result.leadClassificationLabel}, ${result.qualificationScore}/10`,
       `Pilot readiness: ${result.pilotReadinessLabel}`,
       `Primary finding: ${result.primaryFinding}`,
+      `Initiative sponsorship: ${formatAssessmentAnswer("sponsorship", answers.sponsorship)}`,
+      `Decision timeframe: ${formatAssessmentAnswer("decisionTimeframe", answers.decisionTimeframe)}`,
+      `Implementation stage: ${formatAssessmentAnswer("stage", answers.stage)}`,
       `Urgent review: ${record.urgentReview ? "Yes" : "No"}`,
     ].join("\n"),
     html: `<!doctype html><html><body style="font-family:Arial,sans-serif;line-height:1.6;color:#202622;">${body}</body></html>`,
   });
 }
 
-export function publicAuthorityAssessmentResult(value: unknown) {
-  const result = value as AuthorityAssessmentResult;
+export function publicAuthorityAssessmentResult(value: unknown, answers?: Record<string, unknown>, organisationName?: string) {
+  const storedResult = value as AuthorityAssessmentResult;
+  const result = storedResult?.commercialModel
+    ? storedResult
+    : answers
+      ? evaluateAuthorityAssessment(answers, organisationName)
+      : storedResult;
   return {
     rulesVersion: result.rulesVersion,
     dimensions: result.dimensions,
+    executiveHeadline: result.executiveHeadline,
+    executiveSummary: result.executiveSummary,
+    commercialModel: result.commercialModel,
     primaryFinding: result.primaryFinding,
     recommendedNextAction: result.recommendedNextAction,
+    recommendedActions: result.recommendedActions,
+    buildMoatSupport: result.buildMoatSupport,
+    nextStep: result.nextStep,
     commercialOpportunity: result.commercialOpportunity,
   };
 }

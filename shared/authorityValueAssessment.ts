@@ -1,4 +1,10 @@
-export const AUTHORITY_ASSESSMENT_RULES_VERSION = "2026-12-21.3";
+import {
+  formatAssessmentAnswer,
+  getAccountabilityTitle,
+  getWorkflowLabel,
+} from "./authorityAssessmentLabels";
+
+export const AUTHORITY_ASSESSMENT_RULES_VERSION = "2026-12-21.4";
 export const AUTHORITY_ASSESSMENT_PRIVACY_VERSION = "2026-12-21";
 
 export const SMF_REFERENCE = [
@@ -28,11 +34,41 @@ export interface AssessmentDimension {
   explanation: string;
 }
 
+export interface AssessmentCommercialModel {
+  metric: string;
+  monthlyVolume: number | null;
+  manualMinutesPerCase: number | null;
+  monthlyManualHours: number | null;
+  targetImprovementPercent: number | null;
+  potentialMonthlyHoursReleased: number | null;
+  potentialAnnualHoursReleased: number | null;
+  participantEstimatedAnnualBenefitGBP: number | null;
+  qualification: string;
+  informationNeeded: string[];
+}
+
+export interface AssessmentNextStep {
+  title: string;
+  description: string;
+  ctaLabel: string;
+  href: string;
+}
+
 export interface AuthorityAssessmentResult {
   rulesVersion: string;
   dimensions: AssessmentDimension[];
+  executiveHeadline: string;
+  executiveSummary: string;
+  commercialModel: AssessmentCommercialModel;
   primaryFinding: string;
   recommendedNextAction: string;
+  recommendedActions: string[];
+  buildMoatSupport: {
+    status: "product_fit_established" | "technical_discovery_required";
+    summary: string;
+    capabilities: { name: string; role: string }[];
+  };
+  nextStep: AssessmentNextStep;
   leadClassification: "sandbox_candidate" | "development_opportunity" | "early_stage" | "partnership_review" | "manual_product_fit_review" | "out_of_scope";
   leadClassificationLabel: string;
   classificationRationale: string;
@@ -63,13 +99,36 @@ const value = (answers: AssessmentAnswers, key: string) =>
 const includes = (answers: AssessmentAnswers, key: string, item: string) =>
   Array.isArray(answers[key]) && (answers[key] as unknown[]).includes(item);
 
+const positiveNumber = (answers: AssessmentAnswers, key: string): number | null => {
+  const raw = answers[key];
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  const number = Number(raw);
+  return Number.isFinite(number) && number > 0 ? number : null;
+};
+
 const hasMetric = (answers: AssessmentAnswers) =>
-  ["monthlyVolume", "manualMinutes", "targetImprovement", "estimatedBenefit"].some((key) => {
-    const raw = answers[key];
-    if (typeof raw !== "string" || !raw.trim()) return false;
-    const number = Number(raw);
-    return Number.isFinite(number) && number > 0;
-  });
+  positiveNumber(answers, "estimatedBenefit") !== null ||
+  (value(answers, "targetMetric") !== "not-selected" &&
+    value(answers, "targetMetric") !== "" &&
+    positiveNumber(answers, "targetImprovement") !== null);
+
+const formatWorkflow = (answers: AssessmentAnswers) =>
+  getWorkflowLabel(answers.workflow, answers.workflowOtherDetails);
+
+const workflowRestrictions: Record<string, string> = {
+  collections: "customer vulnerability, affordability and contact restrictions",
+  payments: "transaction limits, beneficiaries, customer authorisation and payment restrictions",
+  "complaints-refunds": "redress eligibility, refund limits and mandatory escalation conditions",
+  "lending-credit": "customer eligibility, affordability and approved lending limits",
+  "credit-limit-management": "customer eligibility, vulnerability and exposure thresholds",
+  onboarding: "identity, eligibility, sanctions and escalation requirements",
+  "customer-servicing": "customer vulnerability, disclosure authority and contact preferences",
+  "fraud-fincrime": "investigative action limits, escalation and customer-contact restrictions",
+  "insurance-claims": "policy coverage, exclusions, evidence requirements and claim thresholds",
+  "wealth-operations": "client instructions, suitability boundaries and transaction limits",
+  "internal-operations": "applicable business policy, data access and exception conditions",
+  "other-unspecified": "the authoritative rules and exception conditions for the stated workflow",
+};
 
 const isExecutable = (answers: AssessmentAnswers) =>
   ["human-approval", "connected", "automated", "independent"].includes(value(answers, "executionModel"));
@@ -84,9 +143,13 @@ const rating = (
   explanation: string,
 ): AssessmentDimension => ({ key, title, status, label, explanation });
 
-export function evaluateAuthorityAssessment(answers: AssessmentAnswers): AuthorityAssessmentResult {
+export function evaluateAuthorityAssessment(
+  answers: AssessmentAnswers,
+  organisationName = "Your organisation",
+): AuthorityAssessmentResult {
   const workflow = value(answers, "workflow");
   const workflowOtherDetails = value(answers, "workflowOtherDetails");
+  const workflowName = formatWorkflow(answers);
   const action = value(answers, "action").trim();
   const executionModel = value(answers, "executionModel");
   const intentToExpand = value(answers, "expandAuthority");
@@ -112,11 +175,54 @@ export function evaluateAuthorityAssessment(answers: AssessmentAnswers): Authori
   const commercialBenefits = Array.isArray(answers.outcomes)
     ? (answers.outcomes as string[]).filter((item) => item !== "not-established")
     : [];
+  const targetMetric = value(answers, "targetMetric") || "not-selected";
+  const monthlyVolume = positiveNumber(answers, "monthlyVolume");
+  const manualMinutes = positiveNumber(answers, "manualMinutes");
+  const targetImprovement = positiveNumber(answers, "targetImprovement");
+  const participantEstimatedAnnualBenefitGBP = positiveNumber(answers, "estimatedBenefit");
+  const monthlyManualHours = monthlyVolume !== null && manualMinutes !== null
+    ? (monthlyVolume * manualMinutes) / 60
+    : null;
+  const canCalculateTimeReleased =
+    targetMetric === "processing-time-reduction" &&
+    monthlyManualHours !== null &&
+    targetImprovement !== null;
+  const potentialMonthlyHoursReleased = canCalculateTimeReleased
+    ? monthlyManualHours * (targetImprovement / 100)
+    : null;
+  const informationNeeded: string[] = [];
+  if (targetMetric === "processing-time-reduction") {
+    if (monthlyVolume === null) informationNeeded.push("monthly case volume");
+    if (manualMinutes === null) informationNeeded.push("manual minutes per case");
+    if (targetImprovement === null) informationNeeded.push("a positive time-reduction target");
+  } else if (targetMetric === "not-selected" && targetImprovement !== null) {
+    informationNeeded.push("the metric measured by the percentage target");
+  }
+  const commercialModel: AssessmentCommercialModel = {
+    metric: formatAssessmentAnswer("targetMetric", targetMetric, "No specific metric selected"),
+    monthlyVolume,
+    manualMinutesPerCase: manualMinutes,
+    monthlyManualHours,
+    targetImprovementPercent: targetImprovement,
+    potentialMonthlyHoursReleased,
+    potentialAnnualHoursReleased: potentialMonthlyHoursReleased === null ? null : potentialMonthlyHoursReleased * 12,
+    participantEstimatedAnnualBenefitGBP,
+    qualification: canCalculateTimeReleased
+      ? "Indicative scenario based only on participant-provided, unverified information. Capacity released is not the same as cash savings."
+      : targetMetric === "not-selected" && targetImprovement !== null
+        ? "A percentage target was supplied without a defined metric. No time-reduction or capacity calculation has been made."
+        : targetMetric === "processing-time-reduction"
+          ? `Potential capacity released cannot yet be calculated. Provide ${informationNeeded.join(", ")}.`
+          : targetMetric === "not-selected"
+            ? "No specific improvement metric was selected, so no operational improvement calculation has been made."
+            : "The selected target is not a processing-time reduction. No time-reduction calculation has been made.",
+    informationNeeded,
+  };
   const commercialOpportunity = commercialBenefits.length
     ? hasMetric(answers)
-      ? "A business benefit and participant-provided estimate or target have been identified."
-      : "A potential business benefit has been identified, but it has not been quantified."
-    : "The commercial benefit has not yet been established.";
+      ? `Potential outcomes include ${commercialBenefits.map((item) => formatAssessmentAnswer("outcomes", item)).join(", ").toLowerCase()}. The participant has supplied a target or financial estimate; it has not been independently verified.`
+      : `Potential outcomes include ${commercialBenefits.map((item) => formatAssessmentAnswer("outcomes", item)).join(", ").toLowerCase()}, but no target metric or financial estimate was supplied.`
+    : "No commercial benefit was selected. Clarify the intended outcome and workflow baseline before quantifying an opportunity.";
 
   let accountabilityDimension: AssessmentDimension;
   if (accountability === "identified" || accountability === "equivalent-identified") {
@@ -204,6 +310,90 @@ export function evaluateAuthorityAssessment(answers: AssessmentAnswers): Authori
   ];
   if (commercialBenefits.length) {
     dimensions[0].status = hasMetric(answers) ? "green" : "amber";
+  }
+
+  const accountabilityTitle = getAccountabilityTitle(value(answers, "regulatoryStatus"));
+  accountabilityDimension.title = accountabilityTitle;
+  if (accountability === "identified" || accountability === "equivalent-identified") {
+    const accountableRole = value(answers, "regulatoryStatus") === "regulated-uk"
+      ? formatAssessmentAnswer("accountableFunction", answers.accountableFunction, "the relevant Senior Manager")
+      : "the relevant accountable executive";
+    accountabilityDimension.explanation = `For ${workflowName}, the participant reports ${accountableRole} as the accountable owner. This is self-reported and does not verify the organisation's allocation of responsibility.`;
+  } else if (accountability === "business-owner-only") {
+    accountabilityDimension.explanation = `For ${workflowName}, a business owner is reported, but the organisation's accountable executive or Senior Manager arrangement is not clear from the responses.`;
+  } else if (accountability === "technology-team") {
+    accountabilityDimension.explanation = `For ${workflowName}, responsibility is reported as sitting with the AI or technology team. Confirm the accountable business executive for the activity and its outcomes.`;
+  } else if (accountability === "committee") {
+    accountabilityDimension.explanation = `For ${workflowName}, responsibility is reported as shared across a committee. Clarify which executive remains accountable for decisions and outcomes.`;
+  } else if (accountability === "none") {
+    accountabilityDimension.explanation = `The participant reports no accountable owner for the ${workflowName} activity. Identify the relevant Senior Manager under SM&CR, or the equivalent accountable executive where SM&CR does not apply.`;
+  } else if (accountability === "not-applicable") {
+    accountabilityDimension.explanation = `The participant reports that SM&CR does not apply to this organisation and has not established equivalent executive accountability for ${workflowName}.`;
+  } else {
+    accountabilityDimension.explanation = `The accountable Senior Manager or equivalent executive for ${workflowName} could not be established from the information supplied.`;
+  }
+
+  const authorityLabel = formatAssessmentAnswer("authorityStatus", authority);
+  const approverLabel = formatAssessmentAnswer("mandateApprover", mandateApprover);
+  const changeLabel = formatAssessmentAnswer("authorityChange", authorityChange);
+  if (authorityDimension.status === "green") {
+    authorityDimension.explanation = `For ${workflowName}, the participant reports an ${authorityLabel.toLowerCase()}, approved by ${approverLabel.toLowerCase()}, with changes ${changeLabel.toLowerCase()}. This has not been independently verified.`;
+  } else if (authorityDimension.status === "red") {
+    authorityDimension.explanation = `For ${workflowName}, the participant reports ${authorityLabel.toLowerCase()}. System access does not by itself define permitted business actions, operating limits or who is accountable for them.`;
+  } else if (authorityDimension.status === "amber") {
+    authorityDimension.explanation = `For ${workflowName}, the participant reports ${authorityLabel.toLowerCase()}; approval is attributed to ${approverLabel.toLowerCase()}, and changes are ${changeLabel.toLowerCase()}. Formal agent-specific limits or change control may need clarification.`;
+  } else {
+    authorityDimension.explanation = `The agent-specific authority, approver and change process for ${workflowName} were not established from the responses.`;
+  }
+
+  const executionLabel = formatAssessmentAnswer("executionModel", executionModel);
+  const enforcementLabel = formatAssessmentAnswer("enforcesAuthorityBeforeExecution", enforcement);
+  const coverageLabel = formatAssessmentAnswer("enforcementCoverage", enforcementCoverage);
+  if (executionModel === "recommendations") {
+    runtimeDimension.explanation = `The agent is reported as recommendation-only for ${workflowName}; a person carries out the action. This describes the current model, not a control gap. If the organisation intends to extend autonomy, validate which authority checks must happen before execution.`;
+  } else if (executionModel === "human-approval") {
+    runtimeDimension.explanation = `The agent prepares ${workflowName} actions for human approval. This is a current control. Additional pre-execution enforcement is relevant only if the organisation intends to allow actions without that approval.`;
+  } else {
+    runtimeDimension.explanation = `For ${workflowName}, the participant reports an agent that ${executionLabel.toLowerCase()}; approved authority is ${enforcementLabel.toLowerCase()} and coverage is ${coverageLabel.toLowerCase()}. This describes reported arrangements and is not a control test.`;
+  }
+
+  const restrictions = workflowRestrictions[workflow] ?? workflowRestrictions["other-unspecified"];
+  if (protection === "authoritative") {
+    protectionDimension.explanation = `For ${workflowName}, the participant reports that ${restrictions} are checked against authoritative information before execution. The check has not been independently tested.`;
+  } else if (protection === "manual" || protection === "partial") {
+    protectionDimension.explanation = `For ${workflowName}, the participant reports that ${restrictions} are checked manually or only in part. Confirm which cases and execution routes are covered.`;
+  } else if (protection === "retrospective" || protection === "none") {
+    protectionDimension.explanation = `The participant reports that ${restrictions} are not consistently checked before an executable ${workflowName} action.`;
+  } else if (protection === "not-applicable") {
+    protectionDimension.explanation = `The participant reports that the selected ${workflowName} action is not subject to the restrictions covered by this question. Confirm this against the organisation's actual policies.`;
+  } else {
+    protectionDimension.explanation = `The responses do not establish how ${restrictions} are checked for ${workflowName}.`;
+  }
+
+  const evidenceLabel = formatAssessmentAnswer("evidence", evidence);
+  if (evidenceComplete) {
+    evidenceDimension.explanation = `For ${workflowName}, the participant reports evidence covering ${evidenceLabel.toLowerCase()}. This describes reported capability and does not verify that records are complete or tamper-evident.`;
+  } else if (evidence.includes("not-deployed")) {
+    evidenceDimension.explanation = `The ${workflowName} agent has not yet been deployed or tested, so evidence of its authority checks and outcomes is not yet available.`;
+  } else if (evidence.includes("cannot-reconstruct")) {
+    evidenceDimension.explanation = `The participant reports that an existing ${workflowName} action cannot currently be reconstructed. Identify the mandate, checks and outcome records required for review.`;
+  } else {
+    evidenceDimension.explanation = evidence.length
+      ? `For ${workflowName}, the participant reports ${evidenceLabel.toLowerCase()}. Confirm whether the records also show which authority applied and why the action was permitted, blocked or escalated.`
+      : `The evidence needed to reconstruct a ${workflowName} action was not established from the responses.`;
+  }
+
+  if (intentToExpand === "no") {
+    autonomyDimension.explanation = `The organisation reports no current plan to extend authority for ${workflowName}. The findings describe the current arrangement and do not treat future autonomy as an objective.`;
+  } else if (intentToExpand !== "yes") {
+    autonomyDimension.explanation = `The organisation's intention to extend authority for ${workflowName} has not yet been determined. Clarify the objective before assessing expansion readiness.`;
+  } else {
+    const unresolved = dimensionsBeforeAutonomy
+      .filter((dimension) => ["red", "amber", "grey"].includes(dimension.status))
+      .map((dimension) => dimension.title.toLowerCase());
+    autonomyDimension.explanation = unresolved.length
+      ? `The organisation intends to extend authority for ${workflowName}. Reported dependencies remain in ${unresolved.slice(0, 3).join(", ")}; validate these arrangements before deciding whether to expand autonomy.`
+      : `The participant reports established accountability, authority, controls and evidence for ${workflowName}. Validate these arrangements against the live workflow before deciding whether to expand autonomy.`;
   }
 
   const executableOpportunity = Boolean(action) && (isExecutable(answers) || intentToExpand === "yes");
@@ -303,43 +493,161 @@ export function evaluateAuthorityAssessment(answers: AssessmentAnswers): Authori
     Boolean(action) &&
     (runtimeDimension.status === "red" || protectionDimension.status === "red");
 
+  const liveExecutable = isCurrentlyLive(answers) && ["connected", "automated", "independent"].includes(executionModel);
+  const enforcementGaps = [
+    runtimeDimension.status === "red" ? "pre-execution enforcement of approved authority" : "",
+    protectionDimension.status === "red" ? `pre-execution checks for ${restrictions}` : "",
+  ].filter(Boolean);
+
   let primaryFinding: string;
-  if (runtimeDimension.status === "red") {
-    primaryFinding = "The reported execution model may not check the agent's approved business authority before actions are carried out. Confirm how limits are enforced across the relevant execution routes.";
-  } else if (protectionDimension.status === "red") {
-    primaryFinding = "Material customer or business restrictions may not be checked before an executable action. Confirm which authoritative information and rules must be applied.";
-  } else if (accountabilityDimension.status === "red" || authorityDimension.status === "red" || authorityDimension.status === "amber") {
-    primaryFinding = "The workflow opportunity is clearer than the current accountabilities or agent-specific authority. Establish the accountable owner, permitted actions and approved operating limits before extending autonomy.";
-  } else if (evidenceDimension.status === "red" || evidenceDimension.status === "amber") {
-    primaryFinding = "The organisation may not be able to reconstruct the authority and control decisions behind an agent action. Identify which mandate, context, checks and outcomes need to be recorded.";
+  if (liveExecutable && enforcementGaps.length) {
+    primaryFinding = `For the live ${workflowName} workflow, the participant reports unresolved ${enforcementGaps.join(" and ")}. Validate these controls before further autonomous execution.`;
+  } else if (
+    intentToExpand === "yes" &&
+    ["recommendations", "human-approval"].includes(executionModel) &&
+    (accountabilityDimension.status !== "green" || authorityDimension.status !== "green")
+  ) {
+    primaryFinding = `The current ${executionLabel.toLowerCase()} model constrains ${workflowName} actions. Before extending authority beyond recommendations or human approval, clarify ${accountabilityDimension.status === "green" ? "" : "the accountable executive and "}${authorityDimension.status === "green" ? "" : "the agent-specific mandate, permitted actions and approval route"}.`;
+  } else if (
+    intentToExpand === "yes" &&
+    ["red", "amber"].some((status) =>
+      [accountabilityDimension, authorityDimension, runtimeDimension, protectionDimension, evidenceDimension]
+        .some((dimension) => dimension.status === status),
+    )
+  ) {
+    const unresolved = [accountabilityDimension, authorityDimension, runtimeDimension, protectionDimension, evidenceDimension]
+      .filter((dimension) => ["red", "amber"].includes(dimension.status))
+      .map((dimension) => dimension.title.toLowerCase());
+    primaryFinding = `For the proposed expansion of ${workflowName}, the most significant reported dependencies are ${unresolved.slice(0, 2).join(" and ")}. Resolve and validate these before deciding whether to extend the agent's authority.`;
+  } else if (
+    !["recommendations", "human-approval"].includes(executionModel) &&
+    ["red", "amber"].some((status) => [accountabilityDimension, authorityDimension].some((dimension) => dimension.status === status))
+  ) {
+    primaryFinding = `For ${workflowName}, ${authorityDimension.explanation} Confirm the accountable owner and approved business limits before changing what the agent can execute.`;
+  } else if (evidenceDimension.status === "red" || (evidenceDimension.status === "amber" && intentToExpand === "yes")) {
+    primaryFinding = `The responses indicate that evidence for ${workflowName} may not show the mandate, checks and outcome behind an agent action. Define which records are needed to explain permitted, blocked and escalated actions.`;
+  } else if (executionModel === "recommendations" && intentToExpand !== "yes") {
+    primaryFinding = `The current ${workflowName} model is recommendation-only, with a person carrying out actions. No intention to extend autonomy was reported, so this assessment does not identify an execution-control gap.`;
   } else if (hasValueOpportunity) {
-    primaryFinding = "The responses indicate a business opportunity and established control foundations. Validate the reported arrangements against the actual workflow before deciding whether to expand the agent's authority.";
+    primaryFinding = `The responses indicate a potential commercial opportunity for ${workflowName}. Validate the reported arrangements against the actual workflow before deciding whether to expand the agent's authority.`;
   } else {
-    primaryFinding = "A specific commercial opportunity has not yet been established. Clarify the business action and desired outcome before assessing greater autonomy.";
+    primaryFinding = `A specific commercial opportunity for ${workflowName} has not yet been established. Clarify the intended business outcome and baseline before assessing greater autonomy.`;
   }
 
-  let recommendedNextAction: string;
-  if (leadClassification === "partnership_review") {
-    recommendedNextAction = "Discuss the proposed partnership or integration route with BuildMoat.";
-  } else if (leadClassification === "manual_product_fit_review") {
-    recommendedNextAction = "Validate the workflow and execution interface with BuildMoat before making a product recommendation.";
-  } else if (pilotReadiness === "ready_for_sandbox_scoping") {
-    recommendedNextAction = "Scope a controlled sandbox scenario around the selected workflow, authorised actions and test boundaries.";
-  } else if (pilotReadiness === "authority_design_required") {
-    recommendedNextAction = "Clarify accountable ownership and the agent's approved business authority before progressing to controlled enforcement testing.";
-  } else if (pilotReadiness === "technical_validation_required") {
-    recommendedNextAction = "Map the execution interface and relevant action routes before assessing enforcement feasibility.";
-  } else if (leadClassification === "early_stage" || leadClassification === "out_of_scope") {
-    recommendedNextAction = "Refine the business use case and implementation objective. Reassess when the workflow and intended action are clearer.";
-  } else {
-    recommendedNextAction = "Review the reported control dependencies and identify the institutional approvals needed for the next step.";
+  const nextStep: AssessmentNextStep = leadClassification === "partnership_review"
+    ? {
+        title: "Discuss a potential partnership",
+        description: "Clarify the proposed partnership or integration route and the responsibilities each organisation would hold.",
+        ctaLabel: "Discuss a potential partnership",
+        href: "/contact?intent=partnership",
+      }
+    : pilotReadiness === "ready_for_sandbox_scoping"
+      ? {
+          title: "Scope a controlled sandbox",
+          description: `Define a controlled ${workflowName} scenario, authorised actions and test boundaries before any wider deployment decision.`,
+          ctaLabel: "Book a Sandbox Scoping Session",
+          href: "/contact?intent=sandbox-scoping",
+        }
+      : pilotReadiness === "authority_design_required"
+        ? {
+            title: "Clarify authority and accountability",
+            description: `Establish the accountable owner and the agent's approved business authority for ${workflowName}.`,
+            ctaLabel: "Book an AI Authority Readiness Review",
+            href: "/contact?intent=authority-readiness-review",
+          }
+        : pilotReadiness === "technical_validation_required" || leadClassification === "manual_product_fit_review"
+          ? {
+              title: "Validate technical feasibility",
+              description: `Map the execution interface and relevant ${workflowName} action routes before assessing enforcement feasibility.`,
+              ctaLabel: "Request Technical Discovery",
+              href: "/contact?intent=technical-discovery",
+            }
+          : {
+              title: "Build the evidence base",
+              description: "Use BuildMoat's practical resources to clarify the workflow, business outcome and accountability questions before progressing.",
+              ctaLabel: "Explore Assessment Guidance",
+              href: "/resources",
+            };
+  const recommendedNextAction = nextStep.description;
+
+  const recommendedActions: string[] = [];
+  if (["red", "amber", "grey", "not_applicable"].includes(accountabilityDimension.status)) {
+    recommendedActions.push(`Identify the accountable ${value(answers, "regulatoryStatus") === "regulated-uk" ? "Senior Manager" : "executive owner"} for ${workflowName}.`);
   }
+  if (authorityDimension.status !== "green") {
+    recommendedActions.push("Define the agent's permitted business actions, operating limits and approval route.");
+  }
+  if (protectionDimension.status === "red" || protectionDimension.status === "amber" || (protectionDimension.status === "grey" && intentToExpand === "yes")) {
+    recommendedActions.push(`Set out the applicable ${restrictions} and how exceptions are escalated.`);
+  }
+  if (
+    runtimeDimension.status === "red" ||
+    runtimeDimension.status === "amber" ||
+    (intentToExpand === "yes" && ["recommendations", "human-approval"].includes(executionModel))
+  ) {
+    recommendedActions.push("Test that approved authority is checked before each relevant execution route.");
+  }
+  if (evidenceDimension.status === "red" || evidenceDimension.status === "amber" || (evidenceDimension.status === "grey" && intentToExpand === "yes")) {
+    recommendedActions.push("Define evidence for the mandate, checks, decision, human intervention and final action.");
+  }
+  if (informationNeeded.length || !commercialBenefits.length || (commercialBenefits.length && !hasMetric(answers))) {
+    recommendedActions.push(
+      informationNeeded.length
+        ? `Validate the workflow baseline; provide ${informationNeeded.join(", ")} to quantify the selected target.`
+        : "Validate the intended commercial outcome against a current workflow baseline.",
+    );
+  }
+  if (!recommendedActions.length) {
+    recommendedActions.push(`Validate the reported ${workflowName} arrangements against the live workflow before changing authority.`);
+  }
+  const prioritisedActions = recommendedActions.slice(0, 5);
+
+  const supportCapabilities = gates.productFit
+    ? [
+        { name: "Behavioural Envelope", role: "Define, approve and version permitted business actions and limits." },
+        { name: "Runtime Gateway", role: "Check proposed actions against approved authority before execution." },
+        { name: "Evidence Ledger", role: "Record authority references, control decisions and outcomes for review." },
+      ]
+    : [];
+  const buildMoatSupport = gates.productFit
+    ? {
+        status: "product_fit_established" as const,
+        summary: "The stated workflow and execution interface are represented in BuildMoat's current product-fit register. BuildMoat can support authority definition, runtime checks and evidence; it does not replace institutional policy ownership or accountable decision-making.",
+        capabilities: supportCapabilities,
+      }
+    : {
+        status: "technical_discovery_required" as const,
+        summary: "Product fit is not confirmed for the stated workflow or execution interface. Further technical discovery is required before recommending a BuildMoat capability.",
+        capabilities: [] as { name: string; role: string }[],
+      };
+
+  const unresolvedDimensions = [accountabilityDimension, authorityDimension, runtimeDimension, protectionDimension, evidenceDimension]
+    .filter((dimension) => ["red", "amber"].includes(dimension.status));
+  const executiveHeadline = !commercialBenefits.length
+    ? "Commercial opportunity requires clarification."
+    : liveExecutable && enforcementGaps.length
+      ? "Commercial opportunity identified. Execution controls need validation."
+      : unresolvedDimensions.length
+        ? "Commercial opportunity identified. Autonomy remains constrained."
+        : "Reported control foundations are established. Further validation is recommended.";
+  const outcomeLabels = commercialBenefits.map((item) => formatAssessmentAnswer("outcomes", item).toLowerCase());
+  const outcomeText = outcomeLabels.length ? outcomeLabels.join(", ") : "no commercial outcome yet";
+  const constraintText = unresolvedDimensions.length
+    ? `The most significant reported dependencies are ${unresolvedDimensions.slice(0, 2).map((dimension) => dimension.title.toLowerCase()).join(" and ")}.`
+    : "No significant authority or control dependency was identified in the supplied responses.";
+  const executiveSummary = `${organisationName} is assessing whether an agent can ${action || "perform the proposed business action"} in ${workflowName}, with intended outcomes of ${outcomeText}. The current model is ${executionLabel.toLowerCase()}. ${constraintText} The reported next step is ${nextStep.title.toLowerCase()}; validate the information against the organisation's actual workflow before making a deployment decision.`;
 
   return {
     rulesVersion: AUTHORITY_ASSESSMENT_RULES_VERSION,
     dimensions,
+    executiveHeadline,
+    executiveSummary,
+    commercialModel,
     primaryFinding,
     recommendedNextAction,
+    recommendedActions: prioritisedActions,
+    buildMoatSupport,
+    nextStep,
     leadClassification,
     leadClassificationLabel,
     classificationRationale,

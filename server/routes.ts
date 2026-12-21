@@ -30,6 +30,7 @@ import {
   sendAuthorityAssessmentFounderNotice,
   sendAuthorityAssessmentReport,
 } from "./authorityAssessmentMail";
+import { createAuthorityAssessmentReport } from "./authorityAssessmentReport";
 
 const subscribeSchema = z.object({
   email: z.string().email("Invalid email address")
@@ -3335,7 +3336,7 @@ Founder, BuildMoat`,
 
     const submissionKey = parsed.data.submissionKey;
     const accessTokenHash = createHash("sha256").update(submissionKey).digest("hex");
-    const result = evaluateAuthorityAssessment(answers);
+    const result = evaluateAuthorityAssessment(answers, contact.organisationName);
     let created;
     try {
       created = await storage.createAuthorityValueAssessment({
@@ -3383,7 +3384,11 @@ Founder, BuildMoat`,
       return res.json({
         assessmentId: created.assessment.id,
         accessToken: submissionKey,
-        result: publicAuthorityAssessmentResult(created.assessment.result),
+        result: publicAuthorityAssessmentResult(
+          created.assessment.result,
+          created.assessment.answers,
+          created.assessment.organisationName,
+        ),
         emailStatus: created.assessment.emailStatus,
       });
     }
@@ -3424,6 +3429,32 @@ Founder, BuildMoat`,
       result: publicAuthorityAssessmentResult(result),
       emailStatus,
     });
+  });
+
+  app.post("/api/authority-value-assessments/:id/download", publicFormLimiter, async (req, res) => {
+    const parsed = z.object({ accessToken: z.string().uuid() }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Invalid report request." });
+    const assessment = await storage.getAuthorityValueAssessmentById(req.params.id);
+    if (!assessment) return res.status(404).json({ error: "Assessment not found." });
+    const presentedHash = createHash("sha256").update(parsed.data.accessToken).digest("hex");
+    const storedHash = Buffer.from(assessment.accessTokenHash);
+    const expectedHash = Buffer.from(presentedHash);
+    if (storedHash.length !== expectedHash.length || !timingSafeEqual(storedHash, expectedHash)) {
+      return res.status(404).json({ error: "Assessment not found." });
+    }
+    const submittedAt = assessment.createdAt ?? new Date();
+    const reference = `BM-${new Date(submittedAt).toISOString().slice(0, 10).replace(/-/g, "")}-${assessment.id.slice(0, 6).toUpperCase()}`;
+    const report = createAuthorityAssessmentReport({
+      answers: { ...assessment.answers, additionalComments: assessment.additionalComments ?? "" },
+      result: assessment.result as unknown as ReturnType<typeof evaluateAuthorityAssessment>,
+      organisationName: assessment.organisationName,
+      reference,
+      submittedAt,
+      siteOrigin: "https://buildmoat.co.uk",
+    });
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("Content-Disposition", `attachment; filename="buildmoat-assessment-${reference.toLowerCase()}.html"`);
+    return res.send(report.html);
   });
 
   app.post("/api/authority-value-assessments/:id/resend", publicFormLimiter, async (req, res) => {

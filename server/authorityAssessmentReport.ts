@@ -1,152 +1,129 @@
-import type { AuthorityAssessmentResult } from "@shared/authorityValueAssessment";
+import type { AuthorityAssessmentResult, AssessmentAnswers } from "../shared/authorityValueAssessment";
+import { formatAssessmentAnswer, getWorkflowLabel } from "../shared/authorityAssessmentLabels";
 
-export interface AuthorityAssessmentContact {
-  firstName: string;
-  lastName: string;
-  email: string;
-  organisationName: string;
-}
-
-export interface AuthorityAssessmentRecordForReport {
-  answers: Record<string, unknown>;
-  contact: AuthorityAssessmentContact;
+export interface AuthorityAssessmentReportInput {
+  answers: AssessmentAnswers;
   result: AuthorityAssessmentResult;
+  organisationName: string;
+  reference: string;
+  submittedAt: Date | string;
+  siteOrigin: string;
 }
 
 const escapeHtml = (value: unknown) =>
-  String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+  String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]!);
+const number = (value: number | null, decimals = 1) =>
+  value === null ? "Not supplied" : new Intl.NumberFormat("en-GB", { maximumFractionDigits: decimals }).format(value);
+const pounds = (value: number | null) =>
+  value === null ? "Not supplied" : new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 }).format(value);
+const dateLabel = (date: Date | string) =>
+  new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/London" }).format(new Date(date));
 
-const arrayText = (value: unknown) =>
-  Array.isArray(value) ? value.map((item) => String(item)).join(", ") : String(value ?? "");
-const outcomeLabels: Record<string, string> = {
-  "reduced-manual": "Reduce manual handling",
-  "lower-costs": "Lower operating costs",
-  "faster-outcomes": "Improve speed of outcomes",
-  "more-capacity": "Increase operational capacity",
-  "customer-experience": "Improve customer experience",
-  "fewer-errors": "Reduce errors",
-  "faster-deployment": "Accelerate AI deployment",
-  "increased-revenue": "Increase revenue",
-  "new-products": "Enable new products or services",
-  "better-oversight": "Improve oversight",
-  "not-established": "Commercial benefit not yet established",
-};
-const readableOutcomes = (value: unknown) =>
-  Array.isArray(value) ? value.map((item) => outcomeLabels[String(item)] ?? String(item)).join(", ") : "";
-const workflowLabel = (value: unknown) => {
-  const labels: Record<string, string> = {
-    collections: "Collections and recoveries",
-    "complaints-refunds": "Complaints and customer redress",
-    "lending-credit": "Lending and credit decisions",
-    "credit-limit-management": "Credit limit management",
-    payments: "Payments and transactions",
-    onboarding: "Customer onboarding",
-    "customer-servicing": "Customer servicing",
-    "fraud-fincrime": "Fraud and financial crime operations",
-    "insurance-claims": "Insurance claims",
-    "wealth-operations": "Wealth management operations",
-    "internal-operations": "Internal business operations",
-    "other-unspecified": "Other",
-  };
-  return labels[String(value ?? "")] ?? "Not specified";
-};
-
-export function createAuthorityAssessmentReport(record: AuthorityAssessmentRecordForReport) {
-  const { answers, contact, result } = record;
-  const dimensionRows = result.dimensions.map((dimension) => `
-    <tr>
-      <td style="padding:12px 10px;border-bottom:1px solid #e4e8e1;font-weight:600;color:#202622;">${escapeHtml(dimension.title)}</td>
-      <td style="padding:12px 10px;border-bottom:1px solid #e4e8e1;color:#4c564d;">${escapeHtml(dimension.label)}</td>
-      <td style="padding:12px 10px;border-bottom:1px solid #e4e8e1;color:#4c564d;">${escapeHtml(dimension.explanation)}</td>
-    </tr>`).join("");
-  const workflow = escapeHtml(workflowLabel(answers.workflow));
-  const action = escapeHtml(answers.action);
-  const outcomes = escapeHtml(readableOutcomes(answers.outcomes));
-  const participantEstimates = [
-    answers.monthlyVolume ? `Monthly workflow volume: ${String(answers.monthlyVolume)}` : "",
-    answers.manualMinutes ? `Current manual time per case: ${String(answers.manualMinutes)} minutes` : "",
-    answers.targetImprovement ? `Participant-stated target improvement: ${String(answers.targetImprovement)}%` : "",
-    answers.estimatedBenefit ? `Participant-provided estimated business benefit: ${String(answers.estimatedBenefit)}` : "",
-  ].filter(Boolean);
-  const givenName = escapeHtml(contact.firstName);
-  const organisation = escapeHtml(contact.organisationName);
-  const subject = "Your BuildMoat AI Authority & Value Assessment";
-  const limitation = "This assessment provides indicative findings based on the information supplied by the participant. It is not a regulatory compliance determination, independent assurance opinion or authorisation to deploy an AI system. Detailed findings should be validated against the organisation's actual controls, policies and operating environment.";
-
+export function createAuthorityAssessmentReport(input: AuthorityAssessmentReportInput) {
+  const { answers, result } = input;
+  const workflow = getWorkflowLabel(answers.workflow, answers.workflowOtherDetails);
+  const outcomes = Array.isArray(answers.outcomes)
+    ? answers.outcomes.filter((item) => item !== "not-established").map((item) => formatAssessmentAnswer("outcomes", item))
+    : [];
+  const model = result.commercialModel;
+  const metrics = [
+    ["Selected outcome metric", model.metric],
+    ["Monthly workflow volume", number(model.monthlyVolume, 0)],
+    ["Current manual processing hours per month", number(model.monthlyManualHours)],
+    ["Potential capacity released per month", number(model.potentialMonthlyHoursReleased)],
+    ["Potential capacity released per year", number(model.potentialAnnualHoursReleased)],
+    ["Participant-estimated annual benefit", pounds(model.participantEstimatedAnnualBenefitGBP)],
+  ];
+  const metricList = metrics.map(([label, value]) => `- ${label}: ${value}`).join("\n");
+  const dimensionsText = result.dimensions.map((item) => `${item.title} — ${item.label}\n${item.explanation}`).join("\n\n");
+  const actionText = result.recommendedActions.map((item, index) => `${index + 1}. ${item}`).join("\n");
+  const supportText = result.buildMoatSupport.status === "product_fit_established"
+    ? `${result.buildMoatSupport.summary}\n${result.buildMoatSupport.capabilities.map((item) => `- ${item.name}: ${item.role}`).join("\n")}`
+    : result.buildMoatSupport.summary;
+  const ctaUrl = new URL(result.nextStep.href, input.siteOrigin).toString();
+  const submitted = dateLabel(input.submittedAt);
   const text = [
-    `Hello ${contact.firstName},`,
+    "BUILD M O A T | AI AUTHORITY & VALUE ASSESSMENT",
+    `Reference: ${input.reference}`,
+    `Submitted: ${submitted}`,
+    `Methodology version: ${result.rulesVersion}`,
+    `Organisation: ${input.organisationName}`,
+    `Workflow: ${workflow}`,
+    `Proposed action: ${answers.action || "Not supplied"}`,
     "",
-    "Your BuildMoat AI Authority & Value Assessment is ready.",
-    `Organisation: ${contact.organisationName}`,
-    `Workflow: ${workflowLabel(answers.workflow)}`,
-    `Proposed action: ${String(answers.action ?? "Not specified")}`,
-    `Commercial opportunity: ${result.commercialOpportunity}`,
-    `Outcomes selected: ${readableOutcomes(answers.outcomes) || "Not supplied"}`,
-    ...participantEstimates,
+    result.executiveHeadline,
+    result.executiveSummary,
     "",
-    ...result.dimensions.map((dimension) => `${dimension.title}: ${dimension.label}. ${dimension.explanation}`),
+    "COMMERCIAL OPPORTUNITY",
+    `Intended outcomes: ${outcomes.length ? outcomes.join(", ") : "Not established"}`,
+    result.commercialOpportunity,
+    metricList,
+    model.qualification,
     "",
-    `Primary finding: ${result.primaryFinding}`,
-    `Recommended next step: ${result.recommendedNextAction}`,
+    "PRIORITY FINDING",
+    result.primaryFinding,
     "",
-    "Institutional accountability and delegated authority:",
-    `Accountable ownership: ${String(answers.accountabilityStatus ?? "Not supplied")}`,
-    `Delegated authority: ${String(answers.authorityStatus ?? "Not supplied")}`,
-    `Mandate approver: ${String(answers.mandateApprover ?? "Not supplied")}`,
-    `Authority change process: ${String(answers.authorityChange ?? "Not supplied")}`,
-    `Pre-execution enforcement: ${String(answers.enforcesAuthorityBeforeExecution ?? "Not supplied")}`,
-    `Evidence reported: ${arrayText(answers.evidence) || "Not supplied"}`,
+    "ASSESSMENT DIMENSIONS",
+    dimensionsText,
     "",
-    limitation,
+    "RECOMMENDED ACTION PLAN",
+    actionText,
     "",
-    "BuildMoat | Delegate authority. Unlock value. Retain accountability.",
+    "HOW BUILDMOAT COULD SUPPORT",
+    supportText,
+    "",
+    `NEXT STEP: ${result.nextStep.title}`,
+    result.nextStep.description,
+    ctaUrl,
+    "",
+    "LIMITATIONS",
+    "This is a deterministic assessment based only on information supplied by the participant. It is not an audit, regulatory opinion, legal advice, deployment approval, performance benchmark or verified forecast. Validate all answers and scenarios against the institution's own policies, data and control environment. Capacity released is not equivalent to cash savings. Any participant-provided financial estimate is not independently verified.",
+    "For UK regulated firms, the assessment does not determine SM&CR responsibilities. Other jurisdictions should apply their relevant accountability arrangements.",
   ].join("\n");
 
-  const html = `<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;background:#f3f4ef;font-family:Arial,sans-serif;color:#202622;">
-  <div style="max-width:760px;margin:32px auto;padding:0 16px;">
-    <div style="background:#202622;color:#f3f4ef;padding:32px;">
-      <p style="margin:0 0 10px;color:#c4e66c;font-size:11px;letter-spacing:.16em;text-transform:uppercase;">BuildMoat AI Authority &amp; Value Assessment</p>
-      <h1 style="margin:0;font-size:30px;line-height:1.15;">Your findings are ready, ${givenName}.</h1>
-      <p style="margin:14px 0 0;color:#ffffffb8;">${organisation} · ${workflow}</p>
-    </div>
-    <div style="background:#fff;padding:28px 32px;">
-      <h2 style="margin:0 0 8px;font-size:20px;">Commercial opportunity</h2>
-      <p style="margin:0 0 26px;line-height:1.65;color:#4c564d;">${escapeHtml(result.commercialOpportunity)}</p>
-      <h2 style="margin:0 0 10px;font-size:20px;">Your assessment findings</h2>
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:13px;">
-          <thead><tr style="text-align:left;background:#f3f4ef;"><th style="padding:10px;">Dimension</th><th style="padding:10px;">Finding</th><th style="padding:10px;">What this means</th></tr></thead>
-          <tbody>${dimensionRows}</tbody>
-        </table>
-      </div>
-      <h2 style="margin:28px 0 8px;font-size:20px;">Primary finding</h2>
-      <p style="margin:0;line-height:1.65;color:#4c564d;">${escapeHtml(result.primaryFinding)}</p>
-      <h2 style="margin:24px 0 8px;font-size:20px;">Recommended next step</h2>
-      <p style="margin:0 0 24px;line-height:1.65;color:#4c564d;">${escapeHtml(result.recommendedNextAction)}</p>
-      <div style="background:#f3f4ef;border-left:3px solid #7b9259;padding:16px;">
-        <h2 style="margin:0 0 8px;font-size:16px;">Institutional Accountability and Delegated Authority</h2>
-        <p style="margin:0 0 6px;font-size:13px;line-height:1.6;"><strong>Accountable ownership:</strong> ${escapeHtml(answers.accountabilityStatus || "Not supplied")}</p>
-        <p style="margin:0 0 6px;font-size:13px;line-height:1.6;"><strong>Delegated authority:</strong> ${escapeHtml(answers.authorityStatus || "Not supplied")}</p>
-        <p style="margin:0 0 6px;font-size:13px;line-height:1.6;"><strong>Mandate approver:</strong> ${escapeHtml(answers.mandateApprover || "Not supplied")}</p>
-        <p style="margin:0 0 6px;font-size:13px;line-height:1.6;"><strong>Authority change process:</strong> ${escapeHtml(answers.authorityChange || "Not supplied")}</p>
-        <p style="margin:0 0 6px;font-size:13px;line-height:1.6;"><strong>Pre-execution enforcement:</strong> ${escapeHtml(answers.enforcesAuthorityBeforeExecution || "Not supplied")}</p>
-        <p style="margin:0;font-size:13px;line-height:1.6;"><strong>Evidence reported:</strong> ${escapeHtml(arrayText(answers.evidence) || "Not supplied")}</p>
-      </div>
-      ${answers.additionalComments ? `<p style="margin-top:22px;font-size:13px;line-height:1.6;color:#4c564d;"><strong>Additional comments supplied:</strong> ${escapeHtml(answers.additionalComments)}</p>` : ""}
-      ${outcomes ? `<p style="margin:20px 0 0;font-size:13px;line-height:1.6;color:#4c564d;"><strong>Outcomes selected:</strong> ${outcomes}</p>` : ""}
-      ${participantEstimates.length ? `<div style="margin-top:18px;padding:14px;background:#f3f4ef;font-size:13px;line-height:1.6;color:#4c564d;"><strong>Participant-provided estimates, not independently verified</strong><ul>${participantEstimates.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>` : ""}
-      <p style="margin:28px 0 0;border-top:1px solid #e4e8e1;padding-top:18px;font-size:11px;line-height:1.6;color:#687169;">${escapeHtml(limitation)}</p>
-    </div>
-    <p style="padding:18px 10px;text-align:center;font-size:12px;color:#687169;">BuildMoat · Delegate authority. Unlock value. Retain accountability.</p>
-  </div>
-</body></html>`;
+  const rows = result.dimensions.map((item) => `
+    <tr><th scope="row">${escapeHtml(item.title)}<br><span class="status">${escapeHtml(item.label)}</span></th>
+    <td>${escapeHtml(item.explanation)}</td></tr>`).join("");
+  const metricCards = metrics.map(([label, value]) =>
+    `<div class="metric"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join("");
+  const actions = result.recommendedActions.map((item, index) =>
+    `<li><span>${index + 1}</span>${escapeHtml(item)}</li>`).join("");
+  const capabilities = result.buildMoatSupport.capabilities.map((item) =>
+    `<li><strong>${escapeHtml(item.name)}:</strong> ${escapeHtml(item.role)}</li>`).join("");
 
-  return { subject, text, html };
+  const html = `<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Authority &amp; Value Assessment | ${escapeHtml(input.organisationName)}</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#172b42;background:#f4f6f8}*{box-sizing:border-box}body{margin:0;padding:36px 18px}
+main{max-width:1000px;margin:auto}.top,.panel{background:#fff;border:1px solid #e2e7ec;border-radius:14px;padding:26px;margin:0 0 16px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.12em;color:#a27d38}.meta{color:#586778;font-size:13px;line-height:1.8}
+h1{font-size:30px;margin:8px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+.outcome{background:#edf3f8;border-left:4px solid #a27d38;padding:18px;border-radius:8px}.summary{line-height:1.65;color:#34475a}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{border:1px solid #e4e8ed;border-radius:9px;padding:14px;min-height:82px}
+.metric span{display:block;font-size:12px;color:#5f6f80}.metric strong{display:block;font-size:19px;margin-top:8px}
+.finding{font-size:16px;line-height:1.6}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:13px;border-bottom:1px solid #e8edf1;vertical-align:top;line-height:1.5}th{width:220px}.status{font-size:12px;font-weight:400;color:#627286}
+ol{list-style:none;padding:0;margin:0}li{line-height:1.55;margin:10px 0}ol li span{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:10px;border-radius:50%;background:#edf3f8;font-weight:700}
+.cta{display:inline-block;background:#172b42;color:#fff!important;padding:13px 18px;border-radius:7px;text-decoration:none;font-weight:700}
+.muted{font-size:12px;line-height:1.65;color:#657486}.outcomes{color:#8d6d31}
+@media(max-width:640px){body{padding:16px 10px}.top,.panel{padding:18px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:25px}th{width:140px}}
+@media print{body{background:#fff;padding:0}.top,.panel{break-inside:avoid;box-shadow:none}.cta{border:1px solid #172b42;background:#fff;color:#172b42!important}}
+</style></head><body><main>
+<header class="top"><div class="brand">BUILDMOAT</div><h1>AI Authority &amp; Value Assessment</h1>
+<div class="meta">Reference: ${escapeHtml(input.reference)} · Submitted: ${escapeHtml(submitted)} · Methodology: ${escapeHtml(result.rulesVersion)}<br>
+Organisation: ${escapeHtml(input.organisationName)} · Workflow: ${escapeHtml(workflow)}<br>Proposed action: ${escapeHtml(answers.action || "Not supplied")}</div></header>
+<section class="panel outcome"><h2>${escapeHtml(result.executiveHeadline)}</h2><p class="summary">${escapeHtml(result.executiveSummary)}</p></section>
+<section class="panel"><h2>Commercial opportunity</h2><p class="outcomes">${escapeHtml(outcomes.length ? outcomes.join(" · ") : "No commercial outcome established")}</p>
+<p>${escapeHtml(result.commercialOpportunity)}</p><div class="metrics">${metricCards}</div><p class="muted">${escapeHtml(model.qualification)}</p></section>
+<section class="panel"><h2>Priority finding</h2><p class="finding">${escapeHtml(result.primaryFinding)}</p></section>
+<section class="panel"><h2>Seven assessment dimensions</h2><div class="table-wrap"><table><tbody>${rows}</tbody></table></div></section>
+<section class="panel"><h2>Recommended action plan</h2><ol>${actions}</ol></section>
+<section class="panel"><h2>How BuildMoat could support</h2><p>${escapeHtml(result.buildMoatSupport.summary)}</p>${capabilities ? `<ul>${capabilities}</ul>` : ""}</section>
+<section class="panel"><h2>${escapeHtml(result.nextStep.title)}</h2><p>${escapeHtml(result.nextStep.description)}</p><a class="cta" href="${escapeHtml(ctaUrl)}">${escapeHtml(result.nextStep.ctaLabel)}</a></section>
+<section class="panel"><h2>Limitations and interpretation</h2><p class="muted">This deterministic assessment uses only information supplied by the participant. It is not an audit, regulatory opinion, legal advice, deployment approval, performance benchmark or verified forecast. Validate all answers and scenarios against the institution's own policies, data and control environment. Capacity released is not equivalent to cash savings. Participant-provided financial estimates are not independently verified. For UK regulated firms, this assessment does not determine SM&amp;CR responsibilities; other jurisdictions should apply their relevant accountability arrangements.</p></section>
+</main></body></html>`;
+  return { html, text };
 }
