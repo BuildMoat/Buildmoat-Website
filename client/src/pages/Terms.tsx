@@ -58,10 +58,10 @@ export default function Terms() {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-assessment-tools">5. Website and Assessment Tools</h2>
             <p className="mb-4">
-              BuildMoat operates an SM&CR AI Accountability Assessment on its website and associated properties. Assessment results are provided for informational purposes only. They do not constitute compliance advice, regulatory advice, or a professional opinion on the client's regulatory position.
+              BuildMoat operates a free AI Authority &amp; Value Assessment on its website. Its indicative findings are based on participant-reported information and are provided for informational purposes only. They are not compliance advice, legal advice, independent assurance, deployment approval, or a professional opinion on the organisation's regulatory position.
             </p>
             <p>
-              Results are generated based on self-reported inputs. BuildMoat accepts no liability for decisions made on the basis of assessment results without independent professional verification.
+              Results are generated using deterministic rules applied to self-reported inputs. Commercial estimates are not independently verified. Organisations remain responsible for validating findings against their actual controls, policies and operating environment.
             </p>
           </section>
 

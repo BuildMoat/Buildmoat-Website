@@ -4,6 +4,7 @@ import HomepageCommercial from "@/components/homepage-commercial";
 import Footer from "@/components/Footer";
 import { useDemoModal } from "@/contexts/DemoModalContext";
 import { useLocation } from "wouter";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Home() {
   const { openDemoModal } = useDemoModal();
@@ -22,7 +23,10 @@ export default function Home() {
       />
       <HomepageCommercial
         onBookDemo={openDemoModal}
-        onBookAssessment={() => navigate("/contact?intent=authority-value-assessment")}
+        onBookAssessment={() => {
+          trackEvent("authority_assessment_cta_clicked", "assessment", "homepage");
+          navigate("/assessment");
+        }}
       />
       <Footer />
     </div>

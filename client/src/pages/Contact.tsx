@@ -11,6 +11,7 @@ import { ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import heroImage from '@assets/pexels-vlada-karpovich-8367814_1768697629859.jpg';
 import { scrollToDemo } from "@/lib/scrollToDemo";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Contact() {
   const assessmentIntent =
@@ -22,7 +23,7 @@ export default function Contact() {
     role: "",
     email: "",
     subject: assessmentIntent ? "authority-value-assessment" : "",
-    message: assessmentIntent ? "I would like to book an AI Authority and Value Assessment." : "",
+    message: assessmentIntent ? "I would like to discuss the findings from my AI Authority and Value Assessment." : "",
     honeypot: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -46,6 +47,7 @@ export default function Contact() {
       });
       const data = await response.json();
       if (response.ok) {
+        if (assessmentIntent) trackEvent("authority_assessment_followup_submitted", "assessment", "contact_form");
         toast({ title: "Message sent", description: "We will be in touch shortly." });
         setFormData({ name: "", firm: "", role: "", email: "", subject: "", message: "", honeypot: "" });
       } else {

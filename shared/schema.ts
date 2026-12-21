@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, timestamp, boolean, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -83,6 +83,49 @@ export const insertAssessmentAnswerSchema = createInsertSchema(assessmentAnswers
 
 export type InsertAssessmentAnswer = z.infer<typeof insertAssessmentAnswerSchema>;
 export type AssessmentAnswer = typeof assessmentAnswers.$inferSelect;
+
+export const authorityValueAssessments = pgTable("authority_value_assessments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  submissionKey: varchar("submission_key", { length: 64 }).notNull().unique(),
+  accessTokenHash: text("access_token_hash").notNull(),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  email: text("email").notNull(),
+  organisationName: text("organisation_name").notNull(),
+  jobTitle: text("job_title").notNull(),
+  country: text("country").notNull(),
+  telephone: text("telephone"),
+  website: text("website"),
+  additionalComments: text("additional_comments"),
+  marketingConsent: boolean("marketing_consent").notNull().default(false),
+  privacyNoticeVersion: text("privacy_notice_version").notNull(),
+  organisationType: text("organisation_type").notNull(),
+  regulatoryStatus: text("regulatory_status").notNull(),
+  workflow: text("workflow").notNull(),
+  stage: text("stage").notNull(),
+  authorityStatus: text("authority_status").notNull(),
+  commercialStatus: text("commercial_status").notNull(),
+  leadClassification: text("lead_classification").notNull(),
+  pilotReadiness: text("pilot_readiness").notNull(),
+  urgentReview: boolean("urgent_review").notNull().default(false),
+  answers: jsonb("answers").$type<Record<string, unknown>>().notNull(),
+  result: jsonb("result").$type<Record<string, unknown>>().notNull(),
+  qualification: jsonb("qualification").$type<Record<string, unknown>>().notNull(),
+  emailStatus: text("email_status").notNull().default("pending"),
+  emailAttempts: integer("email_attempts").notNull().default(0),
+  followUpStatus: text("follow_up_status").notNull().default("new"),
+  lastEmailAttemptAt: timestamp("last_email_attempt_at"),
+  lastEmailSentAt: timestamp("last_email_sent_at"),
+  rulesVersion: text("rules_version").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertAuthorityValueAssessmentSchema = createInsertSchema(authorityValueAssessments).omit({
+  id: true,
+  createdAt: true,
+});
+export type InsertAuthorityValueAssessment = z.infer<typeof insertAuthorityValueAssessmentSchema>;
+export type AuthorityValueAssessment = typeof authorityValueAssessments.$inferSelect;
 
 export const productLeads = pgTable("product_leads", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),

@@ -18,7 +18,7 @@ import AgentProductionization from "@/pages/AgentProductionization";
 import NewEconomicMoats from "@/pages/NewEconomicMoats";
 import AccountabilityGap from "@/pages/AccountabilityGap";
 import AISkillsMapper from "@/pages/AISkillsMapper";
-import Assessment from "@/pages/Assessment";
+import Assessment from "@/pages/AuthorityValueAssessment";
 import Integrations from "@/pages/Integrations";
 import ResourceDetail from "@/pages/ResourceDetail";
 import StarterKitPage from "@/pages/StarterKitPage";
@@ -29,6 +29,7 @@ import ForgotPassword from "@/pages/ForgotPassword";
 import ResetPassword from "@/pages/ResetPassword";
 import Admin from "@/pages/Admin";
 import AdminInbox from "@/pages/AdminInbox";
+import AuthorityAssessmentAdmin from "@/pages/AuthorityAssessmentAdmin";
 import ProductAdmin from "@/pages/ProductAdmin";
 import NotFound from "@/pages/not-found";
 import { useEffect, useLayoutEffect } from "react";
@@ -93,6 +94,7 @@ function Router() {
       <Route path="/reset-password" component={ResetPassword} />
       <Route path="/admin" component={Admin} />
       <Route path="/admin/inbox" component={AdminInbox} />
+      <Route path="/admin/authority-assessments" component={AuthorityAssessmentAdmin} />
       <Route path="/admin/product" component={ProductAdmin} />
       <Route component={NotFound} />
     </Switch>

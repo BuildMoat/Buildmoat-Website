@@ -21,7 +21,7 @@ export default function Privacy() {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-introduction">1. Introduction</h2>
             <p className="mb-4">
-              BuildMoat Ltd is committed to protecting your privacy. This Privacy Policy explains how we collect, use, store, and safeguard your personal information when you visit our website, complete our SM&CR AI Accountability Assessment, or engage with our services.
+              BuildMoat Ltd is committed to protecting your privacy. This Privacy Policy explains how we collect, use, store, and safeguard your personal information when you visit our website, complete our AI Authority &amp; Value Assessment, or engage with our services.
             </p>
             <p>
               We take our data protection obligations seriously. As a company that builds accountability infrastructure for regulated financial services firms, we hold ourselves to the same standard of documented, evidenceable governance that we ask of our clients.
@@ -53,8 +53,9 @@ export default function Privacy() {
             <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-information-collected">3. Information We Collect</h2>
             <p className="mb-4">We collect information you provide directly to us, including:</p>
             <ul className="list-disc pl-6 space-y-2 mb-4">
-              <li><strong className="text-foreground">Contact information:</strong> name, work email address, firm name, and job title or SMF designation.</li>
-              <li><strong className="text-foreground">Assessment responses:</strong> your answers to the SM&CR AI Accountability Assessment, your overall score, your domain scores, and your risk classification.</li>
+              <li><strong className="text-foreground">Contact information:</strong> name, work email address, organisation, job title, country, and any optional telephone number or website address you provide.</li>
+              <li><strong className="text-foreground">Assessment responses:</strong> organisation and regulatory context, the agent workflow and proposed action, participant-reported commercial estimates, and responses about accountability, delegated authority, controls, customer protection, evidence and readiness. We do not ask for customer names or confidential case data.</li>
+              <li><strong className="text-foreground">Assessment findings:</strong> indicative findings across seven dimensions and an internal commercial follow-up classification. Internal qualification scores are not shown in your report and are not regulatory or compliance scores.</li>
               <li><strong className="text-foreground">Enquiry information:</strong> the content of messages submitted via our contact form, including your description of your firm's current situation.</li>
               <li><strong className="text-foreground">Communication preferences:</strong> whether you have opted in to receive updates from BuildMoat.</li>
             </ul>
@@ -70,7 +71,8 @@ export default function Privacy() {
             <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-legal-basis">4. Legal Basis for Processing</h2>
             <p className="mb-4">Under UK GDPR, we process your personal data on the following legal bases:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong className="text-foreground">Consent:</strong> when you complete the assessment or contact form and agree to receive your results and follow-up communications from BuildMoat.</li>
+              <li><strong className="text-foreground">Your request:</strong> to provide the assessment results and respond to enquiries you submit.</li>
+              <li><strong className="text-foreground">Consent:</strong> for optional marketing updates, when you actively select the separate marketing opt-in. You can withdraw this consent at any time.</li>
               <li><strong className="text-foreground">Contract:</strong> to deliver services you have requested, including the AI Accountability Mapping Review and managed service engagements.</li>
               <li><strong className="text-foreground">Legitimate interests:</strong> to respond to enquiries, improve our services, and conduct business development activities where these do not override your rights.</li>
               <li><strong className="text-foreground">Legal obligation:</strong> to comply with applicable laws and regulations.</li>
@@ -81,26 +83,26 @@ export default function Privacy() {
             <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-how-we-use">5. How We Use Your Information</h2>
             <p className="mb-4">We use the information we collect to:</p>
             <ul className="list-disc pl-6 space-y-2 mb-4">
-              <li>Deliver assessment results and gap summaries to you by email.</li>
+              <li>Generate and deliver your AI Authority &amp; Value Assessment findings and report by email.</li>
               <li>Respond to enquiries submitted via our contact form.</li>
-              <li>Schedule and conduct mapping review sessions.</li>
+              <li>Review assessment responses to determine an appropriate commercial follow-up. This classification does not make decisions about your legal rights or access to services.</li>
               <li>Deliver BuildMoat managed services under an executed Master Services Agreement.</li>
               <li>Send service-related communications including onboarding materials, weekly digests, and quarterly governance packs where you are an active client.</li>
               <li>Send updates about BuildMoat services and regulatory developments where you have given consent.</li>
               <li>Analyse and improve the performance of our assessment tool and website.</li>
             </ul>
             <p>
-              We do not use your information for automated decision-making or profiling that produces legal or similarly significant effects.
+              Assessment findings are generated using fixed, versioned rules from the answers you provide, not a generative AI model. They are indicative, do not constitute compliance advice or deployment approval, and do not produce legal or similarly significant effects.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-assessment-data">6. Assessment Data</h2>
             <p className="mb-4">
-              When you complete the SM&CR AI Accountability Assessment, your name, firm, role, email, overall score, domain scores, and risk classification are stored in our systems. This data is used to send your results, to follow up with you about BuildMoat services, and to improve the assessment tool.
+              When you complete the AI Authority &amp; Value Assessment, your contact details and questionnaire responses are stored so we can calculate your findings, send your report, and respond to your request. Responses include the workflow and proposed action, commercial context, and information about institutional accountability, delegated authority, controls, customer protection, evidence and readiness. Do not include customer-identifying or confidential case information in free-text fields.
             </p>
             <p className="mb-4">
-              Assessment results are not shared with third parties. They are not used to make any automated decisions about you.
+              We do not sell assessment data. Email delivery providers process the information needed to send your report. An internal commercial classification may help us prioritise follow-up, but it is not included in your report and is not an overall compliance score.
             </p>
             <p>
               You may request deletion of your assessment data at any time by contacting{" "}
@@ -126,7 +128,7 @@ export default function Privacy() {
               We share your information only with the following categories of service providers, all of whom are contractually required to maintain appropriate security measures and are prohibited from using your data for their own purposes:
             </p>
             <ul className="list-disc pl-6 space-y-2 mb-4">
-              <li><strong className="text-foreground">Email delivery:</strong> Resend, used to send assessment results, mapping review confirmations, and service communications.</li>
+              <li><strong className="text-foreground">Email delivery:</strong> SendGrid, used to send assessment reports and service communications.</li>
               <li><strong className="text-foreground">CRM and pipeline tracking:</strong> Google Sheets and associated Google Workspace tools, used to manage our prospect and client pipeline.</li>
               <li><strong className="text-foreground">Workflow automation:</strong> n8n, used to route assessment submissions and trigger email delivery.</li>
               <li><strong className="text-foreground">Website hosting:</strong> Replit and associated infrastructure, used to host the BuildMoat website and assessment tool.</li>

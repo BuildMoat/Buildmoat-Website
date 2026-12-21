@@ -130,7 +130,7 @@ export function HeroSection({ onBookDemo, onBookAssessment }: HomepageCommercial
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap">
               <ActionButton inverse primary onClick={onBookAssessment} testId="button-home-hero-assessment">
-                Book an AI Authority and Value Assessment
+                Start the AI Authority &amp; Value Assessment
               </ActionButton>
               <ActionButton inverse onClick={onBookDemo} testId="button-home-hero-demo">
                 Book a demo
@@ -381,7 +381,7 @@ export function ConversionSection({ onBookDemo, onBookAssessment }: HomepageComm
             </p>
             <div className="mt-6">
               <ActionButton inverse primary onClick={onBookAssessment} testId="button-home-final-assessment">
-                Book an AI Authority and Value Assessment
+                Start the AI Authority &amp; Value Assessment
               </ActionButton>
             </div>
           </article>

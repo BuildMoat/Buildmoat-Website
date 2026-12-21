@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
+import { trackEvent } from "@/lib/analytics";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useDemoModal } from "@/contexts/DemoModalContext";
@@ -230,11 +231,12 @@ export default function About() {
             </div>
             <div className="flex flex-col items-start gap-4 sm:flex-row md:flex-col md:items-stretch">
               <Link
-                href="/contact?intent=authority-value-assessment"
+                href="/assessment"
+                onClick={() => trackEvent("authority_assessment_cta_clicked", "assessment", "about")}
                 className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#c4e66c] px-5 text-sm font-semibold text-[#202622] transition-colors hover:bg-[#d4ef8c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c4e66c]"
                 data-testid="link-about-assessment"
               >
-                Book an AI Authority and Value Assessment
+                Start the AI Authority &amp; Value Assessment
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
               <Button

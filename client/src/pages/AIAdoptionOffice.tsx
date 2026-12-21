@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, ArrowLeft, CheckCircle, XCircle } from "lucide-react";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
-import { scrollToDemo } from "@/lib/scrollToDemo";
+import { trackEvent } from "@/lib/analytics";
 
 export default function AIAdoptionOffice() {
   return (
@@ -363,10 +363,12 @@ export default function AIAdoptionOffice() {
             <div className="text-center">
               <p className="text-xl font-bold mb-6">Ready to build your AI Adoption Office?</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="default" className="px-8" data-testid="button-book-assessment" onClick={scrollToDemo}>
-                  Book Free Assessment
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
+                <Link href="/assessment" onClick={() => trackEvent("authority_assessment_cta_clicked", "assessment", "ai_adoption_office")}>
+                  <Button variant="default" className="px-8" data-testid="button-book-assessment">
+                    Start AI Authority &amp; Value Assessment
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
                 <Link href="/solutions">
                   <Button variant="outline" className="px-8" data-testid="button-view-services">
                     View Our Services

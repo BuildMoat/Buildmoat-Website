@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
+import { trackEvent } from "@/lib/analytics";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useDemoModal } from "@/contexts/DemoModalContext";
@@ -200,7 +201,7 @@ export default function SolutionsRedesign() {
                 <p className="mt-7 max-w-xl text-base leading-7 text-white/70 md:text-lg">Expand what your business can confidently delegate to AI. Unlock new opportunities for productivity, operational efficiency and growth while retaining institutional accountability.</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Button type="button" onClick={openDemoModal} className="group min-h-12 rounded-none bg-[#c4e66c] px-5 text-sm font-semibold text-[#202622] hover:bg-[#d4ef8c]">Book a demo <ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Button>
-                  <a href="/contact?intent=authority-value-assessment" className="group inline-flex min-h-12 items-center justify-center border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[.08]">Book an AI Authority and Value Assessment <ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4" /></a>
+                  <a href="/assessment" onClick={() => trackEvent("authority_assessment_cta_clicked", "assessment", "solutions_hero")} className="group inline-flex min-h-12 items-center justify-center border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[.08]">AI Authority &amp; Value Assessment <ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4" /></a>
                 </div>
                 <div className="mt-10 flex items-center gap-3 border-t border-white/15 pt-5 font-mono text-[8px] uppercase tracking-[.14em] text-white/45">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#c4e66c]" /> More productive autonomy. Institutional accountability.
@@ -287,7 +288,7 @@ export default function SolutionsRedesign() {
             <div><Eyebrow dark>Your next conversation</Eyebrow><h2 className="max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-.055em] md:text-6xl">What could greater autonomy unlock for your business?</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-white/60">Bring one AI agent or business workflow. Explore its commercial potential, opportunities for delegation and requirements for accountable execution.</p></div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
               <Button type="button" onClick={openDemoModal} className="group min-h-12 rounded-none bg-[#c4e66c] px-5 text-sm font-semibold text-[#202622] hover:bg-[#d4ef8c]">Book a demo <ArrowRight aria-hidden="true" className="ml-3 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button>
-              <a href="/contact?intent=authority-value-assessment" className="group inline-flex min-h-12 items-center justify-center border border-white/25 px-5 text-center text-sm font-semibold text-white transition-colors hover:bg-white/[.08]">Book an AI Authority and Value Assessment <ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4" /></a>
+              <a href="/assessment" onClick={() => trackEvent("authority_assessment_cta_clicked", "assessment", "solutions_footer")} className="group inline-flex min-h-12 items-center justify-center border border-white/25 px-5 text-center text-sm font-semibold text-white transition-colors hover:bg-white/[.08]">AI Authority &amp; Value Assessment <ArrowUpRight aria-hidden="true" className="ml-3 h-4 w-4" /></a>
             </div>
           </div>
         </section>

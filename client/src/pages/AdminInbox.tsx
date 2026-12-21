@@ -197,6 +197,12 @@ export default function AdminInbox() {
                 Product Dashboard
               </Button>
             </Link>
+            <Link href="/admin/authority-assessments">
+              <Button variant="outline" className="rounded-full" data-testid="button-authority-assessments">
+                <LayoutDashboard className="w-4 h-4 mr-2" />
+                Authority Assessments
+              </Button>
+            </Link>
             <Button
               variant="outline"
               className="rounded-full"

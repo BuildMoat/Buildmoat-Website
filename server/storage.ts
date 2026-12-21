@@ -21,6 +21,8 @@ import {
   type InsertComplianceWaitlist,
   type DemoRequest,
   type InsertDemoRequest,
+  type AuthorityValueAssessment,
+  type InsertAuthorityValueAssessment,
   leads,
   assessments,
   assessmentAnswers,
@@ -32,10 +34,11 @@ import {
   skillsMapperLeads,
   complianceWaitlist,
   demoRequests,
+  authorityValueAssessments,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { desc, eq, lt, sql } from "drizzle-orm";
 
 export interface LeadWithAssessment {
   id: string;
@@ -300,6 +303,58 @@ export class DatabaseStorage implements IStorage {
 
   async getDemoRequests(): Promise<DemoRequest[]> {
     return db.select().from(demoRequests).orderBy(demoRequests.createdAt);
+  }
+
+  async createAuthorityValueAssessment(assessment: InsertAuthorityValueAssessment): Promise<{ assessment: AuthorityValueAssessment; created: boolean }> {
+    const inserted = await db
+      .insert(authorityValueAssessments)
+      .values(assessment)
+      .onConflictDoNothing({ target: authorityValueAssessments.submissionKey })
+      .returning();
+    if (inserted[0]) return { assessment: inserted[0], created: true };
+    const existing = await this.getAuthorityValueAssessmentBySubmissionKey(assessment.submissionKey);
+    if (!existing) throw new Error("Assessment could not be created or retrieved");
+    return { assessment: existing, created: false };
+  }
+
+  async getAuthorityValueAssessmentBySubmissionKey(key: string): Promise<AuthorityValueAssessment | undefined> {
+    const records = await db.select().from(authorityValueAssessments).where(eq(authorityValueAssessments.submissionKey, key)).limit(1);
+    return records[0];
+  }
+
+  async getAuthorityValueAssessmentById(id: string): Promise<AuthorityValueAssessment | undefined> {
+    const records = await db.select().from(authorityValueAssessments).where(eq(authorityValueAssessments.id, id)).limit(1);
+    return records[0];
+  }
+
+  async updateAuthorityValueAssessmentEmail(id: string, status: string): Promise<void> {
+    const now = new Date();
+    await db.update(authorityValueAssessments)
+      .set({
+        emailStatus: status,
+        emailAttempts: sql`${authorityValueAssessments.emailAttempts} + 1`,
+        lastEmailAttemptAt: now,
+        lastEmailSentAt: status === "sent" ? now : undefined,
+      })
+      .where(eq(authorityValueAssessments.id, id));
+  }
+
+  async updateAuthorityValueAssessmentFollowUp(id: string, status: string): Promise<void> {
+    await db.update(authorityValueAssessments)
+      .set({ followUpStatus: status })
+      .where(eq(authorityValueAssessments.id, id));
+  }
+
+  async getAuthorityValueAssessments(): Promise<AuthorityValueAssessment[]> {
+    return db.select().from(authorityValueAssessments).orderBy(desc(authorityValueAssessments.createdAt));
+  }
+
+  async deleteAuthorityValueAssessment(id: string): Promise<void> {
+    await db.delete(authorityValueAssessments).where(eq(authorityValueAssessments.id, id));
+  }
+
+  async deleteExpiredAuthorityValueAssessments(before: Date): Promise<void> {
+    await db.delete(authorityValueAssessments).where(lt(authorityValueAssessments.createdAt, before));
   }
 }
 

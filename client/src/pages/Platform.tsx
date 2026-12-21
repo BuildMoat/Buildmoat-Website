@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
+import { trackEvent } from "@/lib/analytics";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useDemoModal } from "@/contexts/DemoModalContext";
@@ -123,10 +124,11 @@ export default function Platform() {
                   Book a demo
                 </Button>
                 <a
-                  href="/contact?intent=authority-value-assessment"
+                  href="/assessment"
+                  onClick={() => trackEvent("authority_assessment_cta_clicked", "assessment", "platform_hero")}
                   className="group inline-flex min-h-14 items-center justify-center gap-3 border border-white/25 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                 >
-                  Book an AI Authority and Value Assessment <ArrowMark light />
+                  Start the AI Authority &amp; Value Assessment <ArrowMark light />
                 </a>
               </div>
               <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5 font-mono text-[9px] uppercase tracking-[.17em] text-[#d0d0d0]/55 md:text-[10px]">
@@ -329,10 +331,11 @@ export default function Platform() {
                 Book a demo <span className="ml-2">↗</span>
               </Button>
               <a
-                href="/contact?intent=authority-value-assessment"
+                href="/assessment"
+                onClick={() => trackEvent("authority_assessment_cta_clicked", "assessment", "platform_footer")}
                 className="group inline-flex min-h-14 items-center justify-center border border-[#181818]/25 px-6 text-sm font-semibold text-[#181818] transition-colors hover:bg-[#181818]/5"
               >
-                Book an AI Authority and Value Assessment <ArrowMark />
+                Start the AI Authority &amp; Value Assessment <ArrowMark />
               </a>
             </div>
           </div>

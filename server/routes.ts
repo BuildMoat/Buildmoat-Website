@@ -14,12 +14,22 @@ import { eq, lt, and, sql } from "drizzle-orm";
 import { postToSlack } from "./slack";
 import { getScoreBand } from "@shared/assessmentQuestions";
 import bcrypt from "bcryptjs";
-import { createHmac, randomUUID, timingSafeEqual } from "crypto";
+import { createHash, createHmac, randomUUID, timingSafeEqual } from "crypto";
 import "./types";
 import OpenAI from "openai";
 import sanitizeHtml from "sanitize-html";
 import { authLimiter, publicFormLimiter } from "./rateLimiter";
 import { RESOURCE_DEFINITIONS } from "@shared/resourceContent";
+import {
+  AUTHORITY_ASSESSMENT_PRIVACY_VERSION,
+  evaluateAuthorityAssessment,
+} from "@shared/authorityValueAssessment";
+import { authorityAssessmentRequestSchema } from "./authorityAssessmentValidation";
+import {
+  publicAuthorityAssessmentResult,
+  sendAuthorityAssessmentFounderNotice,
+  sendAuthorityAssessmentReport,
+} from "./authorityAssessmentMail";
 
 const subscribeSchema = z.object({
   email: z.string().email("Invalid email address")
@@ -719,6 +729,22 @@ function requireAuth(req: Request, res: Response, next: NextFunction) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  const retentionSetting = process.env.AUTHORITY_ASSESSMENT_RETENTION_DAYS;
+  const configuredAssessmentRetentionDays = retentionSetting ? Number(retentionSetting) : 730;
+  if (Number.isInteger(configuredAssessmentRetentionDays) && configuredAssessmentRetentionDays >= 30 && configuredAssessmentRetentionDays <= 3650) {
+    const purgeExpiredAuthorityAssessments = async () => {
+      const cutoff = new Date(Date.now() - configuredAssessmentRetentionDays * 24 * 60 * 60 * 1000);
+      try {
+        await storage.deleteExpiredAuthorityValueAssessments(cutoff);
+      } catch (error) {
+        console.error("Authority assessment retention cleanup failed:", error instanceof Error ? error.message : "unknown error");
+      }
+    };
+    void purgeExpiredAuthorityAssessments();
+    const retentionTimer = setInterval(() => void purgeExpiredAuthorityAssessments(), 24 * 60 * 60 * 1000);
+    retentionTimer.unref();
+  }
+
   // Login endpoint
   app.post("/api/auth/login", authLimiter, async (req, res) => {
     try {
@@ -3285,6 +3311,198 @@ Founder, BuildMoat`,
         console.error("Assessment results email failed:", emailErr);
       }
     })();
+  });
+
+  // Deterministic AI Authority & Value Assessment
+  app.post("/api/authority-value-assessments", publicFormLimiter, async (req, res) => {
+    const parsed = authorityAssessmentRequestSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: "Please check the required assessment fields and try again." });
+    }
+
+    const answers = {
+      ...parsed.data.answers,
+      action: sanitizeHtml(parsed.data.answers.action, { allowedTags: [], allowedAttributes: {} }).trim(),
+    };
+    const contact = {
+      ...parsed.data.contact,
+      email: parsed.data.contact.email.toLowerCase(),
+      additionalComments: sanitizeHtml(parsed.data.contact.additionalComments, { allowedTags: [], allowedAttributes: {} }).trim(),
+    };
+    if (answers.action.length < 5) {
+      return res.status(400).json({ error: "Please describe the proposed business action in a little more detail." });
+    }
+
+    const submissionKey = parsed.data.submissionKey;
+    const accessTokenHash = createHash("sha256").update(submissionKey).digest("hex");
+    const existing = await storage.getAuthorityValueAssessmentBySubmissionKey(submissionKey);
+    if (existing) {
+      const storedHash = Buffer.from(existing.accessTokenHash);
+      const presentedHash = Buffer.from(accessTokenHash);
+      if (storedHash.length !== presentedHash.length || !timingSafeEqual(storedHash, presentedHash)) {
+        return res.status(404).json({ error: "Assessment not found." });
+      }
+      return res.json({
+        assessmentId: existing.id,
+        accessToken: submissionKey,
+        result: publicAuthorityAssessmentResult(existing.result),
+        emailStatus: existing.emailStatus,
+      });
+    }
+
+    const result = evaluateAuthorityAssessment(answers);
+    let created;
+    try {
+      created = await storage.createAuthorityValueAssessment({
+        submissionKey,
+        accessTokenHash,
+        firstName: contact.firstName,
+        lastName: contact.lastName,
+        email: contact.email,
+        organisationName: contact.organisationName,
+        jobTitle: contact.jobTitle,
+        country: contact.country,
+        telephone: contact.telephone || null,
+        website: contact.website || null,
+        additionalComments: contact.additionalComments || null,
+        marketingConsent: contact.marketingConsent,
+        privacyNoticeVersion: AUTHORITY_ASSESSMENT_PRIVACY_VERSION,
+        organisationType: String(answers.organisationType),
+        regulatoryStatus: String(answers.regulatoryStatus),
+        workflow: String(answers.workflow),
+        stage: String(answers.stage),
+        authorityStatus: String(answers.authorityStatus),
+        commercialStatus: result.dimensions[0]?.label ?? "Not established",
+        leadClassification: result.leadClassification,
+        pilotReadiness: result.pilotReadiness,
+        urgentReview: result.urgentReview,
+        answers,
+        result: result as unknown as Record<string, unknown>,
+        qualification: {
+          score: result.qualificationScore,
+          factors: result.qualificationFactors,
+          gates: result.gates,
+          classification: result.leadClassification,
+          rationale: result.classificationRationale,
+          pilotReadiness: result.pilotReadiness,
+          productFitRegistryVersion: "1",
+        },
+        rulesVersion: result.rulesVersion,
+      });
+    } catch (error) {
+      console.error("Authority assessment save failed:", error instanceof Error ? error.message : "unknown error");
+      return res.status(500).json({ error: "We could not save your assessment. Please try again." });
+    }
+
+    if (!created.created) {
+      return res.json({
+        assessmentId: created.assessment.id,
+        accessToken: submissionKey,
+        result: publicAuthorityAssessmentResult(created.assessment.result),
+        emailStatus: created.assessment.emailStatus,
+      });
+    }
+
+    let emailStatus: "sent" | "failed" = "failed";
+    try {
+      await sendAuthorityAssessmentReport(created.assessment);
+      await storage.updateAuthorityValueAssessmentEmail(created.assessment.id, "sent");
+      emailStatus = "sent";
+    } catch (error) {
+      try {
+        await storage.updateAuthorityValueAssessmentEmail(created.assessment.id, "failed");
+      } catch {
+        // Preserve on-screen results even if email status recording also fails.
+      }
+      console.error("Authority assessment report delivery failed:", error instanceof Error ? error.message : "unknown error");
+    }
+
+    if (contact.marketingConsent) {
+      void subscribeToNewsletter(contact.email, "authority-value-assessment").catch((error) => {
+        console.error("Assessment marketing opt-in failed:", error instanceof Error ? error.message : "unknown error");
+      });
+    }
+
+    const shouldNotifyFounder =
+      ["sandbox_candidate", "partnership_review"].includes(result.leadClassification) ||
+      result.urgentReview ||
+      (result.leadClassification === "manual_product_fit_review" && result.qualificationScore >= 8);
+    if (shouldNotifyFounder) {
+      void sendAuthorityAssessmentFounderNotice(created.assessment).catch((error) => {
+        console.error("Authority assessment internal notification failed:", error instanceof Error ? error.message : "unknown error");
+      });
+    }
+
+    return res.json({
+      assessmentId: created.assessment.id,
+      accessToken: submissionKey,
+      result: publicAuthorityAssessmentResult(result),
+      emailStatus,
+    });
+  });
+
+  app.post("/api/authority-value-assessments/:id/resend", publicFormLimiter, async (req, res) => {
+    const parsed = z.object({ accessToken: z.string().uuid() }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Invalid resend request." });
+
+    const assessment = await storage.getAuthorityValueAssessmentById(req.params.id);
+    if (!assessment) return res.status(404).json({ error: "Assessment not found." });
+    const presentedHash = createHash("sha256").update(parsed.data.accessToken).digest("hex");
+    const storedHash = Buffer.from(assessment.accessTokenHash);
+    const expectedHash = Buffer.from(presentedHash);
+    if (storedHash.length !== expectedHash.length || !timingSafeEqual(storedHash, expectedHash)) {
+      return res.status(404).json({ error: "Assessment not found." });
+    }
+    if (assessment.emailAttempts >= 5) {
+      return res.status(429).json({ error: "The report has reached its resend limit. Contact BuildMoat if you still need a copy." });
+    }
+    if (assessment.lastEmailAttemptAt && Date.now() - assessment.lastEmailAttemptAt.getTime() < 30_000) {
+      return res.status(429).json({ error: "Please wait 30 seconds before trying again." });
+    }
+
+    try {
+      await sendAuthorityAssessmentReport(assessment);
+      await storage.updateAuthorityValueAssessmentEmail(assessment.id, "sent");
+      return res.json({ emailStatus: "sent" });
+    } catch (error) {
+      await storage.updateAuthorityValueAssessmentEmail(assessment.id, "failed");
+      console.error("Authority assessment report resend failed:", error instanceof Error ? error.message : "unknown error");
+      return res.status(503).json({ error: "The report could not be emailed. Your on-screen results remain available; please try again shortly." });
+    }
+  });
+
+  app.get("/api/admin/authority-value-assessments", requireAuth, async (_req, res) => {
+    try {
+      const records = await storage.getAuthorityValueAssessments();
+      return res.json(records.map(({ accessTokenHash, submissionKey, ...record }) => record));
+    } catch (error) {
+      console.error("Failed to fetch authority assessments:", error instanceof Error ? error.message : "unknown error");
+      return res.status(500).json({ error: "Failed to fetch assessment records." });
+    }
+  });
+
+  app.patch("/api/admin/authority-value-assessments/:id/follow-up", requireAuth, async (req, res) => {
+    const parsed = z.object({
+      status: z.enum(["new", "contacted", "qualified", "closed", "not-a-fit"]),
+    }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Invalid follow-up status." });
+    try {
+      await storage.updateAuthorityValueAssessmentFollowUp(req.params.id, parsed.data.status);
+      return res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to update authority assessment follow-up:", error instanceof Error ? error.message : "unknown error");
+      return res.status(500).json({ error: "Could not update follow-up status." });
+    }
+  });
+
+  app.delete("/api/admin/authority-value-assessments/:id", requireAuth, async (req, res) => {
+    try {
+      await storage.deleteAuthorityValueAssessment(req.params.id);
+      return res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete authority assessment:", error instanceof Error ? error.message : "unknown error");
+      return res.status(500).json({ error: "Could not delete the assessment record." });
+    }
   });
 
   // ── SMF Accountability & AI Exposure Diagnostic ──────────────────────────────

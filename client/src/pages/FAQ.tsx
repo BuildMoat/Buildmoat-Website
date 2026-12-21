@@ -10,7 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { scrollToDemo } from "@/lib/scrollToDemo";
+import { trackEvent } from "@/lib/analytics";
 
 export default function FAQ() {
   const faqItems = [
@@ -84,11 +84,11 @@ export default function FAQ() {
     },
     {
       question: "How much does it cost?",
-      answer: "Assessment: Free (30 minutes). Focused services: £35K-£120K (30-120 days) - Single service addressing specific gap. Transformation programs: £150K-£300K+ (6-12 months) - Multiple services integrated, enterprise-wide. Exact pricing depends on scope, organization size, and complexity. Book an assessment to discuss your specific situation."
+      answer: "The AI Authority & Value Assessment is free and takes about five minutes to complete. It explores one agent workflow, its commercial opportunity, delegated authority, controls, evidence and institutional accountability. The results are indicative, not a compliance determination or deployment approval."
     },
     {
       question: "What's the first step?",
-      answer: "Book a free 30-minute assessment. We'll: Diagnose where your adoption is breaking down, Identify which gap is costing you most, Recommend the right service approach, and Outline a 90-day roadmap. No pitch. Just honest diagnosis."
+      answer: "Start the free AI Authority & Value Assessment and answer questions about one agent workflow. You will see personalised findings across seven dimensions and receive a detailed report with a recommended next step."
     }
   ];
 
@@ -137,15 +137,16 @@ export default function FAQ() {
             <p className="text-xl font-bold mb-4">Still have questions?</p>
             <p className="text-muted-foreground mb-6">Email: hello@buildmoat.co.uk</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                variant="default" 
-                className="px-8"
-                data-testid="button-book-assessment"
-                onClick={scrollToDemo}
-              >
-                Book Free Assessment
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
+              <Link href="/assessment" onClick={() => trackEvent("authority_assessment_cta_clicked", "assessment", "faq_footer")}>
+                <Button
+                  variant="default"
+                  className="px-8"
+                  data-testid="button-book-assessment"
+                >
+                  Start AI Authority &amp; Value Assessment
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
               <Link href="/contact">
                 <Button 
                   variant="outline" 
