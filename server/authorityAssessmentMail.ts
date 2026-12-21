@@ -1,7 +1,38 @@
 import type { AuthorityAssessmentResult } from "@shared/authorityValueAssessment";
 import type { AuthorityValueAssessment } from "@shared/schema";
-import { getUncachableSendGridClient } from "./sendgrid";
+import { ReplitConnectors } from "@replit/connectors-sdk";
 import { createAuthorityAssessmentReport } from "./authorityAssessmentReport";
+
+const connectors = new ReplitConnectors();
+const senderEmail =
+  process.env.RESEND_FROM_EMAIL ||
+  process.env.SENDGRID_FROM_EMAIL ||
+  "hello@buildmoat.co.uk";
+
+async function sendAssessmentEmail(input: {
+  idempotencyKey: string;
+  fromName: string;
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+}): Promise<void> {
+  const response = await connectors.proxy("resend", "/emails", {
+    method: "POST",
+    headers: { "Idempotency-Key": input.idempotencyKey },
+    body: {
+      from: `${input.fromName} <${senderEmail}>`,
+      to: input.to,
+      subject: input.subject,
+      text: input.text,
+      html: input.html,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Resend rejected the assessment email (HTTP ${response.status}).`);
+  }
+}
 
 const escapeHtml = (value: unknown) =>
   String(value ?? "")
@@ -12,7 +43,6 @@ const escapeHtml = (value: unknown) =>
     .replace(/'/g, "&#039;");
 
 export async function sendAuthorityAssessmentReport(record: AuthorityValueAssessment): Promise<void> {
-  const { client, fromEmail } = await getUncachableSendGridClient();
   const email = createAuthorityAssessmentReport({
     answers: { ...record.answers, additionalComments: record.additionalComments ?? "" },
     contact: {
@@ -24,9 +54,10 @@ export async function sendAuthorityAssessmentReport(record: AuthorityValueAssess
     result: record.result as unknown as AuthorityAssessmentResult,
   });
 
-  await (client as any).send({
+  await sendAssessmentEmail({
+    idempotencyKey: `authority-assessment-report-${record.id}`,
     to: record.email,
-    from: { email: fromEmail, name: "BuildMoat" },
+    fromName: "BuildMoat",
     subject: email.subject,
     text: email.text,
     html: email.html,
@@ -34,7 +65,6 @@ export async function sendAuthorityAssessmentReport(record: AuthorityValueAssess
 }
 
 export async function sendAuthorityAssessmentFounderNotice(record: AuthorityValueAssessment): Promise<void> {
-  const { client, fromEmail } = await getUncachableSendGridClient();
   const answers = record.answers;
   const result = record.result as unknown as AuthorityAssessmentResult;
   const outcomeLabels = Array.isArray(answers.outcomes) ? answers.outcomes.join(", ") : "Not established";
@@ -56,9 +86,10 @@ export async function sendAuthorityAssessmentFounderNotice(record: AuthorityValu
     <p><strong>Initiative sponsorship:</strong> ${escapeHtml(answers.sponsorship)}</p>
     <p><strong>Decision timeframe:</strong> ${escapeHtml(answers.decisionTimeframe)}</p>`;
 
-  await (client as any).send({
+  await sendAssessmentEmail({
+    idempotencyKey: `authority-assessment-founder-${record.id}`,
     to: "hello@buildmoat.co.uk",
-    from: { email: fromEmail, name: "BuildMoat Assessment" },
+    fromName: "BuildMoat Assessment",
     subject: `[${result.leadClassificationLabel}] AI Authority & Value Assessment: ${safeOrganisationName}`,
     text: [
       `Organisation: ${record.organisationName}`,
