@@ -18,8 +18,12 @@ const number = (value: number | null, decimals = 1) =>
   value === null ? "Not supplied" : new Intl.NumberFormat("en-GB", { maximumFractionDigits: decimals }).format(value);
 const pounds = (value: number | null) =>
   value === null ? "Not supplied" : new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 }).format(value);
+const validDate = (value: Date | string) => {
+  const parsed = value instanceof Date ? value : new Date(value);
+  return Number.isFinite(parsed.getTime()) ? parsed : new Date();
+};
 const dateLabel = (date: Date | string) =>
-  new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/London" }).format(new Date(date));
+  new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/London" }).format(validDate(date));
 
 export function createAuthorityAssessmentReport(input: AuthorityAssessmentReportInput) {
   const { answers, result } = input;

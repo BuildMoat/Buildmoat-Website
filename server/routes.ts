@@ -3442,8 +3442,9 @@ Founder, BuildMoat`,
     if (storedHash.length !== expectedHash.length || !timingSafeEqual(storedHash, expectedHash)) {
       return res.status(404).json({ error: "Assessment not found." });
     }
-    const submittedAt = assessment.createdAt ?? new Date();
-    const reference = `BM-${new Date(submittedAt).toISOString().slice(0, 10).replace(/-/g, "")}-${assessment.id.slice(0, 6).toUpperCase()}`;
+    const candidateDate = assessment.createdAt ? new Date(assessment.createdAt) : new Date();
+    const submittedAt = Number.isFinite(candidateDate.getTime()) ? candidateDate : new Date();
+    const reference = `BM-${submittedAt.toISOString().slice(0, 10).replace(/-/g, "")}-${assessment.id.slice(0, 6).toUpperCase()}`;
     const report = createAuthorityAssessmentReport({
       answers: { ...assessment.answers, additionalComments: assessment.additionalComments ?? "" },
       result: assessment.result as unknown as ReturnType<typeof evaluateAuthorityAssessment>,

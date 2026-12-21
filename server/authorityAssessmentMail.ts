@@ -56,8 +56,9 @@ const escapeHtml = (value: unknown) =>
     .replace(/'/g, "&#039;");
 
 export async function sendAuthorityAssessmentReport(record: AuthorityValueAssessment): Promise<void> {
-  const submittedAt = record.createdAt ?? new Date();
-  const referenceDate = new Date(submittedAt);
+  const candidateDate = record.createdAt ? new Date(record.createdAt) : new Date();
+  const submittedAt = Number.isFinite(candidateDate.getTime()) ? candidateDate : new Date();
+  const referenceDate = submittedAt;
   const reference = `BM-${referenceDate.toISOString().slice(0, 10).replace(/-/g, "")}-${record.id.slice(0, 6).toUpperCase()}`;
   const assessmentResult = (record.result as unknown as AuthorityAssessmentResult)?.commercialModel
     ? record.result as unknown as AuthorityAssessmentResult
