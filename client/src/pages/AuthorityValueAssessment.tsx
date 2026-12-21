@@ -109,7 +109,9 @@ function statusStyle(status: DimensionStatus) {
 }
 
 export default function AuthorityValueAssessment() {
-  const [phase, setPhase] = useState<Phase>(() => readDraft()?.phase ?? "landing");
+  // Always render the assessment introduction on entry. Retain saved answers,
+  // but do not restore an in-progress phase before the visitor sees the intro.
+  const [phase, setPhase] = useState<Phase>("landing");
   const [sectionIndex, setSectionIndex] = useState<number>(() => readDraft()?.sectionIndex ?? 0);
   const [answers, setAnswers] = useState<Answers>(() => readDraft()?.answers ?? {});
   const [contact, setContact] = useState<ContactForm>(() => ({ ...EMPTY_CONTACT, ...readDraft()?.contact }));
@@ -309,7 +311,7 @@ export default function AuthorityValueAssessment() {
     setSectionIndex(0);
     submissionKeyRef.current = "";
     setFormError("");
-    setPhase("questionnaire");
+    setPhase("landing");
     trackEvent("authority_assessment_another_workflow", "assessment", "start_again");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
