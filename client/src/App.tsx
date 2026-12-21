@@ -32,11 +32,11 @@ import AdminInbox from "@/pages/AdminInbox";
 import ProductAdmin from "@/pages/ProductAdmin";
 import NotFound from "@/pages/not-found";
 import { useEffect, useLayoutEffect } from "react";
-import { initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
 import { preloadImages } from "./lib/imagePreload";
 import { DemoModalProvider } from "@/contexts/DemoModalContext";
 import BookDemoModal from "@/components/BookDemoModal";
+import CookieConsentBanner from "@/components/CookieConsentBanner";
 
 import heroAbout from '@assets/pexels-divinetechygirl-1181264_1768697629858.jpg';
 import heroServices from '@assets/pexels-tima-miroshnichenko-6914042_1768697629858.jpg';
@@ -101,14 +101,6 @@ function Router() {
 
 function App() {
   useEffect(() => {
-    if (!import.meta.env.VITE_GA_MEASUREMENT_ID) {
-      console.warn('Missing required Google Analytics key: VITE_GA_MEASUREMENT_ID');
-    } else {
-      initGA();
-    }
-  }, []);
-
-  useEffect(() => {
     preloadImages([heroAbout, heroServices, heroContact, heroResources]);
   }, []);
 
@@ -119,6 +111,7 @@ function App() {
           <Toaster />
           <Router />
           <BookDemoModal />
+          <CookieConsentBanner />
         </DemoModalProvider>
       </TooltipProvider>
     </QueryClientProvider>

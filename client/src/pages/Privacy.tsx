@@ -211,12 +211,12 @@ export default function Privacy() {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-3" data-testid="heading-cookies">13. Cookies</h2>
             <p className="mb-4">
-              We use essential cookies necessary for the website to function, including session management and security. We use analytical cookies to understand how visitors use our website and to improve our service.
+              We use essential cookies necessary for the website to function, including session management and security. We use Google Analytics cookies only if you accept analytics cookies through our cookie banner.
             </p>
             <p className="mb-4">
-              You can control non-essential cookie settings through your browser preferences. We do not use advertising or tracking cookies.
+              You can reject analytics cookies or change your choice at any time using Cookie settings in the footer. We do not use advertising cookies.
             </p>
-            <p>A full cookie notice is available on our website.</p>
+            <p>We store your cookie choice in a first-party cookie for up to 12 months.</p>
           </section>
 
           <section>

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import logoImage from '@assets/The-Moat-logo_1762421522052.png';
 import DisclaimerModal from "@/components/DisclaimerModal";
+import { openCookieSettings } from "@/lib/cookie-consent";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -135,6 +136,14 @@ export default function Footer() {
             <Link href="/terms" data-testid="link-footer-terms">
               <span className="text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer">Terms and Conditions</span>
             </Link>
+            <button
+              type="button"
+              onClick={openCookieSettings}
+              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+              data-testid="button-footer-cookie-settings"
+            >
+              Cookie settings
+            </button>
             <button
               onClick={() => setDisclaimerOpen(true)}
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
