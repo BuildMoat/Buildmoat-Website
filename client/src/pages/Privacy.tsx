@@ -131,7 +131,8 @@ export default function Privacy() {
               <li><strong className="text-foreground">Email delivery:</strong> SendGrid, used to send assessment reports and service communications.</li>
               <li><strong className="text-foreground">CRM and pipeline tracking:</strong> Google Sheets and associated Google Workspace tools, used to manage our prospect and client pipeline.</li>
               <li><strong className="text-foreground">Workflow automation:</strong> n8n, used to route assessment submissions and trigger email delivery.</li>
-              <li><strong className="text-foreground">Website hosting:</strong> Replit and associated infrastructure, used to host the BuildMoat website and assessment tool.</li>
+              <li><strong className="text-foreground">Website hosting:</strong> Railway and associated infrastructure, used to host the BuildMoat website and assessment tool.</li>
+              <li><strong className="text-foreground">Database:</strong> Neon, used to store information submitted through the BuildMoat website and assessment tool.</li>
             </ul>
             <p className="mb-4">
               We may also disclose your information where required by law, by court order, or to protect the legal rights of BuildMoat Ltd.
