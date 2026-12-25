@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { scrollToDemo } from "@/lib/scrollToDemo";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
@@ -9,9 +10,16 @@ import DownloadGateModal from "@/components/DownloadGateModal";
 import WaitlistModal from "@/components/WaitlistModal";
 import heroImage from '@assets/pexels-pavel-danilyuk-7674852_1768731474746.jpg';
 import { RESOURCE_DEFINITIONS } from "@shared/resourceContent";
-import { trackEvent } from "@/lib/analytics";
 
 const resources = [
+  {
+    title: "SMF Diagnostic",
+    description: "Find out where your SM&CR accountability gaps are in under 5 minutes. A free assessment for SMF16 and SMF17 holders navigating AI governance.",
+    link: "/smf-diagnostic",
+    isExternal: false,
+    icon: ClipboardCheck,
+    available: true
+  },
   {
     title: "AI Skills Mapper",
     description: "Get a personalized AI Skills Development Report in 60 seconds. AI-powered assessment of your readiness, skills gaps, and a 30-day action plan.",
@@ -513,22 +521,21 @@ export default function Resources() {
       <section className="py-24 md:py-32 px-8 md:px-16 lg:px-20 bg-foreground text-background">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight mb-8">
-            Where could greater AI autonomy create value?
+            Ready to close the adoption gap?
           </h2>
           <p className="text-xl text-background/80 leading-relaxed mb-12 max-w-2xl mx-auto">
-            Complete the free AI Authority &amp; Value Assessment to explore one workflow, its commercial opportunity and its authority and control requirements.
+            Book a 30-minute assessment to diagnose your AI adoption gaps and get personalized recommendations.
           </p>
           
-          <Link href="/assessment" onClick={() => trackEvent("authority_assessment_cta_clicked", "assessment", "resources_footer")}>
-            <Button
-              size="lg"
-              className="bg-background text-foreground font-medium px-8 py-6 text-base group hover:bg-background/90"
-              data-testid="button-resources-book"
-            >
-              Start the free assessment
+          <Button
+            size="lg"
+            className="bg-background text-foreground font-medium px-8 py-6 text-base group hover:bg-background/90"
+            data-testid="button-resources-book"
+            onClick={scrollToDemo}
+          >
+            Book Your Assessment
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Button>
-          </Link>
         </div>
       </section>
       

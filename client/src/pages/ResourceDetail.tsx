@@ -103,6 +103,11 @@ export default function ResourceDetail() {
             <button onClick={() => setModalOpen(true)} className="inline-flex items-center justify-center gap-2 bg-foreground text-background font-medium px-6 py-3 hover-elevate">
               <Download className="w-4 h-4" /> Download the PDF
             </button>
+            <Link href="/smf-diagnostic">
+              <span className="inline-flex items-center justify-center gap-2 border border-foreground/30 px-6 py-3 font-medium hover-elevate cursor-pointer">
+                Take the SMF Accountability Diagnostic <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
           </div>
 
           <article>
@@ -115,6 +120,11 @@ export default function ResourceDetail() {
               <p key={index} className="text-muted-foreground leading-relaxed mb-6">{paragraph}</p>
             ))}
             <div className="flex flex-col sm:flex-row gap-3">
+              <Link href="/smf-diagnostic">
+                <span className="inline-flex items-center gap-2 bg-foreground text-background font-medium px-5 py-3 cursor-pointer hover-elevate">
+                  Take the SMF Accountability Diagnostic <ArrowRight className="w-4 h-4" />
+                </span>
+              </Link>
               <Link href="/contact">
                 <span className="inline-flex items-center gap-2 border border-foreground/30 font-medium px-5 py-3 cursor-pointer hover-elevate">
                   Request a confidential conversation <ArrowRight className="w-4 h-4" />
