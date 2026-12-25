@@ -2,7 +2,7 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import session from "express-session";
-import memorystore from "memorystore";
+import { createSessionStore } from "./sessionStore";
 
 process.on("uncaughtException", (err) => {
   console.error("[startup] uncaughtException:", err);
@@ -16,7 +16,7 @@ process.on("unhandledRejection", (reason) => {
 
 const app = express();
 
-// Trust proxy for cookie handling in Replit environment
+// Trust the hosting proxy so secure cookies work behind its HTTPS termination
 app.set('trust proxy', 1);
 
 declare module 'http' {
@@ -31,21 +31,21 @@ app.use(express.json({
 }));
 app.use(express.urlencoded({ extended: false }));
 
-// Configure session store (using memory store for now since Neon Pool has WebSocket issues)
-const MemoryStore = memorystore(session);
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) {
+  throw new Error("SESSION_SECRET environment variable is not set");
+}
 
 app.use(
   session({
-    store: new MemoryStore({
-      checkPeriod: 24 * 60 * 60 * 1000, // prune expired entries every 24h
-    }),
-    secret: process.env.SESSION_SECRET || "your-secret-key-change-in-production",
+    store: createSessionStore(),
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
     cookie: {
       maxAge: 24 * 60 * 60 * 1000, // 24 hours
       httpOnly: true,
-      secure: false,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
     },

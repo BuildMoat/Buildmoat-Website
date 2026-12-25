@@ -18,45 +18,6 @@ async function getCredentials() {
     return { apiKey: envApiKey, email: fromEmail };
   }
 
-  // Fallback to Replit connector if no env var
-  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
-  
-  if (hostname) {
-    const xReplitToken = process.env.REPL_IDENTITY 
-      ? 'repl ' + process.env.REPL_IDENTITY 
-      : process.env.WEB_REPL_RENEWAL 
-      ? 'depl ' + process.env.WEB_REPL_RENEWAL 
-      : null;
-
-    if (xReplitToken) {
-      try {
-        const response = await fetch(
-          'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=sendgrid',
-          {
-            headers: {
-              'Accept': 'application/json',
-              'X_REPLIT_TOKEN': xReplitToken
-            }
-          }
-        );
-
-        if (response.ok) {
-          const data = await response.json();
-          const connectionSettings = data.items?.[0];
-
-          if (connectionSettings?.settings?.api_key && connectionSettings?.settings?.from_email) {
-            return {
-              apiKey: connectionSettings.settings.api_key, 
-              email: connectionSettings.settings.from_email
-            };
-          }
-        }
-      } catch (err) {
-        console.log('Replit connector failed');
-      }
-    }
-  }
-
   throw new Error('SendGrid API key not found. Set BUILDMOAT_API_KEY or SENDGRID_API_KEY.');
 }
 

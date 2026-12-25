@@ -1,5 +1,3 @@
-import { ReplitConnectors } from "@replit/connectors-sdk";
-
 type SMFDiagnosticSheetData = {
   firstName: string;
   lastName: string;
@@ -16,27 +14,50 @@ type SMFDiagnosticSheetData = {
 };
 
 const SPREADSHEET_ID = process.env.GOOGLE_SHEET_ID;
+const SERVICE_ACCOUNT_JSON = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
 
-async function getConnector() {
-  return new ReplitConnectors();
-}
+// Optional integration: with either variable missing, forms work as normal and
+// nothing is sent to Google. The sheet must be shared with the service account.
+const sheetsConfigured = Boolean(SPREADSHEET_ID && SERVICE_ACCOUNT_JSON);
+
+export const sheetsApi = {
+  async request(path: string, options: { method: string; body?: string; headers?: Record<string, string> }): Promise<Response> {
+    // Loaded on demand because googleapis is large and usually not needed.
+    const { google } = await import("googleapis");
+    let credentials;
+    try {
+      credentials = JSON.parse(SERVICE_ACCOUNT_JSON!);
+    } catch {
+      // Do not surface the parse error: it can quote part of the secret.
+      throw new Error("GOOGLE_SERVICE_ACCOUNT_JSON is not valid JSON");
+    }
+    const auth = new google.auth.GoogleAuth({
+      credentials,
+      scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+    });
+    const token = await auth.getAccessToken();
+    return fetch(`https://sheets.googleapis.com${path}`, {
+      ...options,
+      headers: { ...options.headers, Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(10_000),
+    });
+  },
+};
 
 export async function appendToSMFDiagnosticSheet(data: SMFDiagnosticSheetData): Promise<void> {
-  if (!SPREADSHEET_ID) {
-    console.log("GOOGLE_SHEET_ID not configured, skipping SMF diagnostic sheet append");
+  if (!sheetsConfigured) {
+    console.log("Google Sheets not configured, skipping SMF diagnostic sheet append");
     return;
   }
   try {
-    const connectors = await getConnector();
-
-    const metaRes = await connectors.proxy("google-sheet", `/v4/spreadsheets/${SPREADSHEET_ID}`, { method: "GET" });
+    const metaRes = await sheetsApi.request(`/v4/spreadsheets/${SPREADSHEET_ID}`, { method: "GET" });
     if (!metaRes.ok) throw new Error(`Could not fetch spreadsheet metadata: ${metaRes.status}`);
     const meta = await metaRes.json() as { sheets?: { properties?: { title?: string } }[] };
 
     const tabName = "SMF Diagnostic";
     const tabExists = meta.sheets?.some((s) => s.properties?.title === tabName);
     if (!tabExists) {
-      const addRes = await connectors.proxy("google-sheet", `/v4/spreadsheets/${SPREADSHEET_ID}:batchUpdate`, {
+      const addRes = await sheetsApi.request(`/v4/spreadsheets/${SPREADSHEET_ID}:batchUpdate`, {
         method: "POST",
         body: JSON.stringify({ requests: [{ addSheet: { properties: { title: tabName } } }] }),
         headers: { "Content-Type": "application/json" },
@@ -60,8 +81,7 @@ export async function appendToSMFDiagnosticSheet(data: SMFDiagnosticSheetData): 
       timestamp,
     ];
 
-    const appendRes = await connectors.proxy(
-      "google-sheet",
+    const appendRes = await sheetsApi.request(
       `/v4/spreadsheets/${SPREADSHEET_ID}/values/SMF%20Diagnostic!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
       { method: "POST", body: JSON.stringify({ values: [row] }), headers: { "Content-Type": "application/json" } }
     );
@@ -81,15 +101,13 @@ export async function appendToWaitlistSheet(
   name?: string,
   company?: string
 ): Promise<void> {
-  if (!SPREADSHEET_ID) {
-    console.log("GOOGLE_SHEET_ID not configured, skipping sheet append");
+  if (!sheetsConfigured) {
+    console.log("Google Sheets not configured, skipping sheet append");
     return;
   }
   try {
-    const connectors = await getConnector();
     const timestamp = new Date().toISOString();
-    const response = await connectors.proxy(
-      "google-sheet",
+    const response = await sheetsApi.request(
       // Public form values must remain literal text, never spreadsheet formulas.
       `/v4/spreadsheets/${SPREADSHEET_ID}/values/Sheet1!A:E:append?valueInputOption=RAW`,
       {
@@ -120,17 +138,15 @@ export async function appendToDemoRequestSheet(data: {
   challenges?: string[] | null;
   howFound?: string | null;
 }): Promise<void> {
-  if (!SPREADSHEET_ID) {
-    console.log("GOOGLE_SHEET_ID not configured, skipping sheet append");
+  if (!sheetsConfigured) {
+    console.log("Google Sheets not configured, skipping sheet append");
     return;
   }
   try {
-    const connectors = await getConnector();
     const timestamp = new Date().toISOString();
 
     // Ensure "Demo Requests" tab exists — get spreadsheet metadata first
-    const metaRes = await connectors.proxy(
-      "google-sheet",
+    const metaRes = await sheetsApi.request(
       `/v4/spreadsheets/${SPREADSHEET_ID}`,
       { method: "GET" }
     );
@@ -139,8 +155,7 @@ export async function appendToDemoRequestSheet(data: {
 
     const tabExists = meta.sheets?.some((s) => s.properties?.title === "Demo Requests");
     if (!tabExists) {
-      const addRes = await connectors.proxy(
-        "google-sheet",
+      const addRes = await sheetsApi.request(
         `/v4/spreadsheets/${SPREADSHEET_ID}:batchUpdate`,
         {
           method: "POST",
@@ -166,8 +181,7 @@ export async function appendToDemoRequestSheet(data: {
       timestamp,
     ];
 
-    const appendRes = await connectors.proxy(
-      "google-sheet",
+    const appendRes = await sheetsApi.request(
       `/v4/spreadsheets/${SPREADSHEET_ID}/values/Demo%20Requests!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
       {
         method: "POST",

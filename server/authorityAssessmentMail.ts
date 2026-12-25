@@ -28,7 +28,7 @@ export async function sendAssessmentEmail(input: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
       "Idempotency-Key": input.idempotencyKey,
-      "User-Agent": "BuildMoat/1.0 (Replit)",
+      "User-Agent": "BuildMoat/1.0",
     },
     body: JSON.stringify({
       from: `${input.fromName} <${senderEmail}>`,

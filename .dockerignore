@@ -1,0 +1,24 @@
+.git
+.gitignore
+.DS_Store
+**/.DS_Store
+node_modules
+dist
+
+# Secrets and database dumps must never enter the image
+**/.env
+**/.env.*
+db-backup
+production-backup.sql
+
+# Not needed to build or run the site
+.agents
+.replit
+replit.nix
+replit.md
+HANDOVER.md
+threat_model.md
+design_guidelines.md
+pnpm-lock.yaml
+Dockerfile
+.dockerignore
