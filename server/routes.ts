@@ -2096,12 +2096,15 @@ Style the HTML with:
 - Make it look like a premium regulatory consulting deliverable`;
 
         const completion = await openai.chat.completions.create({
-          model: "gpt-4o-mini",
+          model: "gpt-6-luna",
+          // Reasoning off: matches the old model, keeps temperature valid and leaves
+          // the whole token limit for the report
+          reasoning_effort: "none",
           messages: [
-            { role: "system", content: "You are a specialist AI adoption advisor for UK financial services GRC professionals. You have deep knowledge of FCA regulations, SMCR, MLRO obligations, AML/financial crime, and how AI applies within compliance functions. Generate professional, precise, regulation-aware HTML reports tailored to compliance leaders. Output ONLY HTML content, no markdown code fences." },
+            { role: "developer", content: "You are a specialist AI adoption advisor for UK financial services GRC professionals. You have deep knowledge of FCA regulations, SMCR, MLRO obligations, AML/financial crime, and how AI applies within compliance functions. Generate professional, precise, regulation-aware HTML reports tailored to compliance leaders. Output ONLY HTML content, no markdown code fences." },
             { role: "user", content: prompt }
           ],
-          max_tokens: 5500,
+          max_completion_tokens: 5500,
           temperature: 0.7,
         });
 
