@@ -1,0 +1,287 @@
+# From AI Assistance to Accountable Action  
+## Five questions every financial-services executive should be able to answer
+
+**BuildMoat**  
+*The independent accountability layer for AI*  
+Making AI-enabled decisions governable, reconstructible and defensible.
+
+***
+
+## Executive message
+
+Financial-services firms are moving quickly from AI that helps people draft, search and summarise to AI that can influence, initiate and—in bounded settings—execute operational actions.
+
+That shift creates a different governance challenge.
+
+For an ordinary internal copilot, the principal questions may be data security, acceptable use and quality. But when AI contributes to a customer communication, complaint outcome, compliance case, affordability workflow, payment instruction, investment process or change to a customer record, the firm must be able to answer more fundamental questions:
+
+- Who gave the system authority to act?
+- What boundaries governed its behaviour?
+- Who remains accountable for the outcome?
+- What evidence exists of what happened?
+- How can the firm intervene if an outcome is harmful, inaccurate or outside approved limits?
+
+This is not solely a technology issue. It is a question of **delegated authority, executive accountability and operational control**.
+
+The FCA’s approach to AI remains outcomes-based and technology-neutral: existing requirements continue to apply when firms use AI. The Mills Review also signals the growing importance of accountability as financial services moves towards more autonomous systems, including the need for trusted foundations around how agents are authorised, identified and held accountable.  
+
+For boards, Senior Managers, risk leaders and technology leaders, the immediate task is not to stop AI adoption. It is to establish the conditions under which AI-enabled actions can be deployed responsibly, monitored effectively and defended when challenged.
+
+> The question is no longer only: “Was the AI tested?”  
+> The question is: “Can we show who authorised this action, what controls applied, what happened and how we responded?”
+
+***
+
+## The governance gap
+
+Most firms already have important elements of control:
+
+- Information-security policies and access management.
+- Data-protection and third-party risk processes.
+- Model-risk, validation or testing practices.
+- Conduct-risk and Consumer Duty governance.
+- Operational-resilience mapping and incident-management processes.
+- GRC tooling, control libraries and committee structures.
+- Application logs, engineering telemetry and observability tools.
+
+These are valuable—but they do not necessarily form a coherent accountability record for an AI-enabled action.
+
+For example:
+
+- An AI model may have been assessed before deployment, but the firm may not know which prompt, data source, tool permission or policy rule was in use when an outcome occurred.
+- System logs may show that an API call succeeded, but not whether the action was within an approved business mandate.
+- A policy may prohibit certain outcomes, but the firm may not be able to show how that policy was translated into practical controls, approvals or boundaries.
+- A team may be able to turn a workflow off, but there may be no defined intervention authority, fallback process, customer-remediation route or evidence trail.
+- Technology may own the system, while Compliance owns the policy, but accountability for the real-world customer or operational outcome remains unclear.
+
+As AI shifts from assistance to action, **accountability must operate at the level of the use case and the individual material action**—not only at the level of policy documents, model documentation or infrastructure monitoring.
+
+***
+
+## Five executive questions
+
+### 1. What authority has this AI system actually been given?
+
+The starting point is to distinguish AI that *assists* from AI that can *act*.
+
+A system may begin as a research or drafting tool, but become operationally significant if its output:
+
+- Recommends an action that staff routinely accept.
+- Prioritises or routes a customer, complaint, case or investigation.
+- Drafts communications that are sent with limited review.
+- Changes or proposes changes to a customer, account or workflow record.
+- Calls a tool, retrieves data or triggers a downstream process.
+- Initiates a payment, trade, control action, decision or communication.
+- Operates continuously across multiple systems with limited human intervention.
+
+Executives should be able to identify the actual level of autonomy granted to each material use case.
+
+| Level | Description | Illustrative example | Governance expectation |
+|---|---|---|---|
+| Assistive | Produces information, drafts or analysis; a human owns the decision | Internal policy search or drafting a case summary | Quality controls, safe-use guidance and human review |
+| Recommending | Produces a recommendation or ranking that materially influences a decision | Complaint prioritisation or next-best-action recommendation | Clear decision owner, evaluation, challenge and outcome monitoring |
+| Bounded execution | Takes predefined actions within approved limits | Creates a service case, requests evidence or sends an approved low-risk communication | Explicit mandate, action boundaries, audit records and intervention path |
+| Material action | Can affect customer outcomes, money, rights, compliance or a critical service | Changes customer records, influences credit outcomes or triggers regulated action | Enhanced assurance, independent challenge, rigorous evidence and tested recovery arrangements |
+
+**Executive test:** Could the firm show, in plain language, what the AI is permitted to do—and what it is prohibited from doing?
+
+**Warning sign:** A system is described as a “copilot,” yet it can trigger downstream changes, send customer communications, access sensitive data or materially shape decisions without an approved mandate.
+
+***
+
+### 2. Who is accountable for the outcome?
+
+AI does not remove accountability. It changes the mechanics of delegation.
+
+A robust operating model distinguishes between the people who build, operate, challenge, approve and ultimately oversee the AI-enabled workflow. This is especially important where a system can affect customers, create compliance risk or form part of a material operational process.
+
+The firm should be able to identify:
+
+- The **business owner** accountable for the use case and customer or business outcome.
+- The **executive sponsor** responsible for ensuring appropriate governance and resourcing.
+- The **first-line team** operating the workflow and managing day-to-day performance.
+- The **Technology, Data or AI owner** responsible for technical operation, access and changes.
+- The **Risk and Compliance functions** responsible for independent challenge and oversight.
+- The **SMF or senior accountable executive** with relevant prescribed or overall responsibilities.
+- The person or forum authorised to accept exceptions, approve material changes or suspend use.
+
+A RACI matrix alone is not enough. The real test is whether the organisation knows who must make a decision when something changes or goes wrong.
+
+| Decision or event | The firm should know |
+|---|---|
+| A new AI workflow is proposed | Who approves its use and permitted autonomy |
+| The model, prompt, data source or tool changes | Who assesses the materiality of the change |
+| An AI output is inaccurate or harmful | Who owns investigation, remediation and customer response |
+| A policy boundary is breached | Who can stop or restrict the workflow |
+| A control is ineffective | Who accepts the residual risk and by when it must be fixed |
+| A board or regulator asks for evidence | Who can produce a coherent account of the workflow |
+
+**Executive test:** If a material AI-enabled outcome caused customer harm or regulatory concern tomorrow, could the firm identify the accountable owner, relevant oversight and decisions taken without launching a prolonged internal investigation?
+
+**Warning sign:** “Technology owns the tool; Compliance owns the policy” but no individual owns the real-world outcome.
+
+***
+
+### 3. What can the system see, use and do?
+
+AI-enabled action is rarely produced by a model alone. It emerges from a wider system:
+
+\[
+\text{AI-enabled action} =
+\text{model} +
+\text{instructions} +
+\text{data} +
+\text{retrieval} +
+\text{tools} +
+\text{permissions} +
+\text{human hand-offs} +
+\text{controls}
+\]
+
+A firm may select a reputable model provider and still have material risk because of the prompt design, the information retrieved, the tools available, the permissions granted, the external systems connected or the way staff rely on outputs.
+
+For each material workflow, the firm should understand:
+
+- Which model or provider is used, including relevant version and configuration where available.
+- The role of system instructions, prompts, templates and workflow logic.
+- Which internal and external data sources are accessible.
+- Whether the system can retrieve customer, financial, special-category, confidential or regulated information.
+- Which APIs, databases, tools and enterprise systems it can access.
+- The permissions and limits applied by user, customer segment, product, geography, transaction value or activity type.
+- Which third parties participate in the workflow.
+- How model, prompt, data, tool and permission changes are reviewed and recorded.
+
+This is not a demand for perfect visibility into a foundation model’s training data or internal weights. It is a demand for practical governance of the **deployed use case**.
+
+**Executive test:** Can the firm produce a current, intelligible map of what the AI workflow can access, influence and trigger?
+
+**Warning sign:** Tool access and data permissions are defined in implementation notes, informal configuration or developer knowledge rather than through approved and reviewable controls.
+
+***
+
+### 4. Can the firm reconstruct a material action?
+
+When a complaint, incident, audit, customer challenge or internal investigation occurs, the organisation must be able to understand what happened.
+
+This is not the same as demanding a model produce the exact same answer again. Generative systems can be non-deterministic; model providers may update systems; retrieved information and external APIs can change over time.
+
+The more realistic and valuable objective is **forensic reconstructibility**: retaining the evidence necessary to establish the action sequence, context, control state and human involvement.
+
+For a material AI-enabled action, the firm should be able to retrieve, proportionately and securely:
+
+- The identity of the AI system, agent, user or service acting.
+- The business use case and delegated authority under which it operated.
+- The relevant model and provider configuration, where available.
+- The applicable prompt, workflow version or prompt reference.
+- Relevant retrieved sources, data references and tool inputs.
+- Tools called, permissions used and downstream systems affected.
+- Relevant policy, boundary or approval rules in force at the time.
+- Human reviews, overrides, interventions and exception decisions.
+- The output, action taken, result and any subsequent remediation.
+- Time-stamped, protected records with appropriate access controls and retention.
+
+The point is not to record every token from every low-risk internal interaction. It is to establish **risk-proportionate evidence standards** for material workflows and actions.
+
+**Executive test:** Could an independent reviewer understand, in human-readable form, why a material AI-enabled action occurred and whether it was within approved authority?
+
+**Warning sign:** Logs exist across engineering, cloud, vendor and workflow tools, but no one can assemble a coherent account of a customer-impacting event without extensive manual investigation.
+
+***
+
+### 5. Can the firm intervene and learn?
+
+Effective governance must include the ability to prevent, contain, recover from and learn from problems.
+
+A workflow that can only be “switched off” lacks a mature intervention design. Firms should define graduated controls that can be applied when risk increases, including:
+
+- Requiring additional human approval.
+- Restricting the AI to a lower-autonomy mode.
+- Limiting an agent’s access to specific tools, data sources or customers.
+- Reducing authority thresholds or transaction limits.
+- Isolating a workflow from a downstream system.
+- Revoking credentials, permissions or delegated authority.
+- Suspending the workflow and activating a safe fallback process.
+- Investigating affected outcomes and providing customer remediation where needed.
+
+Intervention must be operationally credible. That requires named authority, clear triggers, escalation routes, tested procedures and a safe alternative if the AI workflow is paused.
+
+Management information should make it possible to identify emerging problems before they become material events. Depending on the use case, this may include:
+
+- Volumes, actions and levels of autonomy.
+- Human overrides and approval rates.
+- Exceptions, boundary breaches and failed controls.
+- Customer complaints, errors, rework and remediation.
+- Outcome disparities or vulnerability indicators.
+- Material model, prompt, data, tool or provider changes.
+- Incidents, near misses, root causes and actions taken.
+- Open control gaps and overdue remediation.
+
+**Executive test:** Can the firm intervene proportionately, with clear authority and a safe fallback, before an AI-enabled issue becomes a customer, compliance or resilience event?
+
+**Warning sign:** There is no documented owner, escalation threshold, fallback process or customer-remediation approach beyond “turn the tool off.”
+
+***
+
+## A practical maturity model
+
+Firms do not need perfect AI governance before they can use AI. They do need a proportionate level of accountability that matches the use case’s impact and autonomy.
+
+| Position | What it looks like | Priority action |
+|---|---|---|
+| **Unseen** | AI activity is decentralised and not reliably inventoried | Create a use-case inventory and identify accountable owners |
+| **Documented** | Policies, principles or risk assessments exist, but practical authority is unclear | Define permitted autonomy, decision rights and approval thresholds |
+| **Governed** | Key controls are in place, but evidence is fragmented and retrospective | Standardise accountability records, evidence requirements and change controls |
+| **Assurable** | Material workflows are traceable, challengeable and reviewable | Strengthen outcome monitoring, testing and independent assurance |
+| **Controlled autonomy** | Bounded AI actions operate within defined, observable limits and tested intervention paths | Scale cautiously while retaining oversight, resilience and learning loops |
+
+The right target is not to make every AI interaction subject to the same controls. It is to apply stronger accountability where autonomy, customer impact, operational criticality, data sensitivity and irreversibility increase.
+
+***
+
+## What executives should do now
+
+1. **Create one view of AI use.**  
+   Identify live, planned and shadow AI use cases across customer, compliance, operational and control functions.
+
+2. **Prioritise material workflows.**  
+   Start with systems that influence or initiate customer, financial, regulatory or important operational actions.
+
+3. **Define permitted autonomy.**  
+   Decide what may assist, recommend, execute within boundaries or require human approval.
+
+4. **Assign accountable ownership.**  
+   Establish business ownership, executive sponsorship, first-line responsibility and second-line challenge.
+
+5. **Set a minimum evidence standard.**  
+   Define what must be captured to understand authority, context, action, controls, approvals, exceptions and outcomes.
+
+6. **Design intervention before scaling.**  
+   Make clear who can restrict, pause, revoke or recover an AI-enabled workflow—and test the process.
+
+7. **Use governance to enable safe adoption.**  
+   A clear, proportionate operating model helps firms move valuable AI use cases forward instead of allowing uncertainty to block them indefinitely.
+
+***
+
+## How BuildMoat helps
+
+BuildMoat helps regulated firms establish practical accountability for material AI-enabled decisions and actions.
+
+Our **AI Accountability Diagnostic** provides, in four weeks:
+
+- A prioritised inventory of AI use cases.
+- An assessment of autonomy, materiality and customer or operational impact.
+- Accountability and responsibility mapping.
+- A review of control, evidence and intervention gaps.
+- A detailed accountability record for a priority workflow.
+- A decision-ready executive pack and 90-day roadmap.
+
+BuildMoat is designed to support the transition from policy-level AI governance to an operating model where authority, controls, evidence and accountability can be made visible, challengeable and defensible.
+
+**Start with one material workflow. Establish the accountability model. Then scale with confidence.**
+
+***
+
+**BuildMoat**  
+*The independent accountability layer for AI*  
+[buildmoat.co.uk](https://buildmoat.co.uk)
