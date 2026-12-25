@@ -92,12 +92,12 @@ const DOWNLOADABLE_RESOURCES: Record<string, { title: string; subtitle: string; 
   "ai-anxiety-guide": {
     title: "Navigating AI Anxiety",
     subtitle: "A Practical Guide for Employees",
-    filename: "BuildMoat_Employee_AI_Anxiety_Guide.pdf"
+    filename: "BuildMoat_Employee_AI_Anxiety_Guide_1769795418536.pdf"
   },
   "ai-transformation-gap": {
     title: "The AI Transformation Gap",
     subtitle: "Why 2026 Is the Year of Execution, Not Experiments",
-    filename: "BuildMoat_AI_Transformation_Gap_2026.pdf"
+    filename: "BuildMoat_AI_Transformation_Gap_2026_(1)_1769795602735.pdf"
   },
   "persona-head-of-ai": {
     title: "Head of AI Pain Points",
