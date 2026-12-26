@@ -2,12 +2,10 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
-import { getUncachableSendGridClient } from "./sendgrid";
-import type { MailDataRequired } from "@sendgrid/helpers/classes/mail";
+import { sendEmail, sendEmails, type EmailAttachment, type EmailMessage } from "./email";
 import { getStripeClient, getStripeWebhookSecret } from "./stripe";
 import Stripe from "stripe";
 import { insertLeadSchema, insertAssessmentSchema, insertAssessmentAnswerSchema, insertProductLeadSchema, insertWaitlistEmailSchema, insertComplianceWaitlistSchema, insertDemoRequestSchema, paidResourceOrders, smfDiagnosticSessions, smfDiagnosticLeads } from "@shared/schema";
-import nodemailer from "nodemailer";
 import { appendToWaitlistSheet, appendToDemoRequestSheet, appendToSMFDiagnosticSheet } from "./googleSheets";
 import { db } from "./db";
 import { eq, lt, and, sql } from "drizzle-orm";
@@ -833,13 +831,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await storage.updateUserResetToken(username, resetToken, expiry);
 
       // Send password reset email
-      const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
       const resetUrl = `${req.protocol}://${req.get('host')}/reset-password?token=${resetToken}`;
 
       const emailContent = {
         to: user.email,
-        from: fromEmail,
         subject: "Password Reset - Build Moat Admin",
         text: `You requested a password reset. Click this link to reset your password: ${resetUrl}\n\nThis link expires in 1 hour.\n\nIf you didn't request this, please ignore this email.`,
         html: `
@@ -858,7 +853,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         `
       };
 
-      await sgMail.send(emailContent);
+      await sendEmail(emailContent);
 
       return res.json({ success: true, message: "If the account exists, a reset email will be sent" });
     } catch (error) {
@@ -951,13 +946,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      // Get SendGrid client
-      const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
       // Email 1: Notification to admin (hello@buildmoat.co.uk)
       const adminEmail = {
         to: "hello@buildmoat.co.uk",
-        from: fromEmail, // Verified sender from SendGrid integration
         replyTo: email,
         subject: `[Contact Form] ${subject}`,
         text: `
@@ -998,7 +989,6 @@ ${message}
       // Email 2: Confirmation to submitter
       const userConfirmationEmail = {
         to: email,
-        from: fromEmail,
         subject: "We've received your message - Build Moat",
         text: `
 Hi ${name},
@@ -1040,10 +1030,10 @@ hello@buildmoat.co.uk
         `.trim()
       };
 
-      // Send both emails via SendGrid
+      // Send both emails via Resend
       console.log("Sending contact form emails to admin and submitter...");
-      const sendResults = await sgMail.send([adminEmail, userConfirmationEmail]);
-      console.log("SendGrid response:", JSON.stringify(sendResults, null, 2));
+      await sendEmails([adminEmail, userConfirmationEmail]);
+      console.log("Contact form emails accepted by Resend");
 
       return res.json({ 
         success: true,
@@ -1051,11 +1041,6 @@ hello@buildmoat.co.uk
       });
     } catch (error: any) {
       console.error("Contact form error:", error);
-      
-      // Log detailed SendGrid error if available
-      if (error.response) {
-        console.error("SendGrid error response:", error.response.body);
-      }
       
       return res.status(500).json({ 
         error: "Failed to send message. Please try again or email us directly." 
@@ -1071,11 +1056,8 @@ hello@buildmoat.co.uk
         return res.status(400).json({ error: "All fields are required." });
       }
 
-      const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
       const emailContent = {
         to: "hello@buildmoat.co.uk",
-        from: fromEmail,
         replyTo: email,
         subject: `[Platform Inquiry] ${name} — ${firm}`,
         text: `
@@ -1103,13 +1085,10 @@ Primary pain point: ${pain}
         `.trim()
       };
 
-      await sgMail.send(emailContent);
+      await sendEmail(emailContent);
       return res.json({ success: true });
     } catch (error: any) {
       console.error("Platform inquiry email error:", error);
-      if (error.response) {
-        console.error("SendGrid error:", error.response.body);
-      }
       return res.status(500).json({ error: "Failed to send enquiry. Please try again." });
     }
   });
@@ -1261,10 +1240,8 @@ Primary pain point: ${pain}
         // Continue with assessment - don't block on newsletter subscription failure
       });
 
-      // Send email via SendGrid
+      // Send email via Resend
       try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
         const emailTemplate = getAssessmentEmailTemplate(
           lead.firstName,
           threatScore,
@@ -1275,7 +1252,6 @@ Primary pain point: ${pain}
         // Email 1: Results to submitter
         const userResultsEmail = {
           to: lead.email,
-          from: fromEmail,
           subject: emailTemplate.subject,
           text: emailTemplate.text,
           html: emailTemplate.html
@@ -1284,7 +1260,6 @@ Primary pain point: ${pain}
         // Email 2: Notification to admin (hello@buildmoat.co.uk) - CC functionality
         const adminNotificationEmail = {
           to: "hello@buildmoat.co.uk",
-          from: fromEmail,
           subject: `[Defensibility Assessment] ${lead.firstName} ${lead.lastName} - Threat: ${threatScore}/100 | MOAT: ${moatScore}/200`,
           text: `
 New Defensibility Assessment submission:
@@ -1358,7 +1333,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         };
 
         // Send both emails
-        await sgMail.send([userResultsEmail, adminNotificationEmail]);
+        await sendEmails([userResultsEmail, adminNotificationEmail]);
         await storage.updateAssessmentEmailStatus(assessment.id, "sent");
 
         console.log(`Assessment emails sent: results to ${lead.email}, notification to hello@buildmoat.co.uk - Threat: ${threatScore}, MOAT: ${moatScore}`);
@@ -1474,10 +1449,8 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
 
       await storage.createProductAssessmentAnswers(answerRecords);
 
-      // Send email via SendGrid
+      // Send email via Resend
       try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
         const emailTemplate = getProductAssessmentEmailTemplate(
           lead.firstName,
           totalScore,
@@ -1489,7 +1462,6 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         // Email 1: Results to submitter
         const userResultsEmail = {
           to: lead.email,
-          from: fromEmail,
           subject: emailTemplate.subject,
           text: emailTemplate.text,
           html: emailTemplate.html
@@ -1498,7 +1470,6 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         // Email 2: Notification to admin (hello@buildmoat.co.uk)
         const adminNotificationEmail = {
           to: "hello@buildmoat.co.uk",
-          from: fromEmail,
           subject: `[Product Assessment] ${lead.firstName} ${lead.lastName} - Score: ${totalScore} (${scoreBand.toUpperCase()})`,
           text: `
 New Product Assessment submission:
@@ -1542,7 +1513,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         };
 
         // Send both emails
-        await sgMail.send([userResultsEmail, adminNotificationEmail]);
+        await sendEmails([userResultsEmail, adminNotificationEmail]);
         await storage.updateProductAssessmentEmailStatus(assessment.id, "sent");
 
         console.log(`Product assessment emails sent: results to ${lead.email}, notification to admin - score ${totalScore}`);
@@ -1647,10 +1618,8 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         console.error("Google Sheets append failed:", err);
       });
 
-      // Send email with resource via SendGrid
+      // Send email with resource via Resend
       try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
         // Read the PDF file and convert to base64
         const fs = await import("fs");
         const path = await import("path");
@@ -1688,7 +1657,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         // Email to user with PDF attachment
         const userEmail = {
           to: email,
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          fromName: "Emeka @ BuildMoat",
           subject: `Your Resource: ${resource.title}`,
           text: `Hi ${name},\n\nThank you for your interest in "${resource.title}: ${resource.subtitle}".\n\nYour PDF is attached to this email.\n\nIf you have questions about AI adoption or want to learn more about how BuildMoat helps enterprise teams close the AI adoption gap, visit buildmoat.co.uk or reply to this email.\n\nBest,\nEmeka\nBuildMoat`,
           html: `
@@ -1727,8 +1696,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
             {
               content: pdfBase64,
               filename: resource.filename,
-              type: "application/pdf",
-              disposition: "attachment"
+              contentType: "application/pdf"
             }
           ]
         };
@@ -1736,7 +1704,6 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         // Admin notification email
         const adminEmail = {
           to: "hello@buildmoat.co.uk",
-          from: fromEmail,
           subject: `[Resource Download] ${name} - ${resource.title}`,
            text: `New resource download request:\n\nResource: ${resource.title}\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nRole: ${role || "Not provided"}\nTimestamp: ${new Date().toISOString()}`,
           html: `
@@ -1757,7 +1724,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
 </html>`
         };
 
-        await sgMail.send([userEmail, adminEmail]);
+        await sendEmails([userEmail, adminEmail]);
         console.log(`Resource email sent: ${resource.title} to ${email}, notification to admin`);
 
       } catch (emailError) {
@@ -1810,10 +1777,8 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         console.error("Failed to add to Google Sheet:", sheetError);
       }
 
-      // Send email with calculator report via SendGrid
+      // Send email with calculator report via Resend
       try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
         const formatCurrency = (amount: number) => {
           return new Intl.NumberFormat('en-US', {
             style: 'currency',
@@ -1825,7 +1790,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         // Email to user with report
         const userEmail = {
           to: email,
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          fromName: "Emeka @ BuildMoat",
           subject: `Your AI Consumption Gap Analysis - ${formData.companyName}`,
           text: `Hi,\n\nThank you for using the AI Consumption Gap Calculator.\n\nYour Results for ${formData.companyName}:\n- Shelfware Cost: ${formatCurrency(results.shelfwareCost)}\n- Adoption Rate: ${results.adoptionRate}%\n- Tool Fragmentation: ${results.fragmentation}\n- Cost per Active User: ${formatCurrency(results.costPerActiveUser)}\n\nRecommendation: ${results.tierTitle}\n\n${results.tierDescription}\n\nNext Steps:\n${results.tierActions.map((a: string) => `- ${a}`).join('\n')}\n\nBook a free 30-minute assessment to discuss your results: https://calendly.com/emekaogb/30min\n\nBest,\nEmeka\nBuildMoat`,
           html: `
@@ -1900,7 +1865,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
         // Admin notification email
         const adminEmail = {
           to: "hello@buildmoat.co.uk",
-          from: { email: fromEmail, name: "BuildMoat System" },
+          fromName: "BuildMoat System",
           subject: `Calculator Report Request: ${formData.companyName}`,
           text: `New calculator report request:\n\nCompany: ${formData.companyName}\nEmail: ${email}\nIndustry: ${formData.industry}\nAI Spend: ${formatCurrency(formData.aiSpend)}\nEmployees: ${formData.employeeCount}\nUsage Rate: ${formData.usageRate}%\nTools: ${formData.toolCount}\n\nResults:\n- Shelfware Cost: ${formatCurrency(results.shelfwareCost)}\n- Adoption Rate: ${results.adoptionRate}%\n- Fragmentation: ${results.fragmentation}\n- Cost per User: ${formatCurrency(results.costPerActiveUser)}\n- Tier: ${results.tierLabel}`,
           html: `
@@ -1933,7 +1898,7 @@ View full details in the admin dashboard: https://buildmoat.co.uk/admin
           `
         };
 
-        await sgMail.send([userEmail, adminEmail]);
+        await sendEmails([userEmail, adminEmail]);
         console.log(`Calculator report sent to ${email}, notification to admin`);
 
       } catch (emailError) {
@@ -2150,8 +2115,6 @@ Style the HTML with:
 
       let emailSent = false;
       try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-
         const emailHtml = `
 <!DOCTYPE html>
 <html>
@@ -2204,17 +2167,17 @@ Style the HTML with:
   </table>
 </div>`;
 
-        await sgMail.send([
+        await sendEmails([
           {
             to: data.email,
-            from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+            fromName: "Emeka @ BuildMoat",
             subject: `Your AI Skills Report - ${data.fullName}`,
             text: `Hi ${data.fullName},\n\nThank you for using the AI Skills Mapper. Your personalized report is attached.\n\nBook a discovery call: https://calendly.com/emekaogb/ai-skills-mapper\n\nBest,\nEmeka\nBuildMoat`,
             html: emailHtml,
           },
           {
             to: "hello@buildmoat.co.uk",
-            from: { email: fromEmail, name: "BuildMoat System" },
+            fromName: "BuildMoat System",
             subject: `[AI Skills Mapper] New lead: ${data.fullName} - ${data.company}`,
             text: `New AI Skills Mapper lead:\nName: ${data.fullName}\nEmail: ${data.email}\nTitle: ${data.jobTitle}\nCompany: ${data.company}\nRole: ${data.roleType}\nTeam: ${data.teamSize}\nAI Usage: ${data.aiUsage}\nChallenge: ${data.aiChallenge}\nUrgency: ${data.urgency}`,
             html: adminHtml,
@@ -2282,10 +2245,8 @@ Style the HTML with:
         console.error("Beehiiv subscription failed:", err);
       });
 
-      // Send confirmation email via SendGrid
+      // Send confirmation email via Resend
       try {
-        const { client: sgMail, fromEmail } = await getUncachableSendGridClient();
-        
         const isPilot = source.includes("30-day-pilot");
         const isSprint = source.includes("ai-adoption-sprint");
         const isCourse = source.includes("grc-career-course");
@@ -2294,7 +2255,7 @@ Style the HTML with:
         const pilotConfirmationEmail = {
           to: email,
           cc: "hello@buildmoat.co.uk",
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          fromName: "Emeka @ BuildMoat",
           subject: "You're on the 30-Day Pilot Waitlist",
           text: `Hi,
 
@@ -2357,7 +2318,7 @@ Founder, Build Moat`,
         const greeting = name ? `Hi ${escapeHtml(name)},` : "Hi,";
         const workshopConfirmationEmail = {
           to: email,
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          fromName: "Emeka @ BuildMoat",
           subject: "You're on the BuildMoat Workshop Waitlist",
           text: `${name ? `Hi ${name},` : "Hi,"}
 
@@ -2424,7 +2385,7 @@ Founder, Build Moat`,
         const sprintGreeting = name ? `Hi ${escapeHtml(name)},` : "Hi,";
         const sprintConfirmationEmail = {
           to: email,
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          fromName: "Emeka @ BuildMoat",
           subject: "You're registered for the AI Adoption Sprint",
           text: `${name ? `Hi ${name},` : "Hi,"}
 
@@ -2487,7 +2448,7 @@ Founder, BuildMoat`,
         const courseGreeting = name ? `Hi ${escapeHtml(name)},` : "Hi,";
         const courseConfirmationEmail = {
           to: email,
-          from: { email: fromEmail, name: "Emeka @ BuildMoat" },
+          fromName: "Emeka @ BuildMoat",
           subject: "You're on the Waiting List - AI-Proof Your GRC Career Course",
           text: `${name ? `Hi ${name},` : "Hi,"}
 
@@ -2557,7 +2518,6 @@ Founder, BuildMoat`,
         // Notification email to admin
         const adminNotificationEmail = {
           to: "hello@buildmoat.co.uk",
-          from: fromEmail,
           subject: `${emailSubjectPrefix} New signup: ${name ? `${name} - ` : ''}${email}`,
           text: `New ${emailTypeLabel} signup:\n\nEmail: ${email}${name ? `\nName: ${name}` : ''}${role ? `\nCompany: ${role}` : ''}\nSource: ${source}\nTimestamp: ${new Date().toISOString()}`,
           html: `
@@ -2576,7 +2536,7 @@ Founder, BuildMoat`,
         const confirmationEmail = isCourse ? courseConfirmationEmail : (isSprint ? sprintConfirmationEmail : (isPilot ? pilotConfirmationEmail : workshopConfirmationEmail));
         
         // Send both confirmation and admin notification
-        await sgMail.send([confirmationEmail, adminNotificationEmail]);
+        await sendEmails([confirmationEmail, adminNotificationEmail]);
         console.log(`${emailTypeLabel} emails sent: confirmation to ${email}, notification to admin`);
       } catch (emailError) {
         console.error("Failed to send waitlist emails:", emailError);
@@ -2617,19 +2577,9 @@ Founder, BuildMoat`,
 
       const entry = await storage.createComplianceWaitlistEntry(result.data);
 
-      // Send notification email via nodemailer (SMTP)
+      // Send notification email via Resend
       try {
-        const transporter = nodemailer.createTransport({
-          host: "smtp.sendgrid.net",
-          port: 587,
-          auth: {
-            user: "apikey",
-            pass: process.env.SENDGRID_API_KEY,
-          },
-        });
-
-        await transporter.sendMail({
-          from: "hello@buildmoat.co.uk",
+        await sendEmail({
           to: "hello@buildmoat.co.uk",
           subject: "New AI Compliance Co-Pilot Waitlist Signup",
           text: `New waitlist signup:\n\nName: ${entry.firstName} ${entry.lastName}\nEmail: ${entry.email}\nDate: ${new Date().toLocaleString("en-GB")}`,
@@ -2707,11 +2657,9 @@ Founder, BuildMoat`,
       }).catch((err) => console.error("Google Sheets append failed:", err));
 
       // Email notification (fire-and-forget)
-      getUncachableSendGridClient().then(({ client, fromEmail }) => {
-        const challenges = (entry.challenges as string[] | null)?.join(", ") || "Not specified";
-        return client.send({
+      const challenges = (entry.challenges as string[] | null)?.join(", ") || "Not specified";
+      sendEmail({
           to: "hello@buildmoat.co.uk",
-          from: fromEmail,
           subject: `New Demo Request: ${entry.firstName} ${entry.lastName} — ${entry.company}`,
           text: [
             `New demo request submitted via buildmoat.co.uk`,
@@ -2740,7 +2688,6 @@ Founder, BuildMoat`,
               <tr><td><strong>How found</strong></td><td>${entry.howFound || "Not specified"}</td></tr>
             </table>
           `,
-        });
       }).catch((err) => console.error("Demo request email failed:", err));
 
       // Slack notification (fire-and-forget)
@@ -3005,12 +2952,10 @@ Founder, BuildMoat`,
 
       // 1. Send email with the paid bundle (or confirmation if it is not yet uploaded)
       try {
-        const { client: sgClient, fromEmail } = await getUncachableSendGridClient();
-
         const greeting = customerName ? `Hi ${customerName.split(" ")[0]},` : "Hi,";
 
         let fileAttached = false;
-        const attachments: MailDataRequired["attachments"] = [];
+        const attachments: EmailAttachment[] = [];
 
         if (resource.filename) {
           try {
@@ -3023,8 +2968,7 @@ Founder, BuildMoat`,
               attachments.push({
                 content: fileContent,
                 filename: resource.filename.split("/").pop() || resource.filename,
-                type: resource.filename.endsWith(".zip") ? "application/zip" : "application/pdf",
-                disposition: "attachment",
+                contentType: resource.filename.endsWith(".zip") ? "application/zip" : "application/pdf",
               });
               fileAttached = true;
             } else {
@@ -3065,16 +3009,16 @@ Founder, BuildMoat`,
   <p style="color:#C4CCD8;font-size:12px;text-align:center;">BuildMoat &mdash; buildmoat.co.uk</p>
 </body></html>`;
 
-        const emailPayload: MailDataRequired = {
+        const emailPayload: EmailMessage = {
           to: email,
-          from: { email: fromEmail, name: "BuildMoat" },
+          fromName: "BuildMoat",
           subject: `Your purchase: ${resource.title}`,
           html: htmlBody,
           text: bodyText,
           ...(attachments.length > 0 ? { attachments } : {}),
         };
 
-        await sgClient.send(emailPayload);
+        await sendEmail(emailPayload);
         console.log(`Purchase email sent to ${email} (file attached: ${fileAttached})`);
       } catch (emailErr) {
         console.error("Failed to send purchase email:", emailErr);
@@ -3150,7 +3094,7 @@ Founder, BuildMoat`,
     // Return success immediately - all integrations run in background
     res.json({ success: true });
 
-    // Background: Beehiiv + SendGrid
+    // Background: Beehiiv + Resend
     (async () => {
       // 1. Beehiiv
       try {
@@ -3194,10 +3138,8 @@ Founder, BuildMoat`,
         console.error("Assessment Beehiiv submission failed:", beehiivErr);
       }
 
-      // 2. SendGrid results email
+      // 2. Resend results email
       try {
-        const { client, fromEmail } = await getUncachableSendGridClient();
-
         const sectionNames: Record<string, string> = {
           literacy: "AI Literacy",
           role:     "AI in Your Role",
@@ -3308,9 +3250,9 @@ Founder, BuildMoat`,
 </body>
 </html>`;
 
-        await (client as any).send({
+        await sendEmail({
           to: email,
-          from: { email: fromEmail, name: "BuildMoat" },
+          fromName: "BuildMoat",
           subject,
           text: `Your AI Readiness Score: ${totalScore}/100 (${tier}). View your full results at buildmoat.co.uk/self-assessment.`,
           html,
@@ -3768,11 +3710,8 @@ Founder, BuildMoat`,
           console.error("SMF diagnostic Beehiiv subscription failed:", beehiivErr);
         }
 
-        // ── SendGrid email ──
+        // ── Resend email ──
         try {
-          const client = getUncachableSendGridClient();
-          if (client) {
-            const fromEmail = process.env.SENDGRID_FROM_EMAIL || "hello@buildmoat.co.uk";
             const tierColor = exposureTier === "CRITICAL_EXPOSURE" ? "#dc2626" : exposureTier === "MODERATE_EXPOSURE" ? "#d97706" : "#16a34a";
             const ctaHtml = exposureTier === "CRITICAL_EXPOSURE"
               ? `<a href="https://calendly.com/emekaogb/moat-audit-session" style="display:inline-block;background:#dc2626;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">Book Your Exposure Review Call</a>`
@@ -3819,15 +3758,14 @@ Founder, BuildMoat`,
 </div>
 </body></html>`;
 
-            await (client as any).send({
+            await sendEmail({
               to: d.workEmail,
-              from: { email: fromEmail, name: "BuildMoat" },
+              fromName: "BuildMoat",
               subject: `Your SMF AI Exposure Diagnostic Report – ${tierName}`,
               text: `Your SMF AI Exposure Diagnostic: Score ${totalScore}/18 — ${tierName}. Visit buildmoat.co.uk/contact for more.`,
               html,
             });
             console.log(`SMF diagnostic report email sent to ${d.workEmail}`);
-          }
         } catch (emailErr) {
           console.error("SMF diagnostic email failed:", emailErr);
         }

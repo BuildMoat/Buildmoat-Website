@@ -15,8 +15,9 @@ was fixed during the move. Unless marked "new", each item was already there.
   visitors get a short generic summary and the only sign is
   "OpenAI report generation failed" in the server log.
 - **Test the Docker image (new).** It has not been built yet.
-- **Set `SENDGRID_API_KEY` even if `BUILDMOAT_API_KEY` is set.** The compliance
-  waitlist notification only uses `SENDGRID_API_KEY`.
+- **All email now goes through Resend (new).** Set `RESEND_API_KEY`, and check
+  that the Resend plan's daily and monthly limits cover every email the site
+  sends. No real email has been sent through the new code yet.
 - **Google Sheets needs new credentials (new).** Replit's connection does not
   work elsewhere. Set `GOOGLE_SHEET_ID` and `GOOGLE_SERVICE_ACCOUNT_JSON`, and
   share the sheet with that service account. Without them, leads are not copied
@@ -36,19 +37,20 @@ was fixed during the move. Unless marked "new", each item was already there.
   Starter Kit pages link to it.
 - **Privacy policy.** The hosting and database entries changed, but the
   effective date still says June 2026. OpenAI, Stripe, Resend, Beehiiv and Slack
-  are used by the site but are not in the data sharing list.
+  are used by the site but are not in the data sharing list. The list still names
+  SendGrid for email delivery, which the site no longer uses.
 
 ## Faults
 
-- **SMF diagnostic report emails never send.** The code does not wait for the
-  email client, so it fails with "client.send is not a function"
-  (`server/routes.ts`, SMF diagnostic email).
 - **`/admin/authority-assessments` returns a 404 status** when opened directly.
 - **React hydration errors** (#418, #423, #425) appear in the browser console on
   every page. The pages still display.
 - **11 TypeScript errors** from `npm run check`. They do not stop the build.
 - **The Skills Mapper shows a general error if `OPENAI_API_KEY` is missing.**
   The clear message is only in the server log and response.
+
+- **`BUILDMOAT_API_KEY` is still needed for one thing.** It protects the clean-up
+  of expired SMF diagnostic data. It is no longer used for email.
 
 ## Leftovers from Replit
 

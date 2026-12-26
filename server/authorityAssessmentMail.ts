@@ -1,51 +1,8 @@
 import { evaluateAuthorityAssessment, type AuthorityAssessmentResult } from "@shared/authorityValueAssessment";
 import type { AuthorityValueAssessment } from "@shared/schema";
 import { createAuthorityAssessmentReport } from "./authorityAssessmentReport";
+import { sendEmail } from "./email";
 import { formatAssessmentAnswer, getWorkflowLabel } from "@shared/authorityAssessmentLabels";
-
-const senderEmail =
-  process.env.RESEND_FROM_EMAIL ||
-  process.env.SENDGRID_FROM_EMAIL ||
-  "hello@buildmoat.co.uk";
-
-const redactEmails = (value: string) =>
-  value.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted email]");
-
-export async function sendAssessmentEmail(input: {
-  idempotencyKey: string;
-  fromName: string;
-  to: string;
-  subject: string;
-  text: string;
-  html: string;
-}): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) throw new Error("RESEND_API_KEY is not configured.");
-
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      "Idempotency-Key": input.idempotencyKey,
-      "User-Agent": "BuildMoat/1.0",
-    },
-    body: JSON.stringify({
-      from: `${input.fromName} <${senderEmail}>`,
-      to: input.to,
-      subject: input.subject,
-      text: input.text,
-      html: input.html,
-    }),
-  });
-
-  if (!response.ok) {
-    const details = await response.json().catch(() => null) as { name?: unknown; message?: unknown } | null;
-    const errorName = typeof details?.name === "string" ? details.name : "unknown_error";
-    const message = typeof details?.message === "string" ? redactEmails(details.message).slice(0, 240) : "";
-    throw new Error(`Resend rejected the assessment email (${errorName}, HTTP ${response.status})${message ? `: ${message}` : "."}`);
-  }
-}
 
 const escapeHtml = (value: unknown) =>
   String(value ?? "")
@@ -72,7 +29,7 @@ export async function sendAuthorityAssessmentReport(record: AuthorityValueAssess
     siteOrigin: "https://buildmoat.co.uk",
   });
 
-  await sendAssessmentEmail({
+  await sendEmail({
     idempotencyKey: `authority-assessment-report-${record.id}`,
     to: record.email,
     fromName: "BuildMoat",
@@ -109,7 +66,7 @@ export async function sendAuthorityAssessmentFounderNotice(record: AuthorityValu
     <p><strong>Implementation stage:</strong> ${escapeHtml(formatAssessmentAnswer("stage", answers.stage))}</p>
     <p><strong>Execution model:</strong> ${escapeHtml(formatAssessmentAnswer("executionModel", answers.executionModel))}</p>`;
 
-  await sendAssessmentEmail({
+  await sendEmail({
     idempotencyKey: `authority-assessment-founder-${record.id}`,
     to: "hello@buildmoat.co.uk",
     fromName: "BuildMoat Assessment",
